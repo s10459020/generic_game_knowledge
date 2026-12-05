@@ -1,54 +1,54 @@
 {
   "status": "PASS",
+  "revision": "supplement-R1",
   "read_only": true,
   "game_launched": false,
-  "entries_read": 13,
-  "package_index_sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d",
-  "research_occurrences": {
-    "basic_structures": [
-      2760,
-      3740,
-      5514,
-      6449
-    ],
-    "basic_energy_production": [
-      2687,
-      3312,
-      5439,
-      6959
-    ],
-    "carbonium_factory": [
-      2815,
-      3288,
-      3897
-    ],
-    "steel_factory": [
-      2827,
-      3294,
-      3903
-    ],
-    "plant_biomass_powerplant": [
-      2718,
-      4715,
-      5084
-    ]
+  "manifest_parsed": true,
+  "package_list_parsed": true,
+  "target_entries": {
+    "requested": 13,
+    "read": 13,
+    "structural_parse": "PASS",
+    "unique_hashes": 13
   },
-  "duplicate_key_field_equivalence": {
-    "status": "PASS",
-    "carbonium_factory": true,
-    "steel_factory": true,
-    "energy_storage": true
+  "research_reference_counts": {
+    "basic_structures": 4,
+    "basic_energy_production": 4,
+    "carbonium_factory": 3,
+    "steel_factory": 3,
+    "plant_biomass_powerplant": 3
   },
-  "independent_test_output": {
+  "resolution_matrix": {
+    "carbonium_factory": "PASS",
+    "steel_factory": "PASS",
+    "energy_storage": "PASS"
+  },
+  "independent_arithmetic": {
     "status": "PASS",
     "assertions": 10,
-    "total_build_carbonium": 150,
-    "total_build_steel": 20,
-    "plant_energy_field": 100,
-    "research_refs_checked": true
+    "initial": {
+      "carbonium": 150,
+      "steel": 20
+    },
+    "after_plant": {
+      "carbonium": 50,
+      "steel": 0
+    },
+    "after_carbonium_factory": {
+      "carbonium": 0,
+      "steel": 0
+    }
   },
+  "failures": [],
+  "unknowns": [
+    "runtime placement",
+    "converter period",
+    "UI unlock timing",
+    "source precedence",
+    "terminal upgrade successor"
+  ],
   "safe_observation": {
-    "absolute_paths_omitted": true,
+    "absolute_paths_emitted": false,
     "original_content_omitted": true,
     "archive_created": false
   }

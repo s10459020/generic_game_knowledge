@@ -1,47 +1,60 @@
 {
-  "status": "pass",
-  "delivery": "ARC-06-R02",
-  "request_commit": "f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d",
-  "tests": {
-    "native_enumeration": {
+  "task": "ARC-06-R02",
+  "revision": "supplement-R1",
+  "status": "pass_with_limits",
+  "collaboration_version": "GGK-COLLAB-20261205-R2",
+  "preflight": {
+    "main": "f429fd92653baef171e4b4e3aacc987496a12cdf",
+    "AGENTS": "60d7dc35b8b45fb5568b4525d58d06f2b8cc031f",
+    "ACTIVE": "11a4cae0ac51f80155ff52226ace8dbed20375c6",
+    "REQUEST": "f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d",
+    "REVIEW": "a0aa8b6d052db0c831cb4410a9e5ac0ebae26308",
+    "work_start": "a0aa8b6d052db0c831cb4410a9e5ac0ebae26308"
+  },
+  "checks": {
+    "manifest_parse": "PASS",
+    "package_list_parse": "PASS",
+    "native_enumeration": "PASS 13/13",
+    "structural_parse": "PASS 12 entities + research",
+    "research_reference_tracking": "PASS",
+    "resolution_matrix": "PASS 3 duplicate targets",
+    "independent_arithmetic": "PASS 10 assertions",
+    "private_path_scan": "PASS"
+  },
+  "bounded_cases": {
+    "plant_then_carbonium": {
       "status": "PASS",
-      "entries_read": 13
-    },
-    "research_reference_tracking": {
-      "status": "PASS",
-      "keys": 5
-    },
-    "key_field_equivalence": {
-      "status": "PASS",
-      "targets": [
-        "carbonium_factory",
-        "steel_factory",
-        "energy_storage"
+      "before": [
+        {
+          "carbonium": 150,
+          "steel": 20
+        },
+        {
+          "carbonium": 50,
+          "steel": 0
+        }
+      ],
+      "after": [
+        {
+          "carbonium": 50,
+          "steel": 0
+        },
+        {
+          "carbonium": 0,
+          "steel": 0
+        }
       ]
     },
-    "independent_arithmetic": {
-      "status": "PASS",
-      "assertions": 10,
-      "total_build_carbonium": 150,
-      "total_build_steel": 20,
-      "plant_energy_field": 100
-    }
+    "negative_prerequisite": "PASS classified static FAIL",
+    "runtime_unknowns": "UNKNOWN"
   },
-  "scope": {
-    "L01": "supplemented",
-    "L02": "supplemented",
-    "L03": "supplemented",
-    "private_archive": false,
-    "game_launch": false,
-    "original_content_copied": false
-  },
-  "unresolved": [
-    "runtime placement",
-    "converter period",
-    "UI unlock timing",
-    "terminal upgrade behavior"
+  "limits": [
+    "no game launch",
+    "no save mutation",
+    "no original content archive",
+    "runtime placement/cadence/UI timing/source precedence/terminal successor not established"
   ],
-  "output_files": [
+  "outputs": [
     "REPORT.md",
     "SOURCE_REGISTER.json",
     "CASE_INPUTS.md",

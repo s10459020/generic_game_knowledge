@@ -1,7 +1,7 @@
-# Rerun
+# R02 supplement-R1 Rerun
 
-Requires PowerShell 7 and read-only access to the installed game. From this directory:
+Use PowerShell 7 with parameterized roots; do not commit local paths:
 
-pwsh -File r02_readonly_probe.ps1 -SteamRoot "D:\Gamer_Platform\Steam" -GameRoot "D:\Gamer_Platform\Steam\steamapps\common\Riftbreaker" > OBSERVATION.json
+pwsh -File r02_readonly_probe.ps1 -SteamRoot "<STEAM_ROOT>" -GameRoot "<GAME_ROOT>" > OBSERVATION.json
 
-The probe reads the manifest, package index, selected ZIP entries, hashes them, parses only structural fields, reports research references, and performs no game launch or file write. It does not emit original content.
+The probe parses the manifest and packs/valid_package_list.txt, enumerates the fixed 13 entries, reads structural fields, counts research references, compares duplicate key-field signatures, and emits safe metadata only. It records read/parse failures and never launches the game or writes the installation.

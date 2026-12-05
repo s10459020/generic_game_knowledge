@@ -1,7 +1,10 @@
-# R02 Case Inputs
+# R02 supplement-R1 Case Inputs
 
-Guide-start state is deliberately explicit: Headquarters=true; research_basic_structures=true; research_basic_energy_production=true; Carbonium=150; Steel=20; biomass_plant=1; one reachable carbon vein; no prebuilt target buildings.
+All roots are parameters; no private path is evidence.
 
-Positive case: build one plant biomass powerplant, then one carbonium factory. Expected static build spend is Carbonium 150 and Steel 20. The plant requires one biomass_plant input and has energy field 100; the carbonium factory requires carbon_vein and has energy input 20 with carbonium output 1.
+Initial state: Headquarters=true; basic_structures=true; basic_energy_production=true; Carbonium=150; Steel=20; biomass_plant=1; reachable carbon vein=1; no target buildings.
 
-Additional static cases cover steel factory and energy storage, then L2/L3 upgrade links. Negative cases: missing research, missing Headquarters, missing carbon vein, insufficient Carbonium/Steel, and missing biomass_plant. Unknowns: runtime placement validity, actual converter period, UI unlock timing, and terminal behavior after L3.
+1. Plant biomass powerplant: before C=150, Steel=20, biomass_plant=1; prerequisites HQ/research; static spend C=100, Steel=20; after C=50, Steel=0; source endpoint has biomass_plant input 1 and energy field 100.
+2. Carbonium factory: before C=50, Steel=0; prerequisites HQ/research/carbon_vein=1; static spend C=50; after C=0, Steel=0; endpoint has energy input 20, carbon_vein input 1 and carbonium output 1.
+
+Additional static cases: steel factory (C=50, HQ/research/iron_vein=1), energy storage (C=50, HQ/research, cap=10000), and L2/L3 upgrades. Missing research/HQ/vein/biomass/material is static FAIL, never zero. Placement, cadence, UI timing, source precedence and L3 successor are UNKNOWN.

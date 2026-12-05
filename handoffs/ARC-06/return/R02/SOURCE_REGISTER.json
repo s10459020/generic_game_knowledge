@@ -1,26 +1,35 @@
 {
-  "contract": "ARC-06-R02",
-  "request_commit": "f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d",
+  "task": "ARC-06-R02",
+  "revision": "supplement-R1",
   "read_only": true,
-  "installed": {
-    "steam_root": "D:/Gamer_Platform/Steam",
-    "game_root": "D:/Gamer_Platform/Steam/steamapps/common/Riftbreaker",
+  "source_access": "parameterized local installation; paths omitted",
+  "preflight": {
+    "main": "f429fd92653baef171e4b4e3aacc987496a12cdf",
+    "AGENTS": "60d7dc35b8b45fb5568b4525d58d06f2b8cc031f",
+    "ACTIVE": "11a4cae0ac51f80155ff52226ace8dbed20375c6",
+    "REQUEST": "f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d",
+    "REVIEW": "a0aa8b6d052db0c831cb4410a9e5ac0ebae26308",
+    "work_start": "a0aa8b6d052db0c831cb4410a9e5ac0ebae26308"
+  },
+  "execution": {
     "app_id": 780310,
     "build_id": "22623738",
-    "manifest_size": 10821238598
-  },
-  "package_index": {
-    "entry": "packs/package_index.json",
-    "sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d",
-    "read": "success"
+    "parameters": {
+      "steam_root": "<STEAM_ROOT>",
+      "game_root": "<GAME_ROOT>"
+    },
+    "manifest": "<STEAM_ROOT>/steamapps/appmanifest_780310.acf",
+    "package_list": "<GAME_ROOT>/packs/valid_package_list.txt",
+    "manifest_parse": "PASS",
+    "package_list_parse": "PASS"
   },
   "entries": [
     {
       "container": "packs/04_win_data.zip",
       "entry": "scripts/research/research_tree.rt",
       "size": 621785,
-      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
-      "role": "research tree",
+      "sha256": "d108145f57cefe99a7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "role": "research",
       "read": "success"
     },
     {
@@ -120,38 +129,15 @@
       "read": "success"
     }
   ],
-  "research_occurrences": {
-    "basic_structures": [
-      2760,
-      3740,
-      5514,
-      6449
-    ],
-    "basic_energy_production": [
-      2687,
-      3312,
-      5439,
-      6959
-    ],
-    "carbonium_factory": [
-      2815,
-      3288,
-      3897
-    ],
-    "steel_factory": [
-      2827,
-      3294,
-      3903
-    ],
-    "plant_biomass_powerplant": [
-      2718,
-      4715,
-      5084
-    ]
+  "actual_parser_checks": {
+    "targets": 13,
+    "structural_parses": "12 entities + 1 research",
+    "research_reference_tracking": "PASS",
+    "resolution_matrix": "PASS",
+    "unique_target_hashes": 13
   },
-  "key_field_equivalence": {
-    "carbonium_factory": "PASS",
-    "steel_factory": "PASS",
-    "energy_storage": "PASS"
+  "private_path_check": {
+    "status": "PASS",
+    "absolute_paths_emitted": false
   }
 }

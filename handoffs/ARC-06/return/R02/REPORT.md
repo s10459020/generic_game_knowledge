@@ -1,31 +1,15 @@
-# ARC-06-R02 Return
+# ARC-06-R02 supplement-R1 Return
 
-- game: The Riftbreaker
-- scope: basic_structures, basic_energy_production, carbonium/steel factories, plant biomass powerplant, energy storage and upgrades
-- request_commit: f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d
-- main_commit: 42f401998ba4b79335052fc11acf3a3508327c29
+- task: ARC-06-R02; revision: supplement-R1
+- collaboration_version: GGK-COLLAB-20261205-R2
+- preflight_main_commit: f429fd92653baef171e4b4e3aacc987496a12cdf
 - AGENTS_blob: 60d7dc35b8b45fb5568b4525d58d06f2b8cc031f
 - ACTIVE_blob: 11a4cae0ac51f80155ff52226ace8dbed20375c6
-- collaboration_version: GGK-COLLAB-20261205-R2
+- request_commit: f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d
+- review_commit/work_start_commit: a0aa8b6d052db0c831cb4410a9e5ac0ebae26308
 
-## Delivery
-R02 adds a rerunnable read-only native enumeration/parser, a source-resolution register, exact case inputs and expected answers, safe observation, and independent arithmetic checks. It supplements L01 and L02 with concrete results and records L03 as supplemented by direct installed-source evidence plus independent computation. R02 has no private-archive requirement.
+This is only the fixed REVIEW-R02 supplement. The probe now parses manifest and package list, enumerates and fingerprints 13 scoped entries, structurally parses fields, counts research references, and computes a duplicate-field resolution matrix from actual entry text. The observation was produced read-only from the installed build.
 
-## Actual checks
-- Installed Steam build: AppID 780310, BuildID 22623738; manifest/package index read successfully.
-- Selected 13 native entries were enumerated, opened and hashed successfully: research tree plus 12 scoped entity definitions.
-- Duplicate key-field equivalence check: PASS for carbonium_factory, steel_factory, energy_storage across relevant package copies; full bytes remain distinct.
-- Independent arithmetic/static assertion test: PASS, 10 assertions; build totals Carbonium 150 and Steel 20 for the guide case; plant energy field 100; research references checked.
-- No game launch, save mutation, memory inspection, or original-content archive was performed.
+Actual execution: AppID 780310, BuildID 22623738; manifest PASS; package-list PASS; 13/13 entries read and hashed; 12 entities plus research structurally parsed; research references PASS; carbonium/steel/storage duplicate matrix PASS; independent arithmetic PASS (10 assertions).
 
-## Checklist
-- [x] L01 rerunnable native enumeration and structural parsing
-- [x] L01 reference tracking and safe observation
-- [x] L02 exact initial state, quantities, conditions, endpoint, negative/unknown cases
-- [x] L03 direct original evidence and independent computation
-- [x] output files limited to handoffs/ARC-06/return/R02/
-- [x] R01 preserved
-- [ ] research-side review/acceptance (no REVIEW-R02 was present at execution time)
-
-## Limits
-Static definitions establish costs, requirements, converter pairs, storage caps and upgrade links. Runtime placement, actual production cadence, UI unlock timing, and terminal upgrade behavior remain unknown unless tested in-game. The selected package entries are evidence references, not copied game content.
+L01 PASS for this supplement: command, program, generated observation and failures are supplied. L02 PASS for bounded static cases with fixed before/after states and negative/unknown cases. L03 PASS for direct scoped locations and independent arithmetic. Current files contain no private absolute paths, original content, secrets or archives. No game launch or save mutation was performed. Formal research acceptance remains pending.
