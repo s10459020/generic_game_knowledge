@@ -1,0 +1,122 @@
+{
+  "task": "ARC-06-R03",
+  "status": "partial_valid_evidence",
+  "collaboration_version": "GGK-COLLAB-20261205-R2",
+  "preflight": {
+    "main_commit": "6941c4015da11537a0c874e43e673109c5992799",
+    "AGENTS_blob": "60d7dc35b8b45fb5568b4525d58d06f2b8cc031f",
+    "ACTIVE_R11_blob": "c51eb814fcdf61549c76aec27eb0c98cb56868ce",
+    "REQUEST_commit": "91f64557441ae8518582826d24ca963cda9a0928",
+    "REQUEST_blob": "a123b0240dfe42ca71f721e7dc3c6bc7c0500bcd",
+    "work_start_commit": "91f64557441ae8518582826d24ca963cda9a0928"
+  },
+  "execution": {
+    "tool": "PowerShell 7",
+    "read_only": true,
+    "game_launched": false,
+    "app_id": 780310,
+    "build_id": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+    "package_list_sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d"
+  },
+  "L01": {
+    "status": "PASS_WITH_LIMITS",
+    "specified_entries": 4,
+    "read_success": 4,
+    "research_semantic_context": "PASS",
+    "candidate_carbonium_versions": 2,
+    "precedence": "UNKNOWN"
+  },
+  "L02": {
+    "status": "PASS_WITH_LIMITS",
+    "W01": "PASS",
+    "W02": "PASS_WITH_LIMITS",
+    "G01": "PASS_STATIC_ONLY",
+    "G02": "PASS",
+    "G03": "PASS_STATIC_PREREQUISITE",
+    "U01": "UNKNOWN"
+  },
+  "L03": {
+    "status": "PASS_WITH_LIMITS",
+    "independent_arithmetic": "PASS",
+    "D05_candidate_scope": [
+      "unlock links",
+      "static costs",
+      "resource prerequisites",
+      "converter input/output",
+      "two-step material ledger"
+    ],
+    "not_established": [
+      "runtime placement",
+      "construction legality in every mode",
+      "production rate",
+      "loader precedence",
+      "complete Guide"
+    ]
+  },
+  "sources": [
+    {
+      "container": "packs/04_win_data.zip",
+      "entry": "scripts/research/research_tree.rt",
+      "bytes": 621785,
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "role": "research nodes and awards"
+    },
+    {
+      "container": "packs/00_win_data.zip",
+      "entry": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "role": "plant direct source"
+    },
+    {
+      "container": "packs/03_win_data.zip",
+      "entry": "entities/buildings/resources/carbonium_factory.ent",
+      "bytes": 9102,
+      "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+      "role": "carbonium candidate A"
+    },
+    {
+      "container": "packs/00_win_data.zip",
+      "entry": "entities/buildings/resources/carbonium_factory.ent",
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "role": "carbonium candidate B"
+    }
+  ],
+  "guide_account": {
+    "initial": {
+      "carbonium": 150,
+      "steel": 20,
+      "biomass_plant": 1,
+      "carbon_vein": 1,
+      "headquarters": true,
+      "research_basic_structures": true,
+      "research_basic_energy_production": true
+    },
+    "after_plant": {
+      "carbonium": 50,
+      "steel": 0
+    },
+    "after_carbonium_factory": {
+      "carbonium": 0,
+      "steel": 0
+    },
+    "C149_negative": {
+      "after_plant_carbonium": 49,
+      "step2": "FAIL_INSUFFICIENT_CARBONIUM"
+    },
+    "carbon_vein_zero": "FAIL_STATIC_PREREQUISITE"
+  },
+  "limits": [
+    "no game launch",
+    "no update or modification",
+    "no original bytes published",
+    "runtime placement and production period unknown",
+    "research-side acceptance pending"
+  ],
+  "return_files": [
+    "REPORT.md",
+    "RESULT.json"
+  ]
+}
