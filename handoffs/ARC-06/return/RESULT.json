@@ -1,39 +1,53 @@
 {
   "delivery_id": "ARC-06-R01",
-  "request_commit": "f8eda47674c1ebcad3d4be50d445257d9bdcab0e",
+  "revision": "supplement-R1",
+  "collaboration_version": "GGK-COLLAB-20261205-R1",
+  "task": "Architecture/ARC-06",
   "branch": "handoff/arc-06",
+  "preflight": {
+    "main_commit": "3602fd4bf0bfeda12fda7225d9d61f0f6968f871",
+    "main_agents_blob": "5313979113c92cc915ca785a2c0e262e2b3d97b2",
+    "main_active_blob": "05a10ba2d9b2cd1c472544ec5a652ee827ea02ea",
+    "branch_start_commit": "c01bc83085da19987a6f1f0fe495cb76ac100e24",
+    "request_commit": "f8eda47674c1ebcad3d4be50d445257d9bdcab0e",
+    "review_commit": "cad2d7011b0aa610a9f482041f52baa9afad76ab",
+    "branch_agents_blob": "5313979113c92cc915ca785a2c0e262e2b3d97b2",
+    "branch_agents_matches_main": true
+  },
   "evidence_paths": [
     "handoffs/ARC-06/return/REPORT.md",
     "handoffs/ARC-06/return/SOURCE_REGISTER.json",
     "handoffs/ARC-06/return/CASE_INPUTS.md",
+    "handoffs/ARC-06/return/OBSERVATION.json",
+    "handoffs/ARC-06/return/readonly_probe.ps1",
     "handoffs/ARC-06/return/RERUN.md"
   ],
   "checklist": {
     "L01": {
       "observed_status": "partial",
-      "reason": "Actual manifest, package index, ZIP enumeration, structural reads and entry hashes recorded; runtime precedence and independent second source remain unverified."
+      "supplement": "Executed read-only probe; all 13 selected entries found/read and safely fingerprinted; container enumeration and structural-reference paths recorded; runtime precedence and independent second source remain unknown."
     },
     "L02": {
       "observed_status": "partial",
-      "reason": "Bounded slice and public positive/negative/unknown inputs fixed; full-game denominator and blind-answer isolation are not established."
+      "supplement": "Defined 10 bounded obligations, explicit exclusions/unknowns, concrete guide start/goal and positive/negative/unknown variants; private isolation sample remains blocked by L03."
     },
     "L03": {
       "observed_status": "not_completed",
-      "reason": "Shared workspace/conversation and no user-specified private channel prevent proving builder cannot read private answers; no answer archive or archive hash is published."
+      "reason": "No user-confirmed private location or independent environment proves the builder cannot read answers; no answer archive or archive hash is published."
     }
   },
   "archive": {
     "status": "not_created_in_public_repo",
     "identifier": null,
-    "sha256": null,
-    "reason": "No isolated private channel was specified; do not mistake absence of a public hash for access isolation."
+    "sha256": null
   },
   "safety": {
     "original_game_files_published": false,
     "private_paths_published": false,
     "game_launched": false,
     "game_modified": false,
-    "github_issue_or_pr_created": false
+    "github_issue_or_pr_created": false,
+    "write_scope": "handoffs/ARC-06/return/ only"
   },
-  "acceptance_note": "This is an evidence delivery for research-side review; Codex does not self-certify final ARC-06 checkpoint acceptance."
+  "acceptance_note": "Research side must re-evaluate the supplemented evidence; Codex does not self-certify checkpoint acceptance."
 }

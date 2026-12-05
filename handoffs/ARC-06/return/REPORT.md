@@ -1,81 +1,71 @@
-# ARC-06 公開取證回報
+# ARC-06 公開取證回報（補缺 R1）
 
 - delivery_id: ARC-06-R01
 - 執行日期：2026-12-05（Asia/Taipei）
-- 遊戲：The Riftbreaker，Steam AppID 780310
-- 實際核對 BuildID：22623738
-- 模式：未啟動遊戲；僅對使用者授權的安裝資料做唯讀靜態取證
-- REQUEST commit：f8eda47674c1ebcad3d4be50d445257d9bdcab0e
-- 本報告不包含事前答案、遊戲原始檔、私人路徑或受限制素材。
+- 協作版本：GGK-COLLAB-20261205-R1
+- 預檢 main commit：3602fd4bf0bfeda12fda7225d9d61f0f6968f871
+- main AGENTS.md blob：5313979113c92cc915ca785a2c0e262e2b3d97b2
+- main handoffs/ACTIVE.md blob：05a10ba2d9b2cd1c472544ec5a652ee827ea02ea
+- 工作起始交付分支 commit：c01bc83085da19987a6f1f0fe495cb76ac100e24
+- 固定 REQUEST commit：f8eda47674c1ebcad3d4be50d445257d9bdcab0e
+- 固定 REVIEW commit：cad2d7011b0aa610a9f482041f52baa9afad76ab
+- 遊戲：The Riftbreaker，Steam AppID 780310，BuildID 22623738
+- 本輪未啟動遊戲、未修改安裝資料；公開交付不含遊戲原件、私人絕對路徑、答案或隔離答案指紋。
 
-## 研究切片
+## 本次補缺
 
-固定最小切片為「基礎建築／基礎能源研究 → 碳與鋼資源工廠、植物生質能發電、能源儲存」：
+依 REVIEW.md 補上：
 
-- 研究樹中的 `basic_structures` 參照碳／鋼工廠與固體材料儲存。
-- 研究樹中的 `basic_energy_production` 參照能源儲存、植物生質能發電等。
-- 建築原生定義提供身分、升級參照、建造成本、輸入／輸出資源、能源及容量欄位。
-- 排除武器、敵人、完整科技樹、戰役模式差異、遊戲執行時 UI、未能由靜態原件判定的週期／實際產能時間。
+1. 可重跑的實際唯讀探針 `readonly_probe.ps1`。
+2. 不含原件內容的安全觀測輸出 `OBSERVATION.json`。
+3. 每個目標的容器枚舉／結構內參照解析矩陣。
+4. 有界義務集合、納入／排除、適用模式未知標記，以及具體 Guide 起點、終點、材料與必要前提。
+5. SOURCE_REGISTER 將同名後續封裝記為「未確認有效覆蓋候選」，不再宣稱有效 override。
 
-## 實際方法
+## L01｜原件、來源及實際取得：補缺後仍為部分
 
-1. 從 Steam manifest 核對 AppID、名稱、安裝目錄、BuildID、安裝狀態。
-2. 讀取 `packs/valid_package_list.txt`，以 ZIP 容器枚舉確認代表 entry。
-3. 以唯讀 ZIP stream 讀取 `scripts/research/research_tree.rt` 與建築 `.ent`，保留 entry 大小與 SHA-256。
-4. 以兩種有實質差異的取得方式交叉定位：
-   - 容器枚舉：從 ZIP entry 名稱搜尋研究樹與建築定義。
-   - 結構內參照：從研究樹的 `ResearchAward.blueprint` 與建築的 `upgrade`、`require`、`ResourceConverterDesc`／`ResourceStorageDesc` 追到原生定位。
-5. 沒有啟動 Steam、遊戲、更新器或修改安裝資料；沒有複製封包到公開 repo。
+實際執行的探針逐一：
 
-## Checklist 觀測
+- 讀取 manifest 並輸出 AppID、名稱、install dir、BuildID、SizeOnDisk。
+- 讀取有效封裝索引並計算 SHA-256。
+- 以 ZIP read-only stream 枚舉並讀取 13 個選定 entry。
+- 對每個 entry 計算大小與 SHA-256；未輸出 entry 內容。
+- 以研究樹的 `ResearchAward.blueprint`／`ResearchNodeRequirement` 與 entity 的 `BuildingDesc`／`upgrade`／`require`／`ResourceConverterDesc`／`ResourceStorageDesc` 做結構內參照核對。
 
-### L01｜原件、來源及實際取得：部分完成
+逐例結果見 `OBSERVATION.json` 的 `entries` 與 `resolution_matrix`；本輪選定 entry 均為 found/read 成功。三組同邏輯路徑的雙封裝差異仍只代表內容差異，沒有 runtime loader 優先序證據，因此適用版本保持未知。沒有合法第二獨立來源，未把同根 ZIP 視為獨立來源。
 
-已取得且可重取：
+## L02｜代表樣本、有界覆蓋及隔離素材：補缺後仍為部分
 
-- manifest、BuildID、有效封裝清單。
-- `04_win_data.zip` 的研究樹 entry。
-- `03_win_data.zip` 的代表基礎工廠與能源儲存 entry。
-- `00_win_data.zip` 的生質能發電與工廠升級 entry。
-- 每個公開登錄項目均有相對定位、大小、entry SHA-256 與讀取方式，詳見 `SOURCE_REGISTER.json`。
+已固定一個有限、可重跑的義務集合，而非把 13 個 entry 當全遊戲分母：
 
-限制：
+- 研究關係：`basic_structures`、`basic_energy_production`，及其參照的基礎建築。
+- 資源／能源對象：碳工廠、鋼工廠、植物生質能發電、能源儲存。
+- 升級關係：碳／鋼工廠 Lv2/Lv3，能源儲存 Lv2；其餘未在本輪登錄者不宣稱已覆蓋。
+- 每項義務要求身分、研究參照、建造成本欄位、輸入／輸出或容量欄位、升級鏈、必要前提及未知欄位標記。
+- 研究模式、DLC 載入情境、runtime 覆蓋優先序未由靜態取證單獨證實，均標為未知／限制。
+- Guide 正例、缺研究／缺資源／缺礦脈負例，以及錯誤 entry／未決來源例已固定在 `CASE_INPUTS.md`；公開檔不含答案。
 
-- `00_win_data.zip` 與 `03_win_data.zip` 對若干同名 entry 有不同內容指紋；本輪未執行遊戲 loader，也未以獨立執行時證據確認最終覆蓋優先序。因此不把單一同名版本宣稱為唯一有效真值。
-- 未取得第二個獨立來源；不同 ZIP 可能同屬同一安裝來源，不能自動算獨立來源。
-- 只登錄支援本切片的原件，不宣稱全遊戲原件已枚舉。
+L02 的隔離樣本仍未建立，因 L03 所需私有權限條件未成立。
 
-### L02｜代表樣本、有界覆蓋及隔離素材：部分完成
+## L03｜獨立答案、封存及可消費輸入：未完成
 
-已固定公開輸入類型：
+目前仍沒有可證明「建構端無權讀取」的私有位置或獨立環境。不得以共用工作區、分支、hash 或口頭保證代替隔離；本輪不建立分享、不提交答案、不提交封存指紋。待使用者確認合格私有環境後，才能先固定答案與隔離樣本，再發放必要公開輸入。
 
-- Wiki：對象身分、成本欄位、資源輸入／輸出、研究關係及同層比較。
-- Guide：已有 HQ、指定研究已完成、指定資源與必要礦脈／輸入可用，目標為建立能源供應及資源工廠並核對終點條件。
-- 正例、錯配負例、缺前提變體及原生位置未知例均已列入 `CASE_INPUTS.md`。
+## 未決與未執行
 
-分母口徑：
+- ZIP 同名 entry 的 runtime 覆蓋優先序。
+- converter value 對應的週期時間與每秒／每分鐘產能。
+- 遊戲內模式、放置合法性、UI 呈現及實際運作終點。
+- 全遊戲或完整 DLC 分母。
+- 第二獨立來源。
+- L03 私有答案封存與隔離樣本。
 
-- 僅以本輪實際讀取的 manifest、封裝清單及選定 entry 作為有界研究分母；未填全遊戲數量。
-- 研究樹與建築 entry 為代表樣本；未公開的答案樣本不在 repo。
-- 全科技樹、所有 DLC、所有模式及完整建築集合均為未處理或未證實，不以解析成功數量推算覆蓋率。
+## 補缺交付
 
-### L03｜獨立答案、封存及可消費輸入：未完成／受隔離條件阻礙
-
-- 本輪依原生結構與手算規則形成查核判讀，但本對話與使用者工作區是共享可見環境。
-- 未指定一個建構端無權讀取的私有位置；因此不能聲稱答案封存與後續建構端隔離成立，也不提交答案封存 SHA-256。
-- 公開交付只提供問題、必要輸入、重取定位與判準，不提供事前答案本體。
-- 要完成 L03，需由使用者指定建構端無權讀取的私有儲存渠道，再把答案、逐步驗算、隔離樣本對應與封存摘要放入該渠道；本輪不自行建立分享或修改權限。
-
-## 未取得／未知
-
-- 未獨立證實 ZIP 同名 entry 的實際 runtime 覆蓋優先序。
-- 未從執行時或獨立規則來源證實建築 converter 的週期時間，因此不把宣告的轉換值換算成每秒／每分鐘產能。
-- 未啟動遊戲，故不宣稱 UI 顯示、模式差異、實際放置合法性或遊戲內終點已執行驗證。
-- 未公開遊戲原始封包、私人安裝路徑、帳戶資訊或低熵答案指紋。
-
-## 交付檔
-
-- `SOURCE_REGISTER.json`：公開來源定位、指紋、來源資格與限制。
-- `CASE_INPUTS.md`：不含答案的有界問題與必要輸入。
-- `RESULT.json`：L01/L02/L03 的觀測狀態、證據相對路徑與隔離限制。
-- `RERUN.md`：唯讀重跑方法與實際命令形態。
+- `OBSERVATION.json`：安全觀測輸出。
+- `readonly_probe.ps1`：只讀探針，輸出相對定位、指紋與結構核對狀態，不輸出原件內容。
+- `REPORT.md`：本報告。
+- `SOURCE_REGISTER.json`：來源定位與資格修訂。
+- `CASE_INPUTS.md`：有界義務與公開案例。
+- `RESULT.json`：本次補缺的協作版本、固定來源、Checklist 狀態與限制。
+- `RERUN.md`：實際執行方式及安全輸出說明。

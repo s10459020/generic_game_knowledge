@@ -1,38 +1,27 @@
-# ARC-06 唯讀重跑說明
+# ARC-06 唯讀重跑說明（補缺 R1）
 
-本說明只描述方法，不要求安裝工具、不啟動遊戲、不修改遊戲資料。
+固定來源：main commit `3602fd4bf0bfeda12fda7225d9d61f0f6968f871`、AGENTS blob `5313979113c92cc915ca785a2c0e262e2b3d97b2`、ACTIVE blob `05a10ba2d9b2cd1c472544ec5a652ee827ea02ea`、REQUEST `f8eda47674c1ebcad3d4be50d445257d9bdcab0e`、REVIEW `cad2d7011b0aa610a9f482041f52baa9afad76ab`。
 
-## 本機別名
+## 執行
 
-- `STEAM_ROOT)：使用者本機 Steam 根目錄。
-- `GAME_ROOT)：使用者本機 The Riftbreaker 安裝根。
-- 本輪實例以 Steam manifest 的 `installdir` 解析到 `GAME_ROOT`；公開交付不記錄私人絕對路徑。
+探針檔：`readonly_probe.ps1`
 
-## 觀測命令形態
-
-PowerShell 唯讀命令形態：
+在使用者本機以實際根目錄執行：
 
 ```powershell
-Get-Content -LiteralPath "$STEAM_ROOT/steamapps/appmanifest_780310.acf" -Raw
-Get-FileHash -LiteralPath "$STEAM_ROOT/steamapps/appmanifest_780310.acf" -Algorithm SHA256
-Get-Content -LiteralPath "$GAME_ROOT/packs/valid_package_list.txt" -Raw
-Get-ChildItem -LiteralPath "$GAME_ROOT/packs" -Recurse -File -Filter "*.zip"
+pwsh -File readonly_probe.ps1 -SteamRoot "<STEAM_ROOT>" -GameRoot "<GAME_ROOT>" > OBSERVATION.json
 ```
 
-ZIP entry 讀取使用 .NET `System.IO.Compression.ZipFile` 的 read-only `OpenRead`、`Entries`、`GetEntry`、stream read；不解壓覆蓋遊戲目錄。對每個選定 entry 計算 SHA-256，並搜尋：
+本輪已以等效 inline PowerShell 實際執行；輸出只保留 manifest 欄位、相對定位、entry 是否找到、大小、SHA-256 與安全結構狀態，不輸出原件內容或私人絕對路徑。提交的 `OBSERVATION.json` 是該次觀測的安全摘要。
 
-- `scripts/research/research_tree.rt`
-- `entities/buildings/resources/*.ent`
-- `entities/buildings/energy/*.ent`
+## 核對方式
 
-## 核對規則
+- 容器枚舉：ZIP `OpenRead` → `GetEntry` → stream read。
+- 結構內參照：研究樹 `ResearchAward.blueprint`／`ResearchNodeRequirement`；entity `BuildingDesc`／`upgrade`／`require`／`ResourceConverterDesc`／`ResourceStorageDesc`。
+- 每個目標都在 `SOURCE_REGISTER.json` 與 `OBSERVATION.json` 有相對定位和讀取狀態。
+- 同名不同容器只記錄候選差異，不推論 runtime 載入優先序。
+- converter 欄位沒有週期時，不換算每秒／每分鐘產能。
 
-- 先核對 AppID、名稱、BuildID、`installdir` 與有效封裝清單。
-- 再以容器枚舉確認 entry 存在。
-- 最後讀取文本結構，核對 `ResearchAward.blueprint`、`ResearchNodeRequirement`、`BuildingDesc`、`upgrade`、`require`、`building_cost`、`ResourceConverterDesc` 與 `ResourceStorageDesc`。
-- 同名不同容器不得自動合併或視為獨立來源；需另有 runtime 載入證據才可裁決覆蓋優先序。
-- 週期欄位未觀測時，不從 converter value 推算每秒／每分鐘產能。
+## 安全界線
 
-## 禁止
-
-不要啟動遊戲、Steam 更新、解鎖工具、修改封包／存檔／設定，或把原始封包、完整 entry 內容、私人路徑與答案封存提交至公開 repo。
+不啟動遊戲、不更新、不修改封包／存檔／設定，不提交完整原件、原件內容、私人路徑、帳戶資料、答案封存或可洩漏答案的腳本／日誌／指紋。

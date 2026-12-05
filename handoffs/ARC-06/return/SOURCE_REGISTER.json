@@ -1,6 +1,17 @@
 {
   "delivery_id": "ARC-06-R01",
-  "request_commit": "f8eda47674c1ebcad3d4be50d445257d9bdcab0e",
+  "revision": "supplement-R1",
+  "collaboration_version": "GGK-COLLAB-20261205-R1",
+  "preflight": {
+    "main_commit": "3602fd4bf0bfeda12fda7225d9d61f0f6968f871",
+    "main_agents_blob": "5313979113c92cc915ca785a2c0e262e2b3d97b2",
+    "main_active_blob": "05a10ba2d9b2cd1c472544ec5a652ee827ea02ea",
+    "work_start_commit": "c01bc83085da19987a6f1f0fe495cb76ac100e24",
+    "request_commit": "f8eda47674c1ebcad3d4be50d445257d9bdcab0e",
+    "review_commit": "cad2d7011b0aa610a9f482041f52baa9afad76ab",
+    "branch_agents_blob": "5313979113c92cc915ca785a2c0e262e2b3d97b2",
+    "branch_agents_matches_main": true
+  },
   "execution": {
     "date": "2026-12-05",
     "timezone": "Asia/Taipei",
@@ -9,11 +20,12 @@
     "game": "The Riftbreaker",
     "steam_appid": "780310",
     "buildid": "22623738",
-    "mode": "static_read_only"
+    "mode": "static_read_only",
+    "game_launched": false
   },
   "aliases": {
-    "steam_root": "user-local Steam root (not published)",
-    "game_root": "user-local Riftbreaker install root (not published)"
+    "steam_root": "STEAM_ROOT",
+    "game_root": "GAME_ROOT"
   },
   "manifest": {
     "path": "STEAM_ROOT/steamapps/appmanifest_780310.acf",
@@ -38,17 +50,17 @@
     {
       "path": "GAME_ROOT/packs/00_win_data.zip",
       "size": 7793598234,
-      "role": "base data; selected entity definitions"
+      "role": "base data candidate; selected entity definitions"
     },
     {
       "path": "GAME_ROOT/packs/03_win_data.zip",
       "size": 365073836,
-      "role": "later data; selected same-path overrides and energy storage"
+      "role": "same-root later package candidate; selected entries; effective override not confirmed"
     },
     {
       "path": "GAME_ROOT/packs/04_win_data.zip",
       "size": 959096,
-      "role": "later data; selected research tree"
+      "role": "same-root later package candidate; selected research tree; effective override not confirmed"
     }
   ],
   "entries": [
@@ -57,171 +69,234 @@
       "path": "scripts/research/research_tree.rt",
       "size": 621785,
       "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
-      "observed": [
-        "ResearchAward.blueprint",
-        "ResearchNodeRequirement",
-        "research_costs"
-      ]
+      "read": "success",
+      "role": "research nodes, awards and requirements"
     },
     {
       "container": "packs/03_win_data.zip",
       "path": "entities/buildings/resources/carbonium_factory.ent",
       "size": 9102,
       "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "same-path candidate"
     },
     {
       "container": "packs/03_win_data.zip",
       "path": "entities/buildings/resources/steel_factory.ent",
       "size": 8433,
       "sha256": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "same-path candidate"
     },
     {
       "container": "packs/03_win_data.zip",
       "path": "entities/buildings/energy/energy_storage.ent",
       "size": 5596,
       "sha256": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "ResourceStorageDesc"
-      ]
-    },
-    {
-      "container": "packs/03_win_data.zip",
-      "path": "entities/buildings/energy/energy_storage_lvl_2.ent",
-      "size": 2500,
-      "sha256": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "ResourceStorageDesc"
-      ]
+      "read": "success",
+      "role": "same-path candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/energy/plant_biomass_powerplant.ent",
       "size": 8169,
       "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "ResourceConverterDesc",
-        "ResourceStorageDesc"
-      ]
+      "read": "success",
+      "role": "base-path candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
       "size": 4523,
       "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "upgrade candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
       "size": 4627,
       "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
-      "observed": [
-        "BuildingDesc",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "upgrade candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/steel_factory_lvl_2.ent",
       "size": 3973,
       "sha256": "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
-      "observed": [
-        "BuildingDesc",
-        "upgrade",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "upgrade candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/steel_factory_lvl_3.ent",
       "size": 3996,
       "sha256": "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
-      "observed": [
-        "BuildingDesc",
-        "require",
-        "building_cost",
-        "resource_requirement",
-        "ResourceConverterDesc"
-      ]
+      "read": "success",
+      "role": "upgrade candidate"
+    },
+    {
+      "container": "packs/03_win_data.zip",
+      "path": "entities/buildings/energy/energy_storage_lvl_2.ent",
+      "size": 2500,
+      "sha256": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+      "read": "success",
+      "role": "upgrade candidate"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/carbonium_factory.ent",
       "size": 9056,
       "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
-      "observed": [
-        "same logical path as 03 entry; distinct fingerprint"
-      ]
+      "read": "success",
+      "role": "same-path duplicate candidate; not proven effective"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/resources/steel_factory.ent",
       "size": 8381,
       "sha256": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
-      "observed": [
-        "same logical path as 03 entry; distinct fingerprint"
-      ]
+      "read": "success",
+      "role": "same-path duplicate candidate; not proven effective"
     },
     {
       "container": "packs/00_win_data.zip",
       "path": "entities/buildings/energy/energy_storage.ent",
       "size": 5568,
       "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
-      "observed": [
-        "same logical path as 03 entry; distinct fingerprint"
-      ]
+      "read": "success",
+      "role": "same-path duplicate candidate; not proven effective"
+    }
+  ],
+  "scope_obligations": [
+    {
+      "id": "O1",
+      "kind": "research_relation",
+      "target": "basic_structures",
+      "required": [
+        "research node identity",
+        "award blueprint references",
+        "requirements"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O2",
+      "kind": "research_relation",
+      "target": "basic_energy_production",
+      "required": [
+        "research node identity",
+        "award blueprint references",
+        "requirements"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O3",
+      "kind": "building_definition",
+      "target": "carbonium_factory/base",
+      "required": [
+        "identity",
+        "build cost fields",
+        "resource requirement",
+        "converter fields",
+        "upgrade reference"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O4",
+      "kind": "building_definition",
+      "target": "steel_factory/base",
+      "required": [
+        "identity",
+        "build cost fields",
+        "resource requirement",
+        "converter fields",
+        "upgrade reference"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O5",
+      "kind": "building_definition",
+      "target": "plant_biomass_powerplant/base",
+      "required": [
+        "identity",
+        "build cost fields",
+        "converter fields",
+        "storage fields",
+        "upgrade reference"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O6",
+      "kind": "building_definition",
+      "target": "energy_storage/base",
+      "required": [
+        "identity",
+        "build cost fields",
+        "storage fields",
+        "upgrade reference"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O7",
+      "kind": "upgrade_chain",
+      "target": "carbonium_factory",
+      "required": [
+        "base->Lv2",
+        "Lv2->Lv3"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O8",
+      "kind": "upgrade_chain",
+      "target": "steel_factory",
+      "required": [
+        "base->Lv2",
+        "Lv2->Lv3"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O9",
+      "kind": "upgrade_chain",
+      "target": "energy_storage",
+      "required": [
+        "base->Lv2"
+      ],
+      "included": true,
+      "mode": "unknown"
+    },
+    {
+      "id": "O10",
+      "kind": "scope_boundary",
+      "target": "other buildings/DLC/modes/runtime",
+      "required": [
+        "explicit exclusion or unknown status"
+      ],
+      "included": true,
+      "mode": "unknown"
     }
   ],
   "provenance": {
-    "source_kind": "same installed game root; ZIP containers are not independent sources by themselves",
-    "runtime_precedence": "not independently verified",
-    "public_content": "metadata and retrieval instructions only; no original game files"
-  },
-  "limitations": [
-    "full-game denominator unknown",
-    "no runtime launch",
-    "no independent second source",
-    "no isolated private answer archive"
-  ]
+    "source_kind": "same installed game root; package candidates are not independent sources",
+    "runtime_precedence": "unknown",
+    "content_published": false,
+    "original_game_files_published": false,
+    "private_paths_published": false
+  }
 }
