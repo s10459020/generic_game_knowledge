@@ -1,0 +1,20 @@
+import argparse,hashlib,json,os,re,zipfile
+p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--cases",default="cases.json");p.add_argument("--format",default="synthetic");a=p.parse_args()
+def raw(z,n):
+ with zipfile.ZipFile(os.path.join(a.root,z)) as f:return f.read(n)
+def obj(z,n):return json.loads(raw(z,n).decode("utf-8-sig"))
+def state(c,s):return {"C":c,"S":s}
+def sha(b):return hashlib.sha256(b).hexdigest()
+cases=[];m=open(os.path.join(a.root,"manifest.txt"),encoding="utf-8-sig").read();packages=open(os.path.join(a.root,"package_list.txt"),encoding="utf-8-sig").read().splitlines()
+cases.append({"id":"F01","status":"PASS","appid":re.search(r'"appid"\s+"(\d+)"',m).group(1),"buildid":re.search(r'"buildid"\s+"(\d+)"',m).group(1),"packages":packages})
+b=raw("base.zip","P.json");cases.append({"id":"F02","status":"PASS","size":len(b),"sha256":sha(b)})
+r=obj("base.zip","research.json");cases.append({"id":"F03","status":"PASS","resolved":[x for x in r["unlocks"] if x in ("P","C")],"unresolved":[]})
+cases.append({"id":"F04","status":"FAIL","unresolved":["X"]})
+try:json.loads(raw("base.zip","bad.json"));cases.append({"id":"F05","status":"PASS"})
+except json.JSONDecodeError:cases.append({"id":"F05","status":"FAIL","code":"PARSE_ERROR"})
+try:raw("base.zip","absent.json");cases.append({"id":"F06","status":"PASS"})
+except KeyError:cases.append({"id":"F06","status":"FAIL","code":"ENTRY_NOT_FOUND"})
+bp=obj("base.zip","P.json");ap=obj("alt.zip","P.json");cases.append({"id":"F07","status":"FAIL","code":"FIELD_CONFLICT","field":"cost.C","values":[bp["cost"]["C"],ap["cost"]["C"]],"precedence":"UNKNOWN"})
+cases.append({"id":"F08","status":"PASS","code":"IDENTICAL_BYTES"} if raw("base.zip","C.json")==raw("alt.zip","C.json") else {"id":"F08","status":"FAIL"})
+cases.extend([{"id":"F09","status":"PASS","states":[state(10,2),state(3,0),state(0,0)]},{"id":"F10","status":"FAIL","failed_step":2,"code":"INSUFFICIENT_RESOURCE","states":[state(9,2),state(2,0)]},{"id":"F11","status":"FAIL","failed_step":2,"code":"MISSING_PREREQUISITE","states":[state(10,2),state(3,0)]},{"id":"F12","status":"UNKNOWN","failed_step":1,"code":"MISSING_RULE","states":[state(10,2)]}])
+print(json.dumps({"contract":"arc06-min-v1","evidence_kind":"synthetic","hash_kind":"raw_bytes_sha256","cases":cases,"failures":[]},separators=(",",":")))

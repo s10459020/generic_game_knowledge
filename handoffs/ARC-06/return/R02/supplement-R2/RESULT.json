@@ -1,0 +1,98 @@
+{
+  "task": "ARC-06-R02",
+  "revision": "supplement-R2",
+  "experiment": "minimal-v1",
+  "status": "PASS_WITH_UNKNOWN",
+  "collaboration_version": "GGK-COLLAB-20261205-R2",
+  "preflight": {
+    "main": "b32959d08c28aa7ab52b8ee7682de4196cf56abd",
+    "AGENTS": "60d7dc35b8b45fb5568b4525d58d06f2b8cc031f",
+    "ACTIVE": "c51eb814fcdf61549c76aec27eb0c98cb56868ce",
+    "REQUEST": "37c9bad34971e93f301fcc3613b48e2fe8134694",
+    "REQUEST_blob": "078c98928de5556bd32221cbb8ecc604c997cb75",
+    "REVIEW_S1": "b5842a60e28f95424da51c0284a83be64a6d84e6",
+    "work_start": "37c9bad34971e93f301fcc3613b48e2fe8134694",
+    "material_blob": "5c9127fdad4861c1c9d26a87ccd39c7b0c8c9051",
+    "material_sha256": "fe7749e5a806efbd3850fb3720c104b8c6a77268c50c246f4b0d9e70b756fc2a"
+  },
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS_WITH_UNKNOWN"
+  },
+  "G1": {
+    "material_sha_verified": true,
+    "corrected_probe_exit": 0,
+    "unexpected_first_attempt": {
+      "exit": 1,
+      "reason": "UTF-8 BOM parse error",
+      "retained": true
+    },
+    "direct_stdout": true
+  },
+  "G2": {
+    "cases": 12,
+    "generated_vs_expected": true,
+    "acceptance_gate": {
+      "version": true,
+      "output": true,
+      "cases": true,
+      "failures": true,
+      "hash_kind": true,
+      "scope": "SYNTHETIC_ONLY"
+    },
+    "gate_self_test": "8/8"
+  },
+  "G3": {
+    "cases": 9,
+    "pass": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T09"
+    ],
+    "unknown": [
+      "T08"
+    ],
+    "source_entries": 4,
+    "app_id": 780310,
+    "build_id": "22623738",
+    "guide_states": [
+      {
+        "C": 150,
+        "S": 20
+      },
+      {
+        "C": 50,
+        "S": 0
+      },
+      {
+        "C": 0,
+        "S": 0
+      }
+    ]
+  },
+  "limits": [
+    "T08 runtime placement/production period unknown",
+    "no game launch",
+    "no save mutation",
+    "no original content published",
+    "no formal research acceptance"
+  ],
+  "outputs": [
+    "REPORT.md",
+    "RESULT.json",
+    "G1_SIDECAR.json",
+    "synthetic/GENERATED.json",
+    "synthetic/CLAIMED.json",
+    "synthetic/GATE.json",
+    "real/OBSERVATION.json",
+    "probe_synthetic.py",
+    "probe_real_readonly.ps1",
+    "RERUN.md"
+  ]
+}

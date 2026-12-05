@@ -1,0 +1,205 @@
+{
+  "evidence_kind": "real",
+  "status": "PASS_WITH_UNKNOWN",
+  "read_only": true,
+  "game_launched": false,
+  "original_content_published": false,
+  "private_paths_emitted": false,
+  "cases": [
+    {
+      "id": "T01",
+      "status": "PASS",
+      "appid": 780310,
+      "buildid": "22623738",
+      "package_list_sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "references": {
+        "basic_structures": {
+          "count": 4,
+          "lines": [
+            2760,
+            3740,
+            5514,
+            6449
+          ]
+        },
+        "basic_energy_production": {
+          "count": 4,
+          "lines": [
+            2687,
+            3312,
+            5439,
+            6959
+          ]
+        },
+        "carbonium_factory": {
+          "count": 3,
+          "lines": [
+            2815,
+            3288,
+            3897
+          ]
+        },
+        "steel_factory": {
+          "count": 3,
+          "lines": [
+            2827,
+            3294,
+            3903
+          ]
+        },
+        "plant_biomass_powerplant": {
+          "count": 3,
+          "lines": [
+            2718,
+            4715,
+            5084
+          ]
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "fields": {
+        "carbonium_cost": 50,
+        "plant_carbonium_cost": 100,
+        "plant_steel_cost": 20,
+        "carbonium_output": 1,
+        "plant_energy_output": 100
+      },
+      "locations": {
+        "carbon_cost": [
+          26
+        ],
+        "plant_cost": [
+          27,
+          28
+        ],
+        "carbon_vein": [
+          31
+        ],
+        "carbon_converter": [
+          34
+        ],
+        "plant_converter": [
+          34
+        ],
+        "plant_storage": [
+          57
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "duplicate_key_fields": {
+        "carbonium_factory": true,
+        "steel_factory": true
+      },
+      "precedence": "UNKNOWN"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "initial": {
+        "C": 150,
+        "S": 20,
+        "biomass_plant": 1,
+        "carbon_vein": 1,
+        "HQ": true,
+        "research": true
+      },
+      "steps": [
+        {
+          "target": "plant_biomass_powerplant",
+          "before": {
+            "C": 150,
+            "S": 20
+          },
+          "cost": {
+            "C": 100,
+            "S": 20
+          },
+          "after": {
+            "C": 50,
+            "S": 0
+          }
+        },
+        {
+          "target": "carbonium_factory",
+          "before": {
+            "C": 50,
+            "S": 0
+          },
+          "cost": {
+            "C": 50,
+            "S": 0
+          },
+          "after": {
+            "C": 0,
+            "S": 0
+          }
+        }
+      ],
+      "endpoint": "static cost/prerequisite only"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "case": "C149",
+      "expected": "FAIL",
+      "reason": "insufficient Carbonium at step 2"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "case": "carbon vein 0",
+      "expected": "FAIL",
+      "reason": "carbon_vein is a direct resource_requirement"
+    },
+    {
+      "id": "T08",
+      "status": "UNKNOWN",
+      "question": "runtime placement or production period",
+      "reason": "not established by static original fields"
+    },
+    {
+      "id": "T09",
+      "status": "PASS",
+      "old_research_sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "new_research_sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "reason": "same bytes"
+    }
+  ],
+  "source_entries": [
+    {
+      "container": "packs/04_win_data.zip",
+      "entry": "scripts/research/research_tree.rt",
+      "size": 621785,
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+    },
+    {
+      "container": "packs/03_win_data.zip",
+      "entry": "entities/buildings/resources/carbonium_factory.ent",
+      "size": 9102,
+      "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+    },
+    {
+      "container": "packs/03_win_data.zip",
+      "entry": "entities/buildings/resources/steel_factory.ent",
+      "size": 8433,
+      "sha256": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768"
+    },
+    {
+      "container": "packs/00_win_data.zip",
+      "entry": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "size": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    }
+  ],
+  "failures": []
+}
