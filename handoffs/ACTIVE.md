@@ -1,28 +1,26 @@
 # GGK｜有效工程交付索引
 
-協作版本：GGK-COLLAB-20261205-R1
-索引修訂：2026-12-05-R03
-本檔僅以遠端 main 的版本為權威；是研究端維護的當前交付定位及允許接續範圍，不是第二份任務管理或進度表。任務、Checklist 及正式驗收以 Library /ggk 現行定義及核可為權威。索引無自動觸發或擴權效力。
+協作版本：GGK-COLLAB-20261205-R2
+索引修訂：2026-12-05-R04
+研究基準：2026-12-05 MVP-R1
+本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
 ## 目前無啟用工程交付
 
-使用者核可重新審查 GGK 全案最小可用、實證回饋及持續演進規劃，暫停 Codex 隔離測試。所有工程交付維持暫緩，等待正式修訂及新啟動授權。若正在執行，依 AGENTS.md 於版本核對時停止受影響工作，保留成果，不提交或繼續工作，回報研究端。
+最小可用與持續演進方案已獲核可；先安排 ARC-06、WFL-04、INT-01，待前置、實際資源、範圍及當次啟動核對。使用者要求不提前派發 Codex。任何進行中工作依 AGENTS.md 版本核對停止受影響操作並保留成果，未啟用不得提交。
 
-## ISO-PROBE｜暫停，非啟用交付
+## ARC-06｜預備 R02，未啟用
 
-- 交付 ID：ISO-PROBE-20261205-R1；ARC-06 隔離資源前置驗證，不新增正式 Task 或 Checkpoint。
-- 工作分支：handoff/isolation-probe
-- REQUEST：handoffs/ISOLATION-PROBE/REQUEST.md @ cce884e336db09f626bfcec90b31ed446a19a93f（blob 1f7b9da510ed90193acbd2ab870edd7885fcfc49）。
-- REVIEW：尚無（null）。
-- 狀態：暫停；不執行環境盤點或合成測試。原 REQUEST、分支及既有歷史保留；待研究端重新判定是否需要。
-- 本輪無授權寫回範圍；原 handoff/isolation-probe 分支保留。不得改權限、帳號、正式研究、遊戲、其他分支、main 或任務；不開 Issue/PR/Release、不合併。
-- 依 AGENTS.md 核對 main/AGENTS/ACTIVE、固定 REQUEST 及工作起始 commit；本次 REVIEW 為 null。
+- 工作分支：handoff/arc-06
+- 預備 REQUEST：handoffs/ARC-06/REQUEST-R02.md @ f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d（blob bafb9b62c03b32f1ac02eef5bb50326929485568）；交付 ID ARC-06-R02。
+- R01 歷史 REQUEST f8eda47674c1ebcad3d4be50d445257d9bdcab0e、REVIEW cad2d7011b0aa610a9f482041f52baa9afad76ab、補缺回傳 eeb3d54346991ef95bcdbd4f36a08eddcdf37a30 保留，非 R02 現行執行依據。
+- L01/L02 有部分有效證據；L03 未完成。修訂取消一般化秘密封存／環境隔離，仍需可重跑實際參照追蹤、具體有界 Wiki/Guide 案例與獨立於被測輸出的原件查證、驗算。無必要真值不得假結案。
+- REVIEW：R02 尚無。現無授權寫入路徑、無啟動。實際交付須由研究端另行核對及更新索引；不得僅憑預備 REQUEST 執行。
 
-## ARC-06｜暫緩，非啟用交付
+## ISO-PROBE｜停用，歷史交付
 
-- 交付 ID：ARC-06-R01；原分支 handoff/arc-06 保留。
-- REQUEST：f8eda47674c1ebcad3d4be50d445257d9bdcab0e；REVIEW：cad2d7011b0aa610a9f482041f52baa9afad76ab。
-- 最新已驗收補缺回傳：eeb3d54346991ef95bcdbd4f36a08eddcdf37a30。協作版本一致，L01/L02 部分完成，L03 未完成。實際結構解析/參照追蹤的可重現證據及具體 Guide 數值仍待補缺；獨立驗證及隔離必要性待全案審查決定，不以 ISO-PROBE 成功作為預設新前置。
-- 本索引未授權繼續 ARC-06 或其他 Task；不自動結案或啟動下游。
+- 原工作分支 handoff/isolation-probe、REQUEST commit cce884e336db09f626bfcec90b31ed446a19a93f 保留，非有效交付。
+- 隔離探針不再是 ARC-06 或一般驗收前置；無權限變更、無寫入、無執行授權。只有另有具體盲測或安全需要並經核可才評估恢復。
+- 休眠歷史分支維持原入口版本，不可當作現行入口；如未來需要恢復，須先同步 AGENTS 並重新核可。
 
-若入口有衝突、缺漏、未授權變更或權限不足，依 AGENTS.md 回報，不擅自選擇其他工作。
+未啟用其他 Task，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
