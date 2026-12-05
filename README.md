@@ -1,28 +1,15 @@
-# GGK
+# GGK｜Generic Game Knowledge
 
-GGK is maintained as a formal, versioned semantic framework. The initial
-repository baseline is GGK 3.0.2.
+GGK 現行研究旨在建立跨遊戲可重用的資訊規格與工作方法，支援 Wiki 查詢、比較、查證與理解，以及 Guide 由使用者指定起點、終點推導合理合法路徑。不要求最優路徑；即時監測與遊戲操作目前排除。
 
-## Current baseline
+## Current research and collaboration
 
-The first committed slice lives under `formal/ggk-v3.0.2/` and contains:
+研究端以 Library /ggk 的 Architecture、Specification、Workflow、Integration 及 DTRF v1.0 Core + Planning 為正式管理權威。四案不是預定產品層級；架構、技術及 AI 工作框架仍在研究，不先採用舊結論。
 
-- the bounded GGK 3.0.2 operation model;
-- the record round-trip model;
-- nine operation configurations and one record configuration;
-- the finite conformance results recorded on 2026-11-06.
+GitHub 提供版本固定的工程交付和可公開證據交換；不是第二份完整研究管理資料庫。所有執行者依 [AGENTS.md](AGENTS.md) 預檢。唯一有效交付索引為 [main:handoffs/ACTIVE.md](https://github.com/s10459020/generic_game_knowledge/blob/main/handoffs/ACTIVE.md)。不再以 GitHub Issues 或舊 Matt 強制流程作交付入口。當前協作安排為暫定工作環境，不代表最終 GGK Workflow 選型。
 
-The conformance result is a bounded model-checking witness. It is not a claim
-of universal equivalence or project-wide adoption.
+## Historical engineering evidence
 
-## Development workflow
+`formal/ggk-v3.0.2/` 保留 2026-11-06 的 GGK 3.0.2 操作模型、record round-trip 模型、九個 operation configuration、一個 record configuration 與有限符合性結果。這是歷史研究證據，不是新研究的預定基準、遊戲真值或產品採用證明。僅按當前有效交付的實際需要重新評估使用；本次協作修復不修改 formal 內容。
 
-This repository is initialized for Matt Pocock's engineering workflow. The
-agent-facing repository rules and issue/domain conventions will live under
-`AGENTS.md` and `docs/agents/` once the repository entry file is selected.
-
-## Scope boundary
-
-This repository starts from the GGK 3.0.2 formal baseline. Product adoption,
-game-specific truth, source captures, and implementation code remain separate
-work items and must be introduced with an explicit specification.
+Repository 為公開；不得上傳未獲公開授權的遊戲資料、私人資訊或隔離答案。交付、驗收與發布遵守 AGENTS.md、有效 REQUEST/REVIEW 與使用者授權。
