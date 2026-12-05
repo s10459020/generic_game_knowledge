@@ -1,15 +1,16 @@
 # GGK｜有效工程交付索引
 
 協作版本：GGK-COLLAB-20261205-R2
-索引修訂：2026-12-06-R11
+索引修訂：2026-12-06-R12
 研究基準：MVP-R1 + DC-R1
 本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
-## ARC-06｜R03 最小本機原件取證，已啟用交付，待 Codex 執行
+## ARC-06｜R03 已回傳，PARTIAL，暫停
 
-- 固定 REQUEST：handoffs/ARC-06/REQUEST-R03.md @ 91f64557441ae8518582826d24ca963cda9a0928（blob a123b0240dfe42ca71f721e7dc3c6bc7c0500bcd）；指定分支 handoff/arc-06；唯一回傳寫入範圍 handoffs/ARC-06/return/R03/。
+- 固定 REQUEST：handoffs/ARC-06/REQUEST-R03.md @ 91f64557441ae8518582826d24ca963cda9a0928（blob a123b0240dfe42ca71f721e7dc3c6bc7c0500bcd）；指定分支 handoff/arc-06；歷史回傳範圍 handoffs/ARC-06/return/R03/；目前無新增寫入授權。
 - 使用者已要求交付 Codex 自行取得遊戲檔案相關證據，不要求使用者人工取件。新 REQUEST 取代 R02 系列執行要求；不重跑舊合成實驗、不開發共用核心。保留合法唯讀、公開資料限制及獨立驗收。優先 INT-02-D05 局部充分性，缺證據如實回報。依 AGENTS 由使用者在 Codex 執行端啟動；索引不自動執行。
-- ARC-06 仍 PARTIAL，D05 未放行；研究端驗收後再評估。
+- 固定回傳 d1d0441e71a20189621b3981bcfae118aa59c8b3；最新 REVIEW：handoffs/ARC-06/REVIEW-R03.md @ b7e43d9803c3a7c00e62d60502f051eec2ff8fd1（blob 64c656756600fb4c220a48ecf308786eb985124c）。
+- 回傳範圍及條件算術通過；ACTIVE blob 回報錯誤及原件可核對性不足，L01–L03 PARTIAL，D05 暫不放行。保留候選資訊，僅需最小證據補缺，不要求完整 runtime 或新工程。不自動重新派發。
 
 ### R02 歷史回傳與失敗（非有效執行要求）
 
