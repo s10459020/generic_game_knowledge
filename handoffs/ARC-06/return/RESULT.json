@@ -1,0 +1,39 @@
+{
+  "delivery_id": "ARC-06-R01",
+  "request_commit": "f8eda47674c1ebcad3d4be50d445257d9bdcab0e",
+  "branch": "handoff/arc-06",
+  "evidence_paths": [
+    "handoffs/ARC-06/return/REPORT.md",
+    "handoffs/ARC-06/return/SOURCE_REGISTER.json",
+    "handoffs/ARC-06/return/CASE_INPUTS.md",
+    "handoffs/ARC-06/return/RERUN.md"
+  ],
+  "checklist": {
+    "L01": {
+      "observed_status": "partial",
+      "reason": "Actual manifest, package index, ZIP enumeration, structural reads and entry hashes recorded; runtime precedence and independent second source remain unverified."
+    },
+    "L02": {
+      "observed_status": "partial",
+      "reason": "Bounded slice and public positive/negative/unknown inputs fixed; full-game denominator and blind-answer isolation are not established."
+    },
+    "L03": {
+      "observed_status": "not_completed",
+      "reason": "Shared workspace/conversation and no user-specified private channel prevent proving builder cannot read private answers; no answer archive or archive hash is published."
+    }
+  },
+  "archive": {
+    "status": "not_created_in_public_repo",
+    "identifier": null,
+    "sha256": null,
+    "reason": "No isolated private channel was specified; do not mistake absence of a public hash for access isolation."
+  },
+  "safety": {
+    "original_game_files_published": false,
+    "private_paths_published": false,
+    "game_launched": false,
+    "game_modified": false,
+    "github_issue_or_pr_created": false
+  },
+  "acceptance_note": "This is an evidence delivery for research-side review; Codex does not self-certify final ARC-06 checkpoint acceptance."
+}
