@@ -1,16 +1,22 @@
 # GGK｜有效工程交付索引
 
 協作版本：GGK-COLLAB-20261205-R2
-索引修訂：2026-12-05-R10
-研究基準：2026-12-05 MVP-R1
+索引修訂：2026-12-06-R11
+研究基準：MVP-R1 + DC-R1
 本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
-## ARC-06｜R02 supplement-R2 已回傳，PARTIAL，暫停執行
+## ARC-06｜R03 最小本機原件取證，已啟用交付，待 Codex 執行
+
+- 固定 REQUEST：handoffs/ARC-06/REQUEST-R03.md @ 91f64557441ae8518582826d24ca963cda9a0928（blob a123b0240dfe42ca71f721e7dc3c6bc7c0500bcd）；指定分支 handoff/arc-06；唯一回傳寫入範圍 handoffs/ARC-06/return/R03/。
+- 使用者已要求交付 Codex 自行取得遊戲檔案相關證據，不要求使用者人工取件。新 REQUEST 取代 R02 系列執行要求；不重跑舊合成實驗、不開發共用核心。保留合法唯讀、公開資料限制及獨立驗收。優先 INT-02-D05 局部充分性，缺證據如實回報。依 AGENTS 由使用者在 Codex 執行端啟動；索引不自動執行。
+- ARC-06 仍 PARTIAL，D05 未放行；研究端驗收後再評估。
+
+### R02 歷史回傳與失敗（非有效執行要求）
 
 - 工作分支 handoff/arc-06；固定回傳 294ba7b49fc4d22585df67facd319c935b0e0015；固定 REQUEST-R02-S2.md @ 37c9bad34971e93f301fcc3613b48e2fe8134694（blob 078c98928de5556bd32221cbb8ecc604c997cb75）；固定實驗 ZIP 同 commit（blob 5c9127fdad4861c1c9d26a87ccd39c7b0c8c9051）。
 - 最新 REVIEW：handoffs/ARC-06/REVIEW-R02-S2.md @ c29da0dc818b768afed0cf070454ed4a0a1d54b8（blob 284381025cbcb170f18c3fb9f927a35dbc11ce42）。
 - G1 合成版本/輸出 PASS，整體 FAIL（real sidecar/輸出契約缺）；G2 固定答案 12/12 可重跑，但三反例 0/3，硬編碼及無共用流程，FAIL；G3 依停止條件 BLOCKED/不認列，獨立真值及實際運算不足。L01–L03 均 PARTIAL，無跳過；不認列結案或 Checkpoint。
-- 目前無有效執行交付或寫入授權。先評估研究端資料驅動共用運算核心與可變輸入反例及合法原件查證能力，經使用者核可才可恢復。不得自動再派、擴大切片或以合成結果代替真值。
+- R02 已停止，無 R02 寫入授權。其歷史共用核心研究提議已撤回；不得將舊實驗設為 R03 前置。
 - 前次 REQUEST-R02.md f03b96987ae7b39cd7c21dfb5c00a645f5ec7a1d、REVIEW-R02.md a0aa8b6d052db0c831cb4410a9e5ac0ebae26308、REVIEW-R02-S1.md b5842a60e28f95424da51c0284a83be64a6d84e6、回傳 ae98413050c7e321616debc45a40d67f019dc585 / 0ed1d54df4ea7b3c5b5b88ef25bce1b056c19cbd，以及 R01 REQUEST f8eda47674c1ebcad3d4be50d445257d9bdcab0e、REVIEW cad2d7011b0aa610a9f482041f52baa9afad76ab、補缺 eeb3d54346991ef95bcdbd4f36a08eddcdf37a30 保留。不得改歷史、規則、權限或遊戲。
 
 ## ISO-PROBE｜停用，歷史交付
