@@ -1,0 +1,367 @@
+"""T08 STATIC-01: bounded native configuration query.
+
+This module rebuilds a small knowledge view from a local Riftbreaker data ZIP.
+It intentionally reports native literals and evidence qualification only; it
+does not infer effective payment or construction semantics.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+
+STATUS_EXIT = {
+    "ok": 0,
+    "unknown": 0,
+    "unsupported": 2,
+    "rejected": 3,
+    "error": 4,
+    "ambiguous": 5,
+}
+
+
+@dataclass
+class Block:
+    name: str
+    start: int
+    end: int | None = None
+    parent: "Block | None" = None
+
+
+def _error(status: str, diagnostic: str, **extra: Any) -> dict[str, Any]:
+    result = {"status": status, "diagnostic": diagnostic}
+    result.update(extra)
+    return result
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _scan_blocks(lines: list[str]) -> list[Block]:
+    stack: list[Block] = []
+    result: list[Block] = []
+    pending_name: str | None = None
+    for line_no, line in enumerate(lines, 1):
+        if "{" in line:
+            before = line.split("{", 1)[0].strip()
+            name = before.split()[-1] if before else (pending_name or "<anonymous>")
+            block = Block(name=name, start=line_no, parent=stack[-1] if stack else None)
+            stack.append(block)
+            result.append(block)
+            pending_name = None
+        if "}" in line and stack:
+            stack.pop().end = line_no
+            pending_name = None
+        elif "{" not in line and line.strip():
+            pending_name = line.strip()
+    return result
+
+
+def _inside(block: Block, parent: Block) -> bool:
+    return block.start >= parent.start and (block.end or block.start) <= (parent.end or 10**9)
+
+
+def _children(blocks: Iterable[Block], parent: Block, name: str | None = None) -> list[Block]:
+    return [
+        block
+        for block in blocks
+        if block.parent is parent and (name is None or block.name == name)
+    ]
+
+
+def _quoted_or_token(line: str, key: str) -> tuple[str, int] | None:
+    match = re.match(rf"^\s*{re.escape(key)}\s+(.+?)\s*$", line)
+    if not match:
+        return None
+    return match.group(1), 0
+
+
+def _field_lines(lines: list[str], start: int, end: int, key: str) -> list[dict[str, Any]]:
+    result = []
+    pattern = re.compile(rf"^\s*{re.escape(key)}\s+(.+?)\s*$")
+    for number in range(start, min(end, len(lines)) + 1):
+        match = pattern.match(lines[number - 1])
+        if match:
+            result.append({"line": number, "native_key": key, "native_token": match.group(1)})
+    return result
+
+
+def _resource_lines(lines: list[str], block: Block) -> list[dict[str, Any]]:
+    result = []
+    pattern = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s+(\"[^\"]*\"|\S+)\s*$")
+    for number in range(block.start + 1, min(block.end or block.start, len(lines))):
+        match = pattern.match(lines[number - 1])
+        if match and match.group(1) not in {"name", "building_time"}:
+            result.append(
+                {
+                    "line": number,
+                    "native_key": match.group(1),
+                    "native_token": match.group(2),
+                }
+            )
+    return result
+
+
+def _first_field(lines: list[str], block: Block, key: str) -> dict[str, Any] | None:
+    found = _field_lines(lines, block.start + 1, block.end or block.start, key)
+    return found[0] if found else None
+
+
+def _member_candidates(infos: list[zipfile.ZipInfo], object_name: str | None, member: str | None) -> list[tuple[int, zipfile.ZipInfo]]:
+    result = []
+    for index, info in enumerate(infos):
+        if member is not None:
+            match = info.filename == member
+        else:
+            match = (
+                bool(object_name)
+                and info.filename.startswith("entities/buildings/")
+                and info.filename.endswith("/" + object_name + ".ent")
+            )
+        if match:
+            result.append((index, info))
+    return result
+
+
+def _select_member(
+    infos: list[zipfile.ZipInfo],
+    object_name: str | None,
+    member: str | None,
+    occurrence: int | None,
+) -> tuple[int, zipfile.ZipInfo, int] | dict[str, Any]:
+    candidates = _member_candidates(infos, object_name, member)
+    if not candidates:
+        return _error("error", "no matching native member", object_name=object_name, member=member)
+    if occurrence is None and len(candidates) != 1:
+        return _error(
+            "ambiguous",
+            "multiple matching native members; provide an explicit occurrence",
+            object_name=object_name,
+            member=member,
+            matching_occurrences=len(candidates),
+            candidates=[{"central_index_0": i, "member": info.filename} for i, info in candidates],
+        )
+    selected_occurrence = occurrence or 1
+    if selected_occurrence < 1 or selected_occurrence > len(candidates):
+        return _error(
+            "error",
+            "requested occurrence is not present",
+            requested_occurrence=selected_occurrence,
+            matching_occurrences=len(candidates),
+        )
+    index, info = candidates[selected_occurrence - 1]
+    return index, info, selected_occurrence
+
+
+def _parse_native(data: bytes, archive: str, member: str, occurrence: int, central_index: int) -> dict[str, Any]:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return _error("error", f"native member is not UTF-8: {exc}")
+    lines = text.splitlines()
+    blocks = _scan_blocks(lines)
+    roots = [block for block in blocks if block.name == "EntityBlueprint" and block.parent is None]
+    building_descs = [block for block in blocks if block.name == "BuildingDesc"]
+    if not roots or len(building_descs) != 1:
+        return _error("error", "expected a primary EntityBlueprint and one BuildingDesc block")
+    root = roots[0]
+    building_desc = building_descs[0]
+    names = _field_lines(lines, root.start + 1, min(root.end or root.start, len(lines)), "name")
+    identity_name = names[0]["native_token"] if names else None
+    desc_name = _first_field(lines, building_desc, "name")
+    blueprint = _first_field(lines, building_desc, "bp")
+    category = _first_field(lines, building_desc, "category")
+    requirements = _field_lines(lines, building_desc.start + 1, min(building_desc.end or building_desc.start, len(lines)), "require")
+    costs = _children(blocks, building_desc, "costs")
+    if len(costs) != 1:
+        return _error("error", "expected one costs block", block_count=len(costs))
+    cost_parent = costs[0]
+    cost_entries = _children(blocks, cost_parent, "BuildingCostInfo")
+    config_entries = []
+    for config_entry in cost_entries:
+        name = _first_field(lines, config_entry, "name")
+        if name and name["native_token"].strip().strip('"') == "default":
+            config_entries.append(config_entry)
+    if len(config_entries) == 0:
+        return _error("error", "requested native configuration was not found", configuration="default")
+    if len(config_entries) > 1:
+        return _error("ambiguous", "multiple native default configurations were found", configuration="default")
+    config_entry = config_entries[0]
+    time_field = _first_field(lines, config_entry, "building_time")
+    building_costs = _children(blocks, config_entry, "building_cost")
+    if len(building_costs) != 1:
+        return _error("error", "expected one building_cost block", block_count=len(building_costs))
+    resource_block = building_costs[0]
+    resources = _resource_lines(lines, resource_block)
+    resource_names = {item["native_key"] for item in resources}
+    queries = {}
+    for field in sorted(resource_names | {"steel"}):
+        observed = [item for item in resources if item["native_key"] == field]
+        queries[field] = {
+            "status": "observed" if observed else "unobserved",
+            "entries": observed,
+        }
+    script_blocks = _children(blocks, root, "LuaDesc")
+    references = []
+    for script_block in script_blocks:
+        references.extend(_field_lines(lines, script_block.start + 1, script_block.end or script_block.start, "script"))
+        for item in references:
+            item["container"] = "LuaDesc"
+    return {
+        "status": "ok",
+        "source": {
+            "archive": archive,
+            "member": member,
+            "occurrence": occurrence,
+            "central_index_0": central_index,
+            "bytes": len(data),
+            "sha256": _sha256(data),
+            "encoding": "utf-8",
+        },
+        "identity": {
+            "outer_path_native": identity_name,
+            "object_name_native": desc_name,
+            "blueprint_native": blueprint,
+            "category_native": category,
+            "block": {"name": "BuildingDesc", "line_start": building_desc.start, "line_end": building_desc.end},
+        },
+        "configuration": {
+            "name": "default",
+            "parent_path": ["BuildingDesc", "costs", "BuildingCostInfo", "building_cost"],
+            "block": {"line_start": cost_parent.start, "line_end": cost_parent.end},
+            "entry_block": {"line_start": config_entry.start, "line_end": config_entry.end},
+            "building_time": time_field or {"status": "unobserved"},
+            "resources": resources,
+            "field_status": queries,
+        },
+        "qualifications": requirements,
+        "references": references,
+        "unknowns": [
+            "native tokens are not assigned units or effective runtime meaning",
+            "effective payment and construction behavior are not established by this static slice",
+        ],
+    }
+
+
+def _manifest_info(game_root: Path) -> tuple[dict[str, str] | None, dict[str, Any] | None]:
+    manifest = game_root.parent.parent / "appmanifest_780310.acf"
+    if not manifest.is_file():
+        return None, _error("error", "AppID manifest not found")
+    raw = manifest.read_bytes()
+    text = raw.decode("utf-8", "replace")
+    appid = re.search(r'"appid"\s+"([0-9]+)"', text)
+    buildid = re.search(r'"buildid"\s+"([0-9]+)"', text)
+    if not appid or not buildid:
+        return None, _error("error", "AppID manifest lacks appid or buildid")
+    return {"appid": appid.group(1), "buildid": buildid.group(1), "sha256": _sha256(raw)}, None
+
+
+def query_source(
+    game_root: str | os.PathLike[str],
+    *,
+    archive: str = "00_win_data.zip",
+    object_name: str | None = None,
+    member: str | None = None,
+    occurrence: int | None = None,
+    configuration: str = "default",
+    mode: str = "native",
+    expected_appid: str | None = None,
+    expected_buildid: str | None = None,
+    expected_manifest_sha256: str | None = None,
+    verify_version: bool = True,
+) -> dict[str, Any]:
+    if mode not in {"native", "effective"}:
+        return _error("unsupported", "supported modes are native and effective", mode=mode)
+    if configuration != "default":
+        return _error("unsupported", "only the native default configuration is supported", configuration=configuration)
+    root = Path(game_root)
+    manifest_info = None
+    if verify_version:
+        manifest_info, failure = _manifest_info(root)
+        if failure:
+            return failure
+        if expected_appid and manifest_info["appid"] != expected_appid:
+            return _error("rejected", "AppID does not match requested source revision", expected_appid=expected_appid, actual_appid=manifest_info["appid"])
+        if expected_buildid and manifest_info["buildid"] != expected_buildid:
+            return _error("rejected", "BuildID does not match requested source revision", expected_buildid=expected_buildid, actual_buildid=manifest_info["buildid"])
+        if expected_manifest_sha256 and manifest_info["sha256"] != expected_manifest_sha256:
+            return _error("rejected", "manifest fingerprint does not match requested source revision")
+    archive_path = root / "packs" / archive
+    try:
+        with zipfile.ZipFile(archive_path) as source:
+            selected = _select_member(source.infolist(), object_name, member, occurrence)
+            if isinstance(selected, dict):
+                return selected
+            central_index, info, selected_occurrence = selected
+            data = source.read(info)
+    except (OSError, zipfile.BadZipFile, KeyError) as exc:
+        return _error("error", f"source archive could not be read: {exc}", archive=archive)
+    result = _parse_native(data, archive, info.filename, selected_occurrence, central_index)
+    if result.get("status") != "ok":
+        return result
+    result["query"] = {
+        "object_name": object_name,
+        "member": member,
+        "configuration": configuration,
+        "mode": mode,
+    }
+    if manifest_info:
+        result["source_revision"] = manifest_info
+    if mode == "effective":
+        return {
+            "status": "unknown",
+            "query": result["query"],
+            "source": result["source"],
+            "identity": result["identity"],
+            "diagnostic": "effective payment or construction values are not established by native static evidence",
+            "unknowns": result["unknowns"],
+        }
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--game-root", required=True)
+    parser.add_argument("--archive", default="00_win_data.zip")
+    parser.add_argument("--object-name")
+    parser.add_argument("--member")
+    parser.add_argument("--occurrence", type=int)
+    parser.add_argument("--configuration", default="default")
+    parser.add_argument("--mode", default="native")
+    parser.add_argument("--appid", required=True)
+    parser.add_argument("--buildid", required=True)
+    parser.add_argument("--manifest-sha256")
+    args = parser.parse_args()
+    if not args.object_name and not args.member:
+        result = _error("error", "one of --object-name or --member is required")
+    elif args.object_name and args.member:
+        result = _error("error", "choose only one of --object-name or --member")
+    else:
+        result = query_source(
+            args.game_root,
+            archive=args.archive,
+            object_name=args.object_name,
+            member=args.member,
+            occurrence=args.occurrence,
+            configuration=args.configuration,
+            mode=args.mode,
+            expected_appid=args.appid,
+            expected_buildid=args.buildid,
+            expected_manifest_sha256=args.manifest_sha256,
+        )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return STATUS_EXIT.get(result.get("status", "error"), 4)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
