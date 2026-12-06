@@ -1,0 +1,117 @@
+{
+  "task": "ARC-06-R04-STATIC",
+  "fixed_inputs": {
+    "G01": {
+      "hq": true,
+      "research_complete": true,
+      "targets_unbuilt": true,
+      "carbonium": 150,
+      "steel": 20,
+      "biomass_plant": 1,
+      "carbon_vein": 1
+    },
+    "G02": {
+      "hq": true,
+      "research_complete": true,
+      "targets_unbuilt": true,
+      "carbonium": 149,
+      "steel": 20,
+      "biomass_plant": 1,
+      "carbon_vein": 1
+    },
+    "G03": {
+      "hq": true,
+      "research_complete": true,
+      "targets_unbuilt": true,
+      "carbonium": 150,
+      "steel": 20,
+      "biomass_plant": 1,
+      "carbon_vein": 0
+    }
+  },
+  "static_rules": {
+    "plant": {
+      "cost": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "input": {
+        "biomass_plant": 1
+      },
+      "output": {
+        "energy": 100
+      }
+    },
+    "carbonium_factory": {
+      "cost": {
+        "carbonium": 50,
+        "steel": "UNKNOWN"
+      },
+      "required": "carbon_vein",
+      "input": {
+        "energy": 20,
+        "carbon_vein": 1
+      },
+      "output": {
+        "carbonium": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "G01",
+      "independent_script_result": {
+        "plantAccepted": true,
+        "afterPlant": {
+          "carbonium": 50,
+          "steel": 0
+        },
+        "carboniumAccepted": true,
+        "afterCarbonium": {
+          "carbonium": 0,
+          "steel": 0
+        }
+      },
+      "status": "CONDITIONAL_PASS",
+      "reason": "static material ledger only; HQ/research/placement/construction/runtime end state not executed"
+    },
+    {
+      "id": "G02",
+      "independent_script_result": {
+        "plantAccepted": true,
+        "afterPlant": {
+          "carbonium": 49,
+          "steel": 0
+        },
+        "carboniumAccepted": false
+      },
+      "status": "CONDITIONAL_REJECT",
+      "reason": "carbonium cost insufficient after plant"
+    },
+    {
+      "id": "G03",
+      "independent_script_result": {
+        "plantAccepted": true,
+        "afterPlant": {
+          "carbonium": 50,
+          "steel": 0
+        },
+        "carboniumAccepted": false
+      },
+      "status": "UNKNOWN_PHASE",
+      "reason": "carbon_vein required by static entry but rejection phase is not runtime-proven"
+    }
+  ],
+  "references": [
+    "EVIDENCE.json entries and locations",
+    "research_tree.rt lines 2678-2720, 2749-2817",
+    "plant...ent lines 15,24,27-64",
+    "carbonium_factory.ent lines 15,23,26,31,34-59"
+  ],
+  "limits": [
+    "Conditional ledger is not a runtime Guide",
+    "Do not infer omitted Steel as zero",
+    "No global impossibility claim for G02",
+    "No definitive G03 phase claim"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "task": "ARC-06-R04-STATIC",
+  "collaboration_version": "GGK-COLLAB-20261205-R2",
+  "source_policy": "合法唯讀本機原件；公開內容僅含相對定位、大小、SHA-256及必要行號/值，不含原件 bytes或私人絕對路徑",
+  "environment": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "launch_performed": false,
+    "write_performed": false,
+    "human_operations": 0
+  },
+  "preflight": {
+    "main_commit": "ba8cbeb7fd6930cfe135f1a15dec52804637330e",
+    "agents_blob": "5b334eb509861003af4e239d667e00e76f833b93",
+    "active_blob": "5d794e314da12702658568bb736e664498907175",
+    "request_commit": "456e1e414819ed7bb806bf77a55ec151e70b5998",
+    "request_blob": "6ef5ff0274ea37ab7ed8d269e981ee2fbd632fbf",
+    "review_commit": "912231cb768b484c4eb6d6060a9cd83d35c18ce0",
+    "review_blob": "14f06085ab3e87e08b34f6804a2cbf1020e8c083",
+    "branch": "handoff/arc-06",
+    "start_commit": "456e1e414819ed7bb806bf77a55ec151e70b5998",
+    "allowed_prefix": "handoffs/ARC-06/return/R04-STATIC/"
+  },
+  "commands": [
+    {
+      "tool": "PowerShell",
+      "command": "Get-FileHash -Algorithm SHA256 STEAM_ROOT/steamapps/appmanifest_780310.acf; Get-FileHash -Algorithm SHA256 GAME_ROOT/packs/valid_package_list.txt",
+      "result": "executed; hashes recorded below; exit 0"
+    },
+    {
+      "tool": "PowerShell + System.IO.Compression.ZipFile",
+      "command": "OpenRead each fixed ZIP and GetEntry for the four fixed relative entries; copy entry bytes in memory; SHA256; UTF-8 decode; line-range scan",
+      "result": "executed; all four entries found; exit 0"
+    },
+    {
+      "tool": "PowerShell",
+      "command": "independent arithmetic over G01/G02/G03 cost/resource inputs",
+      "result": "executed; JSON output recorded in CASE_RESULTS.json; exit 0"
+    }
+  ],
+  "files": {
+    "manifest": {
+      "relative": "STEAM_ROOT/steamapps/appmanifest_780310.acf",
+      "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+      "size_bytes": 901
+    },
+    "valid_package_list": {
+      "relative": "GAME_ROOT/packs/valid_package_list.txt",
+      "sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d",
+      "size_bytes": 4147
+    }
+  },
+  "entries": [
+    {
+      "id": "research_tree",
+      "relative_zip": "GAME_ROOT/packs/04_win_data.zip",
+      "entry": "scripts/research/research_tree.rt",
+      "found": true,
+      "size_bytes": 621785,
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "locations": [
+        2681,
+        2687,
+        2718,
+        2754,
+        2760,
+        2815
+      ]
+    },
+    {
+      "id": "plant",
+      "relative_zip": "GAME_ROOT/packs/00_win_data.zip",
+      "entry": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "found": true,
+      "size_bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "locations": [
+        15,
+        24,
+        27,
+        28,
+        40,
+        41,
+        49,
+        50,
+        53,
+        54,
+        63,
+        64
+      ]
+    },
+    {
+      "id": "carbonium_00",
+      "relative_zip": "GAME_ROOT/packs/00_win_data.zip",
+      "entry": "entities/buildings/resources/carbonium_factory.ent",
+      "found": true,
+      "size_bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "locations": [
+        15,
+        23,
+        26,
+        31,
+        40,
+        41,
+        46,
+        47,
+        55,
+        56,
+        59
+      ]
+    },
+    {
+      "id": "carbonium_03",
+      "relative_zip": "GAME_ROOT/packs/03_win_data.zip",
+      "entry": "entities/buildings/resources/carbonium_factory.ent",
+      "found": true,
+      "size_bytes": 9102,
+      "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+      "locations": [
+        15,
+        23,
+        26,
+        31,
+        40,
+        41,
+        46,
+        47,
+        55,
+        56,
+        59
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "claim": "research references",
+      "evidence": "research_tree.rt lines 2678-2720 and 2749-2817",
+      "values": [
+        "basic_energy_production requires buildings_handling and awards plant_biomass_powerplant",
+        "basic_structures requires buildings_handling and awards carbonium_factory"
+      ]
+    },
+    {
+      "claim": "plant",
+      "evidence": "plant...ent lines 15,24,27-28,34-64",
+      "values": [
+        "require headquarters",
+        "building_time 10",
+        "carbonium 100",
+        "steel 20",
+        "biomass_plant 1 -> energy 100",
+        "energy storage max 100",
+        "reset_interval 0.5",
+        "priority 9"
+      ]
+    },
+    {
+      "claim": "carbonium factory",
+      "evidence": "both carbonium_factory.ent lines 15,23,26,31,34-59",
+      "values": [
+        "require headquarters",
+        "building_time 10",
+        "carbonium 50",
+        "resource_requirement carbon_vein",
+        "energy 20 + carbon_vein 1 -> carbonium 1",
+        "reset priority 4"
+      ]
+    },
+    {
+      "claim": "same-name variation",
+      "evidence": "00 and 03 entry fingerprints",
+      "values": [
+        "bytes and SHA differ; compared required fields match; loader precedence unknown"
+      ]
+    }
+  ],
+  "limitations": [
+    "No game launch, play, automation, runtime observation, or save/config mutation",
+    "No human execution; human_operations=0",
+    "No original bytes published",
+    "Steel omitted from factory cost is UNKNOWN, not zero",
+    "Construction/operation phase for carbon_vein and loader precedence remain UNKNOWN",
+    "No per-second rate or complete Guide certified"
+  ]
+}
