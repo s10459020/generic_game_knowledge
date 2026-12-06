@@ -1,0 +1,40 @@
+{
+  "scope": "synthetic only; no real archive",
+  "passed": 14,
+  "cases": [
+    "standard ZIP stored first occurrence",
+    "standard ZIP duplicate second occurrence",
+    "ZIP64 extra sizes and central offsets",
+    "ZIP64 duplicate second occurrence",
+    "ZIP64 independent expected equals unchanged reader",
+    "fixture has ZIP64 EOCD locator",
+    "missing locator rejected",
+    "multi disk locator rejected",
+    "contradictory counts rejected",
+    "real ZIP64 entry count 65536",
+    "real ZIP64 central/local offsets >4GiB",
+    "unchanged runner six stages and repeat",
+    "unchanged consumer",
+    "consumed bytes equal original fixture"
+  ],
+  "runner": {
+    "status": "ok",
+    "stage": "private_pack",
+    "completed_stages": [
+      "first_freeze",
+      "first_read",
+      "first_compare",
+      "repeat_freeze",
+      "repeat_read",
+      "repeat_compare"
+    ],
+    "repeat_equal": true,
+    "scope": "private_only",
+    "artifact": "exchange.zip"
+  },
+  "consumer": {
+    "status": "ok",
+    "artifact": "consumed.json",
+    "scope": "private_only"
+  }
+}

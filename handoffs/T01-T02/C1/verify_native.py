@@ -1,15 +1,66 @@
-"""Independent original-byte verifier for standard single-disk ZIP (stored/deflate).
+"""Independent original-byte verifier for single-disk ZIP and ZIP64 (stored/deflate).
 No import from reader, no zipfile, no shared parser; unsupported ZIP variants fail closed.
 Private expected output is frozen before reader run. No game content to stdout.
 """
 import argparse, base64, binascii, hashlib, json, pathlib, struct, sys, zlib
 LIMIT=2*1024*1024
-class Reject(Exception): pass
+class Reject(Exception):
+    def __init__(self, code, details=None):
+        super().__init__(code)
+        self.details=details
+
 
 def take(f,n):
     b=f.read(n)
     if len(b)!=n: raise Reject('TRUNCATED_ZIP')
     return b
+
+def central_directory(f,total,tail,tail_len,pos):
+    _,disk,cd_disk,n_disk,n,size,off,_=struct.unpack('<4s4H2IH',tail[pos:pos+22])
+    eocd=total-tail_len+pos
+    fields={'disk':disk,'cd_disk':cd_disk,'n_disk':n_disk,'n':n,'size':size,'off':off}
+    sentinel=disk==65535 or cd_disk==65535 or n_disk==65535 or n==65535 or size==0xffffffff or off==0xffffffff
+    locator=None
+    if eocd>=20:
+        f.seek(eocd-20); loc=take(f,20)
+        if loc[:4]==b'PK\x06\x07': locator=struct.unpack('<4sIQI',loc)
+    if locator is None:
+        if sentinel: raise Reject('ZIP64_LOCATOR_MISSING',fields)
+        if disk or cd_disk or n_disk!=n: raise Reject('MULTIDISK_UNSUPPORTED',fields)
+        bound=eocd
+    else:
+        _,loc_disk,zoff,disks=locator
+        if loc_disk or disks!=1: raise Reject('MULTIDISK_UNSUPPORTED',dict(fields,locator_disk=loc_disk,total_disks=disks))
+        if zoff+56>eocd-20: raise Reject('INVALID_ZIP64_RECORD_OFFSET',fields)
+        f.seek(zoff)
+        sig,rsize,_,_,zd,zcd,zn_disk,zn,zsize,zcd_off=struct.unpack('<4sQ2H2I4Q',take(f,56))
+        if sig!=b'PK\x06\x06' or rsize<44 or zoff+12+rsize!=eocd-20: raise Reject('INVALID_ZIP64_RECORD',fields)
+        if zd or zcd or zn_disk!=zn: raise Reject('MULTIDISK_UNSUPPORTED',dict(fields,zip64_disk=zd,zip64_cd_disk=zcd,zip64_n_disk=zn_disk,zip64_n=zn))
+        for old,new,marker in zip((disk,cd_disk,n_disk,n,size,off),(zd,zcd,zn_disk,zn,zsize,zcd_off),(65535,65535,65535,65535,0xffffffff,0xffffffff)):
+            if old!=marker and old!=new: raise Reject('ZIP64_EOCD_MISMATCH',fields)
+        n,size,off,bound=zn,zsize,zcd_off,zoff
+    if off+size>bound or n>size//46: raise Reject('INVALID_CENTRAL_DIRECTORY',fields)
+    return n,size,off
+
+def resolve_entry_zip64(extra,us,cs,local,ds):
+    values=[us,cs,local,ds]; markers=[0xffffffff,0xffffffff,0xffffffff,65535]; widths=[8,8,8,4]
+    if not any(v==m for v,m in zip(values,markers)): return values
+    i=0; payload=None
+    while i<len(extra):
+        if i+4>len(extra): raise Reject('INVALID_ZIP64_EXTRA')
+        tag,length=struct.unpack_from('<HH',extra,i);i+=4
+        if i+length>len(extra): raise Reject('INVALID_ZIP64_EXTRA')
+        if tag==1:
+            if payload is not None: raise Reject('DUPLICATE_ZIP64_EXTRA')
+            payload=extra[i:i+length]
+        i+=length
+    if payload is None: raise Reject('ZIP64_EXTRA_MISSING')
+    i=0
+    for j,(marker,width) in enumerate(zip(markers,widths)):
+        if values[j]==marker:
+            if i+width>len(payload): raise Reject('INVALID_ZIP64_EXTRA')
+            values[j]=int.from_bytes(payload[i:i+width],'little');i+=width
+    return values
 
 def direct(archive,member,occurrence,expected_size):
     with archive.open('rb') as f:
@@ -17,21 +68,21 @@ def direct(archive,member,occurrence,expected_size):
         pos=tail.rfind(b'PK\x05\x06')
         while pos>=0 and (len(tail)-pos<22 or pos+22+int.from_bytes(tail[pos+20:pos+22],'little')!=len(tail)): pos=tail.rfind(b'PK\x05\x06',0,pos)
         if pos<0: raise Reject('NO_EOCD')
-        _,disk,cd_disk,n_disk,n,size,off,comment=struct.unpack('<4s4H2IH',tail[pos:pos+22])
-        if disk or cd_disk or n_disk!=n or n==65535 or off==0xffffffff or size==0xffffffff: raise Reject('UNSUPPORTED_ZIP_VARIANT')
-        if off+size>total-tail_len+pos: raise Reject('INVALID_CENTRAL_DIRECTORY')
+        n,size,off=central_directory(f,total,tail,tail_len,pos)
         f.seek(off); found=[]
         for idx in range(n):
             hdr=struct.unpack('<4s6H3I5H2I',take(f,46))
             sig,_,_,flags,method,_,_,crc,cs,us,nlen,xlen,clen,ds,_,_,local=hdr
-            if sig!=b'PK\x01\x02' or ds: raise Reject('INVALID_CENTRAL_ENTRY')
-            name=take(f,nlen); take(f,xlen);take(f,clen)
+            if sig!=b'PK\x01\x02': raise Reject('INVALID_CENTRAL_ENTRY')
+            name=take(f,nlen); extra=take(f,xlen);take(f,clen)
             if f.tell()>off+size: raise Reject('INVALID_CENTRAL_DIRECTORY')
+            us,cs,local,ds=resolve_entry_zip64(extra,us,cs,local,ds)
+            if ds: raise Reject('MULTIDISK_UNSUPPORTED',{'entry_index':idx,'entry_disk':ds})
             if name.decode('utf-8' if flags&2048 else 'cp437')==member: found.append((idx,name,flags,method,crc,cs,us,local))
         if not found: raise Reject('MEMBER_ABSENT_IN_ARCHIVE')
         if not 1<=occurrence<=len(found): raise Reject('OCCURRENCE_ABSENT')
         idx,name,flags,method,crc,cs,us,local=found[occurrence-1]
-        if flags&1 or method not in (0,8) or us==0xffffffff or cs==0xffffffff or local==0xffffffff: raise Reject('UNSUPPORTED_MEMBER')
+        if flags&1 or method not in (0,8): raise Reject('UNSUPPORTED_MEMBER')
         if us!=expected_size or us>LIMIT or cs>LIMIT+65536: raise Reject('SIZE_LIMIT_OR_CHANGE')
         if local+30>off: raise Reject('BAD_LOCAL_OFFSET')
         f.seek(local); h=struct.unpack('<4s5H3I2H',take(f,30)); sig,_,lf,lm,_,_,lc,lcs,lus,nl,xl=h
@@ -91,6 +142,9 @@ def main():
         frozen=json.loads((out/'expected.json').read_text(encoding='utf-8')); got=json.loads((out/'native.json').read_text(encoding='utf-8'))
         checks={'frozen_matches_original':frozen==exp,'reader_matches_original':got==exp,'reader_matches_frozen':got==frozen}
         print(json.dumps({'status':'ok' if all(checks.values()) else 'mismatch','checks':checks}));return 0 if all(checks.values()) else 3
-    except Reject as e: print(json.dumps({'status':'rejected','code':str(e)}));return 2
+    except Reject as e:
+        result={'status':'rejected','code':str(e)}
+        if e.details is not None: result['details']=e.details
+        print(json.dumps(result));return 2
     except (OSError,ValueError,KeyError,TypeError,struct.error,zlib.error):print('{"status":"rejected","code":"INPUT_OR_READ_ERROR"}');return 2
 if __name__=='__main__':sys.exit(main())
