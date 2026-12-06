@@ -1,0 +1,7 @@
+# GGK T01/T02 R1｜正式驗收 2026-12-06
+固定回傳 a71ef37cbaad3e0ab0dd077be993b44489dd24ef；相對 REQUEST 8d0a69903a81108f46899fb9a295dadf4d2e15d6 ahead 1 / behind 0；僅新增核可範圍三檔：QUERY_R1.py 47a1eaa1af39d5e6ef934e4afc23ecb1c359f0f4、REPORT.md bb7bdb90ce527e1b044f4c345382b0830a478712、RESULT.json 1654776bc44652ca09417857a0c9ccefd3e4f2c3。三份實讀；main 71f7e17c6f997d7879b09993621cabac101abf54、AGENTS 61f866ac0432fe0fabed6ea0b3c13b3adc0b6595、ACTIVE 552aa90315159267191b2009dc823d7279a276fb、REQUEST 42aa3f6c727838627ef2ba882f042758ce580358 與回報一致。
+CK001 通過：承接使用者既有檔案使用資格及本次實際本機讀取回報，AppID 780310 / BuildID 22623738，manifest 4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37、package list c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d；本機唯讀路徑、工具與消費方式可用。未獨立重算原件指紋，未證研究端共同存取。CK002/003 已完成；T01 正常結案以 Library RECORD 保存讀回為準；T02/D01 僅釋出既有本機唯讀通路及本次限定操作，不釋出下游真值。
+CK005 未完成：97個候選、自主選取 00_win_data.zip::gui/hud/action_menu.gui、53886 bytes、2960行、495/495括號、同名1次及 digest 為有效局部回報；實讀程式只輸出 metadata，沒有原生欄位/型態/階層/順序/重複/參照/必要上下文。程式掃描各ZIP名稱，非全量正文讀取；不重複選取或枚舉。
+CK006 未完成：兩個讀法的位元組摘要與括號計數一致為局部證據，缺獨立結構預期、完整必要上下文比較、實際重跑紀錄及未知/錯誤分類。未提供獨立 verifier 程式或完整命令輸出；不以同hash代替保真。
+CK007 未完成：本機程式已讀 bytes，但無可查核 AI/下游實際消費原生結構的證據；研究端不可直接取得原件。可同一合法本機環境實際消費與獨立查證，不要求公開原件或固定跨端傳輸；僅摘要仍不足。
+R1 停止，不重跑。T02 2/5，CK004/008維持；不得釋出T03/T04/T11/T16/T17。後續僅補 CK005/006/007，重用同一樣本與版本；不重做授權、取件研究、全量清冊、產品工程。正式管理狀態由 Library RECORD 決定。
