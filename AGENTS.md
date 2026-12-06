@@ -5,7 +5,7 @@
 
 ## 權威與責任
 
-- Library /ggk/config.md、各案現行 Research、Tasks、Record 及使用者核可決策，由研究端依 DTRF v1.0 Core + Planning 維護；未啟用 Scheduling 或 Reporting。Codex 不需假定可存取 Library，也不得自行宣告已讀取。研究端負責提供足夠、有效的任務、Checklist、必要背景、規則及授權快照；Repository 不是第二份正式研究管理權威。
+- Library /ggk/config.md、/ggk/research.md、/ggk/tasks.md、/ggk/record.md 及使用者核可決策，由研究端依 TWINMOD v1.2 Core + Planning 維護；以 /ggk/readme.md 及 M05 正式發布驗收確認單一 GGK Project 權威，舊 ARC/SPC/WFL/INT 定義與交付僅供歷史追溯；未啟用 Scheduling 或 Reporting。Codex 不需假定可存取 Library，也不得自行宣告已讀取。研究端負責提供足夠、有效的任務、Checklist、必要背景、規則及授權快照；Repository 不是第二份正式研究管理權威。
 - GitHub main 的 AGENTS.md 是本協作操作入口；main 的 handoffs/ACTIVE.md 是唯一有效交付索引。索引指向固定 REQUEST/REVIEW commit、指定分支、可寫範圍與阻礙。REQUEST 描述核可範圍；索引指定的最新 REVIEW 補充或收窄該範圍，不自行擴權。使用者明確授權與安全限制優先；發現權威衝突或缺規則時，停止受影響工作並回報研究端。其他合法獨立部分可進行。
 - ChatGPT 研究端負責研究、規劃、工程交付、正式驗收與 Library RECORD；Codex 或其他具授權執行者負責當次工程及測試。單次交付一個負責執行者；獨立查核須以獨立於被測輸出的真值與方法進行；執行者自查不能替代獨立驗收，不要求不同 OS、帳號或秘密封存。公開事前預期、直接原件查證、固定實作版本後新增並事前固定預期的測例均可。只有具體盲測或資料保護需求才要求適用隔離。
 - 2026-12-04 後的新研究不預定 GGK 架構、Schema、規格技術、工作框架或 Agent 數量。formal/ggk-v3.0.2/ 是保留的歷史證據，僅在當前交付明確需要且重新評估有效性時引用；有限 TLA+ 結果不是普遍符合性或遊戲真值。
@@ -13,7 +13,7 @@
 
 ## 現行研究基準
 
-2026-12-05 MVP-R1：先建立一款真實遊戲有界、可查證的 Wiki/Guide 及可接續的建構方法，使用經核可的暫定規格及配置，後續以實際缺陷、第二款遊戲與維護需求持續演進。首版不等 ARC-14、SPC-11、WFL-11 的最終收斂，不宣稱全部研究或跨遊戲已達成。依固定交付範圍、真值、版本、正反未知、可重跑證據及正式驗收工作；只有具實質需要才新增替代比較。所有技術、寫入、發布及重大範圍變更仍須現行核可。
+TWINMOD v1.2 遷移基準 M02 R3、M03 R3、M04 R2：以單一 GGK 的現行 Task/Check、Target Criteria 及當次核可為準。首款有界 Wiki 事實、機制解釋及 Guide 各自獨立驗收，同一有效基準三者通過才稱完整 MVP；局部成功不宣稱全案或跨遊戲達成。依實際缺陷、第二款遊戲及維護需求演進。依固定交付範圍、真值、版本、正反未知、可重跑證據及正式驗收工作；只有具實質需要才新增替代比較。所有技術、寫入、發布及重大範圍變更仍須現行核可。
 
 ## 每次開始、接續或重試的預檢（必須）
 
@@ -27,7 +27,9 @@
 
 - 沿用指定任務回傳格式；RESULT 或等效紀錄包含 Task/交付 ID、實際適用協作版本、預檢 main commit、AGENTS/ACTIVE blob（或可核對固定定位）、REQUEST/REVIEW commit、工作起始 commit、實際執行版本、Checklist 逐項證據、未完成原因與限制。回傳 commit 由提交後的 Git 實際結果取得，不要求檔案自含自身 commit hash。保留歷史，修補只在核可路徑追加或正常更新。
 - Repo 為 public，所有分支均非私有區。不得提交遊戲原件、無公開授權的衍生資料、私人路徑、帳戶資料、秘密，以及確需保密的測例答案或可洩漏其內容的腳本／日誌／低熵指紋。僅傳確認可公開的最小必要證據；合法可公開的預期答案不必隱藏。不可公開者留在合法私有位置並說明可核對範圍及缺口。僅在適用盲測或資料保護確有隔離需求時，須有實際權限或獨立環境證據；分支、共用 workspace 或 hash 不等於隔離。不得擅改權限、建立分享、更新遊戲或改遊戲原件。
-- 研究端讀取固定回傳 commit，依現行正式 Checklist、前置及 Checkpoint 標準驗收，保存至 Library。受阻或部分交付如實記錄；Codex 不認列研究權重或正式結案。研究端以 REVIEW/更新 ACTIVE 回覆，不要求 Issues 或人工轉貼正文。
+- 研究端讀取固定回傳 commit，依現行正式 Check、Task 前置及 Target 完整 Criteria 驗收，保存至 Library。受阻或部分交付如實記錄；Codex 不認列研究權重或正式結案。研究端以 REVIEW/更新 ACTIVE 回覆，不要求 Issues 或人工轉貼正文。
+
+遷移不構成啟動；在 Library M05 最終一致性驗收正式通過、當次另有使用者明確授權及新有效固定交付之前，禁止執行任何舊或新工程交付。休眠工作分支在重新啟用前才依當次授權同步入口。協作機制版本 R2 不變。
 
 有效交付唯一入口：[handoffs/ACTIVE.md on main](https://github.com/s10459020/generic_game_knowledge/blob/main/handoffs/ACTIVE.md)。
 
