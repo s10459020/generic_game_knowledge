@@ -1,0 +1,11 @@
+# ARC-06 CH3-E02｜研究端正式驗收 2026-12-06
+
+固定回傳 54249f9b1a3840b9c15f44ddb40b00f5681488cb；相對 REQUEST 98bd22fad412fc0640fd032f301688bed97b365f ahead 1 behind 0，僅新增核可目錄六檔，工作分支 head 一致。INDEX 56eb1333b0ffd7802885c58661b430f799e67956、RESULT 3d7182572512346b359857fe9d16e9ae962c63f9、EXECUTION 64debc414d9523869868b0653a67b865a2c89b5e、SOURCES 885c67df66030925e75ddfdb9d3d2905ff6c1b62、SEARCH_RESULTS b57fe5584406a6d068e98e3cc744e0d8297f2988、REFERENCES 6db4fbdad742dcbf7dc27fea6a3e6113bcdeaaf3；INDEX 五項 output blob 全部相符。AGENTS 5b334eb509861003af4e239d667e00e76f833b93、REQUEST c635934c9e9aa7e51e9dd0b0de870539de6a88ba、既有 REVIEW a4f77ec43522327437d00ed80d81a936df28944c 一致。main 33e6e3920540f3ca8de6afca0c90e980dea76a9f 正確，但 INDEX/RESULT/EXECUTION 回報 ACTIVE blob 3bfde94e2e85b54575eba249262ef59c53ee57b6 實屬 R17；固定 R19 blob 為 e183598aa73ebec5a62a86c2acc4f50f6cce782a。預檢追溯 FAIL；原因未知，不推定故意或確實混用，不回填歷史。實際 GitHub 寫入範圍 PASS；人工作業0、未啟動或修改遊戲、實際本機讀取為執行端回報，非研究端觀測。
+
+AppID 780310、BuildID 22623738、manifest/package list 指紋、A/B 指紋與歷史回報一致，非本機重算；四核心 entry 快照未重取。新增有效定位候選：A→building.lua→00/04 building_base.lua（兩種不同指紋及行數），B→任務目標/介面/存在判定等 graph 路徑；候選存在不等於語意引用、呼叫方向/順序或有效版本。SOURCES 5筆，REFERENCES 16條 first-hop；B unresolved 八個行號對七個引用，無可核對一對一映射；fail/cancel 命中清單中的0不是合法行號，可能為零命中記法，不作實際定位。回報稱已讀 B graph entries 及記其 metadata，但 SOURCES/SEARCH_RESULTS 無相應逐檔指紋與掃描結果；A/B 其他同名候選枚舉不足。EXECUTION 提供工具版本與退出狀態，仍缺完整可重跑命令、必要 stdout/stderr 及實際搜尋分母。Q1/Q2 PARTIAL；Q3 僅識別名稱與引用候選 PARTIAL，未提供必要上下文。完整結構、呼叫/分支、參數及效果均未核對。未見重取既有建築或擴至其他路徑。
+
+合法性：接受執行端未公開完整 A/B 文本的保守處理；GGK repo license endpoint 不能證明第三方遊戲內容授權，缺適用遊戲條款、版本、來源及實際交換權限證據。不能宣告已確認合法本機讀取或私有轉存，更不能推定不合法；合法公開依據不足，Chat 完整內容存取 BLOCKED。保留合法可公開的定位與回傳限制，不新增公開受限內容、不刪歷史、不改權限、不要求人工搬運。原文與受限衍生內容不再傳播。
+
+CH4：建築基礎邏輯與任務目標圖是不同候選責任；時間計算服務名稱不證公式、時間單位或有效時間；空間占用名稱不證放置合法；施工起終事件名稱不證觸發、接受或狀態效果；任務存在判定不等同完工。缺有效成本配置/扣除、建造資格及位置、施工前提及完成效果的可核對規則。兩 base 候選有效性及差異未知，不能按封包名選。Chat 實際執行 Python 合成邏輯反模型8組（2條件成功、5拒絕、1未知），實際證據資格仍 UNKNOWN；固定候選成本且無其他交易的材料投影 C149 或 S19 不足以完成指定兩步，C150/S20 或 C151/S20 不證完整合法終態。此為條件反例，不是遊戲真值/實際機率；不降低 Guide 標準。G01/G03 UNKNOWN，G02 僅指定候選材料序列條件拒絕，非全域無解；W01/W02 仍局部候選。
+
+此次工程回傳 PARTIAL（預檢追溯 FAIL、結構交換 BLOCKED），停止 R19，不自動新交付。保留定位成果，不重複同源摘要。後續最小必要工作是研究端先確認適用授權與合法共用通路或可合法公開的等效規則證據，再據實研究 Q1–Q3；不因已耗多輪而降低真值標準。ARC-06 L01–03 PARTIAL、ARC-C02/C05/C06 UNVERIFIED，D05 DESIGN-ONLY、INT-02-L02 未完成、INT-03-D02/INT-04-D03 未放行。無新 Task/CP、不改 GGK 本體、正式規劃或 AGENTS、不要求 Codex 推演。
