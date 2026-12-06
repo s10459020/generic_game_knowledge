@@ -1,0 +1,82 @@
+{
+  "task": "GGK T02 R1-S1",
+  "status": "completed_local_supplement",
+  "authority": {
+    "main": "0bb8fbe8c01dd6427da16285560b7660558b633b",
+    "agents_blob": "61f866ac0432fe0fabed6ea0b3c13b3adc0b6595",
+    "active_blob": "357025ffa176e1fb6c362fb2880036f6e4dcc0cc",
+    "request_commit": "9368dc5177a1e9c246c5a4f91ea4d6bc43f242d1",
+    "request_blob": "a5f6d9d964c1479f1c5930dcca9d19899b27f4fa",
+    "review_blob": "d85684cd446d02f4fb637dbafb5f6c8f73bc64b9",
+    "work_start": "9368dc5177a1e9c246c5a4f91ea4d6bc43f242d1",
+    "reused_r1": "a71ef37cbaad3e0ab0dd077be993b44489dd24ef"
+  },
+  "source": {
+    "locator": "00_win_data.zip::gui/hud/action_menu.gui",
+    "occurrence": 1,
+    "bytes": 53886,
+    "sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0"
+  },
+  "checks": {
+    "CK005": {
+      "status": "PASS_LOCAL",
+      "physical_lines": 2959,
+      "previous_r1_line_convention": 2960,
+      "block_pairs": 495,
+      "property_records": 977,
+      "unclosed_braces": 0,
+      "root_and_context": [
+        "GuiRootGroupDef",
+        "navigation",
+        "edges",
+        "down",
+        "Pair_String_String"
+      ],
+      "record_sha256": "c0fcad2467633f7f41e2a749440b539893607adb53db92e2a276e0c575248bea"
+    },
+    "CK006": {
+      "status": "PASS_LOCAL",
+      "methods": [
+        "ZipFile.open",
+        "ZipFile.read"
+      ],
+      "all_checked": true,
+      "bytes_equal": true,
+      "matched": [
+        "locator",
+        "occurrence",
+        "bytes",
+        "sha256",
+        "encoding",
+        "line_count",
+        "balanced",
+        "block_count",
+        "property_count",
+        "block_type_counts",
+        "property_key_counts",
+        "block_order_digest",
+        "property_order_digest",
+        "first_blocks",
+        "first_properties",
+        "depth_histogram"
+      ]
+    },
+    "CK007": {
+      "status": "PASS_LOCAL",
+      "research_endpoint": "LIMITED",
+      "consumer": "autonomous local Python consumer plus separate direct verifier",
+      "public_original_content": "not included"
+    }
+  },
+  "execution": {
+    "human_operations": 0,
+    "gameplay": 0,
+    "game_mutation": 0,
+    "tool_changes": 0
+  },
+  "limits": [
+    "literal values retained only in local verification; public record contains safe lengths/digests/structure summaries",
+    "no semantic interpretation or game-truth claim",
+    "no formal Check/Task closure claimed"
+  ]
+}
