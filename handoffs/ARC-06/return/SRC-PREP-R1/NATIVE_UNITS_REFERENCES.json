@@ -1,0 +1,41 @@
+{
+  "units": [
+    "plant_biomass_powerplant.ent: 382 lines, 63 balanced brace pairs",
+    "research_tree.rt: 1 physical line, 5824 balanced brace pairs",
+    "build_carbonium_factory.logic: 1 physical line, 128 balanced brace pairs",
+    "acid_scout.mission: 442 lines, 78 balanced brace pairs"
+  ],
+  "references": [
+    [
+      "plant_biomass_powerplant.ent",
+      "lua/buildings/resources/carbonium_factory.lua",
+      "resolved"
+    ],
+    [
+      "research_tree.rt",
+      "lua/research/requirements/building_exists.lua",
+      "resolved"
+    ],
+    [
+      "research_tree.rt",
+      "lua/research/limit_increase.lua",
+      "resolved"
+    ],
+    [
+      "carbonium_factory.lua",
+      "self.ent",
+      "unresolved: relative scope"
+    ],
+    [
+      "acid_scout.mission",
+      "lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+      "resolved"
+    ],
+    [
+      "query",
+      "entities/buildings/resources/carbonium_factory.ent",
+      "ambiguous: 2 occurrences"
+    ]
+  ],
+  "limit": "first-hop only; no semantic call graph/inheritance/load order"
+}
