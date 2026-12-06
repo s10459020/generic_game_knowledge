@@ -59,3 +59,12 @@ The query entry was compiled and exercised for both objects. A caller-supplied p
 Published files are REPORT.md, RESULT.json, and QUERY_MVP02.py only. Complete original members and private execution outputs remain in the authorized local source environment and are not copied to public GitHub. No gameplay, behavior observation, update/save/configuration change, manual operation, full-game exploration, Lua behavior study, or semantic interpretation was performed.
 
 Stop after this bounded MVP-02 evidence slice; leave formal Check/Target/product adoption to the research side.
+
+## Reproducible operations
+
+Python query commands (replace GAME_ROOT with the authorized local game root):
+
+    python QUERY_MVP02.py --game-root GAME_ROOT --archive 00_win_data.zip --member entities/buildings/energy/plant_biomass_powerplant.ent
+    python QUERY_MVP02.py --game-root GAME_ROOT --archive 00_win_data.zip --member entities/buildings/resources/carbonium_factory.ent
+
+Independent PowerShell/.NET operation: call System.IO.Compression.ZipFile.OpenRead on the same archive; enumerate Entries by exact FullName and 0-based index; copy the selected Entry stream to bytes; UTF-8 decode; hash with SHA256; and apply the same line patterns. The implementation used PowerShell 7.7.0 with .NET 11.0.0. Syntax was checked with python -m py_compile QUERY_MVP02.py.

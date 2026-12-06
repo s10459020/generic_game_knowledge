@@ -225,5 +225,25 @@
     "Native literals and references are preserved without asserting units, effective mode, inheritance, override, runtime effect, payment, or construction semantics.",
     "No gameplay, behavior observation, game update, save/config modification, or manual operation occurred.",
     "The Lua reference is retained as an unparsed native reference; no Lua behavior was investigated."
-  ]
+  ],
+  "execution": {
+    "tools": {
+      "python": "3.10.7",
+      "powershell": "7.7.0",
+      "dotnet": "11.0.0"
+    },
+    "query_commands": [
+      "python QUERY_MVP02.py --game-root GAME_ROOT --archive 00_win_data.zip --member entities/buildings/energy/plant_biomass_powerplant.ent",
+      "python QUERY_MVP02.py --game-root GAME_ROOT --archive 00_win_data.zip --member entities/buildings/resources/carbonium_factory.ent"
+    ],
+    "independent_operation": "PowerShell/.NET System.IO.Compression.ZipFile.OpenRead the same archive, enumerate Entries by exact FullName and 0-based index, copy the selected Entry stream to bytes, UTF-8 decode, SHA-256 the bytes, and apply the same line patterns.",
+    "syntax_test": "python -m py_compile QUERY_MVP02.py",
+    "observed_tests": [
+      "Python query for P: exit 0; one occurrence; 8169 bytes; SHA-256 a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7.",
+      "Python query for carbonium_factory: exit 0; one occurrence; 9056 bytes; SHA-256 d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b.",
+      "Python and PowerShell/.NET matched locator, bytes, SHA-256, and selected lines for both members.",
+      "No-match pattern returned exit 0 with an empty matches array.",
+      "Missing occurrence 2 returned exit 1 with requested occurrence is not present."
+    ]
+  }
 }
