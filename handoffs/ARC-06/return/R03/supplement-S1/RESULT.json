@@ -1,0 +1,112 @@
+{
+  "task": "ARC-06-R03-S1",
+  "status": "partial_pass_with_provenance_unknown",
+  "collaboration_version": "GGK-COLLAB-20261205-R2",
+  "preflight": {
+    "current_main": "7db638a96fbe2ff101907f70ab01a760e53b0c00",
+    "current_AGENTS_blob": "60d7dc35b8b45fb5568b4525d58d06f2b8cc031f",
+    "current_ACTIVE_R13_blob": "5a62589e70e8a20609ffffb013099b14d3bfb012",
+    "request_s1_commit": "00934820ab0d200e378c48adf65c44b157aba318",
+    "request_s1_blob": "0a7306689b0fdaa1d1a71fcc1ef05c0d10b76c36",
+    "review_r03_commit": "b7e43d9803c3a7c00e62d60502f051eec2ff8fd1",
+    "review_r03_blob": "64c656756600fb4c220a48ecf308786eb985124c",
+    "work_start_commit": "00934820ab0d200e378c48adf65c44b157aba318",
+    "prior_r03_commit": "d1d0441e71a20189621b3981bcfae118aa59c8b3"
+  },
+  "scope": {
+    "version_trace": "PASS_CURRENT_RECHECK_HISTORICAL_CAUSE_UNKNOWN",
+    "research_context": "PASS",
+    "plant_closed_cost_vector": "PASS",
+    "carbonium_00_03_field_comparison": "PASS",
+    "converter_context": "PASS",
+    "resource_requirement_context": "PASS"
+  },
+  "observed": {
+    "app_id": 780310,
+    "build_id": "22623738",
+    "plant_sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+    "carbonium_03_sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+    "carbonium_00_sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+    "research_award_context": {
+      "basic_energy_production": {
+        "node_line": 2687,
+        "plant_award_lines": [
+          2696,
+          2719
+        ]
+      },
+      "basic_structures": {
+        "node_line": 2760,
+        "carbonium_award_lines": [
+          2813,
+          2816
+        ],
+        "steel_award_lines": [
+          2825,
+          2828
+        ]
+      }
+    },
+    "plant": {
+      "cost": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "require": "headquarters",
+      "building_time": 10,
+      "converter": {
+        "input": {
+          "biomass_plant": 1
+        },
+        "output": {
+          "energy": 100
+        }
+      },
+      "storage": {
+        "energy_max": 100
+      }
+    },
+    "carbonium_candidates": {
+      "packs_03": {
+        "size": 9102,
+        "require": "headquarters",
+        "building_time": 10,
+        "cost": {
+          "carbonium": 50
+        },
+        "resource_requirement": "carbon_vein",
+        "converter": {
+          "energy": 20,
+          "carbon_vein": 1,
+          "carbonium": 1
+        }
+      },
+      "packs_00": {
+        "size": 9056,
+        "require": "headquarters",
+        "building_time": 10,
+        "cost": {
+          "carbonium": 50
+        },
+        "resource_requirement": "carbon_vein",
+        "converter": {
+          "energy": 20,
+          "carbon_vein": 1,
+          "carbonium": 1
+        }
+      }
+    }
+  },
+  "limits": [
+    "historical provenance mismatch cause unknown",
+    "runtime placement/cadence unknown",
+    "loader precedence unknown",
+    "D05 not independently released",
+    "no game launch/update/modification",
+    "no original bytes or private paths published"
+  ],
+  "return_files": [
+    "REPORT.md",
+    "RESULT.json"
+  ]
+}
