@@ -1,0 +1,115 @@
+{
+  "task": "T02 C1-R1",
+  "status": "PARTIAL_BLOCKED",
+  "authority": {
+    "main_commit": "bf57dc8e4a292ddea60c6b3f9ad524fdeafcd6ea",
+    "agents_blob": "6302960ba5afe817335c876122d8a08924ee2c29",
+    "active_blob": "7fb04851a1fb27f5c19fb3260488df384ce4a06c",
+    "request_path": "handoffs/T01-T02/C1/REQUEST.md",
+    "request_blob": "c2007bf5d2538ba41b47eca9d38fd1040a77adcb",
+    "branch": "handoff/arc-06",
+    "work_start": "36022716a5a74fafa9bccc941e2acb5e98fba0cf"
+  },
+  "fixed_programs": {
+    "read_native": "84309926e8f59396b919c4c8ea220001438fdd1c",
+    "consume_bundle": "bda246b09aff473b733e6f3693ec23468f0fcd08",
+    "run_bundle": "c2186335b8e03537ec1704eb923846026dbb2b58",
+    "verify_native": "50cc21f3420a7b758fb056617d2a10b690660d0b",
+    "request_json": "b9802f41b960f53f15c6578706fbb60aec4c5732"
+  },
+  "source": {
+    "archive": "00_win_data.zip",
+    "member": "gui/hud/action_menu.gui",
+    "occurrence": 1,
+    "size": 53886,
+    "sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0",
+    "encoding": "utf-8",
+    "matching_occurrences": 1,
+    "central_index": 17518
+  },
+  "stages": {
+    "runner": {
+      "exit_code": 2,
+      "stage": "first_freeze",
+      "status": "rejected",
+      "code": "UNSUPPORTED_ZIP_VARIANT",
+      "stderr": "empty",
+      "exchange_created": false
+    },
+    "consumer": {
+      "exit_code": 2,
+      "status": "rejected",
+      "code": "PACKAGE_OR_READ_ERROR",
+      "reason": "exchange absent"
+    },
+    "direct_reader": {
+      "exit_code": 0,
+      "status": "ok",
+      "artifact": "private-only native.json",
+      "semantic_status": "unparsed"
+    }
+  },
+  "queries": {
+    "bytes": {
+      "start": 0,
+      "end": 4096,
+      "status": "observed"
+    },
+    "navigation": {
+      "matches": 1,
+      "positions": [
+        [
+          19,
+          29
+        ]
+      ],
+      "context": [
+        [
+          0,
+          285
+        ]
+      ]
+    },
+    "gui_path": {
+      "matches": 2,
+      "positions": [
+        [
+          2352,
+          2360
+        ],
+        [
+          2686,
+          2694
+        ]
+      ],
+      "context": [
+        [
+          2096,
+          2616
+        ],
+        [
+          2430,
+          2950
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "CK005": "PARTIAL",
+    "CK006": "BLOCKED",
+    "CK007": "BLOCKED"
+  },
+  "execution": {
+    "human_operations": 0,
+    "gameplay": 0,
+    "game_mutation": 0,
+    "program_modification": 0,
+    "raw_content_published": false
+  },
+  "limits": [
+    "fixed verifier does not support source ZIP variant",
+    "no bypass/substitute verifier",
+    "exchange and consumer contract not completed",
+    "no formal task closure claimed"
+  ]
+}
