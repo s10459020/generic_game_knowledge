@@ -1,0 +1,198 @@
+{
+  "task_id": "ARC-06-CH3-E02",
+  "method": "quoted path-like references from A/B; exact entry-name lookup in 00/03/04; no semantic target validation",
+  "first_hop": [
+    {
+      "source": "A",
+      "line": 1,
+      "reference": "lua/buildings/building.lua",
+      "resolved": [
+        "00::lua/buildings/building.lua"
+      ]
+    },
+    {
+      "source": "A",
+      "line": 12,
+      "reference": "buildings/resources/carbonium_factory_shard",
+      "resolved": []
+    },
+    {
+      "source": "B",
+      "line": 11,
+      "reference": "lua/graph/mission_state/event_start.lua",
+      "resolved": [
+        "00::lua/graph/mission_state/event_start.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 32,
+      "reference": "lua/graph/mission_state/event_end.lua",
+      "resolved": [
+        "00::lua/graph/mission_state/event_end.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 39,
+      "reference": "lua/graph/objective/objective_spawn.lua",
+      "resolved": [
+        "00::lua/graph/objective/objective_spawn.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 109,
+      "reference": "lua/graph/objective/objective_finish.lua",
+      "resolved": [
+        "00::lua/graph/objective/objective_finish.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 146,
+      "reference": "lua/graph/logic/logic_if_exist_building.lua",
+      "resolved": [
+        "00::lua/graph/logic/logic_if_exist_building.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 165,
+      "reference": "buildings/resources/carbonium_factory",
+      "resolved": [
+        "00::entities/buildings/resources/carbonium_factory.ent",
+        "03::entities/buildings/resources/carbonium_factory.ent"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 214,
+      "reference": "lua/graph/logic/logic_wait.lua",
+      "resolved": [
+        "00::lua/graph/logic/logic_wait.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 235,
+      "reference": "lua/graph/interface/interface_dialogue_show.lua",
+      "resolved": [
+        "00::lua/graph/interface/interface_dialogue_show.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 307,
+      "reference": "lua/graph/logic/logic_if_exist_entity.lua",
+      "resolved": [
+        "00::lua/graph/logic/logic_if_exist_entity.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 380,
+      "reference": "lua/graph/interface/interface_wait_on_build_menu.lua",
+      "resolved": [
+        "00::lua/graph/interface/interface_wait_on_build_menu.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 409,
+      "reference": "lua/graph/interface/interface_hud_show_text.lua",
+      "resolved": [
+        "00::lua/graph/interface/interface_hud_show_text.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 436,
+      "reference": "lua/graph/interface/interface_hud_hide_text.lua",
+      "resolved": [
+        "00::lua/graph/interface/interface_hud_hide_text.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 457,
+      "reference": "lua/graph/interface/interface_highlight_build_menu.lua",
+      "resolved": [
+        "00::lua/graph/interface/interface_highlight_build_menu.lua"
+      ]
+    },
+    {
+      "source": "B",
+      "line": 595,
+      "reference": "lua/graph/logic/logic_if_exist_entity_new.lua",
+      "resolved": [
+        "00::lua/graph/logic/logic_if_exist_entity_new.lua"
+      ]
+    }
+  ],
+  "second_hop": [
+    {
+      "from": "00::lua/buildings/building.lua",
+      "line": 1,
+      "reference": "lua/buildings/building_base.lua",
+      "candidates": [
+        "00::lua/buildings/building_base.lua",
+        "04::lua/buildings/building_base.lua"
+      ],
+      "selected_for_scan": [
+        "00 candidate; 04 candidate metadata/targeted literals also checked"
+      ],
+      "selection_reason": "loader precedence not determined"
+    },
+    {
+      "from": "00::lua/buildings/resources/carbonium_factory.lua",
+      "line": 1,
+      "reference": "lua/buildings/building.lua",
+      "candidates": [
+        "00::lua/buildings/building.lua"
+      ]
+    },
+    {
+      "from": "00::logic/objectives/build_carbonium_factory.logic",
+      "line": 165,
+      "reference": "buildings/resources/carbonium_factory",
+      "candidates": [
+        "00::entities/buildings/resources/carbonium_factory.ent",
+        "03::entities/buildings/resources/carbonium_factory.ent"
+      ],
+      "selected_for_scan": [],
+      "selection_reason": "existing CH1 material not re-read per REQUEST"
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "A",
+      "line": 12,
+      "reference": "buildings/resources/carbonium_factory_shard",
+      "reason": "no exact entry under the conservative mappings searched"
+    },
+    {
+      "source": "B",
+      "lines": [
+        52,
+        243,
+        249,
+        423,
+        575,
+        576,
+        583,
+        584
+      ],
+      "references": [
+        "gui/hud/objective_name/generic/build_carbonium_factory",
+        "gui/hud/dialogs/mech",
+        "voice_over/objective/mech_build_carbonium_factory_02",
+        "gui/hud/tooltip/open_build_menu",
+        "voice_over/objective/mech_build_carbonium_factory_01",
+        "gui/hud/dialogs/ashley",
+        "voice_over/objective/ashley_build_carbonium_factory_01"
+      ],
+      "reason": "no exact entry found in 00/03/04 lookup"
+    }
+  ]
+}
