@@ -1,0 +1,82 @@
+# entities/buildings/energy/plant_biomass_powerplant.ent
+
+Source: 00_win_data.zip :: entities/buildings/energy/plant_biomass_powerplant.ent
+Original bytes: 8169
+Original SHA-256: a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7
+
+## Original lines 1-32
+
+00001 | EntityBlueprint
+00002 | {
+00003 | 	name  "buildings/energy/plant_biomass_powerplant"
+00004 | 
+00005 | 	BuildingDesc
+00006 | 	{
+00007 | 		name 				"plant_biomass_powerplant"
+00008 | 		bp   				"buildings/energy/plant_biomass_powerplant"
+00009 | 		category 			"energy"
+00010 | 		localization_id		"gui/hud/building_name/plant_biomass_powerplant"
+00011 | 		description			"gui/hud/building_description/plant_biomass_powerplant"
+00012 | 		menu_icon			"gui/hud/building_icons/plant_biomass_powerplant"
+00013 | 		order				"6"
+00014 | 		upgrade				"buildings/energy/plant_biomass_powerplant_lvl_2"		
+00015 | 		require 			"headquarters"
+00016 | 		exclude_terrain_types "magma_hot_ground,magma_very_hot_ground"
+00017 | 		going_green_state	"2"
+00018 | 
+00019 | 		costs
+00020 | 		{
+00021 | 			BuildingCostInfo
+00022 | 			{
+00023 | 				name "default"
+00024 | 				building_time 10
+00025 | 				building_cost
+00026 | 				{
+00027 | 					carbonium 	"100"
+00028 | 					steel 		"20"	
+00029 | 				}
+00030 | 			}		
+00031 | 		}
+00032 | 	}
+
+## Original lines 34-55
+
+00034 | 	ResourceConverterDesc
+00035 | 	{
+00036 | 		in
+00037 | 		{	
+00038 | 			GameplayResource
+00039 | 			{
+00040 | 				resource 			"biomass_plant"
+00041 | 				value			 	"1"
+00042 | 			}
+00043 | 		}
+00044 | 		
+00045 | 		out
+00046 | 		{
+00047 | 			GameplayResource
+00048 | 			{
+00049 | 				resource 			"energy"
+00050 | 				value			 	"100"
+00051 | 			}
+00052 | 		}
+00053 | 		priority 9
+00054 | 		reset_interval 0.5
+00055 | 	}
+
+## Original lines 57-68
+
+00057 | 	ResourceStorageDesc
+00058 | 	{
+00059 | 		Storages
+00060 | 		{
+00061 | 			Storage
+00062 | 			{
+00063 | 				resource "energy"
+00064 | 				max 	 "100"
+00065 | 			}
+00066 | 			
+00067 | 		}
+00068 | 	}
+
+[OMITTED: non-returned original lines remain at the authorized local source; this public excerpt preserves only the approved necessary blocks.]

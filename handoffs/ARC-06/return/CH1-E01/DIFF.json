@@ -1,0 +1,171 @@
+{
+  "task_id": "ARC-06-CH1-E01",
+  "method": "complete decoded line-sequence comparison of the two specified carbonium_factory.ent entries; no semantic interpretation",
+  "entries": {
+    "00_win_data.zip::entities/buildings/resources/carbonium_factory.ent": {
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+    },
+    "03_win_data.zip::entities/buildings/resources/carbonium_factory.ent": {
+      "bytes": 9102,
+      "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+    }
+  },
+  "byte_equal": false,
+  "line_diff": {
+    "common_prefix_through_line": 137,
+    "side_00": {
+      "line": "138",
+      "text": ""
+    },
+    "side_03": {
+      "lines": "138-141",
+      "text": [
+        "\tResistanceComponent",
+        "\t{",
+        "\t\tquicksand\t\t\"0\"",
+        "\t}"
+      ]
+    },
+    "note": "03 entry adds this block; following original line numbers shift by three."
+  },
+  "reference_tracking": {
+    "method": "quoted path-like strings from the three specified building entries; exact ZIP-entry existence checks in 00/03/04, plus conservative entities/<building>.ent candidate mapping",
+    "items": [
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "line": 3,
+        "reference": "buildings/energy/plant_biomass_powerplant",
+        "resolved": [
+          "00::entities/buildings/energy/plant_biomass_powerplant.ent"
+        ]
+      },
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "line": 14,
+        "reference": "buildings/energy/plant_biomass_powerplant_lvl_2",
+        "resolved": [
+          "00::entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent"
+        ]
+      },
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "line": 72,
+        "reference": "lua/buildings/resources/carbonium_factory.lua",
+        "resolved": [
+          "00::lua/buildings/resources/carbonium_factory.lua"
+        ]
+      },
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "line": 142,
+        "reference": "meshes/buildings/energy/plant_biomass_powerplant.mesh",
+        "resolved": [
+          "00::meshes/buildings/energy/plant_biomass_powerplant.mesh"
+        ]
+      },
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "line": 201,
+        "reference": "meshes/buildings/resources/carbonium_factory_g1.nxs",
+        "resolved": [
+          "00::meshes/buildings/resources/carbonium_factory_g1.nxs"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 3,
+        "reference": "buildings/resources/carbonium_factory",
+        "resolved": [
+          "00::entities/buildings/resources/carbonium_factory.ent",
+          "03::entities/buildings/resources/carbonium_factory.ent"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 14,
+        "reference": "buildings/resources/carbonium_factory_lvl_2",
+        "resolved": [
+          "00::entities/buildings/resources/carbonium_factory_lvl_2.ent"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 64,
+        "reference": "lua/buildings/resources/carbonium_factory.lua",
+        "resolved": [
+          "00::lua/buildings/resources/carbonium_factory.lua"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 0.9793103448275862,
+        "reference": "meshes/buildings/resources/carbonium_factory_lvl_1.mesh",
+        "resolved": [
+          "00::meshes/buildings/resources/carbonium_factory_lvl_1.mesh"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 0.9853658536585366,
+        "reference": "meshes/buildings/resources/carbonium_factory_g1.nxs",
+        "resolved": [
+          "00::meshes/buildings/resources/carbonium_factory_g1.nxs"
+        ]
+      },
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "line": 0.9929411764705882,
+        "reference": "meshes/loot/resources/shard_carbonium.mesh",
+        "resolved": [
+          "00::meshes/loot/resources/shard_carbonium.mesh"
+        ]
+      }
+    ],
+    "unresolved_references": [
+      {
+        "source": "00/03::carbonium_factory.ent",
+        "references": [
+          "gui/hud/building_name/carbonium_factory",
+          "gui/hud/building_description/carbonium_factory",
+          "gui/hud/building_icons/carbonium_factory",
+          "buildings/main/headquarters_dest_50",
+          "buildings/main/headquarters_dest_25",
+          "buildings/main/headquarters_dest_0",
+          "buildings/resources/carbonium_factory_lvl_1",
+          "meshes/buildings/resources/carbonium_factory_lvl_1",
+          "effects/buildings_generic/explosion_medium_random",
+          "meshes/misc/building_medium_parts_generic",
+          "effects/projectiles_and_trails/fire_trail_small_random",
+          "effects/buildings_generic/explosion_building_small_01",
+          "meshes/misc/building_large_parts_generic",
+          "effects/buildings_generic/building_sand_collapse",
+          "buildings/effects_medium_base",
+          "effects/buildings_and_machines/carbonium_factory_grab_rocks",
+          "effects/buildings_and_machines/carbonium_factory_hammer",
+          "effects/buildings_and_machines/carbonium_factory_hatch",
+          "effects/buildings_resources/carbonium_factory_working",
+          "buildings/resources/carbonium_factory_shard"
+        ]
+      },
+      {
+        "source": "00::plant_biomass_powerplant.ent",
+        "references": [
+          "gui/hud/building_name/plant_biomass_powerplant",
+          "gui/hud/building_description/plant_biomass_powerplant",
+          "gui/hud/building_icons/plant_biomass_powerplant",
+          "meshes/buildings/energy/plant_biomass_powerplant",
+          "effects/buildings_generic/explosion_medium_random",
+          "meshes/misc/building_medium_parts_generic",
+          "effects/projectiles_and_trails/fire_trail_small_random",
+          "meshes/misc/building_large_parts_generic",
+          "effects/buildings_generic/building_sand_collapse",
+          "buildings/effects_medium_base",
+          "effects/buildings_and_machines/steel_factory_furnace",
+          "effects/buildings_and_machines/plant_biomass_powerplant_dynamo",
+          "effects/buildings_energy/plant_biomass_powerplant_working"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+# entities/buildings/resources/carbonium_factory.ent
+
+Source: 03_win_data.zip :: entities/buildings/resources/carbonium_factory.ent
+Original bytes: 9102
+Original SHA-256: 2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347
+
+## Original lines 1-32
+
+00001 | EntityBlueprint
+00002 | {
+00003 | 	name  "buildings/resources/carbonium_factory"
+00004 | 
+00005 | 	BuildingDesc
+00006 | 	{
+00007 | 		name 				"carbonium_factory"
+00008 | 		bp   				"buildings/resources/carbonium_factory"
+00009 | 		category 			"resources"
+00010 | 		localization_id		"gui/hud/building_name/carbonium_factory"
+00011 | 		description			"gui/hud/building_description/carbonium_factory"
+00012 | 		menu_icon			"gui/hud/building_icons/carbonium_factory"
+00013 | 		order				"1"
+00014 | 		upgrade				"buildings/resources/carbonium_factory_lvl_2"		
+00015 | 		require 			"headquarters"
+00016 | 		exclude_terrain_types "magma_hot_ground,magma_very_hot_ground"
+00017 | 		
+00018 | 		costs
+00019 | 		{
+00020 | 			BuildingCostInfo
+00021 | 			{
+00022 | 				name "default"
+00023 | 				building_time 10
+00024 | 				building_cost
+00025 | 				{
+00026 | 					carbonium 	"50"
+00027 | 				}
+00028 | 			}		
+00029 | 		}
+00030 | 		
+00031 | 		resource_requirement "carbon_vein" 
+00032 | 	}
+
+## Original lines 34-60
+
+00034 | 	ResourceConverterDesc
+00035 | 	{
+00036 | 		in
+00037 | 		{
+00038 | 			GameplayResource
+00039 | 			{
+00040 | 				resource 			"energy"
+00041 | 				value			 	"20"
+00042 | 			}
+00043 | 			
+00044 | 			GameplayResource
+00045 | 			{
+00046 | 				resource 			"carbon_vein"
+00047 | 				value			 	"1"
+00048 | 			}
+00049 | 		}
+00050 | 		
+00051 | 		out
+00052 | 		{
+00053 | 			GameplayResource
+00054 | 			{
+00055 | 				resource 			"carbonium"
+00056 | 				value			 	"1"
+00057 | 			}
+00058 | 		}
+00059 | 		priority 4	
+00060 | 	}
+
+## Original lines 64-64
+
+00064 | 		script "lua/buildings/resources/carbonium_factory.lua"
+
+## Original lines 91-112
+
+00091 | 				//destroyed_state_material 			"buildings/main/headquarters_dest_50"
+00092 | 				destroyed_state_effect_group 		"80_state"
+00093 | 				destrucion_level_name 				"80"
+00094 | 
+00095 | 			}
+00096 | 			DestructionLevel
+00097 | 			{
+00098 | 				health 								"60"
+00099 | 				destroy_state_change_effect_group 	"60_transition"
+00100 | 				destroy_comp_delay 					"0.5"
+00101 | 				destroy_comp_event 					"60_destroy"
+00102 | 				//destroyed_state_material 			"buildings/main/headquarters_dest_25"
+00103 | 				destroyed_state_effect_group 		"60_state"
+00104 | 				destrucion_level_name 				"60"
+00105 | 			}
+00106 | 			DestructionLevel
+00107 | 			{
+00108 | 				health 								"40"
+00109 | 				destroy_state_change_effect_group 	"40_transition"
+00110 | 				destroy_comp_delay 					"0.5"
+00111 | 				destroy_comp_event 					"40_destroy"
+00112 | 				//destroyed_state_material 			"buildings/main/headquarters_dest_0"
+
+[OMITTED: non-returned original lines remain at the authorized local source; this public excerpt preserves only the approved necessary blocks.]
