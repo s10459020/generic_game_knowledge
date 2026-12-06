@@ -1,0 +1,11 @@
+# ARC-06 R04-STATIC｜正式回傳驗收 2026-12-06
+
+固定回傳 83f09e4640f792117f702bf6bf6544f781a232dd；相對 REQUEST 456e1e414819ed7bb806bf77a55ec151e70b5998 ahead 1 behind 0，僅新增核可回傳目錄四檔；工作分支 head 一致。REPORT 7c47df5afef4b3d9e4346908007d0e6462094f15，EVIDENCE 2fe28d3be0444dee9630922de4ffba2ea18e7d26，CASE_RESULTS afa98e3e70acd2d8937472d5c0610458ac3bf5c9，RESULT 83794ba88ca0021e861748eb02c9c82295a7b44b。固定 REQUEST blob 6ef5ff0274ea37ab7ed8d269e981ee2fbd632fbf；回報 main ba8cbeb7fd6930cfe135f1a15dec52804637330e、AGENTS 5b334eb509861003af4e239d667e00e76f833b93、ACTIVE 5d794e314da12702658568bb736e664498907175 與已驗發布版本及現行遠端內容一致；既有 REVIEW 912231cb768b484c4eb6d6060a9cd83d35c18ce0 blob 14f06085ab3e87e08b34f6804a2cbf1020e8c083。人工作業0、未遊玩/啟動/修改為執行端回報，非研究端觀測。GitHub 修改範圍 PASS，不證本機操作本身。
+
+保留新 manifest 指紋、四 entry 指紋/大小/定位、研究 require/award 行範圍、converter reset_interval/priority 回報及條件算術。O1 靜態身分 PARTIAL（實際模式未定）；O2 原生參照回報有用，完整上下文/獨立核對不足；O3 成本不閉合，K Steel UNKNOWN；O4 方向/原值回報、量綱及週期未證；O5 作用階段未證；O6 比較欄位相同不證所有可適用候選或完整有效性；O7 完整正例不足。EVIDENCE commands 第二、三項仍是等效描述，REPORT GetEntry 示例僅定位 entry，缺實際 entry 讀取/解碼/掃描及驗算完整命令、工具版本、stdout/stderr、上下文、合法可獨立重取途徑與輸出指紋；不能認列獨立原件真值。未見實際 E1–E4 證據，不將其當本輪全 GGK 測試義務。W01/W02 僅候選值。無實際原件直接存取或 hash 重算。BuildID 22623738 回報與既有一致，research_tree d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4 為回報指紋，不解決歷史差異。
+
+兩項結果資格缺陷：G01 static_rules K Steel UNKNOWN，carboniumAccepted=true 且 afterCarbonium steel=0；除明示且隔離的材料子問題，不得給確定完整接受或終態。G03 UNKNOWN_PHASE 卻 carboniumAccepted=false；未證礦脈為施工前提不可確定拒絕。G02 在已知 P C100/S20、K C50 且無額外交易的條件下 C149→49，缺1；僅拒絕該條件序列，不宣告全域無解。研究端獨立算術 150-100-50=0、149-100=49<50、20-20=0；不證原件真值。G01/G03 建造接受應 UNKNOWN、確定終態不得發布；若有明示子問題，可保留條件 C 分量。不能假定未知成本或前置成立。
+
+關鍵方法偏差：報告將未 runtime 證明視為停止理由，但核可 REQUEST 明確要求有界靜態追蹤相關腳本、配置、參照及其他合法版本適用證據，並在原切片內必要時提出合法最小替代起終點；未展示此追蹤或實際資源受阻，RESULT failure_or_blocker=null。故不能判定靜態途徑已耗盡；也不要求任何遊玩/行為觀測或人工。缺口是證據充分性與未執行必要查證，而非必須 runtime。停止此輪；不再次派相同摘要、不自動開新交付。若未來恢復，只能採實質不同的合法靜態規則追蹤及可核對證據途徑；不可降 Guide 為純算術。
+
+ARC-06 L01/L02/L03 PARTIAL，無跳過或新增完成；ARC-C02/C05/C06 UNVERIFIED。INT-02-D05 DESIGN-ONLY 保留；INT-02-L02 真實正例不足，INT-03-D02、INT-04-D03 未放行；不認列新 Task/CP。INT-02-L03 可另行核可，不解除真值依賴。正式研究權威仍 Library，未修改規劃、DTRF 或 GGK 本體。
