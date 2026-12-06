@@ -1,11 +1,18 @@
 # GGK｜有效工程交付索引
 
 協作版本：GGK-COLLAB-20261205-R2
-索引修訂：2026-12-06-R14
-研究基準：MVP-R1 + DC-R1
+索引修訂：2026-12-06-R15
+研究基準：MVP-R1 + DC-R2 + 零人工執行限制
 本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
-## ARC-06｜R03-S1 已驗收，PARTIAL，停止執行
+## ARC-06｜R04-STATIC 已核可，待使用者明確啟動
+
+- 唯一有效交付：handoffs/ARC-06/REQUEST-R04-STATIC.md @ 456e1e414819ed7bb806bf77a55ec151e70b5998（blob 6ef5ff0274ea37ab7ed8d269e981ee2fbd632fbf）；分支 handoff/arc-06；發布時工作分支 head 同 REQUEST commit。
+- 最新既有 REVIEW：handoffs/ARC-06/REVIEW-R03-S1.md @ 912231cb768b484c4eb6d6060a9cd83d35c18ce0（blob 14f06085ab3e87e08b34f6804a2cbf1020e8c083）。其既有證據裁決及 D05 DESIGN-ONLY 維持，R04 依新核可補證範圍執行。
+- AGENTS main/工作分支同 blob 5b334eb509861003af4e239d667e00e76f833b93；零人工限制已同步。唯一可寫回傳範圍 handoffs/ARC-06/return/R04-STATIC/，不得覆寫歷史或修改 GGK 本體。只用合法靜態來源、AI／程式獨立查證；禁止人工取件、整理、推導、驗算、遊玩或行為觀測（含自動遊玩）。不重複同源摘要、不建 GGK、不擴切片。
+- ARC-06 PARTIAL；INT-02-D05 DESIGN-ONLY；INT-03-D02/INT-04-D03 未放行。真實完整 Guide 標準不變；證據不足回報未知/受阻。依 AGENTS 預檢，由使用者明確啟動；本索引不自動執行。其他 Task 未啟用。
+
+## ARC-06｜R03-S1 歷史交付（已停止，以下僅保留證據，不具執行授權）
 
 - 固定回傳 bfa8b4c0a44cd8ac34b72b3bc3e29f707a63670d；最新 REVIEW：handoffs/ARC-06/REVIEW-R03-S1.md @ 912231cb768b484c4eb6d6060a9cd83d35c18ce0（blob 14f06085ab3e87e08b34f6804a2cbf1020e8c083）。
 - INT-02-D05 設計用途局部放行：版本與可重取定位、具體問題及有條件預期足供設計，不認定原件真值。ARC-06 L01–L03 仍 PARTIAL，INT-03-D02/INT-04-D03 不放行；INT-02 結案仍須滿足正式 L02/L03。停止同源重複補件，不啟用其他交付，無新增寫入授權。
@@ -34,4 +41,4 @@
 - 隔離探針不再是 ARC-06 或一般驗收前置；無權限變更、無寫入、無執行授權。只有另有具體盲測或安全需要並經核可才評估恢復。
 - 休眠歷史分支維持原入口版本，不可當作現行入口；如未來需要恢復，須先同步 AGENTS 並重新核可。
 
-未啟用其他 Task，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
+除上列唯一 R04-STATIC 外，未啟用其他 Task，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
