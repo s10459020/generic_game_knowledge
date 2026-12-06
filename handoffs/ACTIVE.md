@@ -1,17 +1,16 @@
 # GGK｜有效工程交付索引
 
 協作版本：GGK-COLLAB-20261205-R2
-索引修訂：2026-12-06-R19
+索引修訂：2026-12-06-R20
 研究基準：MVP-R1 + DC-R2 + 零人工執行限制
 本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
-## ARC-06｜CH3-E02 已核可，待使用者明確啟動
+## ARC-06｜CH3-E02 已驗收，PARTIAL，停止執行
 
-- 唯一有效交付：handoffs/ARC-06/REQUEST-CH3-E02.md @ 98bd22fad412fc0640fd032f301688bed97b365f（blob c635934c9e9aa7e51e9dd0b0de870539de6a88ba）；工作分支 handoff/arc-06；發布時 head 同 REQUEST commit。
-- 最新既有 REVIEW：handoffs/ARC-06/REVIEW-CH1-E01.md @ 80ff50fa548d1eb98c7d563b3607b77a99ae84e6（blob a4f77ec43522327437d00ed80d81a936df28944c）。既有裁決維持；只授權本次定向規則取證。
-- AGENTS main/工作分支同 blob 5b334eb509861003af4e239d667e00e76f833b93。唯一可寫回傳範圍 handoffs/ARC-06/return/CH3-E02/。優先指定 Lua、logic 來源及必要引用（最多兩跳）；Q1 成本配置、Q2 合法位置、Q3 施工與完成。只取得合法可核對研究材料，不要求 Codex 推演，不重取既有建築正文、不開發 GGK。
-- Public repo 禁止遊戲原件及未確認可公開衍生內容；合法交換途徑未證則記缺口。禁止新增 repo、擴權、分享、人工取件/搬運/推導、遊玩及行為觀測。依 REQUEST 及 AGENTS 停止條件。
-- ARC-06 L01–03 PARTIAL、INT-02-D05 DESIGN-ONLY、INT-02-L02 未完成、INT-03-D02/INT-04-D03 未放行，無新增 CP。由使用者明確啟動；本索引不自動執行。
+- 固定回傳 54249f9b1a3840b9c15f44ddb40b00f5681488cb；最新 REVIEW handoffs/ARC-06/REVIEW-CH3-E02.md @ 8f56a898f610eb2e74038c4da08ff0e2add72a90（blob 0fe90e9ae555d7de8b0f2d95e43d71bbeacd1835）。
+- 六份核可回傳及定位候選保留；ACTIVE blob 回報屬 R17，R19 預檢追溯 FAIL，原因未明。原生完整上下文交換 BLOCKED、授權及有效規則未證，Q1–Q3 PARTIAL。Chat 已接續 CH4 候選分析及合成反例，不認定完整 Guide。不得散布受限內容、不擅改權限或刪除、不要求人工或遊玩。
+- ARC-06 L01–03 PARTIAL、INT-02-D05 DESIGN-ONLY、INT-02-L02 未完成、INT-03-D02/INT-04-D03 未放行；無新增 CP。停止本輪，不自動派發新交付。
+- 歷史 REQUEST handoffs/ARC-06/REQUEST-CH3-E02.md @ 98bd22fad412fc0640fd032f301688bed97b365f（blob c635934c9e9aa7e51e9dd0b0de870539de6a88ba）；工作分支 handoff/arc-06；歷史回傳 handoffs/ARC-06/return/CH3-E02/。保留，不覆寫，無現行執行或寫入授權。
 
 ## ARC-06｜CH1-E01 歷史交付（已驗收、停止執行）
 
@@ -56,4 +55,4 @@
 - 隔離探針不再是 ARC-06 或一般驗收前置；無權限變更、無寫入、無執行授權。只有另有具體盲測或安全需要並經核可才評估恢復。
 - 休眠歷史分支維持原入口版本，不可當作現行入口；如未來需要恢復，須先同步 AGENTS 並重新核可。
 
-除上述 CH3-E02 外，未啟用其他交付，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
+未啟用任何交付，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
