@@ -1,0 +1,89 @@
+{
+  "task": "T02 C1-R2",
+  "status": "PARTIAL_BLOCKED",
+  "authority": {
+    "main_commit": "154929f484333e83c47658c7e23f42e8b66e755d",
+    "agents_blob": "6302960ba5afe817335c876122d8a08924ee2c29",
+    "active_blob": "3c73c1cda311d4555c28aa692207a013fbde4110",
+    "request_path": "handoffs/T01-T02/C1/REQUEST-R2.md",
+    "request_blob": "80245a3b8ee5db6d7e480f1fdc25f79772d5bba3",
+    "branch": "handoff/arc-06",
+    "work_start": "377d858100f513a8b88f3f20f7dff3ac86ab5878"
+  },
+  "programs": {
+    "read_native": "84309926e8f59396b919c4c8ea220001438fdd1c",
+    "consume_bundle": "bda246b09aff473b733e6f3693ec23468f0fcd08",
+    "run_bundle": "c2186335b8e03537ec1704eb923846026dbb2b58",
+    "verify_native": "3e5275cc29e6a81c74c4f28da33f0f7b7f2146d0",
+    "request": "b9802f41b960f53f15c6578706fbb60aec4c5732"
+  },
+  "source": {
+    "archive": "00_win_data.zip",
+    "member": "gui/hud/action_menu.gui",
+    "occurrence": 1,
+    "expected_size": 53886,
+    "expected_sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0"
+  },
+  "runner": {
+    "exit_code": 2,
+    "stage": "first_freeze",
+    "status": "rejected",
+    "code": "ZIP64_EOCD_MISMATCH",
+    "details": {
+      "disk": 0,
+      "cd_disk": 0,
+      "n_disk": 2092,
+      "n": 2092,
+      "size": 7287656,
+      "off": 4294967295
+    },
+    "stderr": "empty",
+    "exchange_created": false
+  },
+  "consumer": {
+    "status": "not_run",
+    "reason": "REQUEST-R2 requires exchange.zip before consumer"
+  },
+  "zip_diagnostic": {
+    "file_size": 7793598234,
+    "eocd_offset": 7793598212,
+    "locator_present": true,
+    "zip64_record_present": true,
+    "legacy": {
+      "n_disk": 2092,
+      "n": 2092,
+      "size": 7287656,
+      "off": 4294967295
+    },
+    "zip64": {
+      "n_disk": 67628,
+      "n": 67628,
+      "size": 7287656,
+      "off": 7786310480
+    },
+    "python_zipfile": {
+      "central_directory_start": 7786310480,
+      "members": 67628,
+      "target_occurrences": 1
+    }
+  },
+  "synthetic_regression": {
+    "passed": 14,
+    "total": 14,
+    "source_blob": "6f3f48cc4a0c12769f812d29fd7c64ffa53c9e93",
+    "rerun": "not_run_per_request"
+  },
+  "execution": {
+    "human_operations": 0,
+    "gameplay": 0,
+    "game_mutation": 0,
+    "program_modification": 0,
+    "original_content_publication": false
+  },
+  "limits": [
+    "fixed verifier still rejects real archive at ZIP64 EOCD comparison",
+    "no verifier patch or substitute parser",
+    "no exchange or consumer evidence",
+    "no formal closure claimed"
+  ]
+}
