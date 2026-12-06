@@ -1,0 +1,72 @@
+{
+  "task": "GGK T01/T02 R1",
+  "checks": {
+    "CK001": {
+      "status": "PASS",
+      "evidence": [
+        "local source root and packs readable",
+        "AppID 780310 / BuildID 22623738",
+        "manifest and package-list fingerprints",
+        "original source unchanged and outside public return"
+      ]
+    },
+    "CK005": {
+      "status": "PASS_LOCAL",
+      "query": "extension=.gui AND path contains hud",
+      "candidate_count": 97,
+      "chosen": "00_win_data.zip::gui/hud/action_menu.gui",
+      "bytes": 53886,
+      "sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0",
+      "lines": 2960,
+      "brace_open": 495,
+      "brace_close": 495,
+      "occurrence": 1
+    },
+    "CK006": {
+      "status": "PASS_LOCAL",
+      "methods": [
+        "ZipFile.open stream consumer",
+        "ZipFile.read direct verifier"
+      ],
+      "equal": {
+        "bytes": 53886,
+        "sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0",
+        "encoding": "utf-8",
+        "brace_open": 495,
+        "brace_close": 495
+      }
+    },
+    "CK007": {
+      "status": "PARTIAL",
+      "local_consumer": "PASS",
+      "research_endpoint_original_content": "NOT_PROVIDED",
+      "reason": "public return is metadata/evidence only; no independent research-side read of private original"
+    }
+  },
+  "authority": {
+    "main": "71f7e17c6f997d7879b09993621cabac101abf54",
+    "agents_blob": "61f866ac0432fe0fabed6ea0b3c13b3adc0b6595",
+    "active_blob": "552aa90315159267191b2009dc823d7279a276fb",
+    "request_commit": "8d0a69903a81108f46899fb9a295dadf4d2e15d6",
+    "request_blob": "42aa3f6c727838627ef2ba882f042758ce580358",
+    "work_start": "8d0a69903a81108f46899fb9a295dadf4d2e15d6"
+  },
+  "execution": {
+    "human_operations": 0,
+    "gameplay": 0,
+    "game_mutation": 0,
+    "source_publication": "none",
+    "tools": [
+      "PowerShell 7.7.0",
+      ".NET 11.0.0",
+      "Python zipfile/hashlib",
+      "GitHub connector"
+    ]
+  },
+  "limits": [
+    "Only CK001/005/006/007",
+    "No raw game source",
+    "No semantic interpretation",
+    "No formal check/task closure claimed"
+  ]
+}
