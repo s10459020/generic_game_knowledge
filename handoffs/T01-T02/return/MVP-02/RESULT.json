@@ -1,0 +1,229 @@
+{
+  "task": "T02 MVP-02",
+  "status": "completed_local_slice",
+  "authority": {
+    "main_commit": "90d231dc1782e3e9a97b83fea5a3389a7868746f",
+    "agents_blob": "73d09676322cbaf323e52b8f9a26255cb2d5d6d6",
+    "active_blob": "55f599f4b79cd31e40a1812f57d543f0fa0d38f4",
+    "request_path": "handoffs/T01-T02/MVP/REQUEST-MVP-02.md",
+    "request_blob": "5d6923ddc16f95f77f2003b2f326cbf9bdae45b4",
+    "branch": "handoff/arc-06",
+    "work_start": "cf5a584d79885c370b2197214379decd16b309e4",
+    "return_path": "handoffs/T01-T02/return/MVP-02/"
+  },
+  "source_snapshot": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+    "data_archives": [
+      "00_win_data.zip",
+      "01_win_data.zip",
+      "02_win_data.zip",
+      "03_win_data.zip",
+      "04_win_data.zip"
+    ],
+    "data_package_list_sha256": "ba35c78cca441f73125a6087254065ae4f4c36b52cfdac82e7e098a39bcd137d",
+    "data_package_list_hash_input": "compact UTF-8 JSON of sorted data-archive names and byte lengths"
+  },
+  "query_entry": {
+    "file": "QUERY_MVP02.py",
+    "selection": "--archive --member --occurrence --pattern",
+    "default_patterns": [
+      "\\bBuildingDesc\\b",
+      "\\bBuildingCostInfo\\b",
+      "\\bname\\b",
+      "\\bcategory\\b",
+      "\\brequire\\b",
+      "\\bbuilding_time\\b",
+      "\\bcarbonium\\b",
+      "\\bsteel\\b",
+      "\\bresource_requirement\\b",
+      "\\bscript\\b"
+    ],
+    "semantic_status": "unparsed"
+  },
+  "queries": [
+    {
+      "label": "P",
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "matching_occurrences": 1,
+      "central_index_0": 58520,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "encoding": "utf-8",
+      "native_lines": [
+        {
+          "line": 3,
+          "text": "\tname  \"buildings/energy/plant_biomass_powerplant\""
+        },
+        {
+          "line": 5,
+          "text": "\tBuildingDesc"
+        },
+        {
+          "line": 7,
+          "text": "\t\tname \t\t\t\t\"plant_biomass_powerplant\""
+        },
+        {
+          "line": 9,
+          "text": "\t\tcategory \t\t\t\"energy\""
+        },
+        {
+          "line": 15,
+          "text": "\t\trequire \t\t\t\"headquarters\""
+        },
+        {
+          "line": 21,
+          "text": "\t\t\tBuildingCostInfo"
+        },
+        {
+          "line": 23,
+          "text": "\t\t\t\tname \"default\""
+        },
+        {
+          "line": 24,
+          "text": "\t\t\t\tbuilding_time 10"
+        },
+        {
+          "line": 27,
+          "text": "\t\t\t\t\tcarbonium \t\"100\""
+        },
+        {
+          "line": 28,
+          "text": "\t\t\t\t\tsteel \t\t\"20\"\t"
+        },
+        {
+          "line": 72,
+          "text": "\t\tscript \"lua/buildings/resources/carbonium_factory.lua\""
+        }
+      ],
+      "semantic_status": "unparsed"
+    },
+    {
+      "label": "variable_object",
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "occurrence": 1,
+      "matching_occurrences": 1,
+      "central_index_0": 63524,
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "encoding": "utf-8",
+      "native_lines": [
+        {
+          "line": 3,
+          "text": "\tname  \"buildings/resources/carbonium_factory\""
+        },
+        {
+          "line": 5,
+          "text": "\tBuildingDesc"
+        },
+        {
+          "line": 7,
+          "text": "\t\tname \t\t\t\t\"carbonium_factory\""
+        },
+        {
+          "line": 9,
+          "text": "\t\tcategory \t\t\t\"resources\""
+        },
+        {
+          "line": 15,
+          "text": "\t\trequire \t\t\t\"headquarters\""
+        },
+        {
+          "line": 20,
+          "text": "\t\t\tBuildingCostInfo"
+        },
+        {
+          "line": 22,
+          "text": "\t\t\t\tname \"default\""
+        },
+        {
+          "line": 23,
+          "text": "\t\t\t\tbuilding_time 10"
+        },
+        {
+          "line": 26,
+          "text": "\t\t\t\t\tcarbonium \t\"50\""
+        },
+        {
+          "line": 31,
+          "text": "\t\tresource_requirement \"carbon_vein\" "
+        },
+        {
+          "line": 55,
+          "text": "\t\t\t\tresource \t\t\t\"carbonium\""
+        },
+        {
+          "line": 64,
+          "text": "\t\tscript \"lua/buildings/resources/carbonium_factory.lua\""
+        }
+      ],
+      "semantic_status": "unparsed"
+    }
+  ],
+  "locator_resolution": {
+    "historical_mvp01_p_locator": {
+      "central_index": 17518,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    },
+    "current_direct_lookup_p": {
+      "central_index_0": 58520,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    },
+    "current_direct_lookup_gui_action_menu": {
+      "central_index_0": 17518,
+      "bytes": 53886,
+      "sha256": "51b71e78f56f364ce5958b47cc328e59306983b5c69f46b046e4eb947a1deef0"
+    },
+    "conclusion": "Current member-specific enumeration distinguishes P at 58520 from gui/hud/action_menu.gui at 17518. Python and .NET agree on the current P locator and bytes; the prior P numeric locator is historical evidence only."
+  },
+  "independent_check": {
+    "methods": [
+      "Python 3.10.7 standard-library zipfile",
+      "PowerShell 7.7.0 / .NET 11.0.0 System.IO.Compression.ZipArchive"
+    ],
+    "members": [
+      {
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "central_index_0_equal": true,
+        "bytes_equal": true,
+        "sha256_equal": true,
+        "native_lines_equal": true
+      },
+      {
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "central_index_0_equal": true,
+        "bytes_equal": true,
+        "sha256_equal": true,
+        "native_lines_equal": true
+      }
+    ],
+    "result": "PASS"
+  },
+  "query_behavior_tests": {
+    "no_match_pattern": {
+      "pattern": "^THIS_FIELD_CANNOT_MATCH$",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "exit_code": 0,
+      "matches": []
+    },
+    "missing_occurrence": {
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "requested_occurrence": 2,
+      "exit_code": 1,
+      "stderr": "requested occurrence is not present"
+    }
+  },
+  "limits": [
+    "Only the bounded MVP-02 native configuration query was performed.",
+    "No full original member, private path, secret, or full execution log is published.",
+    "Native literals and references are preserved without asserting units, effective mode, inheritance, override, runtime effect, payment, or construction semantics.",
+    "No gameplay, behavior observation, game update, save/config modification, or manual operation occurred.",
+    "The Lua reference is retained as an unparsed native reference; no Lua behavior was investigated."
+  ]
+}
