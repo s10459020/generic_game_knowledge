@@ -1,17 +1,17 @@
 # GGK｜有效工程交付索引
 
 協作版本：GGK-COLLAB-20261205-R2
-索引修訂：2026-12-06-R21
+索引修訂：2026-12-06-R22
 研究基準：MVP-R1 + DC-R2 + 零人工執行限制
 本檔僅以遠端 main 的版本為權威；是工程交付索引，不是第二份正式研究管理權威，不自動啟動或擴權。
 
-## ARC-06｜SRC-PREP-R1 已核可，待使用者明確啟動
+## ARC-06｜SRC-PREP-R1 已驗收，PARTIAL，停止執行
 
-- 唯一有效交付：handoffs/ARC-06/REQUEST-SRC-PREP-R1.md @ 93e224b4846311810539394625fc06176fe13dce（blob 2c0b05082665645322e83d1a830f0a5f0a65aa3a）；指定分支 handoff/arc-06；發布時 head 同 REQUEST commit。
-- 最新既有 REVIEW：handoffs/ARC-06/REVIEW-CH3-E02.md @ 8f56a898f610eb2e74038c4da08ff0e2add72a90（blob 0fe90e9ae555d7de8b0f2d95e43d71bbeacd1835）。歷史證據裁決保留；本次使用者另核可有界來源探索及整備，不恢復歷史交付。
-- AGENTS main/工作分支同 blob 5b334eb509861003af4e239d667e00e76f833b93。唯一遠端可寫回傳範圍 handoffs/ARC-06/return/SRC-PREP-R1/。僅使用本機遊戲檔案作遊戲資訊來源；Codex 可自主辨識原生格式、清冊、樣本、引用及必要小型唯讀解析/索引。依 REQUEST 範圍：metadata 最多100,000成員，新增或必要重驗正文最多48 entry，單筆2 MiB、合計64 MiB；不要求全量解析，不開發GGK本體。
-- 分別驗收 P-LOCAL（本機整備）、P-ACCESS（Chat合法實際可讀及自主查詢）；P-TRUTH 不降低現行標準、不因整備自動提升。Public repo 不得提交遊戲原件或未確認可公開的衍生內容；合法本機、保存與傳輸權限分開；不新建repo、不擴權、不分享、不人工搬運、不遊玩或行為觀測。無合法通路須記BLOCKED，不能以摘要或指紋冒充可讀內容。
-- 預檢與提交前從實際固定 main tree 取得 ACTIVE blob，不沿用歷史 hash。ARC-06 L01–03 PARTIAL、INT-02-D05 DESIGN-ONLY、INT-02-L02 未完成、INT-03-D02/INT-04-D03 未放行，無新增CP。依 AGENTS 由使用者明確啟動；本索引不自動執行。
+- 固定回傳 864ed692b6e7657754a557784daec27013cf9971；最新 REVIEW handoffs/ARC-06/REVIEW-SRC-PREP-R1.md @ 5ade1a2720e0308491be1e9473cbe55fc894ede3（blob 8bc3f8fb20513740bfce4f3b8ae0505a8b91aa9c）。
+- 六份核可回傳、R21權威追溯及公開清冊算術一致；保留13容器、74872成員、835同名群組、10樣本及新格式/來源候選之回報。P-LOCAL PARTIAL（SA1–6 尚不足以證完整結構查詢、保真及續接）、P-ACCESS BLOCKED（無已證合法共同內容通路），P-TRUTH 不變。既有原件行數口徑及部分參照未決，不作遊戲語意裁決。
+- 研究端接續本機結構查詢與合法最小事實性投影研究，不重複同類定位取件。維持本機遊戲來源限定、零人工、不遊玩、不擴權、不散布受限原件、不開發GGK本體。
+- ARC-06 L01–03 PARTIAL、INT-02-D05 DESIGN-ONLY、INT-02-L02 未完成、INT-03-D02/INT-04-D03 未放行；無新增CP。停止本輪，無新執行授權。
+- 歷史 REQUEST handoffs/ARC-06/REQUEST-SRC-PREP-R1.md @ 93e224b4846311810539394625fc06176fe13dce（blob 2c0b05082665645322e83d1a830f0a5f0a65aa3a）；工作分支 handoff/arc-06；歷史回傳 handoffs/ARC-06/return/SRC-PREP-R1/。保留，不覆寫，無現行寫入或執行授權。
 
 ## ARC-06｜CH3-E02 歷史交付（已驗收、停止執行）
 
@@ -63,4 +63,4 @@
 - 隔離探針不再是 ARC-06 或一般驗收前置；無權限變更、無寫入、無執行授權。只有另有具體盲測或安全需要並經核可才評估恢復。
 - 休眠歷史分支維持原入口版本，不可當作現行入口；如未來需要恢復，須先同步 AGENTS 並重新核可。
 
-除上述 SRC-PREP-R1 外，未啟用其他交付，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
+未啟用任何交付，勿自行執行。遇版本／權威衝突、未授權變更或權限不足，依 AGENTS.md 回報。
