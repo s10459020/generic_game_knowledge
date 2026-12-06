@@ -1,0 +1,214 @@
+{
+  "task": "T02 MVP-01",
+  "status": "completed_local_slice",
+  "authority": {
+    "main_commit": "c89748df80b2689b8ce8b7f95ada4fabd11e6685",
+    "agents_blob": "73d09676322cbaf323e52b8f9a26255cb2d5d6d6",
+    "active_blob": "a793bda5bf68eb1bf89257f9ef5dc38cd075fee1",
+    "request_path": "handoffs/T01-T02/MVP/REQUEST.md",
+    "request_blob": "9331646a931409075c8e83f00aad326b09b406d3",
+    "branch": "handoff/arc-06",
+    "work_start": "c663bdba07a5ba78667a4c2335588e586bbb819b"
+  },
+  "question": "directly checkable native attributes for one building and source",
+  "source": {
+    "archive": "00_win_data.zip",
+    "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+    "occurrence": 1,
+    "central_index": 17518,
+    "bytes": 8169,
+    "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+    "encoding": "utf-8"
+  },
+  "answer": {
+    "identity": {
+      "type": "BuildingDesc",
+      "name": "plant_biomass_powerplant",
+      "blueprint": "buildings/energy/plant_biomass_powerplant",
+      "category": "energy"
+    },
+    "requirement": {
+      "native_key": "require",
+      "native_value": "headquarters",
+      "line": 15
+    },
+    "cost": {
+      "parent": [
+        "costs",
+        "BuildingCostInfo"
+      ],
+      "name": "default",
+      "building_time_literal": "10",
+      "carbonium_literal": "100",
+      "steel_literal": "20",
+      "lines": [
+        23,
+        24,
+        25,
+        27,
+        28
+      ]
+    },
+    "reference": {
+      "type": "LuaDesc",
+      "native_reference": "lua/buildings/resources/carbonium_factory.lua",
+      "line": 72
+    },
+    "semantic_status": "unparsed"
+  },
+  "native_ranges": [
+    {
+      "line": 5,
+      "text": "\tBuildingDesc"
+    },
+    {
+      "line": 6,
+      "text": "\t{"
+    },
+    {
+      "line": 7,
+      "text": "\t\tname \t\t\t\t\"plant_biomass_powerplant\""
+    },
+    {
+      "line": 8,
+      "text": "\t\tbp   \t\t\t\t\"buildings/energy/plant_biomass_powerplant\""
+    },
+    {
+      "line": 9,
+      "text": "\t\tcategory \t\t\t\"energy\""
+    },
+    {
+      "line": 10,
+      "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/plant_biomass_powerplant\""
+    },
+    {
+      "line": 11,
+      "text": "\t\tdescription\t\t\t\"gui/hud/building_description/plant_biomass_powerplant\""
+    },
+    {
+      "line": 12,
+      "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/plant_biomass_powerplant\""
+    },
+    {
+      "line": 13,
+      "text": "\t\torder\t\t\t\t\"6\""
+    },
+    {
+      "line": 14,
+      "text": "\t\tupgrade\t\t\t\t\"buildings/energy/plant_biomass_powerplant_lvl_2\""
+    },
+    {
+      "line": 15,
+      "text": "\t\trequire \t\t\t\"headquarters\""
+    },
+    {
+      "line": 16,
+      "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+    },
+    {
+      "line": 17,
+      "text": "\t\tgoing_green_state\t\"2\""
+    },
+    {
+      "line": 18,
+      "text": ""
+    },
+    {
+      "line": 19,
+      "text": "\t\tcosts"
+    },
+    {
+      "line": 20,
+      "text": "\t\t{"
+    },
+    {
+      "line": 21,
+      "text": "\t\t\tBuildingCostInfo"
+    },
+    {
+      "line": 22,
+      "text": "\t\t\t{"
+    },
+    {
+      "line": 23,
+      "text": "\t\t\t\tname \"default\""
+    },
+    {
+      "line": 24,
+      "text": "\t\t\t\tbuilding_time 10"
+    },
+    {
+      "line": 25,
+      "text": "\t\t\t\tbuilding_cost"
+    },
+    {
+      "line": 26,
+      "text": "\t\t\t\t{"
+    },
+    {
+      "line": 27,
+      "text": "\t\t\t\t\tcarbonium \t\"100\""
+    },
+    {
+      "line": 28,
+      "text": "\t\t\t\t\tsteel \t\t\"20\"\t"
+    },
+    {
+      "line": 29,
+      "text": "\t\t\t\t}"
+    },
+    {
+      "line": 30,
+      "text": "\t\t\t}\t\t"
+    },
+    {
+      "line": 31,
+      "text": "\t\t}"
+    },
+    {
+      "line": 70,
+      "text": "\tLuaDesc"
+    },
+    {
+      "line": 71,
+      "text": "\t{"
+    },
+    {
+      "line": 72,
+      "text": "\t\tscript \"lua/buildings/resources/carbonium_factory.lua\""
+    }
+  ],
+  "evidence": {
+    "python_zipfile": {
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "ranges": "5-31 and 70-72"
+    },
+    "powershell_dotnet": {
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "ranges": "5-31 and 70-72"
+    },
+    "comparison": "PASS"
+  },
+  "public_projection": {
+    "necessary_native_ranges": [
+      "5-31",
+      "70-72"
+    ],
+    "full_member_published": false,
+    "private_paths_published": false
+  },
+  "execution": {
+    "human_operations": 0,
+    "gameplay": 0,
+    "game_mutation": 0,
+    "full_rescan": false,
+    "c1_rerun": false
+  },
+  "limits": [
+    "native literals are reported without units or semantic interpretation",
+    "Lua reference retained as unparsed native reference",
+    "not a complete Wiki, Target, or formal MVP closure"
+  ]
+}
