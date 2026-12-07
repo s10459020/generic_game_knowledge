@@ -1,0 +1,68 @@
+{
+  "ref": "e2ae9f3d05e7fe09cb504922ff55ea434abb27b5",
+  "checks": {
+    "module": true,
+    "state": true,
+    "coldRestore": true,
+    "reuse": true,
+    "missing": true,
+    "refVerified": true,
+    "oldEnergy": true
+  },
+  "passed": 7,
+  "total": 7,
+  "request": {
+    "op": "searchPlan",
+    "method": "case_insensitive_literal_line_scan",
+    "sources": [
+      "MECH",
+      "HEADQUARTERS",
+      "NOT_IN_CATALOG"
+    ],
+    "terms": [
+      "TryDecreaseResourceByEntity",
+      "reset_interval"
+    ]
+  },
+  "result": {
+    "status": "partial",
+    "reuse": [
+      {
+        "source": "MECH",
+        "term": "TryDecreaseResourceByEntity",
+        "search": "scan:MECH",
+        "asset": "observations",
+        "priorHits": false,
+        "qualification": "reported exact literal scan only"
+      },
+      {
+        "source": "HEADQUARTERS",
+        "term": "TryDecreaseResourceByEntity",
+        "search": "scan:HEADQUARTERS",
+        "asset": "observations",
+        "priorHits": true,
+        "qualification": "reported exact literal scan only"
+      }
+    ],
+    "missing": [
+      {
+        "source": "MECH",
+        "term": "reset_interval"
+      },
+      {
+        "source": "HEADQUARTERS",
+        "term": "reset_interval"
+      },
+      {
+        "source": "NOT_IN_CATALOG",
+        "term": "TryDecreaseResourceByEntity"
+      },
+      {
+        "source": "NOT_IN_CATALOG",
+        "term": "reset_interval"
+      }
+    ],
+    "qualification": "does not prove semantic absence; changed search method or source revision requires new evidence"
+  },
+  "limits": "Separate tool execution with fixed saved module and state; no original native search or actual Codex consumption."
+}
