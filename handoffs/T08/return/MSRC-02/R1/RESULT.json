@@ -1,0 +1,64 @@
+{
+  "M01_M11": {
+    "M01": "pass",
+    "M02": "pass",
+    "M03": "pass",
+    "M04": "pass",
+    "M05": "pass",
+    "M06": "pass",
+    "M07": "pass",
+    "M08": "pass",
+    "M09": "pass",
+    "M10": "pass",
+    "M11": "pass"
+  },
+  "authority": {
+    "active_main_sha": "12a09f467b4892d113b803cbbbf97780ee3bb7c2",
+    "agents_main_sha": "357a0ad25bac859422a06ffaea662ca22367a4f2",
+    "request": "handoffs/T08/MSRC-02/R1/REQUEST.md",
+    "return_path": "handoffs/T08/return/MSRC-02/R1/"
+  },
+  "base_commit": "9bc6d75dbfe19b3f0e1a066b1ad7272de9589573",
+  "contract": "GGK-MSRC-02-R1",
+  "facts": {
+    "K_main_candidates": 2,
+    "K_shard_candidates": 2,
+    "P_candidates": 1,
+    "acquisitions": 3,
+    "candidate_groups": 3,
+    "definition_occurrences": 5,
+    "effective_configuration": "unknown",
+    "effective_payment": "unknown"
+  },
+  "fixed_delivery": "47f44ca0ca3a3fe0f4c270bfd092511d02ca94e9",
+  "fixed_engineering_baseline": "861665884c86794dfd0e0ca03fe684c32b75e887",
+  "limitations": [
+    "Public artifacts retain locators, native tokens, structure positions, claims, rules and traces; complete native source bytes are not submitted.",
+    "Candidate alignment is not runtime identity and does not prove loader precedence, inheritance, merge, payment or construction semantics.",
+    "No gameplay, Lua execution, runtime observation, game modification or full extraction was performed."
+  ],
+  "methods": {
+    "analyze": "bounded line/block parser over acquired bytes",
+    "app": "view-only Query/Compare/Verify/Explain",
+    "game": "versioned serializable view with integrity/reference validation",
+    "source": "Python 3.10.7 stdlib zipfile exact-member read"
+  },
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "schema": "MSRC02-1",
+  "status": "pass",
+  "task": "MSRC-02 R1",
+  "test_execution": {
+    "FACT02_FW": "python TEST_FW.py",
+    "FACT02_R1": "python TEST_R1.py",
+    "M01_M11": "python -W ignore::UserWarning MSRC02_TEST.py",
+    "raw_outputs": [
+      "RAW/MSRC02_TEST.raw.txt",
+      "RAW/MSRC02_FACT02_FW.raw.txt",
+      "RAW/MSRC02_FACT02_R1.raw.txt"
+    ]
+  }
+}
