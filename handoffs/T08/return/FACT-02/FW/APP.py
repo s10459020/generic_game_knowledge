@@ -1,12 +1,16 @@
 """Application operations consume only the knowledge interface."""
-from COMMON import DEFINITIONS, VERSION, decimal, seal
+from COMMON import DEFINITIONS, VERSION, decimal, fingerprint
 
 class App:
     def __init__(self,knowledge): self.k=knowledge
     def _answer(self,operation,status,content):
-        return {"kind":"application","contract":VERSION,"operation":operation,"status":status,"upstream":[self.k.id],"revision":self.k.revision,"content":content}
+        result={"kind":"application","contract":VERSION,"operation":operation,"status":status,"upstream":[self.k.id],"game":self.k.game,"revision":self.k.revision,"coverage":"partial","content":content}
+        result["id"]=fingerprint(result)
+        return result
     def _get(self,subject,definition,role,context,mode):
-        if mode!="native": return {"status":"unknown","reason":"effective semantics unproved"}
+        if not all(isinstance(x,str) and x for x in (subject,definition,role,context,mode)): return {"status":"rejected","reason":"invalid request"}
+        if definition not in DEFINITIONS or context!="default" or mode not in ("native","effective"): return {"status":"unsupported","reason":"unsupported request"}
+        if mode=="effective": return {"status":"unknown","reason":"effective semantics unproved"}
         ref=self.k.resolve(subject)
         if ref["status"]!="ok": return ref
         r=self.k.retrieve(ref["subject"],definition,role,context)
@@ -17,17 +21,17 @@ class App:
         r=self._get(subject,definition,role,context,mode)
         return self._answer("query",r["status"],r)
     def compare(self,left,right,definition,role,context="default",mode="native"):
-        a=self._get(left,definition,role,context,mode); b=self._get(right,definition,role,context,mode)
+        a=self._get(left,definition,role,context,mode); b=a if left==right else self._get(right,definition,role,context,mode)
         c={"left":a,"right":b}
         if a["status"]!="ok" or b["status"]!="ok":
-            status="ambiguous" if "ambiguous" in (a["status"],b["status"]) else "unsupported" if "unsupported" in (a["status"],b["status"]) else "unknown"
+            status=next((s for s in ("rejected","error","unsupported","ambiguous","unknown") if s in (a["status"],b["status"])),"unknown")
         else:
             x,y=a["claims"][0]["token"],b["claims"][0]["token"]
             if DEFINITIONS[definition]["comparison"]=="text":
                 status="equal" if x==y else "different"
             else:
                 dx,dy=decimal(x),decimal(y)
-                status="unknown" if dx is None or dy is None else "greater" if dx>dy else "less" if dx<dy else "equal"
+                status=("equal" if x==y else "different") if dx is None and dy is None else "unknown" if dx is None or dy is None else "greater" if dx>dy else "less" if dx<dy else "equal"
         return self._answer("compare",status,c)
     def verify(self,subject,definition,role,token,context="default",mode="native"):
         r=self._get(subject,definition,role,context,mode)
