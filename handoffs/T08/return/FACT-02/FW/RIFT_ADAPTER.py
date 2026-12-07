@@ -16,11 +16,12 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
+from COMMON import VERSION as FW_VERSION, fingerprint
 
 
 CONTRACT_VERSION = "MVP-Static-0.1"
-FW_VERSION = "GGK-FACT-02-FW-R1"
 SERVICE_VERSION = FW_VERSION
+SOURCE_SPEC = {"id":"rift.steam.zip","version":"1","game":"riftbreaker","operation":"read","manifest_appid":"780310","scope":"selected local packs ZIP/member only"}
 
 STATUS_EXIT = {
     "ok": 0,
@@ -389,6 +390,12 @@ def acquire(
     root = Path(game_root)
     if not archive or "/" in archive or "\\" in archive or not archive.endswith(".zip"):
         return _error("rejected", "archive must be a ZIP basename inside packs")
+    if not verify_version:
+        return _error("rejected","framework acquisition requires a qualified revision")
+    if not object_name and not member:
+        return _error("rejected","object or member locator required")
+    if member is not None and (not isinstance(member,str) or not member.startswith("entities/buildings/") or not member.endswith(".ent") or ".." in member.split("/") or "\\" in member):
+        return _error("rejected","invalid member locator")
     manifest_info = None
     if verify_version:
         manifest_info, failure = _manifest_info(root)
@@ -412,4 +419,7 @@ def acquire(
             data = source.read(info)
     except (OSError, zipfile.BadZipFile, KeyError) as exc:
         return _error("error", f"source archive could not be read: {exc}", archive=archive)
-    return {"status":"ok","kind":"acquisition","contract":FW_VERSION,"game":"riftbreaker","revision":manifest_info,"locator":{"archive":archive,"member":info.filename,"occurrence":selected_occurrence,"central_index_0":central_index,"bytes":len(data),"sha256":_sha256(data)},"content":data,"request":{"object_name":object_name,"member":member,"configuration":configuration,"mode":mode},"coverage":"partial"}
+    result = {"status":"ok","kind":"acquisition","contract":FW_VERSION,"game":"riftbreaker","revision":manifest_info,"locator":{"archive":archive,"member":info.filename,"occurrence":selected_occurrence,"central_index_0":central_index,"bytes":len(data),"sha256":_sha256(data)},"source_spec":SOURCE_SPEC,"request":{"object_name":object_name,"member":member,"configuration":configuration,"mode":mode},"coverage":"partial"}
+    result["id"]=fingerprint(result)
+    result["content"]=data
+    return result
