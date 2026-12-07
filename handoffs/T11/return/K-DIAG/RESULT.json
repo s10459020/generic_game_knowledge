@@ -1,0 +1,56 @@
+{
+  "task": "T11 K-DIAG",
+  "status": "completed_local_repair_and_verification",
+  "authority": {
+    "main_commit": "644942b99568974bd01ecd8ba50ce073c1c2577d",
+    "agents_blob": "357a0ad25bac859422a06ffaea662ca22367a4f2",
+    "active_blob": "c2ad14839167b77a9a7a4416123ab515707e9434",
+    "request_path": "handoffs/T08/STATIC-01/R2/REQUEST-K-FLEX.md",
+    "request_blob": "7463ce94f6012586c08802775bb728981a01bd4d",
+    "fixed_candidate_blob": "93b0840affe45092f7973bc1e4d390ec0d04d0e3",
+    "fixed_verifier_blob": "a939e5b4c4dd1f2e4af43faa047d056897c2132e",
+    "independent_reader_blob": "cae76432fd3bff8ec5e9f9733c2e24ec9461999e",
+    "branch": "handoff/arc-06",
+    "work_start": "dd55a1cf80f6df5cfd2c0784eb34de33fddaef3d",
+    "return_path": "handoffs/T11/return/K-DIAG/"
+  },
+  "diagnosis": {
+    "status": "diagnosed",
+    "exit": 0,
+    "member": "entities/buildings/resources/carbonium_factory.ent",
+    "central_index_0": 63524,
+    "bytes": 9056,
+    "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+    "unclosed": [],
+    "entity_blueprint_root_count": 2,
+    "building_desc_count": 1,
+    "owning_root": {"line_start": 2, "line_end": 414, "outer_path_native": "\"buildings/resources/carbonium_factory\""},
+    "unrelated_root": {"line_start": 417, "line_end": 425, "outer_path_native": "\"buildings/resources/carbonium_factory_shard\""},
+    "building_desc": {"line_start": 6, "line_end": 32}
+  },
+  "repair": {
+    "file": "STATIC_WIKI.py",
+    "policy": "select unique EntityBlueprint directly owning sole BuildingDesc; reject zero or multiple owning roots",
+    "first_root_fallback": false,
+    "semantic_change": false
+  },
+  "execution": {
+    "python": "3.10.7",
+    "powershell": "7.7.0",
+    "dotnet": "11.0.0",
+    "compile_exit": 0,
+    "independent_exit": 0,
+    "real_verify_exit": 0,
+    "real_verify_status": "pass",
+    "synthetic_exit": 0,
+    "synthetic_status": "pass"
+  },
+  "real_verification": {
+    "plant_biomass_powerplant": {"status": "ok", "checks_pass": 31, "checks_fail": 0, "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"},
+    "carbonium_factory": {"status": "ok", "checks_pass": 31, "checks_fail": 0, "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"}
+  },
+  "synthetic_verification": {"status": "pass", "checks_pass": 27, "checks_fail": 0, "scope": "synthetic controls only; no game truth"},
+  "evidence": ["K_DIAGNOSTIC.json", "INDEPENDENT_KFIX_RAW.json", "VERIFIED_KFIX.json", "SYNTHETIC_KFIX.json"],
+  "limits": ["Native values remain lexical and effective game semantics remain unknown.", "No complete original member or private path is published.", "This is a bounded repair/verification result, not a formal broader T11 or Target acceptance."]
+}
+
