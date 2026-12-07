@@ -633,8 +633,6 @@ def compare_sources(
         if problem:
             return problem
         normalized.append((side, merged))
-        if side.get("mode", "native") == "effective":
-            return _fact_error("unknown", "effective comparison is not established by static evidence")
         if side.get("configuration", "default") != "default":
             return _fact_error("rejected", "only the native default configuration is supported")
     left_revision_request = normalized[0][1]
@@ -642,6 +640,8 @@ def compare_sources(
     common, problem = _merge_revision(right_revision_request, left_revision_request)
     if problem:
         return problem
+    if any(side.get("mode", "native") == "effective" for side in (left, right)):
+        return _fact_error("unknown", "effective comparison is not established by static evidence")
     def observe(side):
         return _query_fact(
             game_root, archive=side.get("archive", "00_win_data.zip"),
@@ -750,8 +750,6 @@ def verify_claim(
     if set(claim) - (_SELECTOR_KEYS | {"field", "expected_raw_token", "native_token", "effective"}):
         return _fact_error("rejected", "unsupported claim attributes")
     mode = claim.get("mode", "native")
-    if mode != "native":
-        return _fact_error("rejected", "claim mode must be native or effective", claim=claim)
     configuration = claim.get("configuration", "default")
     if configuration != "default":
         return _fact_error("rejected", "only the native default configuration is supported", claim=claim)
