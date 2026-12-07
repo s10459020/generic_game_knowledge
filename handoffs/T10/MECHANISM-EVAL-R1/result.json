@@ -1,0 +1,245 @@
+{
+  "sourceCommit": "d974859acf9f9878df56d0dbe7d6267625464f39",
+  "sourceBlob": "689fec3fcac19131c824cdc25a0016fecb342796",
+  "rules": [
+    {
+      "id": "R:requires:gui/menu/research/name/basic_energy_production:gui/menu/research/name/buildings_handling",
+      "kind": "constraint",
+      "context": "bounded_native_research_tree",
+      "qualification": "declared_relation_only",
+      "if": {
+        "key": "owned:gui/menu/research/name/basic_energy_production",
+        "eq": true
+      },
+      "then": {
+        "key": "owned:gui/menu/research/name/buildings_handling",
+        "eq": true
+      },
+      "evidence": [
+        "requires:gui/menu/research/name/basic_energy_production:gui/menu/research/name/buildings_handling"
+      ]
+    },
+    {
+      "id": "R:requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+      "kind": "constraint",
+      "context": "bounded_native_research_tree",
+      "qualification": "declared_relation_only",
+      "if": {
+        "key": "owned:gui/menu/research/name/basic_structures",
+        "eq": true
+      },
+      "then": {
+        "key": "owned:gui/menu/research/name/buildings_handling",
+        "eq": true
+      },
+      "evidence": [
+        "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling"
+      ]
+    }
+  ],
+  "build": {
+    "id": "construction:buildings/resources/carbonium_factory",
+    "kind": "action_candidate",
+    "qualification": "unproved_runtime",
+    "required": [
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07",
+      "O08"
+    ],
+    "effects": [],
+    "observations": [
+      "M.action",
+      "M.time",
+      "M.complete"
+    ]
+  },
+  "tests": [
+    {
+      "id": "R01",
+      "expected": [
+        "true",
+        "true"
+      ],
+      "actual": [
+        "true",
+        "true"
+      ],
+      "pass": true
+    },
+    {
+      "id": "R02",
+      "expected": [
+        "true",
+        "false"
+      ],
+      "actual": [
+        "true",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "id": "R03",
+      "expected": [
+        "true",
+        "unknown"
+      ],
+      "actual": [
+        "true",
+        "unknown"
+      ],
+      "pass": true
+    },
+    {
+      "id": "R04",
+      "expected": [
+        "true",
+        "true"
+      ],
+      "actual": [
+        "true",
+        "true"
+      ],
+      "pass": true
+    },
+    {
+      "id": "R05",
+      "expected": [
+        "false",
+        "false"
+      ],
+      "actual": [
+        "false",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "id": "R06",
+      "expected": "blocked; state unchanged",
+      "actual": {
+        "status": "blocked",
+        "state": {
+          "carbonium": 150,
+          "owned:gui/menu/research/name/buildings_handling": true,
+          "owned:gui/menu/research/name/basic_structures": true,
+          "built:buildings/resources/carbonium_factory": false
+        },
+        "missing": [
+          "O02",
+          "O03",
+          "O04",
+          "O05",
+          "O06",
+          "O07",
+          "O08"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "R07",
+      "expected": "declared sum 150; no runtime payment rule",
+      "actual": {
+        "sum": 150,
+        "runtimePayment": "unknown"
+      },
+      "pass": true
+    },
+    {
+      "id": "C01",
+      "expected": "applied",
+      "actual": {
+        "status": "applied",
+        "state": {
+          "eligible": true,
+          "resource": 40,
+          "done": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "C02",
+      "expected": "rejected",
+      "actual": {
+        "status": "rejected",
+        "state": {
+          "eligible": false,
+          "resource": 100
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "C03",
+      "expected": "blocked",
+      "actual": {
+        "status": "blocked",
+        "state": {
+          "resource": 100
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "C04",
+      "expected": "rejected",
+      "actual": {
+        "status": "rejected",
+        "state": {
+          "eligible": true,
+          "resource": 40
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "C05",
+      "expected": "two individually legal actions jointly fail",
+      "actual": {
+        "first": {
+          "status": "applied",
+          "state": {
+            "eligible": true,
+            "resource": 40,
+            "done": true
+          }
+        },
+        "second": {
+          "status": "rejected",
+          "state": {
+            "eligible": true,
+            "resource": 40,
+            "done": true
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "C06",
+      "expected": "failed multi-effect leaves state unchanged",
+      "actual": {
+        "status": "rejected",
+        "state": {
+          "eligible": true,
+          "resource": 100
+        }
+      },
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "limits": [
+    "declared technology graph consistency, not runtime legality",
+    "synthetic controls do not prove actual game effects",
+    "state evaluator limited to boolean equality and simple numeric delta",
+    "no time, units, concurrency or event ordering proven"
+  ]
+}
