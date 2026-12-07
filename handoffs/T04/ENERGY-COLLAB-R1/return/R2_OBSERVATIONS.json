@@ -1,0 +1,2342 @@
+{
+  "candidates": [
+    {
+      "claim": "Selected Lua observes ResourceConverterComponent fields or output metadata",
+      "evidence": [
+        "BUILDING_UTILS:68-75",
+        "COMPRESSOR:20-35",
+        "SWITCH:45-49"
+      ],
+      "id": "R2-TRANSFER-COMPONENT",
+      "qualification": "static component/reference evidence; not proof of transfer or scheduling for K/P"
+    },
+    {
+      "claim": "A selected comparative building gates work on IsResourceSupplied and IsBuildingPowered and can disable/pause",
+      "evidence": [
+        "RIFT_STATION:72-74",
+        "RIFT_STATION:193-228",
+        "MEGA_RIFT:133-140"
+      ],
+      "id": "R2-POWER-RESOURCE-GATE",
+      "qualification": "comparative consumer, not direct K/P runtime proof"
+    },
+    {
+      "claim": "energy_connector is built/found by blueprint in a bounded radius in debug graph code",
+      "evidence": [
+        "MECH:170-179",
+        "ENERGY_CONNECTOR:1-13"
+      ],
+      "id": "R2-CONNECTOR-CANDIDATE",
+      "qualification": "debug construction/search plus empty connector Lua; network graph semantics remain inaccessible"
+    },
+    {
+      "claim": "TryDecreaseResourceByEntity is an observed energy-decrease API in Headquarters",
+      "evidence": [
+        "HEADQUARTERS:109"
+      ],
+      "id": "R2-RESOURCE-DECREASE-CANDIDATE",
+      "qualification": "unrelated consumer; not attributed to converter payment or K/P"
+    },
+    {
+      "claim": "P02 and P03 use base_blueprint links, buildable 0, and preserve biomass input/priority/reset while changing energy output/storage",
+      "evidence": [
+        "P02 lines 3-67",
+        "P03 lines 3-67"
+      ],
+      "id": "R2-VARIANT-CHAIN",
+      "qualification": "native variant projection; effective loader/selection and runtime inheritance unresolved"
+    },
+    {
+      "claim": "00/04 building consumers differ in selected CalculateBuildTime/owner and database concatenation contexts",
+      "evidence": [
+        "R1 BASE00/BASE04",
+        "04 building_creator:15-25,47-61,105-112"
+      ],
+      "id": "R2-BUILDING-CONFIG",
+      "qualification": "static version difference; no precedence or effective configuration claim"
+    }
+  ],
+  "contract": "GGK-ENERGY-COLLAB-R1-R2",
+  "gaps": [
+    "No selected source exposes the engine implementation of ResourceConverterComponent transfer, topology, scheduling or unit conversion.",
+    "IsResourceSupplied/IsBuildingPowered and missing-resource APIs are observed consumers/comparators, not K/P runtime results.",
+    "energy_connector references are debug graph construction/search; connector behavior and network adjacency remain unresolved.",
+    "TryDecreaseResourceByEntity is a real static energy-decrease call in Headquarters but is not evidence of converter payment.",
+    "Loader selection, pack precedence, inheritance/merge and effective variant selection remain inaccessible in the bounded source.",
+    "No gameplay, live observation, Lua execution, engine reverse engineering, full extraction or native payload publication."
+  ],
+  "id": "99807a6d06933405f505d23e4c1f6794cfd10d29a1f4962195a565f9832f387d",
+  "observations": {
+    "biomass_variants": {
+      "P02": {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                8,
+                35
+              ],
+              "default_cost": {
+                "block_lines": [
+                  29,
+                  32
+                ],
+                "entry_lines": [
+                  25,
+                  33
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 27,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 30,
+                      "native_key": "carbonium",
+                      "native_token": "\"200\""
+                    }
+                  ],
+                  "steel": [
+                    {
+                      "line": 31,
+                      "native_key": "steel",
+                      "native_token": "\"40\""
+                    }
+                  ]
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 11,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/energy/plant_biomass_powerplant_lvl_2\""
+                  }
+                ],
+                "buildable": [
+                  {
+                    "line": 9,
+                    "native_key": "buildable",
+                    "native_token": "\"0\""
+                  }
+                ],
+                "category": [
+                  {
+                    "line": 12,
+                    "native_key": "category",
+                    "native_token": "\"energy\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 10,
+                    "native_key": "name",
+                    "native_token": "\"plant_biomass_powerplant_lvl_2\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 18,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": []
+              }
+            },
+            "native_name": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                38,
+                58
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 56,
+                    "native_key": "priority",
+                    "native_token": "9"
+                  }
+                ],
+                "reset_interval": [
+                  {
+                    "line": 57,
+                    "native_key": "reset_interval",
+                    "native_token": "0.5"
+                  }
+                ]
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    42,
+                    45
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 43,
+                    "value": 44
+                  },
+                  "resource": "biomass_plant",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    51,
+                    54
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 52,
+                    "value": 53
+                  },
+                  "resource": "energy",
+                  "value_token": "\"150\""
+                }
+              ]
+            },
+            "resource_storage": [
+              {
+                "block_lines": [
+                  65,
+                  68
+                ],
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "max_token": "\"150\"",
+                "resource": "energy"
+              }
+            ],
+            "root_fields": {
+              "base_blueprint": [
+                {
+                  "line": 5,
+                  "native_key": "base_blueprint",
+                  "native_token": "buildings/energy/plant_biomass_powerplant"
+                }
+              ],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/energy/plant_biomass_powerplant_lvl_2\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              178
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 179,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3687,
+          "central_index_0": 55143,
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "source_id": "P02"
+        },
+        "source_id": "P02"
+      },
+      "P03": {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                8,
+                35
+              ],
+              "default_cost": {
+                "block_lines": [
+                  29,
+                  32
+                ],
+                "entry_lines": [
+                  25,
+                  33
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 27,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 30,
+                      "native_key": "carbonium",
+                      "native_token": "\"300\""
+                    }
+                  ],
+                  "steel": [
+                    {
+                      "line": 31,
+                      "native_key": "steel",
+                      "native_token": "\"80\""
+                    }
+                  ]
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 11,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/energy/plant_biomass_powerplant_lvl_3\""
+                  }
+                ],
+                "buildable": [
+                  {
+                    "line": 9,
+                    "native_key": "buildable",
+                    "native_token": "\"0\""
+                  }
+                ],
+                "category": [
+                  {
+                    "line": 12,
+                    "native_key": "category",
+                    "native_token": "\"energy\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 10,
+                    "native_key": "name",
+                    "native_token": "\"plant_biomass_powerplant_lvl_3\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 18,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": []
+              }
+            },
+            "native_name": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                38,
+                58
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 56,
+                    "native_key": "priority",
+                    "native_token": "9"
+                  }
+                ],
+                "reset_interval": [
+                  {
+                    "line": 57,
+                    "native_key": "reset_interval",
+                    "native_token": "0.5"
+                  }
+                ]
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    42,
+                    45
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 43,
+                    "value": 44
+                  },
+                  "resource": "biomass_plant",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    51,
+                    54
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 52,
+                    "value": 53
+                  },
+                  "resource": "energy",
+                  "value_token": "\"200\""
+                }
+              ]
+            },
+            "resource_storage": [
+              {
+                "block_lines": [
+                  65,
+                  68
+                ],
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "max_token": "\"200\"",
+                "resource": "energy"
+              }
+            ],
+            "root_fields": {
+              "base_blueprint": [
+                {
+                  "line": 5,
+                  "native_key": "base_blueprint",
+                  "native_token": "buildings/energy/plant_biomass_powerplant_lvl_2"
+                }
+              ],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/energy/plant_biomass_powerplant_lvl_3\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              178
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 179,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3692,
+          "central_index_0": 921,
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "source_id": "P03"
+        },
+        "source_id": "P03"
+      }
+    },
+    "consumer_references": {
+      "BUILDING_UTILS": {
+        "hits": [
+          {
+            "context": "local database = EntityService:GetBlueprintDatabase(entityOrBlueprint);",
+            "line": 32,
+            "terms": [
+              "GetBlueprint"
+            ]
+          },
+          {
+            "context": "local database = EntityService:GetBlueprintDatabase(entityOrBlueprint);",
+            "line": 42,
+            "terms": [
+              "GetBlueprint"
+            ]
+          },
+          {
+            "context": "local database = EntityService:GetBlueprintDatabase(entity);",
+            "line": 51,
+            "terms": [
+              "GetBlueprint"
+            ]
+          },
+          {
+            "context": "local resourceComponent = EntityService:GetConstComponent(entity, \"ResourceConverterComponent\")",
+            "line": 68,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "local blueprintName = EntityService:GetBlueprintName( entity )",
+            "line": 77,
+            "terms": [
+              "GetBlueprint",
+              "GetBlueprintName"
+            ]
+          },
+          {
+            "context": "local blueprint = ResourceManager:GetBlueprint( blueprintName )",
+            "line": 78,
+            "terms": [
+              "GetBlueprint"
+            ]
+          }
+        ],
+        "line_count": 104,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3792,
+          "central_index_0": 19271,
+          "member": "lua/utils/building_utils.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "1565160982f83a53b280db7cef0d14b77eb24bd08b626720289415f7117b6f5c",
+          "source_id": "BUILDING_UTILS"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "BUILDING_UTILS"
+      },
+      "COMPRESSOR": {
+        "hits": [
+          {
+            "context": "local resourceConverterComponent = EntityService:GetComponent( self.entity, \"ResourceConverterComponent\")",
+            "line": 21,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "if ( resourceConverterComponent == nil ) then",
+            "line": 22,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "self.resource = resourceConverterComponent:GetField(\"last_ore_produced\"):GetValue()",
+            "line": 25,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          }
+        ],
+        "line_count": 47,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 1383,
+          "central_index_0": 10416,
+          "member": "lua/buildings/resources/compressor.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "2bbb88c9f9055c7c562051e14db9b4211f73ab54f42655d62061ea2e03f4b0d5",
+          "source_id": "COMPRESSOR"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "COMPRESSOR"
+      },
+      "ENERGY_CONNECTOR": {
+        "hits": [
+          {
+            "context": "class 'energy_connector' ( building )",
+            "line": 3,
+            "terms": [
+              "energy_connector"
+            ]
+          },
+          {
+            "context": "function energy_connector:__init()",
+            "line": 5,
+            "terms": [
+              "energy_connector"
+            ]
+          },
+          {
+            "context": "function energy_connector:OnDestroy()",
+            "line": 9,
+            "terms": [
+              "energy_connector"
+            ]
+          },
+          {
+            "context": "return energy_connector",
+            "line": 13,
+            "terms": [
+              "energy_connector"
+            ]
+          }
+        ],
+        "line_count": 13,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 243,
+          "central_index_0": 8007,
+          "member": "lua/buildings/energy/energy_connector.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "9084e5d91091b9dbaeed284416e60a345a375105c4c48c86dcdda4b8c396ae90",
+          "source_id": "ENERGY_CONNECTOR"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "ENERGY_CONNECTOR"
+      },
+      "GHOST_LINE": {
+        "hits": [
+          {
+            "context": "BuildingService:CheckAndFixBuildingConnection(entity)",
+            "line": 46,
+            "terms": [
+              "CheckAndFixBuildingConnection"
+            ]
+          },
+          {
+            "context": "-- BuildingService:CheckAndFixBuildingConnection(self.entity)",
+            "line": 60,
+            "terms": [
+              "CheckAndFixBuildingConnection"
+            ]
+          },
+          {
+            "context": "BuildingService:OperateBuildCosts( self.infoChild, self.playerId, self.buildCost)",
+            "line": 68,
+            "terms": [
+              "OperateBuildCosts"
+            ]
+          },
+          {
+            "context": "BuildingService:OperateBuildCosts( self.infoChild , self.playerId,{})",
+            "line": 70,
+            "terms": [
+              "OperateBuildCosts"
+            ]
+          },
+          {
+            "context": "local database = EntityService:GetBlueprintDatabase( self.blueprint)",
+            "line": 83,
+            "terms": [
+              "GetBlueprint"
+            ]
+          }
+        ],
+        "line_count": 141,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 5828,
+          "central_index_0": 6783,
+          "member": "lua/misc/ghost_building_line.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "893297f09a477bb159af298c31a93e04af89c4cf524075db4ed85fb7346273c7",
+          "source_id": "GHOST_LINE"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "GHOST_LINE"
+      },
+      "HEADQUARTERS": {
+        "hits": [
+          {
+            "context": "local decrease = BuildingService:TryDecreaseResourceByEntity( self.entity, \"energy\", self.energyCost )",
+            "line": 109,
+            "terms": [
+              "TryDecreaseResourceByEntity"
+            ]
+          }
+        ],
+        "line_count": 140,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 4051,
+          "central_index_0": 35840,
+          "member": "lua/buildings/main/headquarters.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "d6343296c7bad08093bd4bfc30af48c928f98f99eea46edadc335ff7c2cdfdf2",
+          "source_id": "HEADQUARTERS"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "HEADQUARTERS"
+      },
+      "MECH": {
+        "hits": [
+          {
+            "context": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID,self.player_id, \"buildings/energy/energy_connector\", transform, true, {} )",
+            "line": 170,
+            "terms": [
+              "energy_connector"
+            ]
+          },
+          {
+            "context": "local entities = FindService:FindEntitiesByBlueprintInRadius( self.entity,\"buildings/energy/energy_connector\", self.debugFindRadius )",
+            "line": 178,
+            "terms": [
+              "energy_connector"
+            ]
+          },
+          {
+            "context": "local beforeCarbonium = PlayerService:GetResourceAmount( self.player_id, \"carbonium\" )",
+            "line": 334,
+            "terms": [
+              "GetResourceAmount"
+            ]
+          },
+          {
+            "context": "local beforeSteel = PlayerService:GetResourceAmount( self.player_id, \"steel\" )",
+            "line": 335,
+            "terms": [
+              "GetResourceAmount"
+            ]
+          },
+          {
+            "context": "local afterCarbonium = PlayerService:GetResourceAmount( self.player_id, \"carbonium\" )",
+            "line": 337,
+            "terms": [
+              "GetResourceAmount"
+            ]
+          },
+          {
+            "context": "local afterSteel = PlayerService:GetResourceAmount( self.player_id, \"steel\" )",
+            "line": 338,
+            "terms": [
+              "GetResourceAmount"
+            ]
+          }
+        ],
+        "line_count": 793,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 30030,
+          "central_index_0": 63967,
+          "member": "lua/units/ground/mech.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "21e352159576886f1976cfe44b10f6e182e1492e0b66c8a57f254c99cd9f94b3",
+          "source_id": "MECH"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "MECH"
+      },
+      "MEGA_RIFT": {
+        "hits": [
+          {
+            "context": "allWorking = allWorking and BuildingService:IsBuildingPowered( self.entity ) and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsPlayerWorking( self.entity )",
+            "line": 133,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "function mega_rift_station:_OnBuildingPoweredEvent()",
+            "line": 191,
+            "terms": [
+              "BuildingPoweredEvent"
+            ]
+          },
+          {
+            "context": "function mega_rift_station:_OnBuildingPowerOffEvent()",
+            "line": 200,
+            "terms": [
+              "BuildingPowerOffEvent"
+            ]
+          }
+        ],
+        "line_count": 245,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 7627,
+          "central_index_0": 35219,
+          "member": "lua/buildings/megastructures/mega_rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "5368219f4f9f681454127d8e1296369a7fa274c4eb3a082be5f569c56850327a",
+          "source_id": "MEGA_RIFT"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "MEGA_RIFT"
+      },
+      "MEGA_RIFT_04": {
+        "hits": [
+          {
+            "context": "allWorking = allWorking and BuildingService:IsBuildingPowered( self.entity ) and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsPlayerWorking( self.entity )",
+            "line": 133,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "function mega_rift_station:_OnBuildingPoweredEvent()",
+            "line": 192,
+            "terms": [
+              "BuildingPoweredEvent"
+            ]
+          },
+          {
+            "context": "function mega_rift_station:_OnBuildingPowerOffEvent()",
+            "line": 201,
+            "terms": [
+              "BuildingPowerOffEvent"
+            ]
+          }
+        ],
+        "line_count": 247,
+        "locator": {
+          "archive": "04_win_data.zip",
+          "bytes": 7728,
+          "central_index_0": 4,
+          "member": "lua/buildings/megastructures/mega_rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "b14855e77c8b5f89add4722ed85c791e7ca42da1ba30c9f0eebea8a5917e33d5",
+          "source_id": "MEGA_RIFT_04"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "MEGA_RIFT_04"
+      },
+      "RIFT_STATION": {
+        "hits": [
+          {
+            "context": "if ( BuildingService:IsWorking(child0) == true and BuildingService:IsWorking(child1) == true and BuildingService:IsWorking(child2) == true and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsBuildingPowered( self.entity ) )then",
+            "line": 72,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "local portalPowered = (BuildingService:IsBuildingPowered( self.entity ) or self.workingProtectionTimer > 0 ) and self.charging ~= 3",
+            "line": 83,
+            "terms": [
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "if ( BuildingService:IsResourceSupplied( self.entity ) == false ) then",
+            "line": 196,
+            "terms": [
+              "IsResourceSupplied"
+            ]
+          },
+          {
+            "context": "if (BuildingService:IsBuildingPowered( self.entity ) == false ) then",
+            "line": 209,
+            "terms": [
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "local blueprintDatabase = EntityService:GetBlueprintDatabase( self.entity )",
+            "line": 260,
+            "terms": [
+              "GetBlueprint"
+            ]
+          },
+          {
+            "context": "if ( (BuildingService:IsResourceSupplied( self.entity ) == false) or (BuildingService:IsBuildingPowered( self.entity ) == false ) ) then",
+            "line": 302,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "EntityService:RemoveComponent(self.entity, \"ResourceConverterComponent\")",
+            "line": 389,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "EntityService:RemoveComponent(self.entity, \"ResourceConverterComponent\")",
+            "line": 398,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          }
+        ],
+        "line_count": 417,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 15795,
+          "central_index_0": 32562,
+          "member": "lua/buildings/main/rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "303632d98731bb999ad43857a64fb1f6ba95966812ec675b5717229dff859fbe",
+          "source_id": "RIFT_STATION"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "RIFT_STATION"
+      },
+      "RIFT_STATION_03": {
+        "hits": [
+          {
+            "context": "if ( BuildingService:IsWorking(child0) == true and BuildingService:IsWorking(child1) == true and BuildingService:IsWorking(child2) == true and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsBuildingPowered( self.entity ) )then",
+            "line": 73,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "local portalPowered = (BuildingService:IsBuildingPowered( self.entity ) or self.workingProtectionTimer > 0 ) and self.charging ~= 3",
+            "line": 84,
+            "terms": [
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "if ( BuildingService:IsResourceSupplied( self.entity ) == false ) then",
+            "line": 203,
+            "terms": [
+              "IsResourceSupplied"
+            ]
+          },
+          {
+            "context": "if (BuildingService:IsBuildingPowered( self.entity ) == false ) then",
+            "line": 224,
+            "terms": [
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "local blueprintDatabase = EntityService:GetBlueprintDatabase( self.entity )",
+            "line": 275,
+            "terms": [
+              "GetBlueprint"
+            ]
+          },
+          {
+            "context": "if ( (BuildingService:IsResourceSupplied( self.entity ) == false) or (BuildingService:IsBuildingPowered( self.entity ) == false ) ) then",
+            "line": 323,
+            "terms": [
+              "IsResourceSupplied",
+              "IsBuildingPowered"
+            ]
+          },
+          {
+            "context": "EntityService:RemoveComponent(self.entity, \"ResourceConverterComponent\")",
+            "line": 418,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "EntityService:RemoveComponent(self.entity, \"ResourceConverterComponent\")",
+            "line": 427,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          }
+        ],
+        "line_count": 446,
+        "locator": {
+          "archive": "03_win_data.zip",
+          "bytes": 16959,
+          "central_index_0": 825,
+          "member": "lua/buildings/main/rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "a361a7c96b72251c1bdd76a163c096a4189eee32b82e881f45858aed149948cc",
+          "source_id": "RIFT_STATION_03"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "RIFT_STATION_03"
+      },
+      "SWITCH": {
+        "hits": [
+          {
+            "context": "local component = EntityService:GetComponent(ent, \"ResourceConverterComponent\")",
+            "line": 45,
+            "terms": [
+              "ResourceConverterComponent",
+              "ResourceConverter"
+            ]
+          },
+          {
+            "context": "local blueprintName = EntityService:GetBlueprintName(ent)",
+            "line": 47,
+            "terms": [
+              "GetBlueprint",
+              "GetBlueprintName"
+            ]
+          },
+          {
+            "context": "local buildingComponent = EntityService:GetBlueprintComponent(blueprintName, \"BuildingDesc\")",
+            "line": 48,
+            "terms": [
+              "GetBlueprint"
+            ]
+          }
+        ],
+        "line_count": 88,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 2852,
+          "central_index_0": 59612,
+          "member": "lua/misc/switch_tool.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "68de0844b343f0622a04c845d4d729237c4a5d0ca418ad8dcd70d36f6f931141",
+          "source_id": "SWITCH"
+        },
+        "qualification": "bounded_static_reference_scan",
+        "source_id": "SWITCH"
+      }
+    },
+    "core_parent_hierarchy": [
+      {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                6,
+                32
+              ],
+              "default_cost": {
+                "block_lines": [
+                  25,
+                  27
+                ],
+                "entry_lines": [
+                  21,
+                  28
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 23,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 26,
+                      "native_key": "carbonium",
+                      "native_token": "\"50\""
+                    }
+                  ],
+                  "steel": []
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 8,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/resources/carbonium_factory\""
+                  }
+                ],
+                "buildable": [],
+                "category": [
+                  {
+                    "line": 9,
+                    "native_key": "category",
+                    "native_token": "\"resources\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 7,
+                    "native_key": "name",
+                    "native_token": "\"carbonium_factory\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 15,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": [
+                  {
+                    "line": 31,
+                    "native_key": "resource_requirement",
+                    "native_token": "\"carbon_vein\""
+                  }
+                ]
+              }
+            },
+            "native_name": "buildings/resources/carbonium_factory",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                35,
+                60
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 59,
+                    "native_key": "priority",
+                    "native_token": "4"
+                  }
+                ],
+                "reset_interval": []
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    39,
+                    42
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 40,
+                    "value": 41
+                  },
+                  "resource": "energy",
+                  "value_token": "\"20\""
+                },
+                {
+                  "block_lines": [
+                    45,
+                    48
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 46,
+                    "value": 47
+                  },
+                  "resource": "carbon_vein",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    54,
+                    57
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 55,
+                    "value": 56
+                  },
+                  "resource": "carbonium",
+                  "value_token": "\"1\""
+                }
+              ]
+            },
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              414
+            ],
+            "script_references": [
+              {
+                "line": 64,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\""
+              }
+            ]
+          },
+          {
+            "building_desc": null,
+            "native_name": "buildings/resources/carbonium_factory_shard",
+            "ordinal": 2,
+            "resource_converter": null,
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [],
+              "name": [
+                {
+                  "line": 418,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory_shard\""
+                }
+              ]
+            },
+            "root_lines": [
+              417,
+              425
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 425,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 9056,
+          "central_index_0": 63524,
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "source_id": "K00"
+        },
+        "source_id": "K00"
+      },
+      {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                6,
+                32
+              ],
+              "default_cost": {
+                "block_lines": [
+                  25,
+                  27
+                ],
+                "entry_lines": [
+                  21,
+                  28
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 23,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 26,
+                      "native_key": "carbonium",
+                      "native_token": "\"50\""
+                    }
+                  ],
+                  "steel": []
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 8,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/resources/carbonium_factory\""
+                  }
+                ],
+                "buildable": [],
+                "category": [
+                  {
+                    "line": 9,
+                    "native_key": "category",
+                    "native_token": "\"resources\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 7,
+                    "native_key": "name",
+                    "native_token": "\"carbonium_factory\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 15,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": [
+                  {
+                    "line": 31,
+                    "native_key": "resource_requirement",
+                    "native_token": "\"carbon_vein\""
+                  }
+                ]
+              }
+            },
+            "native_name": "buildings/resources/carbonium_factory",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                35,
+                60
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 59,
+                    "native_key": "priority",
+                    "native_token": "4"
+                  }
+                ],
+                "reset_interval": []
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    39,
+                    42
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 40,
+                    "value": 41
+                  },
+                  "resource": "energy",
+                  "value_token": "\"20\""
+                },
+                {
+                  "block_lines": [
+                    45,
+                    48
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 46,
+                    "value": 47
+                  },
+                  "resource": "carbon_vein",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    54,
+                    57
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 55,
+                    "value": 56
+                  },
+                  "resource": "carbonium",
+                  "value_token": "\"1\""
+                }
+              ]
+            },
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              417
+            ],
+            "script_references": [
+              {
+                "line": 64,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\""
+              }
+            ]
+          },
+          {
+            "building_desc": null,
+            "native_name": "buildings/resources/carbonium_factory_shard",
+            "ordinal": 2,
+            "resource_converter": null,
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [],
+              "name": [
+                {
+                  "line": 421,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory_shard\""
+                }
+              ]
+            },
+            "root_lines": [
+              420,
+              428
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 428,
+        "locator": {
+          "archive": "03_win_data.zip",
+          "bytes": 9102,
+          "central_index_0": 1079,
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+          "source_id": "K03"
+        },
+        "source_id": "K03"
+      },
+      {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                6,
+                32
+              ],
+              "default_cost": {
+                "block_lines": [
+                  26,
+                  29
+                ],
+                "entry_lines": [
+                  22,
+                  30
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 24,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 27,
+                      "native_key": "carbonium",
+                      "native_token": "\"100\""
+                    }
+                  ],
+                  "steel": [
+                    {
+                      "line": 28,
+                      "native_key": "steel",
+                      "native_token": "\"20\""
+                    }
+                  ]
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 8,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+                  }
+                ],
+                "buildable": [],
+                "category": [
+                  {
+                    "line": 9,
+                    "native_key": "category",
+                    "native_token": "\"energy\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 7,
+                    "native_key": "name",
+                    "native_token": "\"plant_biomass_powerplant\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 15,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": []
+              }
+            },
+            "native_name": "buildings/energy/plant_biomass_powerplant",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                35,
+                55
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 53,
+                    "native_key": "priority",
+                    "native_token": "9"
+                  }
+                ],
+                "reset_interval": [
+                  {
+                    "line": 54,
+                    "native_key": "reset_interval",
+                    "native_token": "0.5"
+                  }
+                ]
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    39,
+                    42
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 40,
+                    "value": 41
+                  },
+                  "resource": "biomass_plant",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    48,
+                    51
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 49,
+                    "value": 50
+                  },
+                  "resource": "energy",
+                  "value_token": "\"100\""
+                }
+              ]
+            },
+            "resource_storage": [
+              {
+                "block_lines": [
+                  62,
+                  65
+                ],
+                "line": {
+                  "max": 64,
+                  "resource": 63
+                },
+                "max_token": "\"100\"",
+                "resource": "energy"
+              }
+            ],
+            "root_fields": {
+              "base_blueprint": [],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              382
+            ],
+            "script_references": [
+              {
+                "line": 72,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\""
+              }
+            ]
+          }
+        ],
+        "line_count": 382,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 8169,
+          "central_index_0": 58520,
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "source_id": "P00"
+        },
+        "source_id": "P00"
+      },
+      {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                8,
+                35
+              ],
+              "default_cost": {
+                "block_lines": [
+                  28,
+                  30
+                ],
+                "entry_lines": [
+                  24,
+                  31
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 26,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 29,
+                      "native_key": "carbonium",
+                      "native_token": "\"150\""
+                    }
+                  ],
+                  "steel": []
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 11,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/resources/carbonium_factory_lvl_2\""
+                  }
+                ],
+                "buildable": [
+                  {
+                    "line": 9,
+                    "native_key": "buildable",
+                    "native_token": "\"0\""
+                  }
+                ],
+                "category": [
+                  {
+                    "line": 12,
+                    "native_key": "category",
+                    "native_token": "\"resources\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 10,
+                    "native_key": "name",
+                    "native_token": "\"carbonium_factory_lvl_2\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 18,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": [
+                  {
+                    "line": 34,
+                    "native_key": "resource_requirement",
+                    "native_token": "\"carbon_vein\""
+                  }
+                ]
+              }
+            },
+            "native_name": "buildings/resources/carbonium_factory_lvl_2",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                38,
+                63
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 62,
+                    "native_key": "priority",
+                    "native_token": "4"
+                  }
+                ],
+                "reset_interval": []
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    42,
+                    45
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 43,
+                    "value": 44
+                  },
+                  "resource": "energy",
+                  "value_token": "\"35\""
+                },
+                {
+                  "block_lines": [
+                    48,
+                    51
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 49,
+                    "value": 50
+                  },
+                  "resource": "carbon_vein",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    57,
+                    60
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 58,
+                    "value": 59
+                  },
+                  "resource": "carbonium",
+                  "value_token": "\"1.5\""
+                }
+              ]
+            },
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [
+                {
+                  "line": 5,
+                  "native_key": "base_blueprint",
+                  "native_token": "buildings/resources/carbonium_factory"
+                }
+              ],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory_lvl_2\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              216
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 216,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 4523,
+          "central_index_0": 947,
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "source_id": "K02"
+        },
+        "source_id": "K02"
+      },
+      {
+        "definitions": [
+          {
+            "building_desc": {
+              "block_lines": [
+                8,
+                34
+              ],
+              "default_cost": {
+                "block_lines": [
+                  28,
+                  30
+                ],
+                "entry_lines": [
+                  24,
+                  31
+                ],
+                "fields": {
+                  "building_time": [
+                    {
+                      "line": 26,
+                      "native_key": "building_time",
+                      "native_token": "10"
+                    }
+                  ],
+                  "carbonium": [
+                    {
+                      "line": 29,
+                      "native_key": "carbonium",
+                      "native_token": "\"400\""
+                    }
+                  ],
+                  "steel": []
+                }
+              },
+              "fields": {
+                "base_blueprint": [],
+                "bp": [
+                  {
+                    "line": 11,
+                    "native_key": "bp",
+                    "native_token": "\"buildings/resources/carbonium_factory_lvl_3\""
+                  }
+                ],
+                "buildable": [
+                  {
+                    "line": 9,
+                    "native_key": "buildable",
+                    "native_token": "\"0\""
+                  }
+                ],
+                "category": [
+                  {
+                    "line": 12,
+                    "native_key": "category",
+                    "native_token": "\"resources\""
+                  }
+                ],
+                "name": [
+                  {
+                    "line": 10,
+                    "native_key": "name",
+                    "native_token": "\"carbonium_factory_lvl_3\""
+                  }
+                ],
+                "require": [
+                  {
+                    "line": 18,
+                    "native_key": "require",
+                    "native_token": "\"headquarters\""
+                  }
+                ],
+                "resource_requirement": [
+                  {
+                    "line": 33,
+                    "native_key": "resource_requirement",
+                    "native_token": "\"carbon_vein\""
+                  }
+                ]
+              }
+            },
+            "native_name": "buildings/resources/carbonium_factory_lvl_3",
+            "ordinal": 1,
+            "resource_converter": {
+              "block_lines": [
+                37,
+                62
+              ],
+              "direct_fields": {
+                "priority": [
+                  {
+                    "line": 61,
+                    "native_key": "priority",
+                    "native_token": "4"
+                  }
+                ],
+                "reset_interval": []
+              },
+              "rows": [
+                {
+                  "block_lines": [
+                    41,
+                    44
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 42,
+                    "value": 43
+                  },
+                  "resource": "energy",
+                  "value_token": "\"50\""
+                },
+                {
+                  "block_lines": [
+                    47,
+                    50
+                  ],
+                  "direction": "in",
+                  "line": {
+                    "resource": 48,
+                    "value": 49
+                  },
+                  "resource": "carbon_vein",
+                  "value_token": "\"1\""
+                },
+                {
+                  "block_lines": [
+                    56,
+                    59
+                  ],
+                  "direction": "out",
+                  "line": {
+                    "resource": 57,
+                    "value": 58
+                  },
+                  "resource": "carbonium",
+                  "value_token": "\"2.5\""
+                }
+              ]
+            },
+            "resource_storage": [],
+            "root_fields": {
+              "base_blueprint": [
+                {
+                  "line": 5,
+                  "native_key": "base_blueprint",
+                  "native_token": "buildings/resources/carbonium_factory_lvl_2"
+                }
+              ],
+              "name": [
+                {
+                  "line": 3,
+                  "native_key": "name",
+                  "native_token": "\"buildings/resources/carbonium_factory_lvl_3\""
+                }
+              ]
+            },
+            "root_lines": [
+              2,
+              215
+            ],
+            "script_references": []
+          }
+        ],
+        "line_count": 215,
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 4627,
+          "central_index_0": 7928,
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "source_id": "K03L3"
+        },
+        "source_id": "K03L3"
+      }
+    ]
+  },
+  "operations": {
+    "core_pipeline": "R1 Source/Analyze reused",
+    "public_bytes": false,
+    "r2_exact_members": [
+      "P02",
+      "P03",
+      "BUILDING_UTILS",
+      "COMPRESSOR",
+      "SWITCH",
+      "RIFT_STATION",
+      "MEGA_RIFT",
+      "HEADQUARTERS",
+      "MECH",
+      "ENERGY_CONNECTOR",
+      "GHOST_LINE",
+      "RIFT_STATION_03",
+      "MEGA_RIFT_04"
+    ]
+  },
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "schema": "ENERGY-COLLAB-R2-1",
+  "source_index": {
+    "core": [
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 9056,
+            "central_index_0": 63524,
+            "member": "entities/buildings/resources/carbonium_factory.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+            "source_id": "K00"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "K00"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "75fed0b777150455d5258f2c34f56b4ea129cc297055276daabfe08f567f3b18",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "03_win_data.zip",
+            "bytes": 9102,
+            "central_index_0": 1079,
+            "member": "entities/buildings/resources/carbonium_factory.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+            "source_id": "K03"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "K03"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "534a199240648129ac25cc9d5488c44e972fdce8e552eed3cfe7206917a63502",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 8169,
+            "central_index_0": 58520,
+            "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+            "source_id": "P00"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "P00"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "7563841d85223ab97ce24515dee46f225507153f863ba9c315fe3e2d208bf4b9",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 4523,
+            "central_index_0": 947,
+            "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+            "source_id": "K02"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "K02"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "57fa950702a0af3b0eb0e95c27fbc6d7b3baab3b72d6301e284ff22905f573aa",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 4627,
+            "central_index_0": 7928,
+            "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+            "source_id": "K03L3"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "K03L3"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "1624a5f577c937a91f12e5edc8aa9f591c1bfe69899ea01930df0916c4ba1cb5",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 41819,
+            "central_index_0": 59127,
+            "member": "lua/buildings/building_base.lua",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e",
+            "source_id": "BASE00"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "BASE00"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "508172bc3676d01d5a0fedcd72902bc31a98f81a44e56892aefe8cb4978d8af0",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "04_win_data.zip",
+            "bytes": 41765,
+            "central_index_0": 21,
+            "member": "lua/buildings/building_base.lua",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "041adb6f18ef43fc1b08c4385dde88258b086a16b9f80fbec666d533a222585b",
+            "source_id": "BASE04"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "BASE04"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "88599010741403ca06a81d171a344122f8e31eea4aba29c97858d76a7713c1ca",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      },
+      {
+        "content": {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 1662,
+            "central_index_0": 14584,
+            "member": "lua/buildings/resources/carbonium_factory.lua",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787",
+            "source_id": "K_SCRIPT"
+          },
+          "request": {
+            "mode": "exact_member",
+            "source_id": "K_SCRIPT"
+          }
+        },
+        "contract": "GGK-ENERGY-COLLAB-R1",
+        "coverage": "partial",
+        "id": "af9732af2f8b26213452e3e69573d68ba0e8a623984ca36b7a9d38d83bfd5c0f",
+        "kind": "source_acquisition",
+        "revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "schema": "ENERGY-COLLAB-1",
+        "status": "ok",
+        "upstream": []
+      }
+    ],
+    "r2_extra": [
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3687,
+          "central_index_0": 55143,
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "source_id": "P02"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3692,
+          "central_index_0": 921,
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "source_id": "P03"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 3792,
+          "central_index_0": 19271,
+          "member": "lua/utils/building_utils.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "1565160982f83a53b280db7cef0d14b77eb24bd08b626720289415f7117b6f5c",
+          "source_id": "BUILDING_UTILS"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 1383,
+          "central_index_0": 10416,
+          "member": "lua/buildings/resources/compressor.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "2bbb88c9f9055c7c562051e14db9b4211f73ab54f42655d62061ea2e03f4b0d5",
+          "source_id": "COMPRESSOR"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 2852,
+          "central_index_0": 59612,
+          "member": "lua/misc/switch_tool.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "68de0844b343f0622a04c845d4d729237c4a5d0ca418ad8dcd70d36f6f931141",
+          "source_id": "SWITCH"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 15795,
+          "central_index_0": 32562,
+          "member": "lua/buildings/main/rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "303632d98731bb999ad43857a64fb1f6ba95966812ec675b5717229dff859fbe",
+          "source_id": "RIFT_STATION"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 7627,
+          "central_index_0": 35219,
+          "member": "lua/buildings/megastructures/mega_rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "5368219f4f9f681454127d8e1296369a7fa274c4eb3a082be5f569c56850327a",
+          "source_id": "MEGA_RIFT"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 4051,
+          "central_index_0": 35840,
+          "member": "lua/buildings/main/headquarters.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "d6343296c7bad08093bd4bfc30af48c928f98f99eea46edadc335ff7c2cdfdf2",
+          "source_id": "HEADQUARTERS"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 30030,
+          "central_index_0": 63967,
+          "member": "lua/units/ground/mech.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "21e352159576886f1976cfe44b10f6e182e1492e0b66c8a57f254c99cd9f94b3",
+          "source_id": "MECH"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 243,
+          "central_index_0": 8007,
+          "member": "lua/buildings/energy/energy_connector.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "9084e5d91091b9dbaeed284416e60a345a375105c4c48c86dcdda4b8c396ae90",
+          "source_id": "ENERGY_CONNECTOR"
+        }
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 5828,
+          "central_index_0": 6783,
+          "member": "lua/misc/ghost_building_line.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "893297f09a477bb159af298c31a93e04af89c4cf524075db4ed85fb7346273c7",
+          "source_id": "GHOST_LINE"
+        }
+      },
+      {
+        "locator": {
+          "archive": "03_win_data.zip",
+          "bytes": 16959,
+          "central_index_0": 825,
+          "member": "lua/buildings/main/rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "a361a7c96b72251c1bdd76a163c096a4189eee32b82e881f45858aed149948cc",
+          "source_id": "RIFT_STATION_03"
+        }
+      },
+      {
+        "locator": {
+          "archive": "04_win_data.zip",
+          "bytes": 7728,
+          "central_index_0": 4,
+          "member": "lua/buildings/megastructures/mega_rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "b14855e77c8b5f89add4722ed85c791e7ca42da1ba30c9f0eebea8a5917e33d5",
+          "source_id": "MEGA_RIFT_04"
+        }
+      }
+    ]
+  },
+  "status": "pass"
+}

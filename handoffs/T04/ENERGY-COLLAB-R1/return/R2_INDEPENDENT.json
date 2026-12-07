@@ -1,0 +1,243 @@
+{
+  "consumer_hits": {
+    "BASE00": [
+      {
+        "context": "self:RegisterHandler( self.entity, \"ActivateBuildingEvent\",  \"_OnActivate\" )",
+        "line": 36,
+        "terms": [
+          "ActivateBuildingEvent"
+        ]
+      },
+      {
+        "context": "self:RegisterHandler( self.entity, \"DeactivateBuildingEvent\", \"_OnDeactivate\" )",
+        "line": 37,
+        "terms": [
+          "ActivateBuildingEvent"
+        ]
+      },
+      {
+        "context": "self:RegisterHandler( self.entity, \"BuildingPoweredEvent\",  \"_OnBuildingPoweredEvent\" )",
+        "line": 38,
+        "terms": [
+          "BuildingPoweredEvent"
+        ]
+      },
+      {
+        "context": "self:RegisterHandler( self.entity, \"BuildingResourceMissingEvent\", \"_OnBuildingResourceMissing\" )",
+        "line": 41,
+        "terms": [
+          "BuildingResourceMissingEvent"
+        ]
+      },
+      {
+        "context": "function building_base:_OnBuildingPoweredEvent()",
+        "line": 944,
+        "terms": [
+          "BuildingPoweredEvent"
+        ]
+      }
+    ],
+    "HEADQUARTERS": {
+      "context": "local decrease = BuildingService:TryDecreaseResourceByEntity( self.entity, \"energy\", self.energyCost )",
+      "line": 109,
+      "terms": [
+        "TryDecreaseResourceByEntity"
+      ]
+    },
+    "MECH": [
+      {
+        "context": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID,self.player_id, \"buildings/energy/energy_connector\", transform, true, {} )",
+        "line": 170,
+        "terms": [
+          "energy_connector"
+        ]
+      },
+      {
+        "context": "local entities = FindService:FindEntitiesByBlueprintInRadius( self.entity,\"buildings/energy/energy_connector\", self.debugFindRadius )",
+        "line": 178,
+        "terms": [
+          "energy_connector",
+          "FindEntitiesByBlueprintInRadius"
+        ]
+      }
+    ],
+    "RIFT_STATION": [
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 43,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 57,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "if ( BuildingService:IsWorking(child0) == true and BuildingService:IsWorking(child1) == true and BuildingService:IsWorking(child2) == true and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsBuildingPowered( self.entity ) )then",
+        "line": 72,
+        "terms": [
+          "IsResourceSupplied",
+          "IsBuildingPowered"
+        ]
+      },
+      {
+        "context": "local portalPowered = (BuildingService:IsBuildingPowered( self.entity ) or self.workingProtectionTimer > 0 ) and self.charging ~= 3",
+        "line": 83,
+        "terms": [
+          "IsBuildingPowered"
+        ]
+      },
+      {
+        "context": "--BuildingService:DisableBuilding( self.entity )",
+        "line": 159,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "if ( BuildingService:IsResourceSupplied( self.entity ) == false ) then",
+        "line": 196,
+        "terms": [
+          "IsResourceSupplied"
+        ]
+      },
+      {
+        "context": "local missingResources = BuildingService:GetMissingResources( self.entity )",
+        "line": 198,
+        "terms": [
+          "GetMissingResources"
+        ]
+      },
+      {
+        "context": "if (BuildingService:IsBuildingPowered( self.entity ) == false ) then",
+        "line": 209,
+        "terms": [
+          "IsBuildingPowered"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 223,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "BuildingService:PauseGuiTimer( self.guiTimer )",
+        "line": 226,
+        "terms": [
+          "PauseGuiTimer"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 251,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "if ( (BuildingService:IsResourceSupplied( self.entity ) == false) or (BuildingService:IsBuildingPowered( self.entity ) == false ) ) then",
+        "line": 302,
+        "terms": [
+          "IsResourceSupplied",
+          "IsBuildingPowered"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 368,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 386,
+        "terms": [
+          "DisableBuilding"
+        ]
+      },
+      {
+        "context": "BuildingService:DisableBuilding( self.entity )",
+        "line": 396,
+        "terms": [
+          "DisableBuilding"
+        ]
+      }
+    ]
+  },
+  "converter_rows": {
+    "K00": [
+      {
+        "line": 40,
+        "resource": "energy",
+        "value": "20"
+      },
+      {
+        "line": 46,
+        "resource": "carbon_vein",
+        "value": "1"
+      },
+      {
+        "line": 55,
+        "resource": "carbonium",
+        "value": "1"
+      }
+    ],
+    "P00": [
+      {
+        "line": 40,
+        "resource": "biomass_plant",
+        "value": "1"
+      },
+      {
+        "line": 49,
+        "resource": "energy",
+        "value": "100"
+      }
+    ],
+    "P02": [
+      {
+        "line": 43,
+        "resource": "biomass_plant",
+        "value": "1"
+      },
+      {
+        "line": 52,
+        "resource": "energy",
+        "value": "150"
+      }
+    ],
+    "P03": [
+      {
+        "line": 43,
+        "resource": "biomass_plant",
+        "value": "1"
+      },
+      {
+        "line": 52,
+        "resource": "energy",
+        "value": "200"
+      }
+    ]
+  },
+  "expectations": {
+    "P02_output": "150",
+    "P02_storage": "150",
+    "P03_output": "200",
+    "P03_storage": "200",
+    "network": "unresolved",
+    "resource_decrease": "comparative_only"
+  },
+  "method": "PowerShell 7.7.0/.NET ZipArchive and regex; independent of Python block parser",
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738"
+  },
+  "status": "pass"
+}
