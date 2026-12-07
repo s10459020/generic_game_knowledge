@@ -1,0 +1,158 @@
+{
+  "consumer_evidence": {
+    "content": {
+      "claim": "building_base statically consumes powered/resource event names",
+      "evidence": {
+        "selected_terms": [
+          "BuildingPowerOffEvent",
+          "BuildingPoweredEvent",
+          "BuildingResourceGrantedEvent",
+          "BuildingResourceMissingEvent",
+          "CalculateBuildTime"
+        ],
+        "sources": [
+          "BASE00",
+          "BASE04",
+          "K_SCRIPT"
+        ]
+      },
+      "id": "C-POWER-CONSUMER",
+      "qualification": "event-handler/static consumer candidate; engine dispatch and state truth unavailable"
+    },
+    "id": "APP-CONSUMER",
+    "status": "partial"
+  },
+  "describe_K_P": {
+    "content": {
+      "candidates": [
+        {
+          "claim": "K00 declares energy and carbon_vein inputs and carbonium output",
+          "evidence": {
+            "inputs": [
+              {
+                "block_lines": [
+                  39,
+                  42
+                ],
+                "direction": "in",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                },
+                "resource": "energy",
+                "value_token": "\"20\""
+              },
+              {
+                "block_lines": [
+                  45,
+                  48
+                ],
+                "direction": "in",
+                "line": {
+                  "resource": 46,
+                  "value": 47
+                },
+                "resource": "carbon_vein",
+                "value_token": "\"1\""
+              }
+            ],
+            "outputs": [
+              {
+                "block_lines": [
+                  54,
+                  57
+                ],
+                "direction": "out",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                },
+                "resource": "carbonium",
+                "value_token": "\"1\""
+              }
+            ],
+            "source_id": "K00"
+          },
+          "id": "C-K-CONVERSION",
+          "qualification": "native declaration; units, cycle and runtime execution unknown"
+        },
+        {
+          "claim": "P00 declares biomass_plant input and energy output",
+          "evidence": {
+            "inputs": [
+              {
+                "block_lines": [
+                  39,
+                  42
+                ],
+                "direction": "in",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                },
+                "resource": "biomass_plant",
+                "value_token": "\"1\""
+              }
+            ],
+            "outputs": [
+              {
+                "block_lines": [
+                  48,
+                  51
+                ],
+                "direction": "out",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                },
+                "resource": "energy",
+                "value_token": "\"100\""
+              }
+            ],
+            "source_id": "P00"
+          },
+          "id": "C-P-CONVERSION",
+          "qualification": "native declaration; units, cycle and runtime execution unknown"
+        }
+      ]
+    },
+    "id": "APP-DESCRIBE",
+    "status": "observed"
+  },
+  "joint_supply_candidate": {
+    "content": {
+      "blocked_by": [
+        "connectivity",
+        "availability",
+        "activation",
+        "runtime scheduling"
+      ],
+      "candidate": {
+        "claim": "P00 output token energy matches K00 input token energy",
+        "evidence": {
+          "consumer": "K00",
+          "matched_resource": "energy",
+          "producer": "P00"
+        },
+        "id": "C-JOINT-TOKEN-MATCH",
+        "qualification": "token compatibility candidate only; no connectivity, shared supply, activation, availability or runtime proof"
+      }
+    },
+    "id": "APP-JOINT",
+    "status": "candidate"
+  },
+  "net_rate": {
+    "content": {
+      "claim": "100 minus 20 must not be reported as a valid net rate",
+      "evidence": {
+        "K00_input_token": "20",
+        "P00_output_token": "100",
+        "P00_reset_interval_token": "0.5"
+      },
+      "id": "C-NET-RATE-BLOCKED",
+      "qualification": "no native units, cycle semantics, throughput, scheduling or loss model established"
+    },
+    "id": "APP-NET-RATE",
+    "status": "unknown"
+  }
+}

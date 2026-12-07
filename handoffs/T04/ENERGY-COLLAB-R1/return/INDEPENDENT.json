@@ -1,0 +1,86 @@
+{
+  "expectations": {
+    "K00_inputs": [
+      "energy:20",
+      "carbon_vein:1"
+    ],
+    "K00_output": "carbonium:1",
+    "P00_input": "biomass_plant:1",
+    "P00_output": "energy:100",
+    "P00_storage": "energy:100",
+    "joint": "token-match candidate only",
+    "net_rate": "blocked"
+  },
+  "method": "PowerShell 7.7.0 and .NET ZipArchive/regex; separate from Python block parser",
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738"
+  },
+  "rows": [
+    {
+      "archive": "00_win_data.zip",
+      "id": "K00",
+      "line_count": 425,
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "resource_value_rows": [
+        {
+          "line": 40,
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "line": 46,
+          "resource": "carbon_vein",
+          "value": "1"
+        },
+        {
+          "line": 55,
+          "resource": "carbonium",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "archive": "03_win_data.zip",
+      "id": "K03",
+      "line_count": 428,
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "resource_value_rows": [
+        {
+          "line": 40,
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "line": 46,
+          "resource": "carbon_vein",
+          "value": "1"
+        },
+        {
+          "line": 55,
+          "resource": "carbonium",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "id": "P00",
+      "line_count": 382,
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "resource_value_rows": [
+        {
+          "line": 40,
+          "resource": "biomass_plant",
+          "value": "1"
+        },
+        {
+          "line": 49,
+          "resource": "energy",
+          "value": "100"
+        }
+      ]
+    }
+  ],
+  "status": "pass"
+}

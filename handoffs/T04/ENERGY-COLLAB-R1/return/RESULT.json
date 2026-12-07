@@ -1,0 +1,61 @@
+{
+  "contract": "GGK-ENERGY-COLLAB-R1",
+  "delivery": "GGK ENERGY-COLLAB-R1",
+  "domains": {
+    "AG": "pass",
+    "App": "pass",
+    "Game": "pass",
+    "SA": "pass"
+  },
+  "facts": {
+    "consumer_sources": 3,
+    "converter_entities": 5,
+    "joint_result": "token-match candidate only",
+    "net_rate_result": "unknown",
+    "source_acquisitions": 8
+  },
+  "independent_check": {
+    "K00_rows_match": true,
+    "K03_rows_match": true,
+    "P00_rows_match": true,
+    "independent_joint_qualified": true,
+    "independent_net_rate_blocked": true,
+    "revision_match": true
+  },
+  "limitations": [
+    "runtime rate units, cycle interval, throughput and priority arbitration are unresolved",
+    "energy network connectivity, shared supply, buffering and distance/topology are unresolved",
+    "biomass_plant and carbon_vein availability, depletion and transport are unresolved",
+    "activation, power gating, resource shortage behavior and consumer scheduling are unresolved",
+    "loader selection/variant precedence and effective runtime definition are unresolved",
+    "no gameplay, Lua execution or engine reverse engineering was performed"
+  ],
+  "next_demand": "engine/runtime evidence for connectivity, availability, scheduling, units and throughput; no closure is claimed by this package",
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "schema": "ENERGY-COLLAB-1",
+  "status": "pass",
+  "test_output": {
+    "errors": 0,
+    "failures": 0,
+    "ids": [
+      "test_consumer_scan_and_negative_evidence",
+      "test_game_app_no_source_or_analyze_call",
+      "test_joint_candidate_is_not_runtime_claim",
+      "test_native_converter_and_storage_observations",
+      "test_rejects_wrong_fixed_revision",
+      "test_serializable_view_and_public_no_bytes",
+      "test_source_revision_and_fingerprints"
+    ],
+    "source_revision": {
+      "appid": "780310",
+      "buildid": "22623738",
+      "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    },
+    "status": "pass",
+    "tests": 7
+  }
+}
