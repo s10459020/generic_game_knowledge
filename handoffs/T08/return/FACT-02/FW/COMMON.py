@@ -1,6 +1,7 @@
 """Bounded shared exchange vocabulary. No game-native syntax or resource list."""
 from hashlib import sha256
 import json
+import re
 from decimal import Decimal, InvalidOperation
 
 VERSION = "GGK-FACT-02-FW-R1"
@@ -24,7 +25,10 @@ def validate(r, kind):
         raise ValueError("artifact integrity mismatch")
 def decimal(token):
     try:
-        x=Decimal(token.strip('"'))
+        raw=token.strip()
+        if len(raw)>=2 and raw[0]==raw[-1]=='"': raw=raw[1:-1]
+        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)",raw): return None
+        x=Decimal(raw)
         return x if x.is_finite() else None
     except (InvalidOperation,AttributeError):
         return None
