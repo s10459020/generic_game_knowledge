@@ -55,8 +55,10 @@ class TestFramework(unittest.TestCase):
         self.acq,self.ana,self.view,self.app=construct(self.requests)
     def test_sa(self):
         self.assertEqual(self.acq[0]["kind"],"acquisition")
-        self.assertEqual(self.ana[0]["upstream"],[self.acq[0]["locator"]["sha256"]])
+        self.assertEqual(self.ana[0]["upstream"],[self.acq[0]["id"]])
         bad=deepcopy(self.acq[0]);bad["content"]+=b"x"
+        with self.assertRaises(ValueError): analyze(bad)
+        bad=deepcopy(self.acq[0]);bad["revision"]["buildid"]="999"
         with self.assertRaises(ValueError): analyze(bad)
     def test_ag(self):
         self.assertEqual(self.view["upstream"],[a["id"] for a in self.ana])
