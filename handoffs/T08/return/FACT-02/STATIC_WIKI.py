@@ -23,6 +23,8 @@ CONTRACT_VERSION = "MVP-Static-0.1"
 STATUS_EXIT = {
     "ok": 0,
     "unknown": 0,
+    "supported": 0,
+    "contradicted": 0,
     "unsupported": 2,
     "rejected": 3,
     "error": 4,
