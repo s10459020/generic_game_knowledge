@@ -1,0 +1,1841 @@
+{
+  "scope": "riftbreaker",
+  "revision": "rb-r3-energy-pilot-2",
+  "status": "candidate",
+  "records": {
+    "source": [],
+    "analyze": [
+      {
+        "id": "riftbreaker:rule:converter-reset-interval-declaration",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.rule",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "ruleId": "rb-converter-reset-interval-declaration",
+          "version": "rb-r3-energy-pilot-2",
+          "ruleKind": "semantic_mapping",
+          "applicability": {
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "field": "reset_interval",
+            "parent": "ResourceConverterDesc",
+            "variants": [
+              "P00",
+              "P02",
+              "P03"
+            ]
+          },
+          "inputs": [
+            "direct field observations with line and native parent"
+          ],
+          "procedure": "Accept only direct reset_interval observations whose exact token agrees with independent extraction. Represent numeric as exact decimal string; unit/dimension/basis unknown. No inference about missing declarations or world effects.",
+          "targetDefinitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "validation": [
+            "exact token, direct field parent and variant",
+            "independent locator and token agreement"
+          ],
+          "failurePolicy": "conflict/unknown; no effective claim"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Candidate mapping"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:observation:reset-interval:P00",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P00"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeLocator": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeKey": "reset_interval",
+          "nativeToken": "0.5",
+          "sequenceOrOccurrence": 1,
+          "parentContext": {
+            "converterBlock": [
+              35,
+              55
+            ],
+            "line": 54,
+            "originalObservationRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          },
+          "observationLimits": "Historical direct field extraction, effective unit and duration unknown"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No fresh native access"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:mapping:reset-interval:P00",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.mapping",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P00"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "observationRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:reset-interval:P00",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "ruleRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "targetDefinitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "bindings": {
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "value": {
+              "token": "0.5",
+              "numeric": "0.5",
+              "quantityKind": "declared_token",
+              "dimension": "unknown",
+              "unit": "unknown",
+              "basis": "unknown",
+              "resourceRef": "not_applicable"
+            }
+          },
+          "outcome": "exact direct native field; semantic definition candidate",
+          "limits": "No effective timing"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Pending independent review"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:claim:reset-interval:P00",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.claim",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P00"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "mappingRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:reset-interval:P00",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "assertion": {
+            "kind": "game.property",
+            "content": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:converter-reset-interval-declaration",
+                "revision": "rb-r3-energy-pilot-2"
+              },
+              "subjectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P00",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "value": {
+                "token": "0.5",
+                "numeric": "0.5",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": "not_applicable"
+              },
+              "presence": "present"
+            }
+          },
+          "applicability": {
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "nativeVariant": "P00",
+            "parent": "ResourceConverterDesc"
+          },
+          "qualificationBasis": "Primary/independent static extraction token and source locator agree; no effective timing inference",
+          "conflictRefs": []
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No world effect"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:observation:reset-interval:P02",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P02"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeLocator": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeKey": "reset_interval",
+          "nativeToken": "0.5",
+          "sequenceOrOccurrence": 1,
+          "parentContext": {
+            "converterBlock": [
+              38,
+              58
+            ],
+            "line": 57,
+            "originalObservationRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          },
+          "observationLimits": "Historical direct field extraction, effective unit and duration unknown"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No fresh native access"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:mapping:reset-interval:P02",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.mapping",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P02"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "observationRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:reset-interval:P02",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "ruleRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "targetDefinitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "bindings": {
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "value": {
+              "token": "0.5",
+              "numeric": "0.5",
+              "quantityKind": "declared_token",
+              "dimension": "unknown",
+              "unit": "unknown",
+              "basis": "unknown",
+              "resourceRef": "not_applicable"
+            }
+          },
+          "outcome": "exact direct native field; semantic definition candidate",
+          "limits": "No effective timing"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Pending independent review"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:claim:reset-interval:P02",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.claim",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P02"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "mappingRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:reset-interval:P02",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "assertion": {
+            "kind": "game.property",
+            "content": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:converter-reset-interval-declaration",
+                "revision": "rb-r3-energy-pilot-2"
+              },
+              "subjectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P02",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "value": {
+                "token": "0.5",
+                "numeric": "0.5",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": "not_applicable"
+              },
+              "presence": "present"
+            }
+          },
+          "applicability": {
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "nativeVariant": "P02",
+            "parent": "ResourceConverterDesc"
+          },
+          "qualificationBasis": "Primary/independent static extraction token and source locator agree; no effective timing inference",
+          "conflictRefs": []
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No world effect"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:observation:reset-interval:P03",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P03"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeLocator": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "nativeKey": "reset_interval",
+          "nativeToken": "0.5",
+          "sequenceOrOccurrence": 1,
+          "parentContext": {
+            "converterBlock": [
+              38,
+              58
+            ],
+            "line": 57,
+            "originalObservationRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          },
+          "observationLimits": "Historical direct field extraction, effective unit and duration unknown"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:locator:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No fresh native access"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:mapping:reset-interval:P03",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.mapping",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P03"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "observationRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:reset-interval:P03",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "ruleRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "targetDefinitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "bindings": {
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "value": {
+              "token": "0.5",
+              "numeric": "0.5",
+              "quantityKind": "declared_token",
+              "dimension": "unknown",
+              "unit": "unknown",
+              "basis": "unknown",
+              "resourceRef": "not_applicable"
+            }
+          },
+          "outcome": "exact direct native field; semantic definition candidate",
+          "limits": "No effective timing"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:rule:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Pending independent review"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:claim:reset-interval:P03",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.claim",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P03"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "mappingRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:reset-interval:P03",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "assertion": {
+            "kind": "game.property",
+            "content": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:converter-reset-interval-declaration",
+                "revision": "rb-r3-energy-pilot-2"
+              },
+              "subjectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P03",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "value": {
+                "token": "0.5",
+                "numeric": "0.5",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": "not_applicable"
+              },
+              "presence": "present"
+            }
+          },
+          "applicability": {
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "nativeVariant": "P03",
+            "parent": "ResourceConverterDesc"
+          },
+          "qualificationBasis": "Primary/independent static extraction token and source locator agree; no effective timing inference",
+          "conflictRefs": []
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No world effect"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:gap:reset-interval-effective-unit",
+        "schema": "ggk.record.r3",
+        "kind": "analyze.gap",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "unknown",
+        "qualification": "unknown",
+        "content": {
+          "demandRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:demand:reset-interval-effective-unit",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "missingKnowledgeOrSource": "effective reset_interval unit/cycle/loader behavior",
+          "attemptedMethods": [
+            "reuse historical direct field observations; compare independent extraction"
+          ],
+          "reason": "Native token agreement does not prove effective timing",
+          "nextEvidenceOrStopCondition": "Authorized applicable static source only; otherwise stop unknown"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:demand:reset-interval-effective-unit",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "No new raw evidence"
+          ]
+        }
+      }
+    ],
+    "game": [
+      {
+        "id": "riftbreaker:definition:converter-reset-interval-declaration",
+        "schema": "ggk.record.r3",
+        "kind": "game.definition",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": "common",
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionId": "riftbreaker:definition:converter-reset-interval-declaration",
+          "definitionRevision": "rb-r3-energy-pilot-2",
+          "knowledgeKind": "property",
+          "meaning": "Direct reset_interval native decimal token within selected ResourceConverterDesc; not proven cycle duration or frequency",
+          "applicability": {
+            "subjectDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:building-native-ref",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "context": "native converter direct field in selected variants P00 P02 P03"
+          },
+          "valueOrRoleSpec": {
+            "type": "Quantity",
+            "cardinality": "0..1 observed in selected block only",
+            "quantityKind": "declared_token",
+            "dimension": "unknown",
+            "unit": "unknown",
+            "basis": "unknown",
+            "comparisonPolicy": "exact decimal token only; no duration or rate inference"
+          },
+          "validation": [
+            "direct field line, parent block and exact source variant",
+            "independent extraction agreement",
+            "missing observation not absence"
+          ],
+          "uncertaintyPolicy": "unknown dimension, unit, cycle and effective loader selection; candidate registry pending independent semantic review",
+          "provenance": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P00.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P00.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P02.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P02.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P03.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P03.direct_fields.reset_interval"
+            }
+          ]
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:building-native-ref",
+            "revision": "rb-r3-energy-pilot-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Not admitted to effective registry"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:property:reset-interval:P00",
+        "schema": "ggk.record.r3",
+        "kind": "game.property",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P00"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "subjectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "value": {
+            "token": "0.5",
+            "numeric": "0.5",
+            "quantityKind": "declared_token",
+            "dimension": "unknown",
+            "unit": "unknown",
+            "basis": "unknown",
+            "resourceRef": "not_applicable"
+          },
+          "presence": "present",
+          "analysisClaimRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Candidate-only property"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:property:reset-interval:P02",
+        "schema": "ggk.record.r3",
+        "kind": "game.property",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P02"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "subjectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "value": {
+            "token": "0.5",
+            "numeric": "0.5",
+            "quantityKind": "declared_token",
+            "dimension": "unknown",
+            "unit": "unknown",
+            "basis": "unknown",
+            "resourceRef": "not_applicable"
+          },
+          "presence": "present",
+          "analysisClaimRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Candidate-only property"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:property:reset-interval:P03",
+        "schema": "ggk.record.r3",
+        "kind": "game.property",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "nativeVariant": "P03"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "subjectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "value": {
+            "token": "0.5",
+            "numeric": "0.5",
+            "quantityKind": "declared_token",
+            "dimension": "unknown",
+            "unit": "unknown",
+            "basis": "unknown",
+            "resourceRef": "not_applicable"
+          },
+          "presence": "present",
+          "analysisClaimRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-reset-interval-declaration",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Candidate-only property"
+          ]
+        }
+      }
+    ],
+    "app": [
+      {
+        "id": "riftbreaker:question:reset-interval-comparison",
+        "schema": "ggk.record.r3",
+        "kind": "app.question",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "userRequest": "Increment test: compare the direct reset_interval declarations for P00/P02/P03; may these be used as seconds per conversion?",
+          "goalRefs": [],
+          "initialStateRef": "unknown",
+          "constraints": [
+            "use candidate declarations only as historical evidence, no effective inference"
+          ],
+          "gameScope": {
+            "scope": "riftbreaker",
+            "snapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          },
+          "requiredEvidence": "direct native field, independent extraction, known timing units if asserting throughput",
+          "successCriteria": "exact tokens and explicit refusal of seconds/rate claim"
+        },
+        "inputs": [],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Test question generated for increment validation"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:reset-interval-effective-unit",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "unknown",
+        "qualification": "unknown",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:reset-interval-comparison",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "subject": "reset_interval",
+            "context": "effective converter timing",
+            "qualification": "supported",
+            "definition": "effective timing unit and cycle semantics"
+          },
+          "reason": "Required before duration or energy throughput calculation",
+          "knownRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P00",
+              "revision": "rb-r3-energy-pilot-2"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P02",
+              "revision": "rb-r3-energy-pilot-2"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P03",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "missing": "unit, cycle semantics, loader selection",
+          "sufficiencyCondition": "qualified applicable engine/static evidence",
+          "statusDetail": "open"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:reset-interval-comparison",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Engine inaccessible; no bypass"
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:result:reset-interval-comparison",
+        "schema": "ggk.record.r3",
+        "kind": "app.result",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:reset-interval-comparison",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          "knowledgeRevision": "rb-r3-energy-pilot-2",
+          "usedKnowledgeRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P00",
+              "revision": "rb-r3-energy-pilot-2"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P02",
+              "revision": "rb-r3-energy-pilot-2"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:reset-interval:P03",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "assumptions": [],
+          "goalEvaluation": "Native token equality established; effective duration/throughput unsupported",
+          "answer": [
+            {
+              "variant": "P00",
+              "token": "0.5",
+              "line": 54,
+              "unit": "unknown"
+            },
+            {
+              "variant": "P02",
+              "token": "0.5",
+              "line": 57,
+              "unit": "unknown"
+            },
+            {
+              "variant": "P03",
+              "token": "0.5",
+              "line": 57,
+              "unit": "unknown"
+            }
+          ],
+          "resultKind": "partial",
+          "unresolvedDemandRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:reset-interval-effective-unit",
+              "revision": "rb-r3-energy-pilot-2"
+            }
+          ],
+          "verificationRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:gap:reset-interval-effective-unit",
+              "revision": "rb-r3-energy-pilot-2"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P00.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P00.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P02.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P02.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "selector": "converter_projections.P03.direct_fields.reset_interval"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+              "selector": "converter_projections.P03.direct_fields.reset_interval"
+            }
+          ],
+          "limits": "No claim that 0.5 means seconds, no division to infer throughput"
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:reset-interval-comparison",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P00",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P02",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:reset-interval:P03",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:demand:reset-interval-effective-unit",
+            "revision": "rb-r3-energy-pilot-2"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:gap:reset-interval-effective-unit",
+            "revision": "rb-r3-energy-pilot-2"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P00.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P02.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+            "selector": "converter_projections.P03.direct_fields.reset_interval"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Candidate registry not admitted"
+          ]
+        }
+      }
+    ]
+  },
+  "review": {
+    "scope": "riftbreaker",
+    "revision": "rb-r3-energy-pilot-2",
+    "baseManifest": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-1/manifest.json",
+      "revision": "29381c2d06de7c87e22a35b12cef4b47b5f6e325",
+      "digest": "b5803a26fe416c01bda66f5152ca944eb1ca6ff6"
+    },
+    "mode": "same-agent fresh readback and separate review; not independent AI adjudication",
+    "findings": [
+      {
+        "definition": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:building-native-ref",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "disposition": "revise_before_acceptance",
+        "reason": "semanticId is member path alone for K00/K03 while definition requires native path plus variant locator. Keep common path as a non-identity grouping key; use snapshot + archive/member/occurrence for variant identity; effective identity unresolved."
+      },
+      {
+        "definition": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:resource-native-ref",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "disposition": "candidate_adequate_with_limits",
+        "reason": "Exact resource token as bounded reference; cannot assert resolved runtime identity or global applicability."
+      },
+      {
+        "definition": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:converter-declaration",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "disposition": "candidate_adequate_for_selected_blocks",
+        "reason": "Ordered inputs and outputs retained. 1..* on both sides only supported for these selected blocks; do not generalize to all native converter types."
+      },
+      {
+        "record": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:search:converter-scope",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "disposition": "revise_before_acceptance",
+        "reason": "Source search hits reference Analyze observations. Use native locator/acquisition references or native result projection so Source can be reused without Analyze."
+      },
+      {
+        "record": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:question:wiki-energy",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "disposition": "candidate_only",
+        "reason": "R3 App effective inference must use accepted definitions; the earlier pilot only compares historical declarations. No promotion."
+      }
+    ],
+    "limits": [
+      "External independent reviewer unavailable",
+      "No new local native file read"
+    ]
+  },
+  "execution": {
+    "baseManifest": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-1/manifest.json",
+      "revision": "29381c2d06de7c87e22a35b12cef4b47b5f6e325",
+      "digest": "b5803a26fe416c01bda66f5152ca944eb1ca6ff6"
+    },
+    "historicalComparisons": [
+      {
+        "variant": "P00",
+        "token": "0.5",
+        "line": 54,
+        "agreement": true,
+        "memberHash": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+      },
+      {
+        "variant": "P02",
+        "token": "0.5",
+        "line": 57,
+        "agreement": true,
+        "memberHash": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+      },
+      {
+        "variant": "P03",
+        "token": "0.5",
+        "line": 57,
+        "agreement": true,
+        "memberHash": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d"
+      }
+    ],
+    "referenceOccurrences": {
+      "old": 58,
+      "new": 66
+    },
+    "sourceNew": 0,
+    "sourceAcquisitionReused": 3,
+    "limits": [
+      "No new Source records because existing acquisitions are sufficient",
+      "Independent historical extraction not independent AI review",
+      "No promotion or effective Guide claim"
+    ]
+  }
+}
