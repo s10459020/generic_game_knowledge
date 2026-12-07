@@ -1,0 +1,26 @@
+name: FACT-02 framework controls
+on:
+  push:
+    branches: [handoff/arc-06]
+    paths:
+      - 'handoffs/T08/return/FACT-02/FW/**'
+      - '.github/workflows/fact02-fw.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and exercise framework
+        working-directory: handoffs/T08/return/FACT-02/FW
+        run: |
+          git rev-parse HEAD
+          python3 -m py_compile *.py
+          python3 -m unittest -v TEST_FW
+      - name: Preserve previous synthetic regression baseline
+        working-directory: handoffs/T08/return/FACT-02/R1
+        run: |
+          python3 -m unittest -v TEST_R1
+          python3 VERIFY_STATIC01.py --synthetic
