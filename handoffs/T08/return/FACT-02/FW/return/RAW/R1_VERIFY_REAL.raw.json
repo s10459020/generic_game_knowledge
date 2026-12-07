@@ -1,0 +1,1857 @@
+{
+  "status": "pass",
+  "service": "STATIC_WIKI.py",
+  "source_revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "checks": {
+    "query_p_ok": true,
+    "query_k_ok": true,
+    "query_version": true,
+    "compare_real": true,
+    "compare_carbonium_greater": true,
+    "compare_steel_unknown": true,
+    "compare_time_equal": true,
+    "compare_require_equal": true,
+    "compare_reverse_less": true,
+    "verify_supported": true,
+    "verify_contradicted": true,
+    "verify_missing_unknown": true,
+    "verify_effective_unknown": true,
+    "explain_trace": true,
+    "explain_unknown_effective": true,
+    "explain_missing_unknown": true,
+    "wrong_revision_rejected": true,
+    "bad_field_rejected": true,
+    "effective_compare_unknown": true,
+    "independent_plant_biomass_powerplant_sha": true,
+    "independent_plant_biomass_powerplant_member": true,
+    "independent_plant_biomass_powerplant_time": true,
+    "independent_carbonium_factory_sha": true,
+    "independent_carbonium_factory_member": true,
+    "independent_carbonium_factory_time": true,
+    "independent_p_carbonium": true,
+    "independent_k_carbonium": true
+  },
+  "observed": {
+    "query": {
+      "p": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "central_index_0": 58520,
+          "bytes": 8169,
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"plant_biomass_powerplant\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"energy\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 20,
+            "line_end": 31
+          },
+          "entry_block": {
+            "line_start": 22,
+            "line_end": 30
+          },
+          "building_cost_block": {
+            "line_start": 26,
+            "line_end": 29
+          },
+          "building_time": {
+            "line": 24,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 27,
+              "native_key": "carbonium",
+              "native_token": "\"100\""
+            },
+            {
+              "line": 28,
+              "native_key": "steel",
+              "native_token": "\"20\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ]
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 72,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "plant_biomass_powerplant",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "k": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "central_index_0": 63524,
+          "bytes": 9056,
+          "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"carbonium_factory\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"resources\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 19,
+            "line_end": 29
+          },
+          "entry_block": {
+            "line_start": 21,
+            "line_end": 28
+          },
+          "building_cost_block": {
+            "line_start": 25,
+            "line_end": 27
+          },
+          "building_time": {
+            "line": 23,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 26,
+              "native_key": "carbonium",
+              "native_token": "\"50\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 26,
+                  "native_key": "carbonium",
+                  "native_token": "\"50\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "unobserved",
+              "entries": []
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 64,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "carbonium_factory",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      }
+    },
+    "compare": {
+      "status": "ok",
+      "service_version": "FACT-02-0.2-R1",
+      "contract_version": "MVP-Static-0.1",
+      "operation": "compare",
+      "overall_status": "unknown",
+      "source_revision": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+      },
+      "configuration": "default",
+      "fields": {
+        "carbonium": {
+          "status": "greater",
+          "comparison_kind": "exact_decimal_token",
+          "left_native_token": "\"100\"",
+          "right_native_token": "\"50\"",
+          "evidence": {
+            "left": {
+              "state": "observed",
+              "entry": {
+                "line": 27,
+                "native_key": "carbonium",
+                "native_token": "\"100\""
+              }
+            },
+            "right": {
+              "state": "observed",
+              "entry": {
+                "line": 26,
+                "native_key": "carbonium",
+                "native_token": "\"50\""
+              }
+            }
+          }
+        },
+        "steel": {
+          "status": "unknown",
+          "diagnostic": "missing or unobserved native field is not treated as zero",
+          "evidence": {
+            "left": {
+              "state": "observed",
+              "entry": {
+                "line": 28,
+                "native_key": "steel",
+                "native_token": "\"20\""
+              }
+            },
+            "right": {
+              "state": "unobserved",
+              "entry": null
+            }
+          }
+        },
+        "building_time": {
+          "status": "equal",
+          "comparison_kind": "exact_decimal_token",
+          "left_native_token": "10",
+          "right_native_token": "10",
+          "evidence": {
+            "left": {
+              "state": "observed",
+              "entry": {
+                "line": 24,
+                "native_key": "building_time",
+                "native_token": "10"
+              }
+            },
+            "right": {
+              "state": "observed",
+              "entry": {
+                "line": 23,
+                "native_key": "building_time",
+                "native_token": "10"
+              }
+            }
+          }
+        },
+        "require": {
+          "status": "equal",
+          "comparison_kind": "exact_native_text",
+          "left_native_token": "\"headquarters\"",
+          "right_native_token": "\"headquarters\"",
+          "evidence": {
+            "left": {
+              "state": "observed",
+              "entry": {
+                "line": 15,
+                "native_key": "require",
+                "native_token": "\"headquarters\""
+              }
+            },
+            "right": {
+              "state": "observed",
+              "entry": {
+                "line": 15,
+                "native_key": "require",
+                "native_token": "\"headquarters\""
+              }
+            }
+          }
+        }
+      },
+      "left_query": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "central_index_0": 58520,
+          "bytes": 8169,
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"plant_biomass_powerplant\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"energy\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 20,
+            "line_end": 31
+          },
+          "entry_block": {
+            "line_start": 22,
+            "line_end": 30
+          },
+          "building_cost_block": {
+            "line_start": 26,
+            "line_end": 29
+          },
+          "building_time": {
+            "line": 24,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 27,
+              "native_key": "carbonium",
+              "native_token": "\"100\""
+            },
+            {
+              "line": 28,
+              "native_key": "steel",
+              "native_token": "\"20\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ]
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 72,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "plant_biomass_powerplant",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "right_query": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "central_index_0": 63524,
+          "bytes": 9056,
+          "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"carbonium_factory\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"resources\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 19,
+            "line_end": 29
+          },
+          "entry_block": {
+            "line_start": 21,
+            "line_end": 28
+          },
+          "building_cost_block": {
+            "line_start": 25,
+            "line_end": 27
+          },
+          "building_time": {
+            "line": 23,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 26,
+              "native_key": "carbonium",
+              "native_token": "\"50\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 26,
+                  "native_key": "carbonium",
+                  "native_token": "\"50\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "unobserved",
+              "entries": []
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 64,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "carbonium_factory",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "qualifications": {
+        "comparison_scope": "same game source revision, archive/member occurrence, native default configuration, and field role",
+        "numeric": "exact decimal token comparison only",
+        "text": "exact native token comparison only",
+        "effective_semantics": "unknown",
+        "missing_values": "unknown, never zero"
+      }
+    },
+    "compare_reverse": {
+      "status": "ok",
+      "service_version": "FACT-02-0.2-R1",
+      "contract_version": "MVP-Static-0.1",
+      "operation": "compare",
+      "overall_status": "ok",
+      "source_revision": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+      },
+      "configuration": "default",
+      "fields": {
+        "carbonium": {
+          "status": "less",
+          "comparison_kind": "exact_decimal_token",
+          "left_native_token": "\"50\"",
+          "right_native_token": "\"100\"",
+          "evidence": {
+            "left": {
+              "state": "observed",
+              "entry": {
+                "line": 26,
+                "native_key": "carbonium",
+                "native_token": "\"50\""
+              }
+            },
+            "right": {
+              "state": "observed",
+              "entry": {
+                "line": 27,
+                "native_key": "carbonium",
+                "native_token": "\"100\""
+              }
+            }
+          }
+        }
+      },
+      "left_query": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "central_index_0": 63524,
+          "bytes": 9056,
+          "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"carbonium_factory\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/resources/carbonium_factory\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"resources\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 19,
+            "line_end": 29
+          },
+          "entry_block": {
+            "line_start": 21,
+            "line_end": 28
+          },
+          "building_cost_block": {
+            "line_start": 25,
+            "line_end": 27
+          },
+          "building_time": {
+            "line": 23,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 26,
+              "native_key": "carbonium",
+              "native_token": "\"50\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 26,
+                  "native_key": "carbonium",
+                  "native_token": "\"50\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "unobserved",
+              "entries": []
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 64,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "carbonium_factory",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "right_query": {
+        "status": "ok",
+        "contract_version": "MVP-Static-0.1",
+        "scope": "selected native member and default configuration only",
+        "evidence_qualification": {
+          "observation": "direct_native_read",
+          "structure": "bounded_parse",
+          "independent_verification": "not_performed_by_query",
+          "effective_semantics": "unknown",
+          "unit_and_game_type": "unknown",
+          "coverage": "partial",
+          "version": "manifest_read_and_requested_fields_checked"
+        },
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "central_index_0": 58520,
+          "bytes": 8169,
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "encoding": "utf-8"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"plant_biomass_powerplant\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"energy\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 20,
+            "line_end": 31
+          },
+          "entry_block": {
+            "line_start": 22,
+            "line_end": 30
+          },
+          "building_cost_block": {
+            "line_start": 26,
+            "line_end": 29
+          },
+          "building_time": {
+            "line": 24,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 27,
+              "native_key": "carbonium",
+              "native_token": "\"100\""
+            },
+            {
+              "line": 28,
+              "native_key": "steel",
+              "native_token": "\"20\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ]
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "qualifications": [
+          {
+            "line": 15,
+            "native_key": "require",
+            "native_token": "\"headquarters\""
+          }
+        ],
+        "references": [
+          {
+            "line": 72,
+            "native_key": "script",
+            "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+            "container": "LuaDesc"
+          }
+        ],
+        "unknowns": [
+          "native tokens are not assigned units or effective runtime meaning",
+          "effective payment and construction behavior are not established by this static slice"
+        ],
+        "query": {
+          "object_name": "plant_biomass_powerplant",
+          "member": null,
+          "configuration": "default",
+          "mode": "native"
+        },
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "qualifications": {
+        "comparison_scope": "same game source revision, archive/member occurrence, native default configuration, and field role",
+        "numeric": "exact decimal token comparison only",
+        "text": "exact native token comparison only",
+        "effective_semantics": "unknown",
+        "missing_values": "unknown, never zero"
+      }
+    },
+    "verify": {
+      "supported": {
+        "status": "supported",
+        "service_version": "FACT-02-0.2-R1",
+        "contract_version": "MVP-Static-0.1",
+        "operation": "verify",
+        "claim": {
+          "archive": "00_win_data.zip",
+          "object_name": "plant_biomass_powerplant",
+          "occurrence": 1,
+          "configuration": "default",
+          "mode": "native",
+          "field": "carbonium",
+          "expected_raw_token": "\"100\"",
+          "source_revision": {
+            "appid": "780310",
+            "buildid": "22623738",
+            "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          }
+        },
+        "expected_raw_token": "\"100\"",
+        "observed_raw_token": "\"100\"",
+        "evidence": {
+          "state": "observed",
+          "entry": {
+            "line": 27,
+            "native_key": "carbonium",
+            "native_token": "\"100\""
+          },
+          "query": {
+            "status": "ok",
+            "contract_version": "MVP-Static-0.1",
+            "scope": "selected native member and default configuration only",
+            "evidence_qualification": {
+              "observation": "direct_native_read",
+              "structure": "bounded_parse",
+              "independent_verification": "not_performed_by_query",
+              "effective_semantics": "unknown",
+              "unit_and_game_type": "unknown",
+              "coverage": "partial",
+              "version": "manifest_read_and_requested_fields_checked"
+            },
+            "source": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+              "occurrence": 1,
+              "central_index_0": 58520,
+              "bytes": 8169,
+              "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+              "encoding": "utf-8"
+            },
+            "identity": {
+              "outer_path_native": {
+                "line": 3,
+                "native_key": "name",
+                "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+              },
+              "object_name_native": {
+                "line": 7,
+                "native_key": "name",
+                "native_token": "\"plant_biomass_powerplant\""
+              },
+              "blueprint_native": {
+                "line": 8,
+                "native_key": "bp",
+                "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+              },
+              "category_native": {
+                "line": 9,
+                "native_key": "category",
+                "native_token": "\"energy\""
+              },
+              "block": {
+                "name": "BuildingDesc",
+                "line_start": 6,
+                "line_end": 32
+              }
+            },
+            "configuration": {
+              "name": "default",
+              "parent_path": [
+                "BuildingDesc",
+                "costs",
+                "BuildingCostInfo",
+                "building_cost"
+              ],
+              "block": {
+                "line_start": 20,
+                "line_end": 31
+              },
+              "entry_block": {
+                "line_start": 22,
+                "line_end": 30
+              },
+              "building_cost_block": {
+                "line_start": 26,
+                "line_end": 29
+              },
+              "building_time": {
+                "line": 24,
+                "native_key": "building_time",
+                "native_token": "10"
+              },
+              "resources": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                },
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ],
+              "field_status": {
+                "carbonium": {
+                  "status": "observed",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "native_key": "carbonium",
+                      "native_token": "\"100\""
+                    }
+                  ]
+                },
+                "steel": {
+                  "status": "observed",
+                  "entries": [
+                    {
+                      "line": 28,
+                      "native_key": "steel",
+                      "native_token": "\"20\""
+                    }
+                  ]
+                }
+              },
+              "unparsed_nested_blocks": []
+            },
+            "qualifications": [
+              {
+                "line": 15,
+                "native_key": "require",
+                "native_token": "\"headquarters\""
+              }
+            ],
+            "references": [
+              {
+                "line": 72,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+                "container": "LuaDesc"
+              }
+            ],
+            "unknowns": [
+              "native tokens are not assigned units or effective runtime meaning",
+              "effective payment and construction behavior are not established by this static slice"
+            ],
+            "query": {
+              "object_name": "plant_biomass_powerplant",
+              "member": null,
+              "configuration": "default",
+              "mode": "native"
+            },
+            "source_revision": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "service_version": "FACT-02-0.2-R1"
+          }
+        },
+        "qualification": "native single-value token matched exactly; effective semantics and units remain unknown"
+      },
+      "contradicted": {
+        "status": "contradicted",
+        "service_version": "FACT-02-0.2-R1",
+        "contract_version": "MVP-Static-0.1",
+        "operation": "verify",
+        "claim": {
+          "archive": "00_win_data.zip",
+          "object_name": "plant_biomass_powerplant",
+          "occurrence": 1,
+          "configuration": "default",
+          "mode": "native",
+          "field": "carbonium",
+          "expected_raw_token": "\"999\"",
+          "source_revision": {
+            "appid": "780310",
+            "buildid": "22623738",
+            "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          }
+        },
+        "expected_raw_token": "\"999\"",
+        "observed_raw_token": "\"100\"",
+        "evidence": {
+          "state": "observed",
+          "entry": {
+            "line": 27,
+            "native_key": "carbonium",
+            "native_token": "\"100\""
+          },
+          "query": {
+            "status": "ok",
+            "contract_version": "MVP-Static-0.1",
+            "scope": "selected native member and default configuration only",
+            "evidence_qualification": {
+              "observation": "direct_native_read",
+              "structure": "bounded_parse",
+              "independent_verification": "not_performed_by_query",
+              "effective_semantics": "unknown",
+              "unit_and_game_type": "unknown",
+              "coverage": "partial",
+              "version": "manifest_read_and_requested_fields_checked"
+            },
+            "source": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+              "occurrence": 1,
+              "central_index_0": 58520,
+              "bytes": 8169,
+              "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+              "encoding": "utf-8"
+            },
+            "identity": {
+              "outer_path_native": {
+                "line": 3,
+                "native_key": "name",
+                "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+              },
+              "object_name_native": {
+                "line": 7,
+                "native_key": "name",
+                "native_token": "\"plant_biomass_powerplant\""
+              },
+              "blueprint_native": {
+                "line": 8,
+                "native_key": "bp",
+                "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+              },
+              "category_native": {
+                "line": 9,
+                "native_key": "category",
+                "native_token": "\"energy\""
+              },
+              "block": {
+                "name": "BuildingDesc",
+                "line_start": 6,
+                "line_end": 32
+              }
+            },
+            "configuration": {
+              "name": "default",
+              "parent_path": [
+                "BuildingDesc",
+                "costs",
+                "BuildingCostInfo",
+                "building_cost"
+              ],
+              "block": {
+                "line_start": 20,
+                "line_end": 31
+              },
+              "entry_block": {
+                "line_start": 22,
+                "line_end": 30
+              },
+              "building_cost_block": {
+                "line_start": 26,
+                "line_end": 29
+              },
+              "building_time": {
+                "line": 24,
+                "native_key": "building_time",
+                "native_token": "10"
+              },
+              "resources": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                },
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ],
+              "field_status": {
+                "carbonium": {
+                  "status": "observed",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "native_key": "carbonium",
+                      "native_token": "\"100\""
+                    }
+                  ]
+                },
+                "steel": {
+                  "status": "observed",
+                  "entries": [
+                    {
+                      "line": 28,
+                      "native_key": "steel",
+                      "native_token": "\"20\""
+                    }
+                  ]
+                }
+              },
+              "unparsed_nested_blocks": []
+            },
+            "qualifications": [
+              {
+                "line": 15,
+                "native_key": "require",
+                "native_token": "\"headquarters\""
+              }
+            ],
+            "references": [
+              {
+                "line": 72,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+                "container": "LuaDesc"
+              }
+            ],
+            "unknowns": [
+              "native tokens are not assigned units or effective runtime meaning",
+              "effective payment and construction behavior are not established by this static slice"
+            ],
+            "query": {
+              "object_name": "plant_biomass_powerplant",
+              "member": null,
+              "configuration": "default",
+              "mode": "native"
+            },
+            "source_revision": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "service_version": "FACT-02-0.2-R1"
+          }
+        },
+        "qualification": "native single-value token contradicted the claim; this is not an effective-runtime conclusion"
+      },
+      "missing": {
+        "status": "unknown",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "native field is unobserved; absence is not contradiction",
+        "claim": {
+          "archive": "00_win_data.zip",
+          "object_name": "carbonium_factory",
+          "occurrence": 1,
+          "configuration": "default",
+          "mode": "native",
+          "field": "steel",
+          "expected_raw_token": "\"20\"",
+          "source_revision": {
+            "appid": "780310",
+            "buildid": "22623738",
+            "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          }
+        },
+        "evidence": {
+          "state": "unobserved",
+          "entry": null,
+          "query": {
+            "status": "ok",
+            "contract_version": "MVP-Static-0.1",
+            "scope": "selected native member and default configuration only",
+            "evidence_qualification": {
+              "observation": "direct_native_read",
+              "structure": "bounded_parse",
+              "independent_verification": "not_performed_by_query",
+              "effective_semantics": "unknown",
+              "unit_and_game_type": "unknown",
+              "coverage": "partial",
+              "version": "manifest_read_and_requested_fields_checked"
+            },
+            "source": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 63524,
+              "bytes": 9056,
+              "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+              "encoding": "utf-8"
+            },
+            "identity": {
+              "outer_path_native": {
+                "line": 3,
+                "native_key": "name",
+                "native_token": "\"buildings/resources/carbonium_factory\""
+              },
+              "object_name_native": {
+                "line": 7,
+                "native_key": "name",
+                "native_token": "\"carbonium_factory\""
+              },
+              "blueprint_native": {
+                "line": 8,
+                "native_key": "bp",
+                "native_token": "\"buildings/resources/carbonium_factory\""
+              },
+              "category_native": {
+                "line": 9,
+                "native_key": "category",
+                "native_token": "\"resources\""
+              },
+              "block": {
+                "name": "BuildingDesc",
+                "line_start": 6,
+                "line_end": 32
+              }
+            },
+            "configuration": {
+              "name": "default",
+              "parent_path": [
+                "BuildingDesc",
+                "costs",
+                "BuildingCostInfo",
+                "building_cost"
+              ],
+              "block": {
+                "line_start": 19,
+                "line_end": 29
+              },
+              "entry_block": {
+                "line_start": 21,
+                "line_end": 28
+              },
+              "building_cost_block": {
+                "line_start": 25,
+                "line_end": 27
+              },
+              "building_time": {
+                "line": 23,
+                "native_key": "building_time",
+                "native_token": "10"
+              },
+              "resources": [
+                {
+                  "line": 26,
+                  "native_key": "carbonium",
+                  "native_token": "\"50\""
+                }
+              ],
+              "field_status": {
+                "carbonium": {
+                  "status": "observed",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "native_key": "carbonium",
+                      "native_token": "\"50\""
+                    }
+                  ]
+                },
+                "steel": {
+                  "status": "unobserved",
+                  "entries": []
+                }
+              },
+              "unparsed_nested_blocks": []
+            },
+            "qualifications": [
+              {
+                "line": 15,
+                "native_key": "require",
+                "native_token": "\"headquarters\""
+              }
+            ],
+            "references": [
+              {
+                "line": 64,
+                "native_key": "script",
+                "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+                "container": "LuaDesc"
+              }
+            ],
+            "unknowns": [
+              "native tokens are not assigned units or effective runtime meaning",
+              "effective payment and construction behavior are not established by this static slice"
+            ],
+            "query": {
+              "object_name": "carbonium_factory",
+              "member": null,
+              "configuration": "default",
+              "mode": "native"
+            },
+            "source_revision": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "service_version": "FACT-02-0.2-R1"
+          }
+        },
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "effective": {
+        "status": "unknown",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "effective claim cannot be verified from native static evidence",
+        "claim": {
+          "archive": "00_win_data.zip",
+          "object_name": "plant_biomass_powerplant",
+          "occurrence": 1,
+          "configuration": "default",
+          "mode": "effective",
+          "field": "carbonium",
+          "expected_raw_token": "\"100\""
+        },
+        "service_version": "FACT-02-0.2-R1"
+      }
+    },
+    "explain": {
+      "p_carbonium": {
+        "status": "ok",
+        "service_version": "FACT-02-0.2-R1",
+        "contract_version": "MVP-Static-0.1",
+        "operation": "explain",
+        "source_revision": {
+          "appid": "780310",
+          "buildid": "22623738",
+          "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+        },
+        "identity": {
+          "outer_path_native": {
+            "line": 3,
+            "native_key": "name",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "object_name_native": {
+            "line": 7,
+            "native_key": "name",
+            "native_token": "\"plant_biomass_powerplant\""
+          },
+          "blueprint_native": {
+            "line": 8,
+            "native_key": "bp",
+            "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+          },
+          "category_native": {
+            "line": 9,
+            "native_key": "category",
+            "native_token": "\"energy\""
+          },
+          "block": {
+            "name": "BuildingDesc",
+            "line_start": 6,
+            "line_end": 32
+          }
+        },
+        "configuration": {
+          "name": "default",
+          "parent_path": [
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ],
+          "block": {
+            "line_start": 20,
+            "line_end": 31
+          },
+          "entry_block": {
+            "line_start": 22,
+            "line_end": 30
+          },
+          "building_cost_block": {
+            "line_start": 26,
+            "line_end": 29
+          },
+          "building_time": {
+            "line": 24,
+            "native_key": "building_time",
+            "native_token": "10"
+          },
+          "resources": [
+            {
+              "line": 27,
+              "native_key": "carbonium",
+              "native_token": "\"100\""
+            },
+            {
+              "line": 28,
+              "native_key": "steel",
+              "native_token": "\"20\""
+            }
+          ],
+          "field_status": {
+            "carbonium": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 27,
+                  "native_key": "carbonium",
+                  "native_token": "\"100\""
+                }
+              ]
+            },
+            "steel": {
+              "status": "observed",
+              "entries": [
+                {
+                  "line": 28,
+                  "native_key": "steel",
+                  "native_token": "\"20\""
+                }
+              ]
+            }
+          },
+          "unparsed_nested_blocks": []
+        },
+        "fact": {
+          "field": "carbonium",
+          "native_token": "\"100\"",
+          "statement": "The native resource token is preserved literally; its effective payment semantics and unit are unknown."
+        },
+        "trace": {
+          "source": {
+            "archive": "00_win_data.zip",
+            "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+            "occurrence": 1,
+            "central_index_0": 58520,
+            "bytes": 8169,
+            "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+            "encoding": "utf-8"
+          },
+          "location": {
+            "archive": "00_win_data.zip",
+            "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+            "occurrence": 1,
+            "field": "carbonium",
+            "line": 27,
+            "block": {
+              "line_start": 26,
+              "line_end": 29
+            }
+          },
+          "qualifications": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "references": [
+            {
+              "kind": "native_reference",
+              "container": "LuaDesc",
+              "native_key": "script",
+              "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+              "line": 72,
+              "qualification": "reference only; script effects are not executed or inferred"
+            }
+          ]
+        },
+        "unknowns": [
+          "Lua or other referenced script effects are not executed",
+          "condition semantics for require are unknown",
+          "effective payment and construction behavior are not established by this static slice",
+          "effective payment, consumption, and runtime behavior are unknown",
+          "native tokens are not assigned units or effective runtime meaning",
+          "time unit and effective construction timing are unknown"
+        ],
+        "scope": "bounded native static explanation; no game execution or semantic inference"
+      },
+      "k_steel": {
+        "status": "unknown",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "native field is unobserved; no absence or zero is inferred",
+        "query": {
+          "status": "ok",
+          "contract_version": "MVP-Static-0.1",
+          "scope": "selected native member and default configuration only",
+          "evidence_qualification": {
+            "observation": "direct_native_read",
+            "structure": "bounded_parse",
+            "independent_verification": "not_performed_by_query",
+            "effective_semantics": "unknown",
+            "unit_and_game_type": "unknown",
+            "coverage": "partial",
+            "version": "manifest_read_and_requested_fields_checked"
+          },
+          "source": {
+            "archive": "00_win_data.zip",
+            "member": "entities/buildings/resources/carbonium_factory.ent",
+            "occurrence": 1,
+            "central_index_0": 63524,
+            "bytes": 9056,
+            "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+            "encoding": "utf-8"
+          },
+          "identity": {
+            "outer_path_native": {
+              "line": 3,
+              "native_key": "name",
+              "native_token": "\"buildings/resources/carbonium_factory\""
+            },
+            "object_name_native": {
+              "line": 7,
+              "native_key": "name",
+              "native_token": "\"carbonium_factory\""
+            },
+            "blueprint_native": {
+              "line": 8,
+              "native_key": "bp",
+              "native_token": "\"buildings/resources/carbonium_factory\""
+            },
+            "category_native": {
+              "line": 9,
+              "native_key": "category",
+              "native_token": "\"resources\""
+            },
+            "block": {
+              "name": "BuildingDesc",
+              "line_start": 6,
+              "line_end": 32
+            }
+          },
+          "configuration": {
+            "name": "default",
+            "parent_path": [
+              "BuildingDesc",
+              "costs",
+              "BuildingCostInfo",
+              "building_cost"
+            ],
+            "block": {
+              "line_start": 19,
+              "line_end": 29
+            },
+            "entry_block": {
+              "line_start": 21,
+              "line_end": 28
+            },
+            "building_cost_block": {
+              "line_start": 25,
+              "line_end": 27
+            },
+            "building_time": {
+              "line": 23,
+              "native_key": "building_time",
+              "native_token": "10"
+            },
+            "resources": [
+              {
+                "line": 26,
+                "native_key": "carbonium",
+                "native_token": "\"50\""
+              }
+            ],
+            "field_status": {
+              "carbonium": {
+                "status": "observed",
+                "entries": [
+                  {
+                    "line": 26,
+                    "native_key": "carbonium",
+                    "native_token": "\"50\""
+                  }
+                ]
+              },
+              "steel": {
+                "status": "unobserved",
+                "entries": []
+              }
+            },
+            "unparsed_nested_blocks": []
+          },
+          "qualifications": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "references": [
+            {
+              "line": 64,
+              "native_key": "script",
+              "native_token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+              "container": "LuaDesc"
+            }
+          ],
+          "unknowns": [
+            "native tokens are not assigned units or effective runtime meaning",
+            "effective payment and construction behavior are not established by this static slice"
+          ],
+          "query": {
+            "object_name": "carbonium_factory",
+            "member": null,
+            "configuration": "default",
+            "mode": "native"
+          },
+          "source_revision": {
+            "appid": "780310",
+            "buildid": "22623738",
+            "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          },
+          "service_version": "FACT-02-0.2-R1"
+        },
+        "service_version": "FACT-02-0.2-R1"
+      }
+    },
+    "negative": {
+      "wrong_revision": {
+        "status": "rejected",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "BuildID does not match requested source revision",
+        "expected_buildid": "wrong-build",
+        "actual_buildid": "22623738"
+      },
+      "bad_field": {
+        "status": "rejected",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "unsupported comparison field",
+        "fields": [
+          "not_a_native_field"
+        ],
+        "service_version": "FACT-02-0.2-R1"
+      },
+      "effective_compare": {
+        "status": "unknown",
+        "contract_version": "MVP-Static-0.1",
+        "diagnostic": "effective comparison is not established by static evidence",
+        "service_version": "FACT-02-0.2-R1"
+      }
+    }
+  },
+  "limitations": [
+    "Real source only: direct native ZIP read with fixed AppID/BuildID/manifest fingerprint.",
+    "Native tokens are not assigned units or effective runtime semantics.",
+    "This runner does not execute the game or referenced Lua scripts."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "contract": "GGK-FACT-02-FW-R1",
+  "source_to_analyze": [
+    {
+      "acquisition_id": "907c9dfd4a43af255d128ed18fb773ef66264e6971070fca993e8cfcb6e37288",
+      "analysis_id": "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+      "analysis_upstream": [
+        "907c9dfd4a43af255d128ed18fb773ef66264e6971070fca993e8cfcb6e37288"
+      ]
+    },
+    {
+      "acquisition_id": "1805271a8d6714a8522961ebb31b2ff356995a0a52d3e25569ed5b0dcee38c88",
+      "analysis_id": "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1",
+      "analysis_upstream": [
+        "1805271a8d6714a8522961ebb31b2ff356995a0a52d3e25569ed5b0dcee38c88"
+      ]
+    }
+  ],
+  "analyze_to_game": {
+    "analysis_ids": [
+      "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+      "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1"
+    ],
+    "game_id": "73e96adc0c74d371501e0d62336b4776b33d7b041f098aaab1204af8e832a68a",
+    "game_upstream": [
+      "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+      "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1"
+    ]
+  },
+  "game_to_app": {
+    "knowledge_id": "73e96adc0c74d371501e0d62336b4776b33d7b041f098aaab1204af8e832a68a",
+    "application_ids": {
+      "plant_biomass_powerplant:carbonium": "7e614bce067dbee7b9f52e13d1256182564742aaa65f8be21a4f1555ed1b15c1",
+      "plant_biomass_powerplant:steel": "e5274aeec2bde72547492797a85eba8296adec60aabbb1cf79ccc3ef5ae40c0e",
+      "plant_biomass_powerplant:duration": "b794bcf1ff75efacd15ba15d723e1199e149d5ae2afd933110c8d0ea4e64b6ba",
+      "plant_biomass_powerplant:requirement_reference": "7ff528013679aa43e459cf92e7ada69b2597b06444e55b78a02a8b9353f4f2cb",
+      "plant_biomass_powerplant:script_reference": "7aad64cf8dd988e23ee4496af33a652c2e60640e9d9cd86a47e3ffa0d2eb00a1",
+      "carbonium_factory:carbonium": "14417a37b45f0e3fd699783da3caa486c7e12fc8a15a5e8deb72f650001368de",
+      "carbonium_factory:duration": "222e8e70cc978c734a6d14ce45dd8b364125fe3fbabbafff3b1c2724bbdc5b7d",
+      "carbonium_factory:requirement_reference": "374392e658bc8376aecfa21b9aced1f6465886b160e52bd9b9b06fb7577a96bd",
+      "carbonium_factory:script_reference": "07d32742f4359367149c89fb393d2b64e857cdd9522b76f2fac284370438a371",
+      "carbon": "8c1b86203832349808f304a6942d4a6146b85a7931abbe778edfeec8229eab6e",
+      "reverse": "caf962e801368e69d1a1886fbb82d84c76964dba6d2f45354a89911fedf2139d",
+      "steel": "efcc3c759cfad763d26260fe0a279229c921adda5dae0edd47f92a34d5d41466",
+      "time": "53daff6807c90bdc5484acf1a4bb45da31491a8f864c0dddc3cc520723edb091",
+      "require": "751f97996484c42f290960cea540c4cd5703e7c0aa863b64ac4c45566bb950bf"
+    },
+    "all_app_upstream_knowledge": true
+  },
+  "operation_statuses": {
+    "plant_biomass_powerplant:carbonium": "ok",
+    "plant_biomass_powerplant:steel": "ok",
+    "plant_biomass_powerplant:duration": "ok",
+    "plant_biomass_powerplant:requirement_reference": "ok",
+    "plant_biomass_powerplant:script_reference": "ok",
+    "carbonium_factory:carbonium": "ok",
+    "carbonium_factory:duration": "ok",
+    "carbonium_factory:requirement_reference": "ok",
+    "carbonium_factory:script_reference": "ok",
+    "carbon": "greater",
+    "reverse": "less",
+    "steel": "unknown",
+    "time": "equal",
+    "require": "equal"
+  },
+  "isolation_checks": {
+    "app_source_zip_access_blocked": true,
+    "app_analyze_call_blocked": true,
+    "app_reads_knowledge_only": true,
+    "same_view_reused_for_multiple_operations": true
+  },
+  "provenance_checks": {
+    "app_trace_contains_observation": true,
+    "app_trace_contains_analysis": true,
+    "app_trace_contains_acquisition": true,
+    "game_claims_reference_analysis_observations": true
+  }
+}

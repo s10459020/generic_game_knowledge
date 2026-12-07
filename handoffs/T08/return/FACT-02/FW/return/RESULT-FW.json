@@ -1,0 +1,186 @@
+{
+  "status": "pass",
+  "task": "FACT-02-FW four-domain real-source acceptance",
+  "fixed_commit": "3d1c6aabe78b57fe5445a6504c1534bb14e43856",
+  "fixed_engineering_commit": "861665884c86794dfd0e0ca03fe684c32b75e887",
+  "branch": "handoff/arc-06",
+  "authority": {
+    "main_commit": "437c6e6be876fb670be4f6abca5c0c9bd8a9100d",
+    "agents_blob": "357a0ad25bac859422a06ffaea662ca22367a4f2",
+    "active_blob": "bdc21cf6bb6bb8c544cc32a4ec4615abc48fe71c",
+    "handoff_blob": "d481aa9c429d34e946f20304b231a757510d3f8d",
+    "return_path": "handoffs/T08/return/FACT-02/FW/return/"
+  },
+  "fixed_inputs": {
+    "common": "2659a8315735ebc9afcfcd1c64eb08eecd8b451c",
+    "adapter": "cfb631b0fbe0726d23e038eb4ecc1bb9e022a2e0",
+    "analyze": "9226ea5b5867a087a5c29832f623d28cfa5db3d1",
+    "game": "2190db5128c4a728e95dad154ecd6af53ecf59d3",
+    "app": "88fe7b8e5c25870f8b7bf19e24d341f5706e4ee4",
+    "pipeline": "eb541c9d678975a6e1ee16c72202c0af6c06a911",
+    "fw_tests": "35ec9b37c538ccf72951bd1fddd959b65e4887fa",
+    "fw_verifier": "62b8c1ada3d43c31c8bdcbc2e6eb2524da985878",
+    "independent_raw": "db0951c7af8ab91d769b6fe09445022ecafd3074"
+  },
+  "source_revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "real_source": {
+    "method": "PowerShell 7.7.0 / .NET 11.0.0 direct ZipArchive",
+    "p": {
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "central_index_0": 58520,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    },
+    "k": {
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "central_index_0": 63524,
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+    },
+    "matches_fixed_independent_raw": true
+  },
+  "acceptance": {
+    "four_domain_real": {
+      "status": "pass",
+      "checks_total": 61,
+      "failed": []
+    },
+    "framework_synthetic": {
+      "status": "pass",
+      "tests": 10,
+      "failed": 0
+    },
+    "old_r1_real": {
+      "status": "pass",
+      "checks": 27,
+      "failed": 0
+    },
+    "old_static01_real": {
+      "status": "pass",
+      "p": "31/31",
+      "k": "31/31"
+    },
+    "old_static01_synthetic": {
+      "status": "pass",
+      "checks": 27,
+      "failed": 0
+    },
+    "old_r1_synthetic": {
+      "status": "pass",
+      "tests": 10,
+      "failed": 0
+    }
+  },
+  "exchange": {
+    "status": "pass",
+    "contract": "GGK-FACT-02-FW-R1",
+    "source_to_analyze": [
+      {
+        "acquisition_id": "907c9dfd4a43af255d128ed18fb773ef66264e6971070fca993e8cfcb6e37288",
+        "analysis_id": "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+        "analysis_upstream": [
+          "907c9dfd4a43af255d128ed18fb773ef66264e6971070fca993e8cfcb6e37288"
+        ]
+      },
+      {
+        "acquisition_id": "1805271a8d6714a8522961ebb31b2ff356995a0a52d3e25569ed5b0dcee38c88",
+        "analysis_id": "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1",
+        "analysis_upstream": [
+          "1805271a8d6714a8522961ebb31b2ff356995a0a52d3e25569ed5b0dcee38c88"
+        ]
+      }
+    ],
+    "analyze_to_game": {
+      "analysis_ids": [
+        "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+        "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1"
+      ],
+      "game_id": "73e96adc0c74d371501e0d62336b4776b33d7b041f098aaab1204af8e832a68a",
+      "game_upstream": [
+        "10d5c5ecdcaa208ca0a274b68f1f4d185ab5fc1f15e23f5655739f44e3a65863",
+        "5fcf6c03a57185fb4d4b93212f3e648e90e199e730758a3aa474516827e1e6d1"
+      ]
+    },
+    "game_to_app": {
+      "knowledge_id": "73e96adc0c74d371501e0d62336b4776b33d7b041f098aaab1204af8e832a68a",
+      "application_ids": {
+        "plant_biomass_powerplant:carbonium": "7e614bce067dbee7b9f52e13d1256182564742aaa65f8be21a4f1555ed1b15c1",
+        "plant_biomass_powerplant:steel": "e5274aeec2bde72547492797a85eba8296adec60aabbb1cf79ccc3ef5ae40c0e",
+        "plant_biomass_powerplant:duration": "b794bcf1ff75efacd15ba15d723e1199e149d5ae2afd933110c8d0ea4e64b6ba",
+        "plant_biomass_powerplant:requirement_reference": "7ff528013679aa43e459cf92e7ada69b2597b06444e55b78a02a8b9353f4f2cb",
+        "plant_biomass_powerplant:script_reference": "7aad64cf8dd988e23ee4496af33a652c2e60640e9d9cd86a47e3ffa0d2eb00a1",
+        "carbonium_factory:carbonium": "14417a37b45f0e3fd699783da3caa486c7e12fc8a15a5e8deb72f650001368de",
+        "carbonium_factory:duration": "222e8e70cc978c734a6d14ce45dd8b364125fe3fbabbafff3b1c2724bbdc5b7d",
+        "carbonium_factory:requirement_reference": "374392e658bc8376aecfa21b9aced1f6465886b160e52bd9b9b06fb7577a96bd",
+        "carbonium_factory:script_reference": "07d32742f4359367149c89fb393d2b64e857cdd9522b76f2fac284370438a371",
+        "carbon": "8c1b86203832349808f304a6942d4a6146b85a7931abbe778edfeec8229eab6e",
+        "reverse": "caf962e801368e69d1a1886fbb82d84c76964dba6d2f45354a89911fedf2139d",
+        "steel": "efcc3c759cfad763d26260fe0a279229c921adda5dae0edd47f92a34d5d41466",
+        "time": "53daff6807c90bdc5484acf1a4bb45da31491a8f864c0dddc3cc520723edb091",
+        "require": "751f97996484c42f290960cea540c4cd5703e7c0aa863b64ac4c45566bb950bf"
+      },
+      "all_app_upstream_knowledge": true
+    },
+    "operation_statuses": {
+      "plant_biomass_powerplant:carbonium": "ok",
+      "plant_biomass_powerplant:steel": "ok",
+      "plant_biomass_powerplant:duration": "ok",
+      "plant_biomass_powerplant:requirement_reference": "ok",
+      "plant_biomass_powerplant:script_reference": "ok",
+      "carbonium_factory:carbonium": "ok",
+      "carbonium_factory:duration": "ok",
+      "carbonium_factory:requirement_reference": "ok",
+      "carbonium_factory:script_reference": "ok",
+      "carbon": "greater",
+      "reverse": "less",
+      "steel": "unknown",
+      "time": "equal",
+      "require": "equal"
+    },
+    "isolation_checks": {
+      "app_source_zip_access_blocked": true,
+      "app_analyze_call_blocked": true,
+      "app_reads_knowledge_only": true,
+      "same_view_reused_for_multiple_operations": true
+    },
+    "provenance_checks": {
+      "app_trace_contains_observation": true,
+      "app_trace_contains_analysis": true,
+      "app_trace_contains_acquisition": true,
+      "game_claims_reference_analysis_observations": true
+    }
+  },
+  "repair": {
+    "status": "none_required",
+    "reason": "All new and affected regression gates passed against fixed independent expectations; no implementation change was necessary."
+  },
+  "execution": {
+    "python_compile_exit": 0,
+    "fw_unittest_exit": 0,
+    "independent_reader_exit": 0,
+    "fw_real_exit": 0,
+    "old_r1_unittest_exit": 0,
+    "old_static01_synthetic_exit": 0,
+    "old_static01_real_exit": 0,
+    "old_r1_real_exit": 0
+  },
+  "raw_output_sha256": {
+    "RAW/FW_TEST.raw.txt": "AFA33E20B18B66BF2F57751DA309AD9CA86D8C019F10890D582BB7A62FE2996E",
+    "RAW/FW_INDEPENDENT.raw.json": "B57E3EB5A9C1CE3D17EF0F56CD4FE4968FBE97EC9EFAC306ECD33147D2145D85",
+    "RAW/FW_VERIFY_REAL.raw.json": "2DAF192D6183810AE3A19E70008B795CB2793BDFCCFF7D9B0BB235001A2FC1C0",
+    "RAW/R1_TEST.raw.txt": "D60A174EBF67302AE6E36AC7D7E033AFD893A4DB18AC4487ADDBB2FDBC1F97B7",
+    "RAW/STATIC01_SYNTHETIC.raw.json": "3071122A89883571B6F2D6547FB06B8F9BC20E01168EE0D60CA212EA50CCA276",
+    "RAW/STATIC01_REAL.raw.json": "CB2355A3509A3705510312B0A0A9812F3C8B5DD88AA318A6F5F9086E9201A80C",
+    "RAW/R1_VERIFY_REAL.raw.json": "344DB9CCCEFB72F170A0522315941919978444047073811C9F1C6F99184B987A"
+  },
+  "limitations": [
+    "No full native source bytes are published; only legal projections and traces are returned.",
+    "No gameplay, Lua execution, behavior observation, game modification, full-game scan, or effective semantic inference.",
+    "Synthetic tests validate seams only and do not replace the real P/K evidence.",
+    "The four-domain result is bounded to the two fixed P/K members and the specified App operations."
+  ]
+}
