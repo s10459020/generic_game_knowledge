@@ -15,7 +15,7 @@ def run(root,expected):
         for k in ("member","occurrence","central_index_0","bytes","sha256"):
             checks[n+":source:"+k]=a["locator"][k]==c[k]
         checks[n+":revision"]=a["revision"]=={"appid":rev["appid"],"buildid":rev["buildid"],"sha256":rev["manifest_sha256"]}
-        checks[n+":SA"]=b["upstream"]==[a["locator"]["sha256"]]
+        checks[n+":SA"]=b["upstream"]==[a["id"]]
         checks[n+":AG"]=b["id"] in view["upstream"]
         checks[n+":resources"]=[o["native"] for o in b["content"]["observations"] if o["native"]["native_key"] in {r["native_key"] for r in c["resources"]}]==c["resources"]
         with patch("zipfile.ZipFile",side_effect=AssertionError("App accessed source")),patch("ANALYZE.analyze",side_effect=AssertionError("App invoked analysis")):
