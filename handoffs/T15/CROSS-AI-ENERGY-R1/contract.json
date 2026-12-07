@@ -1,0 +1,200 @@
+{
+  "schema": "ggk.cross-agent.energy.r1",
+  "id": "CROSS-AI-ENERGY-R1",
+  "baseline": {
+    "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+    "module": {
+      "path": "handoffs/T15/WORKING-ENV-R5/workspace.js",
+      "blob": "5cc8102eae86607b1c7adf2085628b89d6b84cb8"
+    },
+    "state": {
+      "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "blob": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    }
+  },
+  "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+  "scope": "riftbreaker",
+  "request": {
+    "op": "searchPlan",
+    "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+    "method": "case_insensitive_literal_line_scan",
+    "sources": [
+      "ENERGY_CONNECTOR_ENT",
+      "ENERGY_PYLON_ENT",
+      "ENERGY_STORAGE_ENT"
+    ],
+    "terms": [
+      "resource",
+      "distribution_radius",
+      "long_range_connect",
+      "priority",
+      "reset_interval",
+      "value",
+      "max"
+    ]
+  },
+  "expectedReuse": [
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "resource",
+      "search": "r3scan:ENERGY_CONNECTOR_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "distribution_radius",
+      "search": "r3scan:ENERGY_CONNECTOR_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "long_range_connect",
+      "search": "r3scan:ENERGY_CONNECTOR_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "priority",
+      "search": "r3scan:ENERGY_CONNECTOR_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "reset_interval",
+      "search": "r3scan:ENERGY_CONNECTOR_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "resource",
+      "search": "r3scan:ENERGY_PYLON_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "distribution_radius",
+      "search": "r3scan:ENERGY_PYLON_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "long_range_connect",
+      "search": "r3scan:ENERGY_PYLON_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "priority",
+      "search": "r3scan:ENERGY_PYLON_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "reset_interval",
+      "search": "r3scan:ENERGY_PYLON_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "resource",
+      "search": "r3scan:ENERGY_STORAGE_ENT",
+      "priorHits": true
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "distribution_radius",
+      "search": "r3scan:ENERGY_STORAGE_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "long_range_connect",
+      "search": "r3scan:ENERGY_STORAGE_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "priority",
+      "search": "r3scan:ENERGY_STORAGE_ENT",
+      "priorHits": false
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "reset_interval",
+      "search": "r3scan:ENERGY_STORAGE_ENT",
+      "priorHits": false
+    }
+  ],
+  "missing": [
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "value"
+    },
+    {
+      "source": "ENERGY_CONNECTOR_ENT",
+      "term": "max"
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "value"
+    },
+    {
+      "source": "ENERGY_PYLON_ENT",
+      "term": "max"
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "value"
+    },
+    {
+      "source": "ENERGY_STORAGE_ENT",
+      "term": "max"
+    }
+  ],
+  "counts": {
+    "source": 30,
+    "searches": 25,
+    "analysis": 3,
+    "game": 1,
+    "app": 1,
+    "unknowns": 13
+  },
+  "knownClaims": 112,
+  "sourceLocators": [
+    {
+      "archive": "00_win_data.zip",
+      "bytes": 5542,
+      "central_index_0": 43155,
+      "member": "entities/buildings/energy/energy_connector.ent",
+      "occurrence": 1,
+      "qualification": "direct_local_zip_member",
+      "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+      "source_id": "ENERGY_CONNECTOR_ENT"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "bytes": 12559,
+      "central_index_0": 45366,
+      "member": "entities/buildings/energy/energy_pylon.ent",
+      "occurrence": 1,
+      "qualification": "direct_local_zip_member",
+      "sha256": "f3e114f7c4584689c37b9fd8584a529417a0e07a23baae06d9876028d255ac26",
+      "source_id": "ENERGY_PYLON_ENT"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "bytes": 5568,
+      "central_index_0": 43508,
+      "member": "entities/buildings/energy/energy_storage.ent",
+      "occurrence": 1,
+      "qualification": "direct_local_zip_member",
+      "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+      "source_id": "ENERGY_STORAGE_ENT"
+    }
+  ],
+  "limits": [
+    "Search reuse is bounded literal coverage only.",
+    "Independent hierarchy verification may legitimately reread native originals; log reason separately.",
+    "No runtime units or network topology inferred."
+  ]
+}
