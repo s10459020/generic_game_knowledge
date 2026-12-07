@@ -171,8 +171,13 @@ class MSRC02Acceptance(unittest.TestCase):
         self.assertEqual(set(g["native_name"] for g in self.view["content"]["candidate_groups"].values()), {self.kname, self.kname + "_shard", self.pname})
 
     def test_M10_fact02_regression(self):
-        for cwd, script in [("fact02_fw_work", "TEST_FW.py"), ("fact02_r1_work", "TEST_R1.py")]:
-            proc = subprocess.run(["python", script], cwd=Path(__file__).parent / cwd, capture_output=True, text=True)
+        local_root = Path(__file__).parent
+        candidates = [(local_root / "fact02_fw_work", "TEST_FW.py"), (local_root / "fact02_r1_work", "TEST_R1.py")]
+        if not candidates[0][0].is_dir():
+            repo_root = Path(__file__).resolve().parents[4]
+            candidates = [(repo_root / "handoffs" / "T08" / "return" / "FACT-02" / "FW", "TEST_FW.py"), (repo_root / "handoffs" / "T08" / "return" / "FACT-02" / "R1", "TEST_R1.py")]
+        for cwd, script in candidates:
+            proc = subprocess.run(["python", script], cwd=cwd, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
     def test_M11_serializable_delivery(self):
