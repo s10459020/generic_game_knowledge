@@ -1,0 +1,4716 @@
+{
+  "status": "pass",
+  "delivery": "ARC-06 / T04 / G01-CONSTRUCTION R2",
+  "fixed_request": {
+    "repository": "s10459020/generic_game_knowledge",
+    "branch": "handoff/arc-06",
+    "commit": "fb2a83a00f6bd2d272879eb91fa361a41920f9dd",
+    "path": "handoffs/T04/G01-CONSTRUCTION/REQUEST.md",
+    "supersedes": "48d4153536b846b2e8b88a58a898964dbb786fa2"
+  },
+  "historical_baseline": "d692e1340b98d41e8a34832792505beadbb24a93",
+  "authority": {
+    "main_agents_commit": "dea2fa3c610c2f94d1771c5ca98eee095170f51b"
+  },
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "obligations": {
+    "O02": {
+      "status": "partial",
+      "sources": [
+        "K00",
+        "K03",
+        "K02",
+        "K03L3",
+        "00_creator",
+        "04_creator",
+        "00_base",
+        "04_base"
+      ],
+      "observation": "Carbonium Factory and same-name pack definition projections expose BuildingDesc identity, require headquarters and default cost blocks; level-2/3 definitions expose base_blueprint and buildable=0. The 00/04 creator and base consumers are distinct hashed versions with small static differences. No loader selection or pack precedence rule was observed.",
+      "context": {
+        "native": {
+          "K00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 63524,
+              "bytes": 9056,
+              "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+            },
+            "line_count": 425,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 414,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 417,
+                "line_end": 425,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "K03": {
+            "locator": {
+              "archive": "03_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 1079,
+              "bytes": 9102,
+              "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+            },
+            "line_count": 428,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 417,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 420,
+                "line_end": 428,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "K02": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+              "occurrence": 1,
+              "central_index_0": 947,
+              "bytes": 4523,
+              "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+            },
+            "line_count": 216,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_2",
+                "line_start": 2,
+                "line_end": 216,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 35
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 34,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"150\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    38,
+                    63
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 62,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 43,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 44,
+                    "context": "value\t\t\t \t\"35\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 50,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 59,
+                    "context": "value\t\t\t \t\"1.5\""
+                  }
+                ]
+              }
+            ]
+          },
+          "K03L3": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+              "occurrence": 1,
+              "central_index_0": 7928,
+              "bytes": 4627,
+              "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+            },
+            "line_count": 215,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_3",
+                "line_start": 2,
+                "line_end": 215,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 34
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 33,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"400\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    37,
+                    62
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 61,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 42,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 43,
+                    "context": "value\t\t\t \t\"50\""
+                  },
+                  {
+                    "line": 48,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 57,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "value\t\t\t \t\"2.5\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "consumers": {
+          "00_creator": [
+            {
+              "line": 16,
+              "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+            },
+            {
+              "line": 17,
+              "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+            },
+            {
+              "line": 20,
+              "context": "if ( BuildingService.CalculateBuildTime ) then"
+            },
+            {
+              "line": 21,
+              "context": "return BuildingService:CalculateBuildTime( self.parent );"
+            },
+            {
+              "line": 24,
+              "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+            },
+            {
+              "line": 41,
+              "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+            },
+            {
+              "line": 43,
+              "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+            },
+            {
+              "line": 75,
+              "context": "self.isFloor = self.buildingType == \"floor\""
+            },
+            {
+              "line": 76,
+              "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+            },
+            {
+              "line": 103,
+              "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+            },
+            {
+              "line": 227,
+              "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+            },
+            {
+              "line": 232,
+              "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+            },
+            {
+              "line": 250,
+              "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+            },
+            {
+              "line": 269,
+              "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+            },
+            {
+              "line": 333,
+              "context": "local progress = currentDuration / state:GetDurationLimit()"
+            },
+            {
+              "line": 335,
+              "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+            },
+            {
+              "line": 336,
+              "context": "local progress2 = progress * 45 * self.width / 100"
+            },
+            {
+              "line": 337,
+              "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+            },
+            {
+              "line": 344,
+              "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+            },
+            {
+              "line": 364,
+              "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+            }
+          ],
+          "04_creator": [
+            {
+              "line": 16,
+              "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+            },
+            {
+              "line": 17,
+              "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+            },
+            {
+              "line": 20,
+              "context": "if ( BuildingService.CalculateBuildTime ) then"
+            },
+            {
+              "line": 21,
+              "context": "return BuildingService:CalculateBuildTime( self.parent, self.owner );"
+            },
+            {
+              "line": 24,
+              "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+            },
+            {
+              "line": 41,
+              "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+            },
+            {
+              "line": 43,
+              "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+            },
+            {
+              "line": 76,
+              "context": "self.isFloor = self.buildingType == \"floor\""
+            },
+            {
+              "line": 77,
+              "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+            },
+            {
+              "line": 103,
+              "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+            },
+            {
+              "line": 227,
+              "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+            },
+            {
+              "line": 232,
+              "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+            },
+            {
+              "line": 250,
+              "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+            },
+            {
+              "line": 269,
+              "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+            },
+            {
+              "line": 333,
+              "context": "local progress = currentDuration / state:GetDurationLimit()"
+            },
+            {
+              "line": 335,
+              "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+            },
+            {
+              "line": 336,
+              "context": "local progress2 = progress * 45 * self.width / 100"
+            },
+            {
+              "line": 337,
+              "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+            },
+            {
+              "line": 344,
+              "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+            },
+            {
+              "line": 364,
+              "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+            }
+          ],
+          "00_base": [
+            {
+              "line": 15,
+              "context": "if ( BuildingService.CalculateBuildTime ) then"
+            },
+            {
+              "line": 16,
+              "context": "return BuildingService:CalculateBuildTime( entity );"
+            },
+            {
+              "line": 32,
+              "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+            },
+            {
+              "line": 33,
+              "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+            },
+            {
+              "line": 35,
+              "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+            },
+            {
+              "line": 43,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+            },
+            {
+              "line": 44,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+            },
+            {
+              "line": 271,
+              "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+            },
+            {
+              "line": 274,
+              "context": "BuildingService:EnablePhysics( self.entity )"
+            },
+            {
+              "line": 292,
+              "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+            },
+            {
+              "line": 336,
+              "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+            },
+            {
+              "line": 339,
+              "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+            },
+            {
+              "line": 341,
+              "context": "BuildingService:EnablePhysics( self.entity )"
+            },
+            {
+              "line": 1053,
+              "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+            },
+            {
+              "line": 1054,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+            },
+            {
+              "line": 1066,
+              "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+            }
+          ],
+          "04_base": [
+            {
+              "line": 24,
+              "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+            },
+            {
+              "line": 25,
+              "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+            },
+            {
+              "line": 27,
+              "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+            },
+            {
+              "line": 35,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+            },
+            {
+              "line": 36,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+            },
+            {
+              "line": 53,
+              "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+            },
+            {
+              "line": 267,
+              "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+            },
+            {
+              "line": 270,
+              "context": "BuildingService:EnablePhysics( self.entity )"
+            },
+            {
+              "line": 288,
+              "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+            },
+            {
+              "line": 332,
+              "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+            },
+            {
+              "line": 335,
+              "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+            },
+            {
+              "line": 337,
+              "context": "BuildingService:EnablePhysics( self.entity )"
+            },
+            {
+              "line": 1049,
+              "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+            },
+            {
+              "line": 1050,
+              "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+            },
+            {
+              "line": 1062,
+              "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+            },
+            {
+              "line": 1067,
+              "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+            }
+          ]
+        }
+      },
+      "verification": "Both independent methods matched all 17 target locators and consumer contexts.",
+      "limitation": "Effective mode/definition remains unresolved; 03 is not assumed to override 00."
+    },
+    "O03": {
+      "status": "partial",
+      "sources": [
+        "K00",
+        "K03",
+        "K02",
+        "K03L3",
+        "research_00",
+        "research_03",
+        "research_04",
+        "building_exists"
+      ],
+      "observation": "The native projections expose require headquarters; K00/K03/K02/K03L3 expose resource_requirement carbon_vein. All three research-tree copies contain basic_structures requiring buildings_handling and awarding the Carbonium Factory, while building_exists.lua calls HasBuildingWithBp. No acquired-research or runtime initial-state fact is available.",
+      "context": {
+        "native": {
+          "K00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 63524,
+              "bytes": 9056,
+              "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+            },
+            "line_count": 425,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 414,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 417,
+                "line_end": 425,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "K03": {
+            "locator": {
+              "archive": "03_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 1079,
+              "bytes": 9102,
+              "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+            },
+            "line_count": 428,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 417,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 420,
+                "line_end": 428,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "K02": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+              "occurrence": 1,
+              "central_index_0": 947,
+              "bytes": 4523,
+              "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+            },
+            "line_count": 216,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_2",
+                "line_start": 2,
+                "line_end": 216,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 35
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 34,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"150\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    38,
+                    63
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 62,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 43,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 44,
+                    "context": "value\t\t\t \t\"35\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 50,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 59,
+                    "context": "value\t\t\t \t\"1.5\""
+                  }
+                ]
+              }
+            ]
+          },
+          "K03L3": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+              "occurrence": 1,
+              "central_index_0": 7928,
+              "bytes": 4627,
+              "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+            },
+            "line_count": 215,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_3",
+                "line_start": 2,
+                "line_end": 215,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 34
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 33,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"400\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    37,
+                    62
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 61,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 42,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 43,
+                    "context": "value\t\t\t \t\"50\""
+                  },
+                  {
+                    "line": 48,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 57,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "value\t\t\t \t\"2.5\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "research": {
+          "research_00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "scripts/research/research_tree.rt",
+              "occurrence": 1,
+              "central_index_0": 30290,
+              "bytes": 611079,
+              "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1"
+            },
+            "nodes": [
+              {
+                "line_start": 2673,
+                "line_end": 2743,
+                "research_name": "gui/menu/research/name/basic_energy_production",
+                "requirements": [
+                  {
+                    "line": 2681,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2700,
+                    "blueprint": "buildings/energy/carbonium_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2706,
+                    "blueprint": "buildings/energy/energy_connector",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2712,
+                    "blueprint": "buildings/energy/energy_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2718,
+                    "blueprint": "buildings/energy/plant_biomass_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2724,
+                    "blueprint": "buildings/energy/solar_panels",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2730,
+                    "blueprint": "buildings/energy/wind_turbine",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2736,
+                    "blueprint": "items/loot/resources/biomass_plant_item",
+                    "is_visible": "0"
+                  }
+                ]
+              },
+              {
+                "line_start": 2746,
+                "line_end": 2834,
+                "research_name": "gui/menu/research/name/basic_structures",
+                "requirements": [
+                  {
+                    "line": 2754,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2773,
+                    "blueprint": "buildings/main/communications_hub",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2779,
+                    "blueprint": "buildings/main/headquarters",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2785,
+                    "blueprint": "buildings/main/headquarters_lvl_2",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2791,
+                    "blueprint": "buildings/main/mining_elevator",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2797,
+                    "blueprint": "buildings/main/outpost",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2803,
+                    "blueprint": "buildings/main/repellent_drone_hub",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2809,
+                    "blueprint": "buildings/main/seismic_laboratory",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2815,
+                    "blueprint": "buildings/resources/carbonium_factory",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2821,
+                    "blueprint": "buildings/resources/solid_material_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2827,
+                    "blueprint": "buildings/resources/steel_factory",
+                    "is_visible": "1"
+                  }
+                ]
+              },
+              {
+                "line_start": 3371,
+                "line_end": 3467,
+                "research_name": "gui/menu/research/name/buildings_handling",
+                "requirements": [],
+                "awards": [
+                  {
+                    "line": 3388,
+                    "blueprint": "buildings/tools/eraser_1x1",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3394,
+                    "blueprint": "buildings/tools/eraser_2x2",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3400,
+                    "blueprint": "buildings/tools/eraser_3x3",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3406,
+                    "blueprint": "buildings/tools/eraser_4x4",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3412,
+                    "blueprint": "buildings/tools/picker",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3418,
+                    "blueprint": "buildings/tools/repair",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3424,
+                    "blueprint": "buildings/tools/sell",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3430,
+                    "blueprint": "buildings/tools/switch",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3436,
+                    "blueprint": "buildings/tools/upgrade",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3442,
+                    "blueprint": "items/loot/resources/shard_carbonium_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3448,
+                    "blueprint": "items/loot/resources/shard_steel_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3454,
+                    "blueprint": "resources/ai",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3460,
+                    "blueprint": "resources/energy",
+                    "is_visible": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "research_03": {
+            "locator": {
+              "archive": "03_win_data.zip",
+              "member": "scripts/research/research_tree.rt",
+              "occurrence": 1,
+              "central_index_0": 1346,
+              "bytes": 621674,
+              "sha256": "9126d94b854e227b66ceacfd9bf324d830bf8eaace807da0d14ec91b7fe15d3b"
+            },
+            "nodes": [
+              {
+                "line_start": 2673,
+                "line_end": 2743,
+                "research_name": "gui/menu/research/name/basic_energy_production",
+                "requirements": [
+                  {
+                    "line": 2681,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2700,
+                    "blueprint": "buildings/energy/carbonium_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2706,
+                    "blueprint": "buildings/energy/energy_connector",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2712,
+                    "blueprint": "buildings/energy/energy_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2718,
+                    "blueprint": "buildings/energy/plant_biomass_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2724,
+                    "blueprint": "buildings/energy/solar_panels",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2730,
+                    "blueprint": "buildings/energy/wind_turbine",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2736,
+                    "blueprint": "items/loot/resources/biomass_plant_item",
+                    "is_visible": "0"
+                  }
+                ]
+              },
+              {
+                "line_start": 2746,
+                "line_end": 2834,
+                "research_name": "gui/menu/research/name/basic_structures",
+                "requirements": [
+                  {
+                    "line": 2754,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2773,
+                    "blueprint": "buildings/main/communications_hub",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2779,
+                    "blueprint": "buildings/main/headquarters",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2785,
+                    "blueprint": "buildings/main/headquarters_lvl_2",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2791,
+                    "blueprint": "buildings/main/mining_elevator",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2797,
+                    "blueprint": "buildings/main/outpost",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2803,
+                    "blueprint": "buildings/main/repellent_drone_hub",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2809,
+                    "blueprint": "buildings/main/seismic_laboratory",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2815,
+                    "blueprint": "buildings/resources/carbonium_factory",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2821,
+                    "blueprint": "buildings/resources/solid_material_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2827,
+                    "blueprint": "buildings/resources/steel_factory",
+                    "is_visible": "1"
+                  }
+                ]
+              },
+              {
+                "line_start": 3371,
+                "line_end": 3467,
+                "research_name": "gui/menu/research/name/buildings_handling",
+                "requirements": [],
+                "awards": [
+                  {
+                    "line": 3388,
+                    "blueprint": "buildings/tools/eraser_1x1",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3394,
+                    "blueprint": "buildings/tools/eraser_2x2",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3400,
+                    "blueprint": "buildings/tools/eraser_3x3",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3406,
+                    "blueprint": "buildings/tools/eraser_4x4",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3412,
+                    "blueprint": "buildings/tools/picker",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3418,
+                    "blueprint": "buildings/tools/repair",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3424,
+                    "blueprint": "buildings/tools/sell",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3430,
+                    "blueprint": "buildings/tools/switch",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3436,
+                    "blueprint": "buildings/tools/upgrade",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3442,
+                    "blueprint": "items/loot/resources/shard_carbonium_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3448,
+                    "blueprint": "items/loot/resources/shard_steel_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3454,
+                    "blueprint": "resources/ai",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3460,
+                    "blueprint": "resources/energy",
+                    "is_visible": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "research_04": {
+            "locator": {
+              "archive": "04_win_data.zip",
+              "member": "scripts/research/research_tree.rt",
+              "occurrence": 1,
+              "central_index_0": 15,
+              "bytes": 621785,
+              "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+            },
+            "nodes": [
+              {
+                "line_start": 2673,
+                "line_end": 2743,
+                "research_name": "gui/menu/research/name/basic_energy_production",
+                "requirements": [
+                  {
+                    "line": 2681,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2700,
+                    "blueprint": "buildings/energy/carbonium_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2706,
+                    "blueprint": "buildings/energy/energy_connector",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2712,
+                    "blueprint": "buildings/energy/energy_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2718,
+                    "blueprint": "buildings/energy/plant_biomass_powerplant",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2724,
+                    "blueprint": "buildings/energy/solar_panels",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2730,
+                    "blueprint": "buildings/energy/wind_turbine",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2736,
+                    "blueprint": "items/loot/resources/biomass_plant_item",
+                    "is_visible": "0"
+                  }
+                ]
+              },
+              {
+                "line_start": 2746,
+                "line_end": 2834,
+                "research_name": "gui/menu/research/name/basic_structures",
+                "requirements": [
+                  {
+                    "line": 2754,
+                    "research_name": "gui/menu/research/name/buildings_handling"
+                  }
+                ],
+                "awards": [
+                  {
+                    "line": 2773,
+                    "blueprint": "buildings/main/communications_hub",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2779,
+                    "blueprint": "buildings/main/headquarters",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2785,
+                    "blueprint": "buildings/main/headquarters_lvl_2",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2791,
+                    "blueprint": "buildings/main/mining_elevator",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2797,
+                    "blueprint": "buildings/main/outpost",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2803,
+                    "blueprint": "buildings/main/repellent_drone_hub",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2809,
+                    "blueprint": "buildings/main/seismic_laboratory",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 2815,
+                    "blueprint": "buildings/resources/carbonium_factory",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2821,
+                    "blueprint": "buildings/resources/solid_material_storage",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 2827,
+                    "blueprint": "buildings/resources/steel_factory",
+                    "is_visible": "1"
+                  }
+                ]
+              },
+              {
+                "line_start": 3371,
+                "line_end": 3467,
+                "research_name": "gui/menu/research/name/buildings_handling",
+                "requirements": [],
+                "awards": [
+                  {
+                    "line": 3388,
+                    "blueprint": "buildings/tools/eraser_1x1",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3394,
+                    "blueprint": "buildings/tools/eraser_2x2",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3400,
+                    "blueprint": "buildings/tools/eraser_3x3",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3406,
+                    "blueprint": "buildings/tools/eraser_4x4",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3412,
+                    "blueprint": "buildings/tools/picker",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3418,
+                    "blueprint": "buildings/tools/repair",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3424,
+                    "blueprint": "buildings/tools/sell",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3430,
+                    "blueprint": "buildings/tools/switch",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3436,
+                    "blueprint": "buildings/tools/upgrade",
+                    "is_visible": "1"
+                  },
+                  {
+                    "line": 3442,
+                    "blueprint": "items/loot/resources/shard_carbonium_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3448,
+                    "blueprint": "items/loot/resources/shard_steel_item",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3454,
+                    "blueprint": "resources/ai",
+                    "is_visible": "0"
+                  },
+                  {
+                    "line": 3460,
+                    "blueprint": "resources/energy",
+                    "is_visible": "0"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "consumer": [
+          {
+            "line": 8,
+            "context": "self.building_blueprint = self.data:GetString( \"building_blueprint\" )"
+          },
+          {
+            "line": 16,
+            "context": "self.buildingBuild = BuildingService:HasBuildingWithBp(self.building_blueprint)"
+          }
+        ]
+      },
+      "verification": "Python block parser and PowerShell line read matched source locators and target contexts.",
+      "limitation": "Prerequisite/unlock references are static candidates; initial state and engine enforcement remain unknown."
+    },
+    "O04": {
+      "status": "partial",
+      "sources": [
+        "K00",
+        "P00",
+        "K02",
+        "K03L3",
+        "ghost"
+      ],
+      "observation": "Observed default cost claims are K00/K03 carbonium 50, P00 carbonium 100 plus steel 20, K02 carbonium 150 and K03L3 carbonium 400. Ghost status reflection exposes missing_resources and separate CBF flags before BuildBuildingRequest. The keyword scan found PayRepairCosts/OperateSellCosts only in repair/sell tools, not a construction payment call.",
+      "context": {
+        "native": {
+          "K00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 63524,
+              "bytes": 9056,
+              "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+            },
+            "line_count": 425,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 414,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 417,
+                "line_end": 425,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "P00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+              "occurrence": 1,
+              "central_index_0": 58520,
+              "bytes": 8169,
+              "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+            },
+            "line_count": 382,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/energy/plant_biomass_powerplant",
+                "line_start": 2,
+                "line_end": 382,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"plant_biomass_powerplant\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/energy/plant_biomass_powerplant\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"energy\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 23,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      22,
+                      30
+                    ],
+                    "cost_block": [
+                      26,
+                      29
+                    ],
+                    "claims": [
+                      {
+                        "line": 27,
+                        "token": "\"100\""
+                      },
+                      {
+                        "line": 28,
+                        "token": "\"20\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    55
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 53,
+                          "token": "9"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"biomass_plant\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 50,
+                    "context": "value\t\t\t \t\"100\""
+                  }
+                ]
+              }
+            ]
+          },
+          "K02": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+              "occurrence": 1,
+              "central_index_0": 947,
+              "bytes": 4523,
+              "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+            },
+            "line_count": 216,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_2",
+                "line_start": 2,
+                "line_end": 216,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 35
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_2\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 34,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"150\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    38,
+                    63
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 62,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 43,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 44,
+                    "context": "value\t\t\t \t\"35\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 50,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 59,
+                    "context": "value\t\t\t \t\"1.5\""
+                  }
+                ]
+              }
+            ]
+          },
+          "K03L3": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+              "occurrence": 1,
+              "central_index_0": 7928,
+              "bytes": 4627,
+              "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+            },
+            "line_count": 215,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory_lvl_3",
+                "line_start": 2,
+                "line_end": 215,
+                "building_desc": {
+                  "line_start": 8,
+                  "line_end": 34
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 10,
+                      "token": "\"carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 11,
+                      "token": "\"buildings/resources/carbonium_factory_lvl_3\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 12,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "buildable": [
+                    {
+                      "line": 9,
+                      "token": "\"0\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 18,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 33,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 25,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      24,
+                      31
+                    ],
+                    "cost_block": [
+                      28,
+                      30
+                    ],
+                    "claims": [
+                      {
+                        "line": 29,
+                        "token": "\"400\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    37,
+                    62
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 61,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 42,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 43,
+                    "context": "value\t\t\t \t\"50\""
+                  },
+                  {
+                    "line": 48,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 57,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 58,
+                    "context": "value\t\t\t \t\"2.5\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "consumer": [
+          {
+            "line": 88,
+            "context": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+          },
+          {
+            "line": 96,
+            "context": "test = BuildingService:CheckGhostFloorStatus( self.playerId, entity, transform, self.blueprint )"
+          },
+          {
+            "line": 98,
+            "context": "test = BuildingService:CheckGhostBuildingStatus( self.playerId, entity, transform, self.blueprint, id)"
+          },
+          {
+            "line": 107,
+            "context": "--LogService:Log(\"Missing resources: \" .. tostring(testReflection.missing_resources))"
+          },
+          {
+            "line": 112,
+            "context": "local canBuild = testReflection.flag == CBF_CAN_BUILD or testReflection.flag == CBF_ONE_GRID_FLOOR or testReflection.flag == CBF_OVERRIDES"
+          },
+          {
+            "line": 118,
+            "context": "if ( testReflection.flag == CBF_REPAIR  ) then"
+          },
+          {
+            "line": 139,
+            "context": "if ( BuildingService:BlinkBuildingSelector(self.selector, entity ) ) then"
+          },
+          {
+            "line": 140,
+            "context": "if ( testReflection.flag == CBF_TO_CLOSE ) then"
+          },
+          {
+            "line": 144,
+            "context": "elseif( testReflection.flag == CBF_LIMITS ) then"
+          },
+          {
+            "line": 147,
+            "context": "local missingResources = testReflection.missing_resources"
+          }
+        ],
+        "unrelated_cost_api_hits": [
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/sell_tool.lua",
+            "central_index_0": 16119,
+            "bytes": 4395,
+            "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+            "line": 102,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/sell_tool.lua",
+            "central_index_0": 16119,
+            "bytes": 4395,
+            "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+            "line": 103,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/sell_tool.lua",
+            "central_index_0": 16119,
+            "bytes": 4395,
+            "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+            "line": 105,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/sell_tool.lua",
+            "central_index_0": 16119,
+            "bytes": 4395,
+            "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+            "line": 106,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/time_repair.lua",
+            "central_index_0": 30513,
+            "bytes": 6161,
+            "sha256": "bd38a7b396564847359e3737a3edbb6a03a81104b8a64448421d3ca66b6803db",
+            "line": 55,
+            "terms": [
+              "PayRepairCosts"
+            ],
+            "context": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, PlayerService:GetLeadingPlayer(), self.repairAmount )"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/time_repair.lua",
+            "central_index_0": 30513,
+            "bytes": 6161,
+            "sha256": "bd38a7b396564847359e3737a3edbb6a03a81104b8a64448421d3ca66b6803db",
+            "line": 57,
+            "terms": [
+              "PayRepairCosts"
+            ],
+            "context": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, self.player, self.repairAmount )"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 52293,
+            "bytes": 7570,
+            "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+            "line": 220,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 52293,
+            "bytes": 7570,
+            "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+            "line": 221,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 52293,
+            "bytes": 7570,
+            "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+            "line": 223,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+          },
+          {
+            "archive": "00_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 52293,
+            "bytes": 7570,
+            "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+            "line": 224,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "03_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 1198,
+            "bytes": 7651,
+            "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+            "line": 223,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "03_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 1198,
+            "bytes": 7651,
+            "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+            "line": 224,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+          },
+          {
+            "archive": "03_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 1198,
+            "bytes": 7651,
+            "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+            "line": 226,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+          },
+          {
+            "archive": "03_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 1198,
+            "bytes": 7651,
+            "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+            "line": 227,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "04_win_data.zip",
+            "member": "lua/misc/time_repair.lua",
+            "central_index_0": 5,
+            "bytes": 5994,
+            "sha256": "56485bfb242d25e657285b12dadc4d40386858d0db36b1c02075ab5298b2b6b1",
+            "line": 53,
+            "terms": [
+              "PayRepairCosts"
+            ],
+            "context": "local canAffordRepair = BuildingService:PayRepairCosts( self.parent, self.player, self.repairAmount )"
+          },
+          {
+            "archive": "04_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 11,
+            "bytes": 6819,
+            "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+            "line": 199,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+          },
+          {
+            "archive": "04_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 11,
+            "bytes": 6819,
+            "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+            "line": 200,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+          },
+          {
+            "archive": "04_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 11,
+            "bytes": 6819,
+            "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+            "line": 202,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+          },
+          {
+            "archive": "04_win_data.zip",
+            "member": "lua/misc/floor_eraser_tool.lua",
+            "central_index_0": 11,
+            "bytes": 6819,
+            "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+            "line": 203,
+            "terms": [
+              "OperateSellCosts"
+            ],
+            "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+          }
+        ]
+      },
+      "verification": "Native fields and ghost contexts were independently matched; payment search was bounded to Lua members and recorded with locators.",
+      "limitation": "Definition cost is not proof of payment, reservation, refund, or quantity semantics; BuildBuildingRequest engine handling is unavailable."
+    },
+    "O05": {
+      "status": "partial",
+      "sources": [
+        "ghost",
+        "00_creator",
+        "04_creator",
+        "00_base",
+        "04_base"
+      ],
+      "observation": "ghost.lua calls CheckGhostFloorStatus/CheckGhostBuildingStatus, interprets CBF_CAN_BUILD/CBF_ONE_GRID_FLOOR/CBF_OVERRIDES and queues BuildBuildingRequest. Creator/base consumers use build_started, collision/floor candidates, IsBuildingSpaceOccupied, wait_for_space, EnablePhysics and timer pause/resume.",
+      "context": {
+        "ghost": [
+          {
+            "line": 88,
+            "context": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+          },
+          {
+            "line": 96,
+            "context": "test = BuildingService:CheckGhostFloorStatus( self.playerId, entity, transform, self.blueprint )"
+          },
+          {
+            "line": 98,
+            "context": "test = BuildingService:CheckGhostBuildingStatus( self.playerId, entity, transform, self.blueprint, id)"
+          },
+          {
+            "line": 107,
+            "context": "--LogService:Log(\"Missing resources: \" .. tostring(testReflection.missing_resources))"
+          },
+          {
+            "line": 112,
+            "context": "local canBuild = testReflection.flag == CBF_CAN_BUILD or testReflection.flag == CBF_ONE_GRID_FLOOR or testReflection.flag == CBF_OVERRIDES"
+          },
+          {
+            "line": 118,
+            "context": "if ( testReflection.flag == CBF_REPAIR  ) then"
+          },
+          {
+            "line": 139,
+            "context": "if ( BuildingService:BlinkBuildingSelector(self.selector, entity ) ) then"
+          },
+          {
+            "line": 140,
+            "context": "if ( testReflection.flag == CBF_TO_CLOSE ) then"
+          },
+          {
+            "line": 144,
+            "context": "elseif( testReflection.flag == CBF_LIMITS ) then"
+          },
+          {
+            "line": 147,
+            "context": "local missingResources = testReflection.missing_resources"
+          }
+        ],
+        "creator_00": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 75,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 76,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "creator_04": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent, self.owner );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 76,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 77,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "base_00": [
+          {
+            "line": 15,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 16,
+            "context": "return BuildingService:CalculateBuildTime( entity );"
+          },
+          {
+            "line": 32,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 33,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 44,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 271,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 274,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 292,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 336,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 339,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 341,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1053,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1054,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1066,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          }
+        ],
+        "base_04": [
+          {
+            "line": 24,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 25,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 27,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 36,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 53,
+            "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+          },
+          {
+            "line": 267,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 270,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 288,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 332,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 335,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 337,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1049,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1050,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1062,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          },
+          {
+            "line": 1067,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+          }
+        ]
+      },
+      "verification": "Python and PowerShell selected contexts matched after duplicate-line normalization.",
+      "limitation": "The engine's placement predicate, request dispatch and world-state result are not statically exposed."
+    },
+    "O06": {
+      "status": "partial",
+      "sources": [
+        "K00",
+        "P00",
+        "00_creator",
+        "04_creator",
+        "00_base",
+        "04_base"
+      ],
+      "observation": "Creator versions call BuildingService:CalculateBuildTime and read a building_time fallback; the 00 version calls the service with parent while 04 passes parent and owner. Base versions call CalculateBuildTime; creator progress is current duration divided by state duration limit and fast-forward adds event delta time.",
+      "context": {
+        "native": {
+          "K00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/resources/carbonium_factory.ent",
+              "occurrence": 1,
+              "central_index_0": 63524,
+              "bytes": 9056,
+              "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+            },
+            "line_count": 425,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/resources/carbonium_factory",
+                "line_start": 2,
+                "line_end": 414,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"carbonium_factory\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/resources/carbonium_factory\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"resources\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ],
+                  "resource_requirement": [
+                    {
+                      "line": 31,
+                      "token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 22,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      21,
+                      28
+                    ],
+                    "cost_block": [
+                      25,
+                      27
+                    ],
+                    "claims": [
+                      {
+                        "line": 26,
+                        "token": "\"50\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    60
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 59,
+                          "token": "4"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"20\""
+                  },
+                  {
+                    "line": 46,
+                    "context": "resource \t\t\t\"carbon_vein\""
+                  },
+                  {
+                    "line": 47,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 55,
+                    "context": "resource \t\t\t\"carbonium\""
+                  },
+                  {
+                    "line": 56,
+                    "context": "value\t\t\t \t\"1\""
+                  }
+                ]
+              },
+              {
+                "ordinal": 2,
+                "native_name": "buildings/resources/carbonium_factory_shard",
+                "line_start": 417,
+                "line_end": 425,
+                "building_desc": null,
+                "building_fields": null,
+                "costs": null,
+                "resource_converter": null,
+                "resource_converter_claims": null
+              }
+            ]
+          },
+          "P00": {
+            "locator": {
+              "archive": "00_win_data.zip",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+              "occurrence": 1,
+              "central_index_0": 58520,
+              "bytes": 8169,
+              "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+            },
+            "line_count": 382,
+            "roots": [
+              {
+                "ordinal": 1,
+                "native_name": "buildings/energy/plant_biomass_powerplant",
+                "line_start": 2,
+                "line_end": 382,
+                "building_desc": {
+                  "line_start": 6,
+                  "line_end": 32
+                },
+                "building_fields": {
+                  "name": [
+                    {
+                      "line": 7,
+                      "token": "\"plant_biomass_powerplant\""
+                    }
+                  ],
+                  "bp": [
+                    {
+                      "line": 8,
+                      "token": "\"buildings/energy/plant_biomass_powerplant\""
+                    }
+                  ],
+                  "category": [
+                    {
+                      "line": 9,
+                      "token": "\"energy\""
+                    }
+                  ],
+                  "require": [
+                    {
+                      "line": 15,
+                      "token": "\"headquarters\""
+                    }
+                  ]
+                },
+                "costs": [
+                  {
+                    "name": [
+                      {
+                        "line": 23,
+                        "token": "\"default\""
+                      }
+                    ],
+                    "entry_lines": [
+                      22,
+                      30
+                    ],
+                    "cost_block": [
+                      26,
+                      29
+                    ],
+                    "claims": [
+                      {
+                        "line": 27,
+                        "token": "\"100\""
+                      },
+                      {
+                        "line": 28,
+                        "token": "\"20\""
+                      }
+                    ]
+                  }
+                ],
+                "resource_converter": {
+                  "lines": [
+                    35,
+                    55
+                  ],
+                  "fields": [
+                    {
+                      "key": "priority",
+                      "values": [
+                        {
+                          "line": 53,
+                          "token": "9"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "resource_converter_claims": [
+                  {
+                    "line": 40,
+                    "context": "resource \t\t\t\"biomass_plant\""
+                  },
+                  {
+                    "line": 41,
+                    "context": "value\t\t\t \t\"1\""
+                  },
+                  {
+                    "line": 49,
+                    "context": "resource \t\t\t\"energy\""
+                  },
+                  {
+                    "line": 50,
+                    "context": "value\t\t\t \t\"100\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "creator_00": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 75,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 76,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "creator_04": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent, self.owner );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 76,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 77,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "base_00": [
+          {
+            "line": 15,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 16,
+            "context": "return BuildingService:CalculateBuildTime( entity );"
+          },
+          {
+            "line": 32,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 33,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 44,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 271,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 274,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 292,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 336,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 339,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 341,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1053,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1054,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1066,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          }
+        ],
+        "base_04": [
+          {
+            "line": 24,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 25,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 27,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 36,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 53,
+            "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+          },
+          {
+            "line": 267,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 270,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 288,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 332,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 335,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 337,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1049,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1050,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1062,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          },
+          {
+            "line": 1067,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+          }
+        ]
+      },
+      "verification": "Independent method matched both creator/base locators and selected lines.",
+      "limitation": "No unit interpretation is asserted; token 10 is not treated as seconds and service-side multipliers/semantics are not resolved."
+    },
+    "O07": {
+      "status": "unresolved",
+      "sources": [
+        "ghost",
+        "00_base",
+        "04_base"
+      ],
+      "observation": "The only directly visible pre-action resource signal is missing_resources in the ghost status object; the base lifecycle contains resource granted/missing event handlers but no construction cost deduction call in the bounded consumers. Payment state transition is engine-side or outside the checked direct path.",
+      "context": {
+        "ghost": [
+          {
+            "line": 88,
+            "context": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+          },
+          {
+            "line": 96,
+            "context": "test = BuildingService:CheckGhostFloorStatus( self.playerId, entity, transform, self.blueprint )"
+          },
+          {
+            "line": 98,
+            "context": "test = BuildingService:CheckGhostBuildingStatus( self.playerId, entity, transform, self.blueprint, id)"
+          },
+          {
+            "line": 107,
+            "context": "--LogService:Log(\"Missing resources: \" .. tostring(testReflection.missing_resources))"
+          },
+          {
+            "line": 112,
+            "context": "local canBuild = testReflection.flag == CBF_CAN_BUILD or testReflection.flag == CBF_ONE_GRID_FLOOR or testReflection.flag == CBF_OVERRIDES"
+          },
+          {
+            "line": 118,
+            "context": "if ( testReflection.flag == CBF_REPAIR  ) then"
+          },
+          {
+            "line": 139,
+            "context": "if ( BuildingService:BlinkBuildingSelector(self.selector, entity ) ) then"
+          },
+          {
+            "line": 140,
+            "context": "if ( testReflection.flag == CBF_TO_CLOSE ) then"
+          },
+          {
+            "line": 144,
+            "context": "elseif( testReflection.flag == CBF_LIMITS ) then"
+          },
+          {
+            "line": 147,
+            "context": "local missingResources = testReflection.missing_resources"
+          }
+        ],
+        "base_00": [
+          {
+            "line": 15,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 16,
+            "context": "return BuildingService:CalculateBuildTime( entity );"
+          },
+          {
+            "line": 32,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 33,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 44,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 271,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 274,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 292,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 336,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 339,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 341,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1053,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1054,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1066,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          }
+        ],
+        "base_04": [
+          {
+            "line": 24,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 25,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 27,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 36,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 53,
+            "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+          },
+          {
+            "line": 267,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 270,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 288,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 332,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 335,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 337,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1049,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1050,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1062,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          },
+          {
+            "line": 1067,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+          }
+        ],
+        "search_terms": [
+          "BuildBuildingRequest",
+          "CheckGhostBuildingStatus",
+          "CheckGhostFloorStatus",
+          "missing_resources",
+          "PayRepairCosts",
+          "OperateSellCosts",
+          "HasBuildingWithBp",
+          "GetFinishedBuildingByBp",
+          "ConsumeResource",
+          "RemoveResource",
+          "DeductResource",
+          "SpendResource"
+        ],
+        "term_counts": {
+          "RemoveResource": 21,
+          "BuildBuildingRequest": 11,
+          "GetFinishedBuildingByBp": 6,
+          "OperateSellCosts": 16,
+          "CheckGhostFloorStatus": 3,
+          "CheckGhostBuildingStatus": 1,
+          "missing_resources": 2,
+          "HasBuildingWithBp": 1,
+          "PayRepairCosts": 3
+        }
+      },
+      "verification": "Independent static read plus bounded Lua keyword scan; unrelated repair/sell APIs are retained as negative qualification.",
+      "limitation": "No payment success/failure mutation, reservation, refund, or quantity semantics can be claimed."
+    },
+    "O08": {
+      "status": "partial",
+      "sources": [
+        "00_base",
+        "04_base",
+        "00_creator",
+        "04_creator",
+        "construct_objective"
+      ],
+      "observation": "Base consumers register BuildingBuildEndEvent and test BuildingService:IsBuildingFinished before queuing InteractiveComponent recreation; creators exit the building state at progress >=1 or reflected mode==2 and recreate mesh/skeleton components. construct_building.lua counts finished buildings by type/blueprint/name and finishes an objective at progress_max.",
+      "context": {
+        "base_00": [
+          {
+            "line": 15,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 16,
+            "context": "return BuildingService:CalculateBuildTime( entity );"
+          },
+          {
+            "line": 32,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 33,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 44,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 271,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 274,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 292,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 336,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 339,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 341,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1053,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1054,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1066,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          }
+        ],
+        "base_04": [
+          {
+            "line": 24,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+          },
+          {
+            "line": 25,
+            "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+          },
+          {
+            "line": 27,
+            "context": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+          },
+          {
+            "line": 35,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+          },
+          {
+            "line": 36,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 53,
+            "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+          },
+          {
+            "line": 267,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 270,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 288,
+            "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 332,
+            "context": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+          },
+          {
+            "line": 335,
+            "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+          },
+          {
+            "line": 337,
+            "context": "BuildingService:EnablePhysics( self.entity )"
+          },
+          {
+            "line": 1049,
+            "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+          },
+          {
+            "line": 1050,
+            "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+          },
+          {
+            "line": 1062,
+            "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+          },
+          {
+            "line": 1067,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+          }
+        ],
+        "creator_00": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 75,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 76,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "creator_04": [
+          {
+            "line": 16,
+            "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+          },
+          {
+            "line": 17,
+            "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+          },
+          {
+            "line": 20,
+            "context": "if ( BuildingService.CalculateBuildTime ) then"
+          },
+          {
+            "line": 21,
+            "context": "return BuildingService:CalculateBuildTime( self.parent, self.owner );"
+          },
+          {
+            "line": 24,
+            "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+          },
+          {
+            "line": 41,
+            "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+          },
+          {
+            "line": 43,
+            "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+          },
+          {
+            "line": 76,
+            "context": "self.isFloor = self.buildingType == \"floor\""
+          },
+          {
+            "line": 77,
+            "context": "self.checkCollision = self.isFloor == false and  self.data:GetIntOrDefault(\"check_collison\", 1 )"
+          },
+          {
+            "line": 103,
+            "context": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+          },
+          {
+            "line": 227,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 232,
+            "context": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+          },
+          {
+            "line": 250,
+            "context": "self.buildingSM:ChangeState(\"wait_for_space\")"
+          },
+          {
+            "line": 269,
+            "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+          },
+          {
+            "line": 333,
+            "context": "local progress = currentDuration / state:GetDurationLimit()"
+          },
+          {
+            "line": 335,
+            "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+          },
+          {
+            "line": 336,
+            "context": "local progress2 = progress * 45 * self.width / 100"
+          },
+          {
+            "line": 337,
+            "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+          },
+          {
+            "line": 344,
+            "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+          },
+          {
+            "line": 364,
+            "context": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+          }
+        ],
+        "objective": [
+          {
+            "line": 16,
+            "context": "self.blueprint = self.data:GetString( \"blueprint\" )"
+          },
+          {
+            "line": 26,
+            "context": "LogService:Log( \"construct_building:init() - blueprint :\" .. self.blueprint )"
+          },
+          {
+            "line": 38,
+            "context": "self.data:SetInt( \"progress_current\", 0 )"
+          },
+          {
+            "line": 56,
+            "context": "elseif ( self.blueprint ~= \"\" ) then"
+          },
+          {
+            "line": 57,
+            "context": "local count = BuildingService:GetFinishedBuildingByBp( self.searchTarget, self.blueprint, self.searchRadius )"
+          },
+          {
+            "line": 58,
+            "context": "self:DebugCounter( #count, \"construct_building:GetCurrentCounter() - BuildingService:GetFinishedBuildingByBp : \" .. self.blueprint .. \" count : \" .. tostring( #count ) )"
+          },
+          {
+            "line": 61,
+            "context": "local count = BuildingService:GetFinishedBuildingByName( self.searchTarget, self.name, self.searchRadius )"
+          },
+          {
+            "line": 62,
+            "context": "self:DebugCounter( #count, \"construct_building:GetCurrentCounter() - BuildingService:GetFinishedBuildingByName : \" .. self.name .. \" count : \" .. tostring( #count ) )"
+          },
+          {
+            "line": 70,
+            "context": "elseif ( self.blueprint ~= \"\" ) then"
+          },
+          {
+            "line": 71,
+            "context": "local count = BuildingService:GetFinishedBuildingByBp( self.blueprint )"
+          },
+          {
+            "line": 72,
+            "context": "self:DebugCounter( #count, \"construct_building:GetCurrentCounter() - BuildingService:GetBuildingByBpCount : \" .. self.blueprint .. \" count : \" .. tostring( count ) )"
+          },
+          {
+            "line": 75,
+            "context": "local count = BuildingService:GetFinishedBuildingByName( self.name )"
+          },
+          {
+            "line": 91,
+            "context": "ObjectiveService:FinishObjectiveByObjectiveId( self.objective_id, OBJECTIVE_SUCCESS )"
+          },
+          {
+            "line": 96,
+            "context": "self.data:SetInt( \"progress_current\", progressCurrent )"
+          }
+        ]
+      },
+      "verification": "Independent context comparison passed; no runtime event observation performed.",
+      "limitation": "Event ordering, instance creation truth, activation ordering and completion side effects remain unknown."
+    }
+  },
+  "source_locators": {
+    "K00": {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "occurrence": 1,
+      "central_index_0": 63524,
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+    },
+    "K03": {
+      "archive": "03_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "occurrence": 1,
+      "central_index_0": 1079,
+      "bytes": 9102,
+      "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+    },
+    "P00": {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "central_index_0": 58520,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    },
+    "K02": {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+      "occurrence": 1,
+      "central_index_0": 947,
+      "bytes": 4523,
+      "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+    },
+    "K03L3": {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+      "occurrence": 1,
+      "central_index_0": 7928,
+      "bytes": 4627,
+      "sha256": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+    },
+    "00_creator": {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/building_creator.lua",
+      "occurrence": 1,
+      "central_index_0": 49722,
+      "bytes": 29629,
+      "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+    },
+    "04_creator": {
+      "archive": "04_win_data.zip",
+      "member": "lua/buildings/building_creator.lua",
+      "occurrence": 1,
+      "central_index_0": 25,
+      "bytes": 29646,
+      "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+    },
+    "00_base": {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/building_base.lua",
+      "occurrence": 1,
+      "central_index_0": 59127,
+      "bytes": 41819,
+      "sha256": "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e"
+    },
+    "04_base": {
+      "archive": "04_win_data.zip",
+      "member": "lua/buildings/building_base.lua",
+      "occurrence": 1,
+      "central_index_0": 21,
+      "bytes": 41765,
+      "sha256": "041adb6f18ef43fc1b08c4385dde88258b086a16b9f80fbec666d533a222585b"
+    },
+    "ghost": {
+      "archive": "00_win_data.zip",
+      "member": "lua/misc/ghost.lua",
+      "occurrence": 1,
+      "central_index_0": 17661,
+      "bytes": 7456,
+      "sha256": "1ebdbb35a33b280951f0ade3dc541870df8d5c8795f7db3a14ce3663e88b137e"
+    },
+    "construct_objective": {
+      "archive": "00_win_data.zip",
+      "member": "lua/objectives/construct_building.lua",
+      "occurrence": 1,
+      "central_index_0": 12175,
+      "bytes": 4336,
+      "sha256": "4b4a0a19c175aab44ae3fad6781bc93cced2e69d2c88ed860cb3e9345fc441b1"
+    },
+    "building_exists": {
+      "archive": "00_win_data.zip",
+      "member": "lua/research/requirements/building_exists.lua",
+      "occurrence": 1,
+      "central_index_0": 18494,
+      "bytes": 558,
+      "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+    },
+    "carbonium_script": {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/resources/carbonium_factory.lua",
+      "occurrence": 1,
+      "central_index_0": 14584,
+      "bytes": 1662,
+      "sha256": "194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787"
+    },
+    "building_script": {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/building.lua",
+      "occurrence": 1,
+      "central_index_0": 30884,
+      "bytes": 744,
+      "sha256": "149bd19155f3e99ffdb87df413f17c2f21aab9a552ca92c79fc4def71133e041"
+    },
+    "research_00": {
+      "archive": "00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrence": 1,
+      "central_index_0": 30290,
+      "bytes": 611079,
+      "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1"
+    },
+    "research_03": {
+      "archive": "03_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrence": 1,
+      "central_index_0": 1346,
+      "bytes": 621674,
+      "sha256": "9126d94b854e227b66ceacfd9bf324d830bf8eaace807da0d14ec91b7fe15d3b"
+    },
+    "research_04": {
+      "archive": "04_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrence": 1,
+      "central_index_0": 15,
+      "bytes": 621785,
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+    }
+  },
+  "same_name_diff": {
+    "line_counts": {
+      "K00": 425,
+      "K03": 428
+    },
+    "non_equal_opcodes": [
+      {
+        "tag": "replace",
+        "k00_line_range": [
+          138,
+          138
+        ],
+        "k03_line_range": [
+          138,
+          141
+        ],
+        "projected": [
+          "ResistanceComponent",
+          "quicksand=0"
+        ]
+      }
+    ]
+  },
+  "independent_verification": {
+    "status": "pass",
+    "method": "Python-vs-PowerShell independent static comparison",
+    "checks": {
+      "python_pass": true,
+      "powershell_pass": true,
+      "fixed_revision_equal": true,
+      "target_locators_equal": true,
+      "consumer_context_equal": true,
+      "research_locators_equal": true,
+      "research_targets_present": true,
+      "methods_distinct": true,
+      "obligations_o02_o08_present": true
+    },
+    "targets_checked": 17,
+    "consumer_files_checked": 9,
+    "research_files_checked": 3
+  },
+  "search_summary": {
+    "keyword_counts": {
+      "RemoveResource": 21,
+      "BuildBuildingRequest": 11,
+      "GetFinishedBuildingByBp": 6,
+      "OperateSellCosts": 16,
+      "CheckGhostFloorStatus": 3,
+      "CheckGhostBuildingStatus": 1,
+      "missing_resources": 2,
+      "HasBuildingWithBp": 1,
+      "PayRepairCosts": 3
+    },
+    "cost_api_hits": [
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/sell_tool.lua",
+        "central_index_0": 16119,
+        "bytes": 4395,
+        "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+        "line": 102,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/sell_tool.lua",
+        "central_index_0": 16119,
+        "bytes": 4395,
+        "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+        "line": 103,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/sell_tool.lua",
+        "central_index_0": 16119,
+        "bytes": 4395,
+        "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+        "line": 105,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/sell_tool.lua",
+        "central_index_0": 16119,
+        "bytes": 4395,
+        "sha256": "213d98492d1dd6b5bc366f52360232a1d88b1c136729014c0e3cca7784e7b567",
+        "line": 106,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/time_repair.lua",
+        "central_index_0": 30513,
+        "bytes": 6161,
+        "sha256": "bd38a7b396564847359e3737a3edbb6a03a81104b8a64448421d3ca66b6803db",
+        "line": 55,
+        "terms": [
+          "PayRepairCosts"
+        ],
+        "context": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, PlayerService:GetLeadingPlayer(), self.repairAmount )"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/time_repair.lua",
+        "central_index_0": 30513,
+        "bytes": 6161,
+        "sha256": "bd38a7b396564847359e3737a3edbb6a03a81104b8a64448421d3ca66b6803db",
+        "line": 57,
+        "terms": [
+          "PayRepairCosts"
+        ],
+        "context": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, self.player, self.repairAmount )"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 52293,
+        "bytes": 7570,
+        "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+        "line": 220,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 52293,
+        "bytes": 7570,
+        "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+        "line": 221,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 52293,
+        "bytes": 7570,
+        "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+        "line": 223,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 52293,
+        "bytes": 7570,
+        "sha256": "15c8642728a4cc9cb6de4b1df5aba2639ac1040a2a0639b9bdea76eb52b7c8cb",
+        "line": 224,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "03_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 1198,
+        "bytes": 7651,
+        "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+        "line": 223,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "03_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 1198,
+        "bytes": 7651,
+        "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+        "line": 224,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+      },
+      {
+        "archive": "03_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 1198,
+        "bytes": 7651,
+        "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+        "line": 226,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+      },
+      {
+        "archive": "03_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 1198,
+        "bytes": 7651,
+        "sha256": "944055fb909e4e826cc78b61b9bce22af78e4799cdc3cdb92d0a4c9bc1065801",
+        "line": 227,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "04_win_data.zip",
+        "member": "lua/misc/time_repair.lua",
+        "central_index_0": 5,
+        "bytes": 5994,
+        "sha256": "56485bfb242d25e657285b12dadc4d40386858d0db36b1c02075ab5298b2b6b1",
+        "line": 53,
+        "terms": [
+          "PayRepairCosts"
+        ],
+        "context": "local canAffordRepair = BuildingService:PayRepairCosts( self.parent, self.player, self.repairAmount )"
+      },
+      {
+        "archive": "04_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 11,
+        "bytes": 6819,
+        "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+        "line": 199,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+      },
+      {
+        "archive": "04_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 11,
+        "bytes": 6819,
+        "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+        "line": 200,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+      },
+      {
+        "archive": "04_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 11,
+        "bytes": 6819,
+        "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+        "line": 202,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+      },
+      {
+        "archive": "04_win_data.zip",
+        "member": "lua/misc/floor_eraser_tool.lua",
+        "central_index_0": 11,
+        "bytes": 6819,
+        "sha256": "b512239c381c385cc4550fb1ca9bbf324dd2da0ac5907797f9fbeb209e69773c",
+        "line": 203,
+        "terms": [
+          "OperateSellCosts"
+        ],
+        "context": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+      }
+    ],
+    "negative_qualification": "No direct construction payment/deduction call was found for the searched terms in scanned lua members; engine-side BuildBuildingRequest handling remains unavailable."
+  },
+  "limitations": [
+    "No gameplay, Lua execution, game modification, exhaustive extraction, native payload publication, private path or engine reverse engineering.",
+    "Static candidates are not promoted to runtime truth.",
+    "No concrete initial state or complete construction path is manufactured."
+  ]
+}
+
