@@ -1,0 +1,122 @@
+{
+  "schema": "ggk.manifest.r3",
+  "id": "riftbreaker:manifest:r3-compat-1",
+  "scope": "riftbreaker",
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshots": [
+    {
+      "scope": "riftbreaker",
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "knowledgeRevision": "R5-read-only-r3-compat-1",
+  "datasets": [
+    {
+      "domain": "source",
+      "kind": "legacy.source/search",
+      "encoding": "json",
+      "location": {
+        "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+        "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+        "selector": "catalog.source/searches"
+      },
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "status": "legacy_read_only",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    },
+    {
+      "domain": "analyze",
+      "kind": "legacy.observations/claims",
+      "encoding": "json",
+      "location": {
+        "ref": "a3663b53e57ea4b20f10357c266c780ccb8dba7c",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/continuity.json",
+        "selector": "claims"
+      },
+      "revision": "a3663b53e57ea4b20f10357c266c780ccb8dba7c",
+      "status": "compatibility_index",
+      "digest": "861e2bdea746780bb993e2ac3ec6af2670995d68"
+    },
+    {
+      "domain": "game",
+      "kind": "legacy.view",
+      "encoding": "json",
+      "location": {
+        "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+        "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+        "selector": "snapshot.view"
+      },
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "status": "legacy_read_only",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+      "counts": {
+        "claims": 112,
+        "objects": 44,
+        "rules": 2
+      }
+    },
+    {
+      "domain": "app",
+      "kind": "legacy.app/pending",
+      "encoding": "json",
+      "location": {
+        "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+        "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+        "selector": "catalog.app/snapshot.pending"
+      },
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "status": "legacy_read_only",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    }
+  ],
+  "definitions": {
+    "location": {
+      "ref": "a3663b53e57ea4b20f10357c266c780ccb8dba7c",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/continuity.json",
+      "selector": "definitions"
+    },
+    "status": "legacy_read_only_not_new_write"
+  },
+  "references": {
+    "location": {
+      "ref": "a3663b53e57ea4b20f10357c266c780ccb8dba7c",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/continuity.json",
+      "selector": "refs"
+    }
+  },
+  "compatibility": {
+    "baseR5": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+    "index": {
+      "ref": "a3663b53e57ea4b20f10357c266c780ccb8dba7c",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/continuity.json",
+      "blob": "861e2bdea746780bb993e2ac3ec6af2670995d68"
+    },
+    "specification": {
+      "location": "/ggk/GGK-AI-Native-Framework-R3.md",
+      "sha256": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183"
+    },
+    "limits": [
+      "Read-only compatibility index; exact historical payload remains in fixed source. No canonical R3 content conversion or semantic promotion.",
+      "Historical raw originals not reread; 29 compatibility definitions are not new-write registry.",
+      "Game legacy catalog retains 100 historical count; current view count 112 explicitly derived.",
+      "Reference coverage is structural; R5 catalog pins inherited, MSRC/G01/progress/unified/goal/composition rechecked earlier this turn; dependency locator taken from verified unified output. Not all fixed blobs independently reread this turn."
+    ],
+    "checks": {
+      "rolesCovered": true,
+      "all29": true,
+      "allClaimIds": true,
+      "qualificationsPreserved": true,
+      "allEvidenceIndexed": true,
+      "objects44": true,
+      "rules2": true,
+      "source30": true,
+      "search25": true,
+      "unknowns13": true,
+      "pending11": true,
+      "ledger34": true
+    },
+    "indexedRefCount": 21
+  },
+  "activeCanonicalR3Content": false
+}
