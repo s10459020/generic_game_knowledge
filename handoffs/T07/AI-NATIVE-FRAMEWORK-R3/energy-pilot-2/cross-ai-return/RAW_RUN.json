@@ -1,0 +1,2599 @@
+{
+  "connectorAssessment": {
+    "doesNotSupport": [
+      "operational throughput",
+      "unit or cycle duration",
+      "physical adjacency",
+      "network graph membership",
+      "transfer/delivery route",
+      "activation/output blocking",
+      "priority arbitration",
+      "effective loader selection"
+    ],
+    "status": "pass",
+    "supports": [
+      "energy storage declaration",
+      "distribution_radius token 5",
+      "selected pylon energy input token 50",
+      "selected pylon long_range_connect token 1"
+    ]
+  },
+  "contribution": {
+    "baseManifestRef": {
+      "digest": "1d05633acd894c3b218558b90a340e01e20c564b",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/manifest.json",
+      "revision": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+      "selector": "manifest"
+    },
+    "changes": {
+      "analyze": [
+        {
+          "content": {
+            "applicability": "selected fixed R3 static projections",
+            "failurePolicy": "reject fabricated effective behavior",
+            "inputs": [
+              {
+                "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+                "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+                "selector": "connector_and_resource_contexts"
+              }
+            ],
+            "procedure": [
+              "retain exact native tokens and parent locations",
+              "label declarations as native-only",
+              "reject unit/topology/throughput inference"
+            ],
+            "ruleId": "cross-ai-native-boundary",
+            "ruleKind": "semantic_mapping",
+            "targetDefinitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "validation": [
+              "fixed source revision",
+              "exact locator and context",
+              "unknown remains unknown"
+            ],
+            "version": "rb-r3-cross-ai-20261208"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:rule:cross-ai-native-boundary",
+          "inputs": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "kind": "analyze.rule",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "acquisitionRef": {
+              "id": "riftbreaker:locator:energy-connector-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "nativeKey": "ResourceStorageDesc.Storage",
+            "nativeLocator": {
+              "block": "ResourceStorageDesc -> Storage",
+              "lines": {
+                "distribution_radius": 40,
+                "resource": 39
+              },
+              "member": "entities/buildings/energy/energy_connector.ent"
+            },
+            "nativeToken": {
+              "distribution_radius": "\"5\"",
+              "resource": "energy"
+            },
+            "observationLimits": [
+              "static declaration only",
+              "no engine transfer or effective topology"
+            ],
+            "parentContext": "BuildingDesc -> ResourceStorageDesc -> Storage",
+            "sequenceOrOccurrence": 1
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:observation:energy-connector-storage-radius",
+          "inputs": [
+            {
+              "id": "riftbreaker:locator:energy-connector-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "analyze.observation",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "acquisitionRef": {
+              "id": "riftbreaker:locator:energy-pylon-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "nativeKey": "ResourceConverterDesc/ResourceStorageDesc",
+            "nativeLocator": {
+              "blocks": [
+                "ResourceConverterDesc -> in -> GameplayResource",
+                "ResourceStorageDesc -> Storage"
+              ],
+              "lines": {
+                "input_resource": 41,
+                "long_range_connect": 60,
+                "priority": 50,
+                "storage_resource": 59
+              },
+              "member": "entities/buildings/energy/energy_pylon.ent"
+            },
+            "nativeToken": {
+              "input_resource": "energy",
+              "input_value": "\"50\"",
+              "long_range_connect": "\"1\""
+            },
+            "observationLimits": [
+              "static declaration only",
+              "no route or throughput inference"
+            ],
+            "parentContext": "EntityBlueprint -> ResourceConverterDesc and ResourceStorageDesc",
+            "sequenceOrOccurrence": 1
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+          "inputs": [
+            {
+              "id": "riftbreaker:locator:energy-pylon-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "analyze.observation",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "bindings": {
+              "connector": "riftbreaker:object:energy_connector:00",
+              "distribution_radius_token": "\"5\"",
+              "pylon_input_token": "\"50\"",
+              "pylon_long_range_connect_token": "\"1\"",
+              "stored_resource": "energy"
+            },
+            "limits": [
+              "does not establish operational throughput, adjacency, graph membership, delivery, blocking or effective loader selection"
+            ],
+            "observationRefs": [
+              {
+                "id": "riftbreaker:observation:energy-connector-storage-radius",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ],
+            "outcome": "native_declarations_located",
+            "ruleRef": {
+              "id": "riftbreaker:rule:cross-ai-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "targetDefinitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:mapping:energy-connector-native-boundary",
+          "inputs": [
+            {
+              "id": "riftbreaker:observation:energy-connector-storage-radius",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "analyze.mapping",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "applicability": "fixed RiftBreaker source snapshot and selected native projections",
+            "assertion": "The selected native evidence supports only that the connector declares energy storage with distribution_radius token 5, and the selected pylon declares an energy input token 50 plus long_range_connect token 1; it does not establish operational throughput or a feasible supply route.",
+            "conflictRefs": [],
+            "definitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "mappingRefs": [
+              {
+                "id": "riftbreaker:mapping:energy-connector-native-boundary",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ],
+            "qualificationBasis": "direct static declarations with preserved locators; engine behavior not exposed"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [
+              "supports declaration only, not effective behavior"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:claim:energy-connector-native-boundary",
+          "inputs": [
+            {
+              "id": "riftbreaker:mapping:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "analyze.claim",
+          "qualification": "supported",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        }
+      ],
+      "app": [
+        {
+          "content": {
+            "constraints": [
+              "native static evidence only",
+              "no gameplay or engine reverse engineering"
+            ],
+            "gameScope": {
+              "scope": "riftbreaker",
+              "versions": [
+                "rb-r3-energy-pilot-1"
+              ]
+            },
+            "goalRefs": [],
+            "initialStateRef": "unknown",
+            "requiredEvidence": [
+              "effective unit",
+              "cycle/throughput semantics",
+              "network transfer and supply route",
+              "blocking and activation behavior"
+            ],
+            "successCriteria": "supported or conditional result with all required evidence",
+            "userRequest": "Can the selected native energy declarations establish operational throughput and a feasible supply route across the selected variants?"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:question:cross-ai-energy-route",
+          "inputs": [],
+          "kind": "app.question",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "goalRefs": [],
+            "knownRefs": [
+              {
+                "id": "riftbreaker:claim:energy-connector-native-boundary",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ],
+            "missing": [
+              "unit/dimension",
+              "effective loader/variant selection",
+              "network membership and transfer",
+              "supply availability",
+              "activation/output blocking",
+              "priority arbitration"
+            ],
+            "questionRef": {
+              "id": "riftbreaker:question:cross-ai-energy-route",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "reason": "native declarations do not expose unit, effective cycle, topology or delivery semantics",
+            "requiredKnowledge": [
+              "definition:effective-energy-throughput",
+              "relationship:network-transfer",
+              "mechanism:converter-cycle-and-blocking"
+            ],
+            "statusDetail": "blocked",
+            "sufficiencyCondition": "independent evidence for all listed demands"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [
+              "bounded stop condition"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+          "inputs": [
+            {
+              "id": "riftbreaker:question:cross-ai-energy-route",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "app.demand",
+          "qualification": "unknown",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "unknown"
+        },
+        {
+          "content": {
+            "assumptions": [],
+            "goalEvaluation": "native declaration boundary only",
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "limits": [
+              "no operational throughput",
+              "no feasible route",
+              "no net arithmetic",
+              "no effective behavior inference"
+            ],
+            "questionRef": {
+              "id": "riftbreaker:question:cross-ai-energy-route",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "resultKind": "insufficient_evidence",
+            "routeTransitionRefs": [],
+            "unresolvedDemandRefs": [
+              {
+                "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ],
+            "usedKnowledgeRefs": [
+              {
+                "id": "riftbreaker:claim:energy-connector-native-boundary",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "riftbreaker:object:energy_connector:00",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "riftbreaker:relationship:K00",
+                "revision": "rb-r3-energy-pilot-1",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "riftbreaker:relationship:P00",
+                "revision": "rb-r3-energy-pilot-1",
+                "scope": "riftbreaker"
+              }
+            ],
+            "verificationRefs": []
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:result:cross-ai-energy-route",
+          "inputs": [
+            {
+              "id": "riftbreaker:question:cross-ai-energy-route",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "app.result",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        }
+      ],
+      "game": [
+        {
+          "content": {
+            "applicability": {
+              "context": "native declaration only",
+              "sourceSnapshot": {
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1",
+                "scope": "riftbreaker"
+              }
+            },
+            "definitionId": "riftbreaker:definition:energy-connector-native-declaration",
+            "definitionRevision": "rb-r3-cross-ai-20261208",
+            "knowledgeKind": "object",
+            "meaning": "Bounded native energy connector declaration; not an effective network entity",
+            "provenance": [
+              {
+                "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+                "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+                "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+              }
+            ],
+            "uncertaintyPolicy": "unknown remains unknown; no network behavior inference",
+            "validation": [
+              "exact native locator and parent declaration",
+              "preserve unknown transfer semantics"
+            ],
+            "valueOrRoleSpec": {
+              "identity": "exact native member and variant locator",
+              "valueType": "string"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [
+              "candidate only; not admitted to effective registry"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:definition:energy-connector-native-declaration",
+          "inputs": [],
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "applicability": {
+              "context": "native declaration only",
+              "subjectDefinitionRef": {
+                "id": "riftbreaker:definition:energy-connector-native-declaration",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            },
+            "definitionId": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+            "definitionRevision": "rb-r3-cross-ai-20261208",
+            "knowledgeKind": "property",
+            "meaning": "Native distribution_radius token on the selected connector storage declaration",
+            "provenance": [
+              {
+                "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+                "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+                "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+              }
+            ],
+            "uncertaintyPolicy": "unknown unit and topology",
+            "validation": [
+              "parent block and line locator",
+              "unit and transfer semantics remain unknown"
+            ],
+            "valueOrRoleSpec": {
+              "basis": "unknown",
+              "cardinality": "0..1",
+              "comparisonPolicy": "exact token only",
+              "dimension": "unknown",
+              "quantityKind": "declared_token",
+              "type": "Quantity",
+              "unit": "unknown"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [
+              "candidate only"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "applicability": {
+              "context": "native declaration only",
+              "subjectDefinitionRef": {
+                "id": "riftbreaker:definition:energy-connector-native-declaration",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            },
+            "definitionId": "riftbreaker:definition:energy-connector-storage-declaration",
+            "definitionRevision": "rb-r3-cross-ai-20261208",
+            "knowledgeKind": "relationship",
+            "meaning": "Native connector storage resource declaration; not proven delivery or graph membership",
+            "provenance": [
+              {
+                "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+                "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+                "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+              }
+            ],
+            "uncertaintyPolicy": "unknown effective network behavior",
+            "validation": [
+              "preserve storage parent and resource token",
+              "do not equate storage with transfer"
+            ],
+            "valueOrRoleSpec": {
+              "basis": "unknown",
+              "dimension": "unknown",
+              "participants": [
+                {
+                  "cardinality": "1",
+                  "role": "connector"
+                },
+                {
+                  "cardinality": "1..*",
+                  "role": "stored_resource"
+                }
+              ],
+              "quantityKind": "declared_token",
+              "unit": "unknown"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [
+              "candidate only"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:definition:energy-connector-storage-declaration",
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "aliases": [
+              "energy_connector"
+            ],
+            "definitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "bounded_native_reference; effective runtime identity unresolved",
+            "name": "entities/buildings/energy/energy_connector.ent",
+            "nativeIdentityRefs": [
+              {
+                "id": "riftbreaker:locator:energy-connector-cross-ai",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ],
+            "semanticId": "entities/buildings/energy/energy_connector.ent",
+            "variantRefs": [
+              {
+                "id": "riftbreaker:locator:energy-connector-cross-ai",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              }
+            ]
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:object:energy_connector:00",
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:locator:energy-connector-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "game.object",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "analysisClaimRef": {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "presence": "present",
+            "subjectRef": {
+              "id": "riftbreaker:object:energy_connector:00",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "value": {
+              "basis": "unknown",
+              "dimension": "unknown",
+              "numeric": "5",
+              "quantityKind": "declared_token",
+              "resourceRef": "not_applicable",
+              "token": "\"5\"",
+              "unit": "unknown"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:property:energy-connector-distribution-radius",
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:object:energy_connector:00",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "game.property",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "analysisClaimRef": {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "attributes": {
+              "distribution_radius_token": "\"5\"",
+              "resource": "energy"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:energy-connector-storage-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "groupRef": {
+              "id": "riftbreaker:observation:energy-connector-storage-radius",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            "participants": [
+              {
+                "ref": {
+                  "id": "riftbreaker:object:energy_connector:00",
+                  "revision": "rb-r3-cross-ai-20261208",
+                  "scope": "riftbreaker"
+                },
+                "role": "connector"
+              },
+              {
+                "ref": {
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-1",
+                  "scope": "riftbreaker"
+                },
+                "role": "stored_resource"
+              }
+            ],
+            "presence": "present"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:relationship:energy-connector-storage",
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:energy-connector-storage-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:object:energy_connector:00",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:observation:energy-connector-storage-radius",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "kind": "game.relationship",
+          "qualification": "candidate",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        }
+      ],
+      "source": [
+        {
+          "content": {
+            "ambiguity": "native declaration only; loader and runtime network behavior unresolved",
+            "identityEvidence": {
+              "bytes": 5542,
+              "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685"
+            },
+            "nativeAddress": {
+              "archive": "00_win_data.zip",
+              "block": "ResourceStorageDesc -> Storage",
+              "central_index_0": 43155,
+              "lines": {
+                "distribution_radius": 40,
+                "resource": 39
+              },
+              "member": "entities/buildings/energy/energy_connector.ent",
+              "occurrence": 1
+            },
+            "snapshotRef": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "nativeVariant": "00",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "id": "riftbreaker:locator:energy-connector-cross-ai",
+          "inputs": [],
+          "kind": "source.locator",
+          "qualification": "observed",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        },
+        {
+          "content": {
+            "ambiguity": "native declaration only; route and runtime behavior unresolved",
+            "identityEvidence": {
+              "bytes": 12559,
+              "sha256": "f3e114f7c4584689c37b9fd8584a529417a0e07a23baae06d9876028d255ac26"
+            },
+            "nativeAddress": {
+              "archive": "00_win_data.zip",
+              "blocks": [
+                "ResourceConverterDesc -> in -> GameplayResource",
+                "ResourceStorageDesc -> Storage"
+              ],
+              "central_index_0": 45366,
+              "lines": {
+                "input_resource": 41,
+                "long_range_connect": 60,
+                "priority": 50,
+                "storage_resource": 59
+              },
+              "member": "entities/buildings/energy/energy_pylon.ent",
+              "occurrence": 1
+            },
+            "snapshotRef": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "context": {
+            "knowledgeRevision": "rb-r3-cross-ai-20261208",
+            "nativeVariant": "00",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "coverage": {
+            "demandRefs": [],
+            "limits": [],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "id": "riftbreaker:locator:energy-pylon-cross-ai",
+          "inputs": [],
+          "kind": "source.locator",
+          "qualification": "observed",
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "status": "ok"
+        }
+      ]
+    },
+    "definitionRevisionRefs": [
+      {
+        "id": "riftbreaker:definition:energy-connector-native-declaration",
+        "revision": "rb-r3-cross-ai-20261208",
+        "scope": "riftbreaker"
+      },
+      {
+        "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+        "revision": "rb-r3-cross-ai-20261208",
+        "scope": "riftbreaker"
+      },
+      {
+        "id": "riftbreaker:definition:energy-connector-storage-declaration",
+        "revision": "rb-r3-cross-ai-20261208",
+        "scope": "riftbreaker"
+      }
+    ],
+    "executionRecordRef": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/cross-ai-return/EXECUTION.json",
+      "revision": "rb-r3-cross-ai-20261208"
+    },
+    "frameworkRevision": "AI-Native-R3",
+    "id": "riftbreaker:contribution:cross-ai-review-energy-pilot-2-r3",
+    "schema": "ggk.contribution.r3",
+    "scope": "riftbreaker",
+    "sourceSnapshotRefs": [
+      {
+        "id": "steam:780310:22623738",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "scope": "riftbreaker"
+      },
+      {
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1",
+        "scope": "riftbreaker"
+      }
+    ],
+    "unresolvedRefs": [
+      {
+        "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+        "revision": "rb-r3-cross-ai-20261208",
+        "scope": "riftbreaker"
+      },
+      {
+        "id": "riftbreaker:gap:reset-interval-effective-unit",
+        "revision": "rb-r3-energy-pilot-2",
+        "scope": "riftbreaker"
+      }
+    ],
+    "verificationRefs": [
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/cross-ai-return/VERIFICATION.json",
+        "revision": "rb-r3-cross-ai-20261208",
+        "selector": "verification"
+      },
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/cross-ai-return/EXECUTION.json",
+        "revision": "rb-r3-cross-ai-20261208",
+        "selector": "execution"
+      }
+    ]
+  },
+  "definitionReview": [
+    {
+      "correction_or_control": "retain native path and variant locator qualification; do not promote to runtime object definition",
+      "defect_or_limit": "effective loaded identity is unresolved",
+      "id": "riftbreaker:definition:building-native-ref",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "object",
+        "meaning": "Bounded native building definition reference, not proven loaded runtime entity",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain exact token/reference qualification; do not promote to effective resource semantics",
+      "defect_or_limit": "token reference is not proven effective resource identity",
+      "id": "riftbreaker:definition:resource-native-ref",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "object",
+        "meaning": "Resource identifier token as a reference, not effective resource identity",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain grouped relationship and declared_token quantities; reject net/rate arithmetic",
+      "defect_or_limit": "roles and grouped rows are evidenced, but dimensions, units, rates and world effects are not",
+      "id": "riftbreaker:definition:converter-declaration",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "relationship",
+        "meaning": "Grouped ResourceConverterDesc native declarations; input/output direction and tokens only, not rates or world effects",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain Quantity with declared_token/unknown dimension/unknown unit; do not call it duration or frequency",
+      "defect_or_limit": "direct 0.5 token is evidenced, but its time unit and cycle meaning are unknown",
+      "id": "riftbreaker:definition:converter-reset-interval-declaration",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "property",
+        "meaning": "Direct reset_interval native decimal token within selected ResourceConverterDesc; not proven cycle duration or frequency",
+        "revision": "rb-r3-energy-pilot-2"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    }
+  ],
+  "executionRecord": {
+    "agent": "Codex",
+    "events": [
+      {
+        "action": "read_fixed_inputs",
+        "details": {
+          "manifest_commit": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+          "observation_commit": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+          "review_commit": "449c243724f216a4558b675ead03f5f2db828cd9",
+          "spec": "ggk/GGK-AI-Native-Framework-R3.md"
+        },
+        "outcome": "started",
+        "phase": "preflight",
+        "seq": 1,
+        "timestamp_utc": "2026-12-07T23:48:08.335055+00:00"
+      },
+      {
+        "action": "verify_spec_sha256",
+        "details": {
+          "bytes": 22925,
+          "expected": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183",
+          "observed": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183"
+        },
+        "outcome": "pass",
+        "phase": "preflight",
+        "seq": 2,
+        "timestamp_utc": "2026-12-07T23:48:09.612638+00:00"
+      },
+      {
+        "action": "verify_manifest_framework",
+        "details": {
+          "frameworkRevision": "AI-Native-R3",
+          "knowledgeRevision": "rb-r3-energy-pilot-2"
+        },
+        "outcome": "pass",
+        "phase": "preflight",
+        "seq": 3,
+        "timestamp_utc": "2026-12-07T23:48:09.612638+00:00"
+      },
+      {
+        "action": "load_candidate_records_without_prior_review",
+        "details": {
+          "candidate_records": 77,
+          "increment_records": 18,
+          "prior_verification_read": false
+        },
+        "outcome": "pass",
+        "phase": "inputs",
+        "seq": 4,
+        "timestamp_utc": "2026-12-07T23:48:09.612638+00:00"
+      },
+      {
+        "action": "review_four_candidate_definitions",
+        "details": {
+          "count": 4,
+          "independent_from_prior_review": true
+        },
+        "outcome": "pass",
+        "phase": "review",
+        "seq": 5,
+        "timestamp_utc": "2026-12-07T23:48:09.612638+00:00"
+      },
+      {
+        "action": "review_instances_roles_quantities_grouping_refs",
+        "details": {
+          "issues": [],
+          "record_ref_failure_count": 0,
+          "variants": [
+            "K00",
+            "K02",
+            "K03",
+            "K03L3",
+            "P00",
+            "P02",
+            "P03"
+          ]
+        },
+        "outcome": "pass",
+        "phase": "review",
+        "seq": 6,
+        "timestamp_utc": "2026-12-07T23:48:09.615639+00:00"
+      },
+      {
+        "action": "independently_establish_connector_boundary",
+        "details": {
+          "connector": true,
+          "pylon": true,
+          "source_revision": true
+        },
+        "outcome": "pass",
+        "phase": "analysis",
+        "seq": 7,
+        "timestamp_utc": "2026-12-07T23:48:09.615639+00:00"
+      },
+      {
+        "action": "run_scoped_r3_checks",
+        "details": {
+          "passed": 7,
+          "total": 7
+        },
+        "outcome": "pass",
+        "phase": "verification",
+        "seq": 8,
+        "timestamp_utc": "2026-12-07T23:48:09.617639+00:00"
+      },
+      {
+        "action": "admission_recommendation",
+        "details": {
+          "definitions": 4,
+          "reason": "all four definitions are bounded and structurally usable but native-only semantics, registry admission and effective behavior remain unproven"
+        },
+        "outcome": "candidate_only",
+        "phase": "decision",
+        "seq": 9,
+        "timestamp_utc": "2026-12-07T23:48:09.617639+00:00"
+      },
+      {
+        "action": "energy_route_result",
+        "details": {
+          "reason": "fixed declarations establish native tokens only; unit, cycle, network, supply and blocking evidence absent"
+        },
+        "outcome": "insufficient_evidence",
+        "phase": "decision",
+        "seq": 10,
+        "timestamp_utc": "2026-12-07T23:48:09.617639+00:00"
+      },
+      {
+        "action": "bounded_review_complete",
+        "details": {
+          "reason": "requested four-definition review, Connector boundary, incremental candidate contribution and scoped checks complete"
+        },
+        "outcome": "pass",
+        "phase": "stop",
+        "seq": 11,
+        "timestamp_utc": "2026-12-07T23:48:09.617639+00:00"
+      }
+    ],
+    "humanInterventions": "user supplied fixed specification commit and task; no manual data handling",
+    "limitations": [
+      "fixed static projection cannot establish engine behavior",
+      "no gameplay, live observation, game modification or engine reverse engineering",
+      "workspace had no local Git checkout; GitHub API used for remote reads and return"
+    ],
+    "stopReason": "bounded work complete; unresolved demands preserved"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "inputs": {
+    "candidate": {
+      "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+      "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+      "selector": "records"
+    },
+    "increment": {
+      "digest": "459b03ca78b3f7336047278333d4a41910896f3a",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/increment.json",
+      "revision": "ed22af7645ef177309120243d9f2c4d1f4d0396a",
+      "selector": "records"
+    },
+    "manifest": {
+      "digest": "1d05633acd894c3b218558b90a340e01e20c564b",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/manifest.json",
+      "revision": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+      "selector": "manifest"
+    },
+    "observations": {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "connector_and_resource_contexts"
+    },
+    "reviewCommit": "449c243724f216a4558b675ead03f5f2db828cd9"
+  },
+  "instanceReview": {
+    "issues": [],
+    "recordReferenceFailures": [],
+    "status": "pass",
+    "variants": [
+      "K00",
+      "K02",
+      "K03",
+      "K03L3",
+      "P00",
+      "P02",
+      "P03"
+    ]
+  },
+  "researchRecords": {
+    "analyze": [
+      {
+        "content": {
+          "applicability": "selected fixed R3 static projections",
+          "failurePolicy": "reject fabricated effective behavior",
+          "inputs": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts"
+            }
+          ],
+          "procedure": [
+            "retain exact native tokens and parent locations",
+            "label declarations as native-only",
+            "reject unit/topology/throughput inference"
+          ],
+          "ruleId": "cross-ai-native-boundary",
+          "ruleKind": "semantic_mapping",
+          "targetDefinitionRef": {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "validation": [
+            "fixed source revision",
+            "exact locator and context",
+            "unknown remains unknown"
+          ],
+          "version": "rb-r3-cross-ai-20261208"
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:rule:cross-ai-native-boundary",
+        "inputs": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "kind": "analyze.rule",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "acquisitionRef": {
+            "id": "riftbreaker:locator:energy-connector-cross-ai",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "nativeKey": "ResourceStorageDesc.Storage",
+          "nativeLocator": {
+            "block": "ResourceStorageDesc -> Storage",
+            "lines": {
+              "distribution_radius": 40,
+              "resource": 39
+            },
+            "member": "entities/buildings/energy/energy_connector.ent"
+          },
+          "nativeToken": {
+            "distribution_radius": "\"5\"",
+            "resource": "energy"
+          },
+          "observationLimits": [
+            "static declaration only",
+            "no engine transfer or effective topology"
+          ],
+          "parentContext": "BuildingDesc -> ResourceStorageDesc -> Storage",
+          "sequenceOrOccurrence": 1
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:observation:energy-connector-storage-radius",
+        "inputs": [
+          {
+            "id": "riftbreaker:locator:energy-connector-cross-ai",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "analyze.observation",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "acquisitionRef": {
+            "id": "riftbreaker:locator:energy-pylon-cross-ai",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "nativeKey": "ResourceConverterDesc/ResourceStorageDesc",
+          "nativeLocator": {
+            "blocks": [
+              "ResourceConverterDesc -> in -> GameplayResource",
+              "ResourceStorageDesc -> Storage"
+            ],
+            "lines": {
+              "input_resource": 41,
+              "long_range_connect": 60,
+              "priority": 50,
+              "storage_resource": 59
+            },
+            "member": "entities/buildings/energy/energy_pylon.ent"
+          },
+          "nativeToken": {
+            "input_resource": "energy",
+            "input_value": "\"50\"",
+            "long_range_connect": "\"1\""
+          },
+          "observationLimits": [
+            "static declaration only",
+            "no route or throughput inference"
+          ],
+          "parentContext": "EntityBlueprint -> ResourceConverterDesc and ResourceStorageDesc",
+          "sequenceOrOccurrence": 1
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+        "inputs": [
+          {
+            "id": "riftbreaker:locator:energy-pylon-cross-ai",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "analyze.observation",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "bindings": {
+            "connector": "riftbreaker:object:energy_connector:00",
+            "distribution_radius_token": "\"5\"",
+            "pylon_input_token": "\"50\"",
+            "pylon_long_range_connect_token": "\"1\"",
+            "stored_resource": "energy"
+          },
+          "limits": [
+            "does not establish operational throughput, adjacency, graph membership, delivery, blocking or effective loader selection"
+          ],
+          "observationRefs": [
+            {
+              "id": "riftbreaker:observation:energy-connector-storage-radius",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "outcome": "native_declarations_located",
+          "ruleRef": {
+            "id": "riftbreaker:rule:cross-ai-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "targetDefinitionRef": {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:mapping:energy-connector-native-boundary",
+        "inputs": [
+          {
+            "id": "riftbreaker:observation:energy-connector-storage-radius",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:observation:energy-pylon-energy-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "analyze.mapping",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "applicability": "fixed RiftBreaker source snapshot and selected native projections",
+          "assertion": "The selected native evidence supports only that the connector declares energy storage with distribution_radius token 5, and the selected pylon declares an energy input token 50 plus long_range_connect token 1; it does not establish operational throughput or a feasible supply route.",
+          "conflictRefs": [],
+          "definitionRef": {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "mappingRefs": [
+            {
+              "id": "riftbreaker:mapping:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "qualificationBasis": "direct static declarations with preserved locators; engine behavior not exposed"
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "supports declaration only, not effective behavior"
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:claim:energy-connector-native-boundary",
+        "inputs": [
+          {
+            "id": "riftbreaker:mapping:energy-connector-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "analyze.claim",
+        "qualification": "supported",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      }
+    ],
+    "app": [
+      {
+        "content": {
+          "constraints": [
+            "native static evidence only",
+            "no gameplay or engine reverse engineering"
+          ],
+          "gameScope": {
+            "scope": "riftbreaker",
+            "versions": [
+              "rb-r3-energy-pilot-1"
+            ]
+          },
+          "goalRefs": [],
+          "initialStateRef": "unknown",
+          "requiredEvidence": [
+            "effective unit",
+            "cycle/throughput semantics",
+            "network transfer and supply route",
+            "blocking and activation behavior"
+          ],
+          "successCriteria": "supported or conditional result with all required evidence",
+          "userRequest": "Can the selected native energy declarations establish operational throughput and a feasible supply route across the selected variants?"
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:question:cross-ai-energy-route",
+        "inputs": [],
+        "kind": "app.question",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "goalRefs": [],
+          "knownRefs": [
+            {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "missing": [
+            "unit/dimension",
+            "effective loader/variant selection",
+            "network membership and transfer",
+            "supply availability",
+            "activation/output blocking",
+            "priority arbitration"
+          ],
+          "questionRef": {
+            "id": "riftbreaker:question:cross-ai-energy-route",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "reason": "native declarations do not expose unit, effective cycle, topology or delivery semantics",
+          "requiredKnowledge": [
+            "definition:effective-energy-throughput",
+            "relationship:network-transfer",
+            "mechanism:converter-cycle-and-blocking"
+          ],
+          "statusDetail": "blocked",
+          "sufficiencyCondition": "independent evidence for all listed demands"
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "bounded stop condition"
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+        "inputs": [
+          {
+            "id": "riftbreaker:question:cross-ai-energy-route",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "app.demand",
+        "qualification": "unknown",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "unknown"
+      },
+      {
+        "content": {
+          "assumptions": [],
+          "goalEvaluation": "native declaration boundary only",
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "limits": [
+            "no operational throughput",
+            "no feasible route",
+            "no net arithmetic",
+            "no effective behavior inference"
+          ],
+          "questionRef": {
+            "id": "riftbreaker:question:cross-ai-energy-route",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "resultKind": "insufficient_evidence",
+          "routeTransitionRefs": [],
+          "unresolvedDemandRefs": [
+            {
+              "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "usedKnowledgeRefs": [
+            {
+              "id": "riftbreaker:claim:energy-connector-native-boundary",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:object:energy_connector:00",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "verificationRefs": []
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts"
+          }
+        ],
+        "id": "riftbreaker:result:cross-ai-energy-route",
+        "inputs": [
+          {
+            "id": "riftbreaker:question:cross-ai-energy-route",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:demand:cross-ai-energy-operational-sufficiency",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:claim:energy-connector-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "app.result",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      }
+    ],
+    "game": [
+      {
+        "content": {
+          "applicability": {
+            "context": "native declaration only",
+            "sourceSnapshot": {
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "definitionId": "riftbreaker:definition:energy-connector-native-declaration",
+          "definitionRevision": "rb-r3-cross-ai-20261208",
+          "knowledgeKind": "object",
+          "meaning": "Bounded native energy connector declaration; not an effective network entity",
+          "provenance": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "uncertaintyPolicy": "unknown remains unknown; no network behavior inference",
+          "validation": [
+            "exact native locator and parent declaration",
+            "preserve unknown transfer semantics"
+          ],
+          "valueOrRoleSpec": {
+            "identity": "exact native member and variant locator",
+            "valueType": "string"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "candidate only; not admitted to effective registry"
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:definition:energy-connector-native-declaration",
+        "inputs": [],
+        "kind": "game.definition",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "applicability": {
+            "context": "native declaration only",
+            "subjectDefinitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          },
+          "definitionId": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+          "definitionRevision": "rb-r3-cross-ai-20261208",
+          "knowledgeKind": "property",
+          "meaning": "Native distribution_radius token on the selected connector storage declaration",
+          "provenance": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "uncertaintyPolicy": "unknown unit and topology",
+          "validation": [
+            "parent block and line locator",
+            "unit and transfer semantics remain unknown"
+          ],
+          "valueOrRoleSpec": {
+            "basis": "unknown",
+            "cardinality": "0..1",
+            "comparisonPolicy": "exact token only",
+            "dimension": "unknown",
+            "quantityKind": "declared_token",
+            "type": "Quantity",
+            "unit": "unknown"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "candidate only"
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+        "inputs": [
+          {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "game.definition",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "applicability": {
+            "context": "native declaration only",
+            "subjectDefinitionRef": {
+              "id": "riftbreaker:definition:energy-connector-native-declaration",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          },
+          "definitionId": "riftbreaker:definition:energy-connector-storage-declaration",
+          "definitionRevision": "rb-r3-cross-ai-20261208",
+          "knowledgeKind": "relationship",
+          "meaning": "Native connector storage resource declaration; not proven delivery or graph membership",
+          "provenance": [
+            {
+              "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+              "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+              "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+            }
+          ],
+          "uncertaintyPolicy": "unknown effective network behavior",
+          "validation": [
+            "preserve storage parent and resource token",
+            "do not equate storage with transfer"
+          ],
+          "valueOrRoleSpec": {
+            "basis": "unknown",
+            "dimension": "unknown",
+            "participants": [
+              {
+                "cardinality": "1",
+                "role": "connector"
+              },
+              {
+                "cardinality": "1..*",
+                "role": "stored_resource"
+              }
+            ],
+            "quantityKind": "declared_token",
+            "unit": "unknown"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "candidate only"
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:definition:energy-connector-storage-declaration",
+        "inputs": [
+          {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "game.definition",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "aliases": [
+            "energy_connector"
+          ],
+          "definitionRef": {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "identityQualification": "bounded_native_reference; effective runtime identity unresolved",
+          "name": "entities/buildings/energy/energy_connector.ent",
+          "nativeIdentityRefs": [
+            {
+              "id": "riftbreaker:locator:energy-connector-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ],
+          "semanticId": "entities/buildings/energy/energy_connector.ent",
+          "variantRefs": [
+            {
+              "id": "riftbreaker:locator:energy-connector-cross-ai",
+              "revision": "rb-r3-cross-ai-20261208",
+              "scope": "riftbreaker"
+            }
+          ]
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:object:energy_connector:00",
+        "inputs": [
+          {
+            "id": "riftbreaker:definition:energy-connector-native-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:locator:energy-connector-cross-ai",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "game.object",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "analysisClaimRef": {
+            "id": "riftbreaker:claim:energy-connector-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "definitionRef": {
+            "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "presence": "present",
+          "subjectRef": {
+            "id": "riftbreaker:object:energy_connector:00",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "value": {
+            "basis": "unknown",
+            "dimension": "unknown",
+            "numeric": "5",
+            "quantityKind": "declared_token",
+            "resourceRef": "not_applicable",
+            "token": "\"5\"",
+            "unit": "unknown"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:property:energy-connector-distribution-radius",
+        "inputs": [
+          {
+            "id": "riftbreaker:definition:energy-connector-distribution-radius-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:object:energy_connector:00",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:claim:energy-connector-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "game.property",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      },
+      {
+        "content": {
+          "analysisClaimRef": {
+            "id": "riftbreaker:claim:energy-connector-native-boundary",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "attributes": {
+            "distribution_radius_token": "\"5\"",
+            "resource": "energy"
+          },
+          "definitionRef": {
+            "id": "riftbreaker:definition:energy-connector-storage-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "groupRef": {
+            "id": "riftbreaker:observation:energy-connector-storage-radius",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          "participants": [
+            {
+              "ref": {
+                "id": "riftbreaker:object:energy_connector:00",
+                "revision": "rb-r3-cross-ai-20261208",
+                "scope": "riftbreaker"
+              },
+              "role": "connector"
+            },
+            {
+              "ref": {
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-1",
+                "scope": "riftbreaker"
+              },
+              "role": "stored_resource"
+            }
+          ],
+          "presence": "present"
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:relationship:energy-connector-storage",
+        "inputs": [
+          {
+            "id": "riftbreaker:definition:energy-connector-storage-declaration",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:object:energy_connector:00",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:observation:energy-connector-storage-radius",
+            "revision": "rb-r3-cross-ai-20261208",
+            "scope": "riftbreaker"
+          },
+          {
+            "id": "riftbreaker:object:resource:energy",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        ],
+        "kind": "game.relationship",
+        "qualification": "candidate",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      }
+    ],
+    "source": [
+      {
+        "content": {
+          "ambiguity": "native declaration only; loader and runtime network behavior unresolved",
+          "identityEvidence": {
+            "bytes": 5542,
+            "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685"
+          },
+          "nativeAddress": {
+            "archive": "00_win_data.zip",
+            "block": "ResourceStorageDesc -> Storage",
+            "central_index_0": 43155,
+            "lines": {
+              "distribution_radius": 40,
+              "resource": 39
+            },
+            "member": "entities/buildings/energy/energy_connector.ent",
+            "occurrence": 1
+          },
+          "snapshotRef": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "context": {
+          "knowledgeRevision": "rb-r3-cross-ai-20261208",
+          "nativeVariant": "00",
+          "sourceSnapshot": {
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1",
+            "scope": "riftbreaker"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        ],
+        "id": "riftbreaker:locator:energy-connector-cross-ai",
+        "inputs": [],
+        "kind": "source.locator",
+        "qualification": "observed",
+        "schema": "ggk.record.r3",
+        "scope": "riftbreaker",
+        "status": "ok"
+      }
+    ]
+  },
+  "routeAssessment": {
+    "answer": "Native declarations alone do not establish operational energy throughput or a feasible supply route across the selected variants.",
+    "resultKind": "insufficient_evidence",
+    "unresolved": [
+      "unit/dimension",
+      "cycle/throughput semantics",
+      "network transfer",
+      "supply availability",
+      "blocking and arbitration"
+    ]
+  },
+  "spec": {
+    "bytes": 22925,
+    "commit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+    "path": "ggk/GGK-AI-Native-Framework-R3.md",
+    "sha256": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183"
+  },
+  "status": "pass",
+  "task": "GGK-R3-independent-review-energy-pilot-2",
+  "verification": {
+    "checks": [
+      {
+        "detail": {
+          "ids_unique": true,
+          "new_record_refs": "resolved",
+          "records": 16,
+          "status": "candidate_only"
+        },
+        "name": "contribution_r3_shape_and_new_refs",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "expected": "AI-Native-R3",
+          "observed": "AI-Native-R2",
+          "result": "rejected"
+        },
+        "name": "wrong_revision_rejection",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "failure_count": 5,
+          "result": "rejected"
+        },
+        "name": "broken_reference_rejection",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "fabricated_unit": "seconds",
+          "result": "rejected"
+        },
+        "name": "fabricated_effective_unit_rejection",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "expected_rows": 3,
+          "mutated_rows": 2,
+          "result": "rejected"
+        },
+        "name": "lost_grouping_rejection",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "result": "no-op",
+          "same_content": true,
+          "same_id": "riftbreaker:contribution:cross-ai-review-energy-pilot-2-r3"
+        },
+        "name": "duplicate_identical_contribution_noop",
+        "status": "pass"
+      },
+      {
+        "detail": {
+          "content_changed": true,
+          "result": "reject_or_versioned_conflict",
+          "same_id": true
+        },
+        "name": "duplicate_id_modified_content_conflict",
+        "status": "pass"
+      }
+    ],
+    "definitionAdmission": "retain all four as candidate; no automatic promotion",
+    "independence": "did not read prior verification.json or prior review conclusions; fixed R3_OBSERVATIONS used only as authorized input",
+    "method": "independent Python structural validator with hard-coded fixed expectations and mutation tests",
+    "sourceRevision": {
+      "appid": "780310",
+      "buildid": "22623738",
+      "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "status": "pass",
+  "task": "GGK-R3-independent-review-energy-pilot-2",
+  "inputs": {
+    "candidate": {
+      "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+      "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+      "selector": "records"
+    },
+    "increment": {
+      "digest": "459b03ca78b3f7336047278333d4a41910896f3a",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/increment.json",
+      "revision": "ed22af7645ef177309120243d9f2c4d1f4d0396a",
+      "selector": "records"
+    },
+    "manifest": {
+      "digest": "1d05633acd894c3b218558b90a340e01e20c564b",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/manifest.json",
+      "revision": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+      "selector": "manifest"
+    },
+    "observations": {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "connector_and_resource_contexts"
+    },
+    "reviewCommit": "449c243724f216a4558b675ead03f5f2db828cd9"
+  },
+  "definitionReview": [
+    {
+      "correction_or_control": "retain native path and variant locator qualification; do not promote to runtime object definition",
+      "defect_or_limit": "effective loaded identity is unresolved",
+      "id": "riftbreaker:definition:building-native-ref",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "object",
+        "meaning": "Bounded native building definition reference, not proven loaded runtime entity",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain exact token/reference qualification; do not promote to effective resource semantics",
+      "defect_or_limit": "token reference is not proven effective resource identity",
+      "id": "riftbreaker:definition:resource-native-ref",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "object",
+        "meaning": "Resource identifier token as a reference, not effective resource identity",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain grouped relationship and declared_token quantities; reject net/rate arithmetic",
+      "defect_or_limit": "roles and grouped rows are evidenced, but dimensions, units, rates and world effects are not",
+      "id": "riftbreaker:definition:converter-declaration",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "relationship",
+        "meaning": "Grouped ResourceConverterDesc native declarations; input/output direction and tokens only, not rates or world effects",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    },
+    {
+      "correction_or_control": "retain Quantity with declared_token/unknown dimension/unknown unit; do not call it duration or frequency",
+      "defect_or_limit": "direct 0.5 token is evidenced, but its time unit and cycle meaning are unknown",
+      "id": "riftbreaker:definition:converter-reset-interval-declaration",
+      "issues": [],
+      "observed": {
+        "knowledgeKind": "property",
+        "meaning": "Direct reset_interval native decimal token within selected ResourceConverterDesc; not proven cycle duration or frequency",
+        "revision": "rb-r3-energy-pilot-2"
+      },
+      "recommendation": "retain_candidate_do_not_promote",
+      "status": "pass"
+    }
+  ],
+  "instanceReview": {
+    "issues": [],
+    "recordReferenceFailures": [],
+    "status": "pass",
+    "variants": [
+      "K00",
+      "K02",
+      "K03",
+      "K03L3",
+      "P00",
+      "P02",
+      "P03"
+    ]
+  },
+  "connectorAssessment": {
+    "doesNotSupport": [
+      "operational throughput",
+      "unit or cycle duration",
+      "physical adjacency",
+      "network graph membership",
+      "transfer/delivery route",
+      "activation/output blocking",
+      "priority arbitration",
+      "effective loader selection"
+    ],
+    "status": "pass",
+    "supports": [
+      "energy storage declaration",
+      "distribution_radius token 5",
+      "selected pylon energy input token 50",
+      "selected pylon long_range_connect token 1"
+    ]
+  },
+  "routeAssessment": {
+    "answer": "Native declarations alone do not establish operational energy throughput or a feasible supply route across the selected variants.",
+    "resultKind": "insufficient_evidence",
+    "unresolved": [
+      "unit/dimension",
+      "cycle/throughput semantics",
+      "network transfer",
+      "supply availability",
+      "blocking and arbitration"
+    ]
+  }
+}
