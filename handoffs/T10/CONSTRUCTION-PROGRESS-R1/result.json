@@ -1,0 +1,464 @@
+{
+  "sources": [
+    {
+      "commit": "4306618d1cbf8827afd924431af1fc790c1bb366",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "commit": "d974859acf9f9878df56d0dbe7d6267625464f39",
+      "blob": "689fec3fcac19131c824cdc25a0016fecb342796"
+    }
+  ],
+  "rules": [
+    {
+      "id": "construction.progress.r1",
+      "kind": "derivation",
+      "qualification": "observed_expression",
+      "expression": "duration / limit",
+      "inputs": [
+        "duration",
+        "limit"
+      ],
+      "output": "progress",
+      "domain": "finite nonnegative duration and finite positive limit; compatible units assumed",
+      "evidence": [
+        {
+          "source": "00_creator",
+          "locator": {
+            "archive": "00_win_data.zip",
+            "member": "lua/buildings/building_creator.lua",
+            "occurrence": 1,
+            "central_index_0": 49722,
+            "bytes": 29629,
+            "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+          },
+          "line": 333
+        },
+        {
+          "source": "04_creator",
+          "locator": {
+            "archive": "04_win_data.zip",
+            "member": "lua/buildings/building_creator.lua",
+            "occurrence": 1,
+            "central_index_0": 25,
+            "bytes": 29646,
+            "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+          },
+          "line": 333
+        }
+      ],
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    },
+    {
+      "id": "construction.branch.r1",
+      "kind": "condition",
+      "qualification": "observed_expression",
+      "expression": "progress >= 1 OR (component exists AND mode == 2)",
+      "inputs": [
+        "progress",
+        "componentExists",
+        "mode"
+      ],
+      "output": "branchCondition",
+      "evidence": [
+        {
+          "source": "00_creator",
+          "locator": {
+            "archive": "00_win_data.zip",
+            "member": "lua/buildings/building_creator.lua",
+            "occurrence": 1,
+            "central_index_0": 49722,
+            "bytes": 29629,
+            "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+          },
+          "line": 344
+        },
+        {
+          "source": "04_creator",
+          "locator": {
+            "archive": "04_win_data.zip",
+            "member": "lua/buildings/building_creator.lua",
+            "occurrence": 1,
+            "central_index_0": 25,
+            "bytes": 29646,
+            "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+          },
+          "line": 344
+        }
+      ],
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "tests": [
+    {
+      "id": "V01",
+      "input": {
+        "duration": 0,
+        "limit": 10,
+        "componentExists": false
+      },
+      "expected": {
+        "progress": 0,
+        "branchCondition": false,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 0,
+        "branchCondition": false,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V02",
+      "input": {
+        "duration": 5,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 1
+      },
+      "expected": {
+        "progress": 0.5,
+        "branchCondition": false,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 0.5,
+        "branchCondition": false,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V03",
+      "input": {
+        "duration": 10,
+        "limit": 10,
+        "componentExists": false
+      },
+      "expected": {
+        "progress": 1,
+        "branchCondition": true,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 1,
+        "branchCondition": true,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V04",
+      "input": {
+        "duration": 12,
+        "limit": 10,
+        "componentExists": false
+      },
+      "expected": {
+        "progress": 1.2,
+        "branchCondition": true,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 1.2,
+        "branchCondition": true,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V05",
+      "input": {
+        "duration": 2,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.2,
+        "branchCondition": true,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 0.2,
+        "branchCondition": true,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V06",
+      "input": {
+        "duration": 2,
+        "limit": 10,
+        "componentExists": false,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.2,
+        "branchCondition": false,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 0.2,
+        "branchCondition": false,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V07",
+      "input": {
+        "duration": 2,
+        "limit": 10,
+        "componentExists": true
+      },
+      "expected": {
+        "progress": 0.2,
+        "branchCondition": null,
+        "status": "partial"
+      },
+      "actual": {
+        "status": "partial",
+        "progress": 0.2,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V08",
+      "input": {
+        "duration": 10,
+        "limit": 10
+      },
+      "expected": {
+        "progress": 1,
+        "branchCondition": true,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 1,
+        "branchCondition": true,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V09",
+      "input": {
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": true,
+        "status": "partial"
+      },
+      "actual": {
+        "status": "partial",
+        "progress": null,
+        "branchCondition": true,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V10",
+      "input": {
+        "duration": 4,
+        "limit": 8,
+        "componentExists": false,
+        "variant": "04_creator"
+      },
+      "expected": {
+        "progress": 0.5,
+        "branchCondition": false,
+        "status": "supported"
+      },
+      "actual": {
+        "status": "supported",
+        "progress": 0.5,
+        "branchCondition": false,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation"
+      },
+      "pass": true
+    },
+    {
+      "id": "V11",
+      "input": {
+        "duration": 1,
+        "limit": 0,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "unsupported numeric domain"
+      },
+      "pass": true
+    },
+    {
+      "id": "V12",
+      "input": {
+        "duration": -1,
+        "limit": 10,
+        "componentExists": false
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "unsupported numeric domain"
+      },
+      "pass": true
+    },
+    {
+      "id": "V13",
+      "input": {
+        "duration": 5,
+        "limit": 10,
+        "unitCompatible": false
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "incompatible units"
+      },
+      "pass": true
+    },
+    {
+      "id": "V14",
+      "input": {
+        "duration": 5,
+        "limit": 10,
+        "revision": "wrong"
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "wrong revision"
+      },
+      "pass": true
+    },
+    {
+      "id": "V15",
+      "input": {
+        "duration": "5",
+        "limit": 10
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "unsupported numeric domain"
+      },
+      "pass": true
+    },
+    {
+      "id": "V16",
+      "input": {
+        "duration": 5,
+        "limit": 10,
+        "variant": "unobserved"
+      },
+      "expected": {
+        "progress": null,
+        "branchCondition": null,
+        "status": "rejected"
+      },
+      "actual": {
+        "status": "rejected",
+        "progress": null,
+        "branchCondition": null,
+        "worldEffect": "unknown",
+        "inputPreserved": true,
+        "qualification": "conditional expression evaluation; not runtime observation",
+        "reason": "unobserved variant"
+      },
+      "pass": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "limitations": [
+    "inputs are hypothetical script-local state, not observed live game states",
+    "numeric domain restrictions are evaluator policy, not asserted game behavior",
+    "partial branch prediction with missing operands is logical deduction, not proof that Lua reaches branch",
+    "no duration units, rate, state-machine transition, payment or building completion effects proved",
+    "no raw ZIP reread or Lua execution"
+  ]
+}
