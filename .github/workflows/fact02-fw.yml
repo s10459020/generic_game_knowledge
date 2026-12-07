@@ -24,3 +24,8 @@ jobs:
         run: |
           python3 -m unittest -v TEST_R1
           python3 VERIFY_STATIC01.py --synthetic
+      - name: Replay accepted knowledge artifacts
+        if: hashFiles('handoffs/T08/return/FACT-02/FW/return/DOMAIN/GAME.json') != ''
+        working-directory: handoffs/T08/return/FACT-02/FW
+        run: |
+          python3 REPLAY_APP.py
