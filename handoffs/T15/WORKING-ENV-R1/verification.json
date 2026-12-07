@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "b10be37dfe37ae8f5ae3ae3d7a1f64f91668bbdc",
+  "sourceBlob": "b389a3fb7165fe9849273b01cf57b92bba33072e",
+  "snapshotBlob": "1551bf891b0abec45febd3696aadf1dcdd1879ab",
+  "tests": {
+    "fixedSource": true,
+    "fixedSnapshot": true,
+    "snapshotOnlyQuery": true,
+    "unknownPreserved": true,
+    "priorProblemReplay": true,
+    "newProblem": true,
+    "wrongRevision": true,
+    "originalLedgerRetainedInSavedSnapshot": true,
+    "originalPendingRetainedInSavedSnapshot": true
+  },
+  "passed": 9,
+  "total": 9,
+  "operations": {
+    "queryCount": 5,
+    "solveStatus": "partial",
+    "newProblem": [
+      {
+        "output": "progress",
+        "value": 0.75
+      },
+      {
+        "output": "branchCondition",
+        "value": false
+      }
+    ],
+    "freshLedger": 5
+  },
+  "limits": [
+    "New isolated tool execution reads only module and saved workspace-state artifact; no original evidence fetch or re-analysis",
+    "Knowledge reload is demonstrated; historical ledger and pending are stored but constructor does not restore them into live workspace, so full interrupted-session resume not demonstrated",
+    "Snapshot trust based on fixed GitHub blob reference, not independent signature or native evidence validation",
+    "No permanent ChatGPT tool registration, Node CLI or automatic background operation"
+  ]
+}
