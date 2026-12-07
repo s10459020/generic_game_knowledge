@@ -1,0 +1,90 @@
+{
+  "id": "riftbreaker:verification:energy-pilot-1",
+  "scope": "riftbreaker",
+  "revision": "rb-r3-energy-pilot-1",
+  "asset": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+    "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+    "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2"
+  },
+  "checks": {
+    "uniqueIds": true,
+    "requiredFields": true,
+    "internalReferences": 655,
+    "groupRows": 18,
+    "historicalAgreement": true,
+    "faults": [
+      {
+        "label": "wrong revision",
+        "rejected": true,
+        "reason": "unresolved reference"
+      },
+      {
+        "label": "missing definition",
+        "rejected": true,
+        "reason": "unresolved reference"
+      },
+      {
+        "label": "lost resource row",
+        "rejected": true,
+        "reason": "claim divergence"
+      },
+      {
+        "label": "invented rate unit",
+        "rejected": true,
+        "reason": "claim divergence"
+      },
+      {
+        "label": "unsupported promotion",
+        "rejected": true,
+        "reason": "unreviewed definition promotion"
+      },
+      {
+        "label": "missing required field",
+        "rejected": true,
+        "reason": "missing game.relationship groupRef"
+      }
+    ],
+    "wiki": [
+      {
+        "variant": "K00",
+        "direction": "in",
+        "token": "\"20\""
+      },
+      {
+        "variant": "K02",
+        "direction": "in",
+        "token": "\"35\""
+      },
+      {
+        "variant": "P00",
+        "direction": "out",
+        "token": "\"100\""
+      }
+    ],
+    "guide": {
+      "directionMatch": true,
+      "netRate": null,
+      "resultKind": "insufficient_evidence",
+      "reason": "No compatible effective units or cycle, activation, network or other world-effect proof"
+    },
+    "sharedReuse": [
+      "P00",
+      "K00"
+    ],
+    "duplicatePolicy": {
+      "sameIdSameContent": true,
+      "sameIdChangedContent": true,
+      "actualResubmission": false
+    }
+  },
+  "levels": {
+    "A": "bounded required-field/reference and mutation checks passed; not exhaustive formal schema",
+    "B": "historical independent row evidence matches; new definitions pending independent semantic review; local originals not reread",
+    "C": "same-agent separate readback and programmatic reuse; no cross-AI run or actual duplicate submission"
+  },
+  "limits": [
+    "Faults detected via claim mismatch or required-field checks, not full general validator",
+    "Wiki/Guide are bounded test queries; no full Guide"
+  ]
+}
