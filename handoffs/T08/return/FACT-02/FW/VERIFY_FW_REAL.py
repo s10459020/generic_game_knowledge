@@ -17,14 +17,24 @@ def run(root,expected):
         checks[n+":revision"]=a["revision"]=={"appid":rev["appid"],"buildid":rev["buildid"],"sha256":rev["manifest_sha256"]}
         checks[n+":SA"]=b["upstream"]==[a["id"]]
         checks[n+":AG"]=b["id"] in view["upstream"]
-        checks[n+":resources"]=[o["native"] for o in b["content"]["observations"] if o["native"]["native_key"] in {r["native_key"] for r in c["resources"]}]==c["resources"]
+        identity=b["content"]["object"]["native_identity"]
+        for field in ("outer_path_native","object_name_native","blueprint_native","category_native"):
+            checks[n+":"+field]=identity[field]["native_token"]==c[field]
+        checks[n+":identity_block"]=[identity["block"]["line_start"],identity["block"]["line_end"]]==c["native_context"]["building_desc_lines"]
+        for cl in b["content"]["claims"]:
+            ob=next(o for o in b["content"]["observations"] if o["id"]==cl["observation"])
+            if cl["definition"]=="quantity_component":
+                checks[n+":cost_parent:"+cl["id"]]=[ob["parent"]["line_start"],ob["parent"]["line_end"]]==c["native_context"]["building_cost_lines"]
+            if cl["definition"]=="duration_token":
+                checks[n+":time_parent"]=[ob["parent"]["line_start"],ob["parent"]["line_end"]]==c["native_context"]["entry_lines"]
+        checks[n+":resources"]=[o["native"] for o in b["content"]["observations"] if o["id"] in {cl["observation"] for cl in b["content"]["claims"] if cl["definition"]=="quantity_component"}]==c["resources"]
         with patch("zipfile.ZipFile",side_effect=AssertionError("App accessed source")),patch("ANALYZE.analyze",side_effect=AssertionError("App invoked analysis")):
             for entry in c["resources"]:
                 role=entry["native_key"]; key=n+":"+role
                 q=app.query(n,"quantity_component",role)
                 outputs[key]=q
                 checks[key+":query"]=q["status"]=="ok" and q["content"]["claims"][0]["token"]==entry["native_token"]
-                checks[key+":trace"]=q["content"]["trace"]["observation"]["native"]==entry
+                checks[key+":trace"]=q["content"]["trace"]["observation"]["native"]==entry and q["content"]["trace"]["acquisition"]==a["id"] and q["content"]["trace"]["analysis"]==b["id"]
                 checks[key+":verify"]=app.verify(n,"quantity_component",role,entry["native_token"])["status"]=="supported"
                 checks[key+":contradiction"]=app.verify(n,"quantity_component",role,"INVALID_TOKEN")["status"]=="contradicted"
                 checks[key+":explain"]=app.explain(n,"quantity_component",role)["status"]=="ok"
