@@ -1,0 +1,719 @@
+{
+  "baseline": "d692e1340b98d41e8a34832792505beadbb24a93",
+  "blob": "fd3e0a9e16bbe2835de126643368f72372b9d02e",
+  "view": "6a9d9fb78f4cef36f1305a7f56056e2f7dbc1ae39c6e78d5c9a45e1039ec5fc7",
+  "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+  "results": [
+    {
+      "id": "D01",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "inspect_cost"
+      },
+      "expected": {
+        "status": "supported",
+        "analyze": 0,
+        "source": 0,
+        "token": "\"50\""
+      },
+      "result": {
+        "status": "supported",
+        "reason": "view hit",
+        "token": "\"50\"",
+        "claimIds": [
+          "claim:33d6589c5f363475d568a2f0d9ff0e98",
+          "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+        ],
+        "decision": "adjudication:db20bba096d95e18a413f54bb32c2168",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "inspect_cost"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "native_observed",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "inspect_cost"
+          }
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "supported"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D02",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "evaluate_payment"
+      },
+      "expected": {
+        "status": "blocked",
+        "analyze": 1,
+        "source": 1
+      },
+      "result": {
+        "status": "blocked",
+        "reason": "local native provider unavailable",
+        "claimIds": [
+          "claim:33d6589c5f363475d568a2f0d9ff0e98",
+          "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+        ],
+        "missing": "qualified semantic evidence"
+      },
+      "actual": {
+        "analyze": 1,
+        "source": 1
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Analyze",
+          "action": "receive",
+          "request": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "existingClaims": [
+              "claim:33d6589c5f363475d568a2f0d9ff0e98",
+              "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+            ],
+            "reason": "view insufficient"
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "operation": "locate_static_evidence",
+            "selector": {
+              "candidate": "group:9853db039867c540139ad57a029ec331",
+              "nativeField": "carbonium",
+              "needed": "effective_payment"
+            },
+            "context": "native_declared:default",
+            "existingClaims": [
+              "claim:33d6589c5f363475d568a2f0d9ff0e98",
+              "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+            ]
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "return",
+          "status": "blocked"
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "blocked"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D03",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "steel",
+        "type": "evaluate_payment"
+      },
+      "expected": {
+        "status": "blocked",
+        "analyze": 1,
+        "source": 1
+      },
+      "result": {
+        "status": "blocked",
+        "reason": "local native provider unavailable",
+        "claimIds": [],
+        "missing": "qualified semantic evidence"
+      },
+      "actual": {
+        "analyze": 1,
+        "source": 1
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "steel",
+            "type": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.steel",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Analyze",
+          "action": "receive",
+          "request": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.steel",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "existingClaims": [],
+            "reason": "view insufficient"
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "operation": "locate_static_evidence",
+            "selector": {
+              "candidate": "group:9853db039867c540139ad57a029ec331",
+              "nativeField": "steel",
+              "needed": "effective_payment"
+            },
+            "context": "native_declared:default",
+            "existingClaims": []
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "return",
+          "status": "blocked"
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "blocked"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D04",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "evaluate_payment"
+      },
+      "expected": {
+        "status": "blocked",
+        "analyze": 0,
+        "source": 0
+      },
+      "result": {
+        "status": "blocked",
+        "reason": "local native provider unavailable",
+        "claimIds": [
+          "claim:33d6589c5f363475d568a2f0d9ff0e98",
+          "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+        ],
+        "missing": "qualified semantic evidence"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "reuse",
+          "key": "[\"group:9853db039867c540139ad57a029ec331\",\"construction.cost.carbonium\",\"effective_payment\",\"native_declared:default\",\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\"]"
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "blocked"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D05",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "inspect_duration"
+      },
+      "expected": {
+        "status": "supported",
+        "analyze": 0,
+        "source": 0,
+        "token": "10"
+      },
+      "result": {
+        "status": "supported",
+        "reason": "view hit",
+        "token": "10",
+        "claimIds": [
+          "claim:568e28f3cc24e74abcd39411e5ce050a",
+          "claim:5b57d9d863141d862db3a23b3b5ea0c9"
+        ],
+        "decision": "adjudication:b6f69fe03e8787d543ca34c6db8d50bf",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "inspect_duration"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.duration",
+            "qualification": "native_observed",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "inspect_duration"
+          }
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "supported"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D06",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "wrong",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "inspect_cost"
+      },
+      "expected": {
+        "status": "rejected",
+        "analyze": 0,
+        "source": 0
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "version/scope"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "wrong",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "inspect_cost"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "native_observed",
+            "context": "native_declared:default",
+            "revision": "wrong",
+            "purpose": "inspect_cost"
+          }
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "rejected"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D07",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "unknown",
+        "type": "inspect_cost"
+      },
+      "expected": {
+        "status": "unsupported",
+        "analyze": 0,
+        "source": 0
+      },
+      "result": {
+        "status": "unsupported",
+        "reason": "knowledge role unavailable"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "unknown",
+            "type": "inspect_cost"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.unknown",
+            "qualification": "native_observed",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "inspect_cost"
+          }
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "unsupported"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "D08",
+      "input": {
+        "subject": "group:9853db039867c540139ad57a029ec331",
+        "scope": "rift.native.root",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+        "context": "native_declared:default",
+        "resource": "carbonium",
+        "type": "complete_building"
+      },
+      "expected": {
+        "status": "unsupported",
+        "analyze": 0,
+        "source": 0
+      },
+      "result": {
+        "status": "unsupported",
+        "reason": "goal decomposition unavailable"
+      },
+      "actual": {
+        "analyze": 0,
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "complete_building"
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C01",
+      "synthetic": true,
+      "expected": {
+        "status": "unsupported",
+        "source": 1
+      },
+      "result": {
+        "status": "unsupported",
+        "reason": "new evidence requires an applicable semantic rule",
+        "acquisitionRef": "fixture:acquisition",
+        "claimIds": [
+          "claim:33d6589c5f363475d568a2f0d9ff0e98",
+          "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+        ]
+      },
+      "actual": {
+        "source": 1
+      },
+      "events": [
+        {
+          "domain": "App",
+          "action": "receive",
+          "problem": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "context": "native_declared:default",
+            "resource": "carbonium",
+            "type": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Game",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "purpose": "evaluate_payment"
+          }
+        },
+        {
+          "domain": "Analyze",
+          "action": "receive",
+          "request": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "effective_payment",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "existingClaims": [
+              "claim:33d6589c5f363475d568a2f0d9ff0e98",
+              "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+            ],
+            "reason": "view insufficient"
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "receive",
+          "request": {
+            "scope": "rift.native.root",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "operation": "locate_static_evidence",
+            "selector": {
+              "candidate": "group:9853db039867c540139ad57a029ec331",
+              "nativeField": "carbonium",
+              "needed": "effective_payment"
+            },
+            "context": "native_declared:default",
+            "existingClaims": [
+              "claim:33d6589c5f363475d568a2f0d9ff0e98",
+              "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+            ]
+          }
+        },
+        {
+          "domain": "Source",
+          "action": "return",
+          "status": "supported"
+        },
+        {
+          "domain": "App",
+          "action": "return",
+          "status": "unsupported"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C02",
+      "expected": {
+        "status": "supported",
+        "source": 0,
+        "token": "\"50\""
+      },
+      "result": {
+        "status": "supported",
+        "reason": "existing analysis",
+        "claimIds": [
+          "claim:33d6589c5f363475d568a2f0d9ff0e98",
+          "claim:9b212ba49cb39e676c7f7b29a7d86d98"
+        ],
+        "decision": "adjudication:db20bba096d95e18a413f54bb32c2168",
+        "token": "\"50\"",
+        "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+      },
+      "actual": {
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "Analyze",
+          "action": "receive",
+          "request": {
+            "subject": "group:9853db039867c540139ad57a029ec331",
+            "role": "construction.cost.carbonium",
+            "qualification": "native_observed",
+            "context": "native_declared:default",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "C03",
+      "synthetic": true,
+      "expected": {
+        "status": "rejected",
+        "source": 0
+      },
+      "result": {
+        "status": "rejected",
+        "reason": "source scope"
+      },
+      "actual": {
+        "source": 0
+      },
+      "events": [
+        {
+          "domain": "Source",
+          "action": "receive",
+          "request": {
+            "scope": "other",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+            "operation": "locate_static_evidence"
+          }
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "limitations": [
+    "Single-process classes, not independent agents/deployments",
+    "Role vocabulary and goal decomposition are bounded manually authored rules",
+    "Game adapter still reads native field labels internally",
+    "Source stub except synthetic control; no real new native acquisition",
+    "New effective rule analysis and complete Guide are unimplemented",
+    "Expected interface behavior derived from fixed view, not independent native truth"
+  ]
+}
