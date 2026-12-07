@@ -1,5 +1,5 @@
 // Node.js: node mvp.js native-result.json G01_R2_EVIDENCE.json
-function run(initial,e){
+function run(initial,e,problem){
  const rev=initial.view.revision.sha256, scope="riftbreaker",ctx="bounded_native_research_tree",qual="declared_dependency";
  const prefix="gui/menu/research/name/";
  const K="buildings/resources/carbonium_factory",P="buildings/energy/plant_biomass_powerplant",S="buildings/resources/steel_factory";
@@ -103,6 +103,13 @@ function run(initial,e){
   }
  }
  const source=new Source(),analyze=new Analyze(source),game=new Game(analyze),app=new App(game);
+ if(problem){
+  const before=app.plan(problem);
+  if(before.status!=="blocked")return {before,after:before,trace,acquires:source.calls};
+  source.reveal();
+  const after=app.plan(problem);
+  return {before,after,trace,acquires:source.calls,knowledgeCount:game.nodes.size};
+ }
  const tests=[];
  for(const q of expectations){
   if(q.id==="V02")source.reveal();
@@ -117,4 +124,4 @@ function run(initial,e){
  const before=source.calls;r=app.plan({target:K,owned:[]});tests.push({id:"C03",expected:"supported, no reacquire",actual:r.status,pass:r.status==="supported"&&source.calls===before});
  return {revision:rev,initialView:game.initial,knowledge:[...game.nodes.values()],tests,passed:tests.filter(x=>x.pass).length,total:tests.length,limitations:["Existing local evidence projection exposed on demand; no new native search","Independent expectation derived manually from returned projections, not independent reread of original game files","MVP supports bounded declared research dependencies, not runtime action legality or full Guide","Source/Analyze/Game/App share one process; no cross-agent orchestration","Conservative input_conflict is inconsistency against projected graph, not proof of impossible game state"]};
 }
-const fs=require('node:fs');const result=run(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),JSON.parse(fs.readFileSync(process.argv[3],'utf8')));console.log(JSON.stringify(result,null,2));process.exitCode=result.passed===result.total?0:1;
+const fs=require('node:fs');const result=run(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),JSON.parse(fs.readFileSync(process.argv[3],'utf8')),process.argv[4]?JSON.parse(process.argv[4]):undefined);console.log(JSON.stringify(result,null,2));process.exitCode=result.after ? (result.after.status==='supported'?0:2) : (result.passed===result.total?0:1);
