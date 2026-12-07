@@ -286,6 +286,34 @@ def _validate_analysis(a: dict[str, Any]) -> None:
         if observation["native"]["native_token"] != claim["token"] or observation["definition_id"] != claim["definition_id"] or observation["field"] != claim["field"] or observation["context"] != claim["context"] or a["content"]["rules"][claim["rule_id"]]["version"] != claim["rule_version"]: raise ValueError("claim observation mismatch")
 
 
+def _identity_conflict(definitions):
+    """Bounded native identity contradictions; not a runtime identity proof."""
+    for field in ("object_name_native", "blueprint_native", "category_native"):
+        values = {_norm(_token(d.get("native_identity", {}).get(field))) for d in definitions}
+        if len(values - {None}) > 1:
+            return True
+    return False
+
+
+def _decision_kind(definitions, claims, missing, source_count):
+    """Analyze decision contract; validators check, never replace supplied decisions."""
+    roles = {(c["rule_id"], c["rule_version"]) for c in claims}
+    tokens = {c["token"] for c in claims}
+    if claims and _identity_conflict(definitions):
+        return "ambiguous", "contradictory native identity fields"
+    if len(roles) > 1:
+        return "ambiguous", "incompatible native rule slots"
+    if len(tokens) > 1:
+        return "observed_difference", "same candidate group has distinct native tokens"
+    if claims and missing:
+        return "observed_difference", "some candidate definitions list the field and others do not"
+    if source_count >= 2 and len({c["definition_id"] for c in claims}) == len(definitions):
+        return "observed_agreement", "all supplied candidate definitions and distinct comparable occurrences agree"
+    if claims:
+        return "observed", "bounded native observations; no multi-source agreement established"
+    return "unknown", "field was not listed in bounded native scope"
+
+
 def adjudicate(analyses: list[dict[str, Any]]) -> dict[str, Any]:
     """Analyze owns grouping and evidence adjudication; no Game access."""
     if not analyses: raise ValueError("empty analysis input")
@@ -341,18 +369,7 @@ def adjudicate(analyses: list[dict[str, Any]]) -> dict[str, Any]:
             # Count distinct occurrences, not repeated tokens or acquisition contexts.
             contributing_defs = {c["definition_id"] for c in claims}
             contributing_sources = {(acquisitions[by_def[d]["acquisition_id"]]["locator"]["archive"], acquisitions[by_def[d]["acquisition_id"]]["locator"]["member"], acquisitions[by_def[d]["acquisition_id"]]["locator"]["occurrence"]) for d in contributing_defs}
-            roles = {(c["rule_id"], c["rule_version"]) for c in claims}
-            if len(roles) > 1:
-                kind, reason = "ambiguous", "incompatible native rule slots"
-            elif len(tokens) > 1:
-                kind, reason = "observed_difference", "same candidate group has distinct native tokens"
-            elif claims and missing:
-                kind, reason = "observed_difference", "some candidate definitions list the field and others do not"
-            elif len(contributing_sources) >= 2 and len(contributing_defs) == len(ids):
-                kind, reason = "observed_agreement", "all supplied candidate definitions and distinct comparable occurrences agree"
-            elif claims:
-                kind, reason = "observed", "bounded native observations; no multi-source agreement established"
-            else: kind, reason = "unknown", "field was not listed in bounded native scope"
+            kind, reason = _decision_kind([by_def[d] for d in ids], claims, missing, len(contributing_sources))
             adjudications[f"{gid}:{field}:{context}"] = {"id": f"adjudication:{digest({'group': gid, 'field': field, 'context': context})[:32]}", "candidate_group_id": gid, "field": field, "context": context, "kind": kind, "qualification": "partial_native_scope", "reason": reason, "partial": True, "candidate_count": len(ids), "contributing_source_count": len(contributing_sources), "contributing_definition_count": len(contributing_defs), "contributing_claim_ids": [c["id"] for c in claims], "missing_evidence": missing}
     content = {"source_revision": revision, "coverage": {"scope": "supplied qualified native occurrences", "partial": True, "candidate_definitions": len(definitions), "unread": "no other members read by this pipeline"}, "acquisitions": acquisitions, "definitions": definitions, "claims": all_claims, "observations": observations, "rules": rules, "absences": absences, "candidate_groups": groups, "adjudications": adjudications, "unknowns": ["effective configuration/payment and precedence are unknown", "candidate alignment does not assert runtime identity", "units and game type remain unproved"], "schema_rules": {"identity_rule": "native_exact_name_alignment_only/v1", "claim_id": "definition-scoped", "replay": "same acquisition id is rejected"}}
     return _seal("adjudication_bundle", "riftbreaker", revision, content, [a["id"] for a in analyses])
@@ -396,6 +413,11 @@ def _validate_bundle(bundle, kind):
     for a in c["absences"]:
         if a["definition_id"] not in defs:
             raise ValueError("absence reference missing")
+    slots = {f"{gid}:{item['field']}:{item['context']}" for gid,g in groups.items()
+             for item in list(claims.values()) + c["absences"]
+             if item["definition_id"] in g["candidate_definition_ids"]}
+    if set(c["adjudications"]) != slots:
+        raise ValueError("adjudication slot coverage mismatch")
     for key,a in c["adjudications"].items():
         gid,field,context = a["candidate_group_id"],a["field"],a["context"]
         if gid not in groups or key != f"{gid}:{field}:{context}":
@@ -405,6 +427,16 @@ def _validate_bundle(bundle, kind):
         actual = a["contributing_claim_ids"]
         if set(actual) != expected or len(actual) != len(expected) or a["candidate_count"] != len(ids):
             raise ValueError("adjudication claim coverage mismatch")
+        contributing = [claims[i] for i in actual]
+        missing = [x for x in c["absences"] if x["definition_id"] in ids and x["field"] == field and x["context"] == context]
+        contributing_defs = {x["definition_id"] for x in contributing}
+        locators = [acquisitions[defs[d]["acquisition_id"]]["locator"] for d in contributing_defs]
+        source_count = len({(x["archive"], x["member"], x["occurrence"]) for x in locators})
+        expected_kind, expected_reason = _decision_kind([defs[d] for d in ids], contributing, missing, source_count)
+        if (a["kind"], a["reason"], a["contributing_source_count"], a["contributing_definition_count"]) != (expected_kind, expected_reason, source_count, len(contributing_defs)):
+            raise ValueError("adjudication decision contract mismatch")
+        if a["missing_evidence"] != missing or a["id"] != f"adjudication:{digest({'group': gid, 'field': field, 'context': context})[:32]}" or a["qualification"] != "partial_native_scope" or a["partial"] is not True:
+            raise ValueError("adjudication evidence mismatch")
     return bundle
 
 
