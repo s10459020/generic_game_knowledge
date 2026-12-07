@@ -1,0 +1,21 @@
+name: FACT-02 R1 synthetic acceptance
+on:
+  push:
+    branches: [handoff/arc-06]
+    paths:
+      - 'handoffs/T08/return/FACT-02/R1/**'
+      - '.github/workflows/fact02-r1.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fixed R1 synthetic tests
+        working-directory: handoffs/T08/return/FACT-02/R1
+        run: |
+          git hash-object STATIC_WIKI.py
+          python3 -m py_compile STATIC_WIKI.py TEST_R1.py
+          python3 -m unittest -v TEST_R1
