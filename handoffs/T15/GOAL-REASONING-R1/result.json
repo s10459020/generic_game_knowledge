@@ -1,0 +1,889 @@
+{
+  "sourceCommit": "52f47fecb528e12c32369f0e1cf03c67ba870466",
+  "sourceBlob": "8ef786d021b9c02c85d7debc96040f4b2e2cb209",
+  "tests": [
+    {
+      "id": "G01",
+      "problem": {
+        "owned": [],
+        "state": {},
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          },
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/energy/plant_biomass_powerplant"
+          },
+          {
+            "kind": "declared_quantity",
+            "subjects": [
+              "buildings/resources/carbonium_factory",
+              "buildings/energy/plant_biomass_powerplant"
+            ],
+            "resource": "carbonium"
+          }
+        ]
+      },
+      "expected": {
+        "status": "supported",
+        "kinds": []
+      },
+      "actual": {
+        "status": "supported",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/buildings_handling",
+              "gui/menu/research/name/basic_structures"
+            ]
+          },
+          {
+            "id": "G2",
+            "kind": "research_dependencies",
+            "subject": "buildings/energy/plant_biomass_powerplant",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/buildings_handling",
+              "gui/menu/research/name/basic_energy_production"
+            ]
+          },
+          {
+            "id": "G3",
+            "kind": "declared_quantity",
+            "status": "known",
+            "knownSubtotal": 150,
+            "total": 150,
+            "refs": [
+              "adjudication:db20bba096d95e18a413f54bb32c2168",
+              "adjudication:e9523bf22775debeb046ea52994ee872"
+            ]
+          }
+        ],
+        "demands": [],
+        "researchUnion": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_structures",
+          "gui/menu/research/name/basic_energy_production"
+        ],
+        "used": [
+          "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+          "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+          "award:gui/menu/research/name/basic_energy_production:buildings/energy/plant_biomass_powerplant",
+          "requires:gui/menu/research/name/basic_energy_production:gui/menu/research/name/buildings_handling",
+          "adjudication:db20bba096d95e18a413f54bb32c2168",
+          "adjudication:e9523bf22775debeb046ea52994ee872"
+        ],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G02",
+      "problem": {
+        "owned": [],
+        "state": {},
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          },
+          {
+            "kind": "declared_quantity",
+            "subjects": [
+              "buildings/resources/carbonium_factory",
+              "buildings/energy/plant_biomass_powerplant"
+            ],
+            "resource": "steel"
+          }
+        ]
+      },
+      "expected": {
+        "status": "partial",
+        "kinds": [
+          "knowledge"
+        ]
+      },
+      "actual": {
+        "status": "partial",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/buildings_handling",
+              "gui/menu/research/name/basic_structures"
+            ]
+          },
+          {
+            "id": "G2",
+            "kind": "declared_quantity",
+            "status": "partial",
+            "knownSubtotal": 20,
+            "total": null,
+            "refs": [
+              "adjudication:255a377d5dcd03e276b8ae6b2d898e97"
+            ]
+          }
+        ],
+        "demands": [
+          {
+            "kind": "knowledge",
+            "subject": "buildings/resources/carbonium_factory",
+            "role": "construction.declared_quantity.steel",
+            "reason": "missing or ambiguous declared component",
+            "goals": [
+              "G2"
+            ]
+          }
+        ],
+        "researchUnion": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "used": [
+          "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+          "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+          "adjudication:255a377d5dcd03e276b8ae6b2d898e97"
+        ],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G03",
+      "problem": {
+        "owned": [],
+        "state": {
+          "duration": 2,
+          "limit": 10,
+          "componentExists": true
+        },
+        "goals": [
+          {
+            "kind": "evaluate",
+            "output": "branchCondition"
+          }
+        ]
+      },
+      "expected": {
+        "status": "blocked",
+        "kinds": [
+          "state"
+        ]
+      },
+      "actual": {
+        "status": "blocked",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "evaluate",
+            "output": "branchCondition",
+            "status": "unknown",
+            "value": null,
+            "demands": [
+              {
+                "kind": "state",
+                "subject": "mode",
+                "role": "input",
+                "reason": "required input missing",
+                "goals": [
+                  "G1"
+                ]
+              }
+            ]
+          }
+        ],
+        "demands": [
+          {
+            "kind": "state",
+            "subject": "mode",
+            "role": "input",
+            "reason": "required input missing",
+            "goals": [
+              "G1"
+            ]
+          }
+        ],
+        "researchUnion": [],
+        "used": [
+          "construction.progress.r1",
+          "construction.branch.r1"
+        ],
+        "trace": [
+          {
+            "goal": "G1",
+            "rule": "construction.progress.r1",
+            "output": "progress",
+            "value": 0.2
+          },
+          {
+            "goal": "G1",
+            "rule": "construction.branch.r1",
+            "output": "branchCondition",
+            "value": null
+          }
+        ],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G04",
+      "problem": {
+        "owned": [],
+        "state": {
+          "duration": 2,
+          "limit": 10,
+          "componentExists": true,
+          "mode": 2
+        },
+        "goals": [
+          {
+            "kind": "evaluate",
+            "output": "branchCondition"
+          },
+          {
+            "kind": "evaluate",
+            "output": "progress"
+          }
+        ]
+      },
+      "expected": {
+        "status": "supported",
+        "kinds": []
+      },
+      "actual": {
+        "status": "supported",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "evaluate",
+            "output": "branchCondition",
+            "status": "known",
+            "value": true,
+            "demands": []
+          },
+          {
+            "id": "G2",
+            "kind": "evaluate",
+            "output": "progress",
+            "status": "known",
+            "value": 0.2,
+            "demands": []
+          }
+        ],
+        "demands": [],
+        "researchUnion": [],
+        "used": [
+          "construction.progress.r1",
+          "construction.branch.r1"
+        ],
+        "trace": [
+          {
+            "goal": "G1",
+            "rule": "construction.progress.r1",
+            "output": "progress",
+            "value": 0.2
+          },
+          {
+            "goal": "G1",
+            "rule": "construction.branch.r1",
+            "output": "branchCondition",
+            "value": true
+          }
+        ],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G05",
+      "problem": {
+        "owned": [],
+        "state": {
+          "duration": 10,
+          "limit": 10
+        },
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          },
+          {
+            "kind": "evaluate",
+            "output": "branchCondition"
+          },
+          {
+            "kind": "achieve_world_state",
+            "subject": "buildings/resources/carbonium_factory"
+          }
+        ]
+      },
+      "expected": {
+        "status": "partial",
+        "kinds": [
+          "rule"
+        ]
+      },
+      "actual": {
+        "status": "partial",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/buildings_handling",
+              "gui/menu/research/name/basic_structures"
+            ]
+          },
+          {
+            "id": "G2",
+            "kind": "evaluate",
+            "output": "branchCondition",
+            "status": "known",
+            "value": true,
+            "demands": []
+          },
+          {
+            "id": "G3",
+            "kind": "achieve_world_state",
+            "status": "unknown",
+            "subject": "buildings/resources/carbonium_factory"
+          }
+        ],
+        "demands": [
+          {
+            "kind": "rule",
+            "subject": "buildings/resources/carbonium_factory",
+            "role": "runtime_action_effect",
+            "reason": "no qualified action provider for requested world state",
+            "goals": [
+              "G3"
+            ]
+          }
+        ],
+        "researchUnion": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "used": [
+          "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+          "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+          "construction.progress.r1",
+          "construction.branch.r1"
+        ],
+        "trace": [
+          {
+            "goal": "G2",
+            "rule": "construction.progress.r1",
+            "output": "progress",
+            "value": 1
+          },
+          {
+            "goal": "G2",
+            "rule": "construction.branch.r1",
+            "output": "branchCondition",
+            "value": true
+          }
+        ],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G06",
+      "problem": {
+        "owned": [],
+        "state": {},
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/steel_factory"
+          },
+          {
+            "kind": "declared_quantity",
+            "subjects": [
+              "buildings/resources/steel_factory"
+            ],
+            "resource": "carbonium"
+          }
+        ]
+      },
+      "expected": {
+        "status": "partial",
+        "kinds": [
+          "knowledge"
+        ]
+      },
+      "actual": {
+        "status": "partial",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/steel_factory",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/buildings_handling",
+              "gui/menu/research/name/basic_structures"
+            ]
+          },
+          {
+            "id": "G2",
+            "kind": "declared_quantity",
+            "status": "unknown",
+            "knownSubtotal": 0,
+            "total": null,
+            "refs": []
+          }
+        ],
+        "demands": [
+          {
+            "kind": "knowledge",
+            "subject": "buildings/resources/steel_factory",
+            "role": "construction.declared_quantity.carbonium",
+            "reason": "missing or ambiguous declared component",
+            "goals": [
+              "G2"
+            ]
+          }
+        ],
+        "researchUnion": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "used": [
+          "award:gui/menu/research/name/basic_structures:buildings/resources/steel_factory",
+          "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling"
+        ],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G07",
+      "problem": {
+        "owned": [
+          "gui/menu/research/name/buildings_handling"
+        ],
+        "state": {},
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          },
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/energy/plant_biomass_powerplant"
+          }
+        ]
+      },
+      "expected": {
+        "status": "supported",
+        "kinds": []
+      },
+      "actual": {
+        "status": "supported",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/basic_structures"
+            ]
+          },
+          {
+            "id": "G2",
+            "kind": "research_dependencies",
+            "subject": "buildings/energy/plant_biomass_powerplant",
+            "status": "known",
+            "order": [
+              "gui/menu/research/name/basic_energy_production"
+            ]
+          }
+        ],
+        "demands": [],
+        "researchUnion": [
+          "gui/menu/research/name/basic_structures",
+          "gui/menu/research/name/basic_energy_production"
+        ],
+        "used": [
+          "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+          "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+          "award:gui/menu/research/name/basic_energy_production:buildings/energy/plant_biomass_powerplant",
+          "requires:gui/menu/research/name/basic_energy_production:gui/menu/research/name/buildings_handling"
+        ],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G08",
+      "problem": {
+        "owned": [],
+        "state": {},
+        "goals": [
+          {
+            "kind": "declared_quantity",
+            "subjects": [
+              "buildings/resources/carbonium_factory"
+            ],
+            "resource": "steel"
+          },
+          {
+            "kind": "declared_quantity",
+            "subjects": [
+              "buildings/resources/carbonium_factory",
+              "buildings/energy/plant_biomass_powerplant"
+            ],
+            "resource": "steel"
+          }
+        ]
+      },
+      "expected": {
+        "status": "partial",
+        "kinds": [
+          "knowledge"
+        ]
+      },
+      "actual": {
+        "status": "partial",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "declared_quantity",
+            "status": "unknown",
+            "knownSubtotal": 0,
+            "total": null,
+            "refs": []
+          },
+          {
+            "id": "G2",
+            "kind": "declared_quantity",
+            "status": "partial",
+            "knownSubtotal": 20,
+            "total": null,
+            "refs": [
+              "adjudication:255a377d5dcd03e276b8ae6b2d898e97"
+            ]
+          }
+        ],
+        "demands": [
+          {
+            "kind": "knowledge",
+            "subject": "buildings/resources/carbonium_factory",
+            "role": "construction.declared_quantity.steel",
+            "reason": "missing or ambiguous declared component",
+            "goals": [
+              "G1",
+              "G2"
+            ]
+          }
+        ],
+        "researchUnion": [],
+        "used": [
+          "adjudication:255a377d5dcd03e276b8ae6b2d898e97"
+        ],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G09",
+      "problem": {
+        "owned": [],
+        "state": {
+          "duration": 10,
+          "limit": 10
+        },
+        "goals": [
+          {
+            "kind": "evaluate",
+            "output": "worldCompleted"
+          },
+          {
+            "kind": "evaluate",
+            "output": "effectivePayment"
+          }
+        ]
+      },
+      "expected": {
+        "status": "blocked",
+        "kinds": [
+          "rule"
+        ]
+      },
+      "actual": {
+        "status": "blocked",
+        "results": [
+          {
+            "id": "G1",
+            "kind": "evaluate",
+            "output": "worldCompleted",
+            "status": "unknown",
+            "value": null
+          },
+          {
+            "id": "G2",
+            "kind": "evaluate",
+            "output": "effectivePayment",
+            "status": "unknown",
+            "value": null
+          }
+        ],
+        "demands": [
+          {
+            "kind": "rule",
+            "subject": "worldCompleted",
+            "role": "provider",
+            "reason": "no qualified rule",
+            "goals": [
+              "G1"
+            ]
+          },
+          {
+            "kind": "rule",
+            "subject": "effectivePayment",
+            "role": "provider",
+            "reason": "no qualified rule",
+            "goals": [
+              "G2"
+            ]
+          }
+        ],
+        "researchUnion": [],
+        "used": [],
+        "trace": [],
+        "qualification": "declared relationships and conditional expressions only",
+        "worldEffects": "unproved"
+      },
+      "pass": true
+    },
+    {
+      "id": "G10",
+      "problem": {
+        "owned": [],
+        "state": {},
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          }
+        ],
+        "revision": "wrong"
+      },
+      "expected": {
+        "status": "rejected",
+        "kinds": []
+      },
+      "actual": {
+        "status": "rejected",
+        "reason": "revision",
+        "results": [],
+        "demands": [],
+        "trace": []
+      },
+      "pass": true
+    },
+    {
+      "id": "G11",
+      "problem": {
+        "owned": [],
+        "state": {
+          "progress": 1
+        },
+        "goals": [
+          {
+            "kind": "evaluate",
+            "output": "branchCondition"
+          }
+        ]
+      },
+      "expected": {
+        "status": "rejected",
+        "kinds": []
+      },
+      "actual": {
+        "status": "rejected",
+        "reason": "invalid state progress",
+        "results": [],
+        "demands": [],
+        "trace": []
+      },
+      "pass": true
+    },
+    {
+      "id": "R01",
+      "problem": {
+        "owned": [],
+        "state": {
+          "duration": 5,
+          "limit": 10,
+          "componentExists": false
+        },
+        "goals": [
+          {
+            "kind": "research_dependencies",
+            "subject": "buildings/resources/carbonium_factory"
+          },
+          {
+            "kind": "evaluate",
+            "output": "branchCondition"
+          }
+        ]
+      },
+      "expected": "held-back rule recovered; research result unchanged",
+      "actual": {
+        "before": {
+          "status": "partial",
+          "results": [
+            {
+              "id": "G1",
+              "kind": "research_dependencies",
+              "subject": "buildings/resources/carbonium_factory",
+              "status": "known",
+              "order": [
+                "gui/menu/research/name/buildings_handling",
+                "gui/menu/research/name/basic_structures"
+              ]
+            },
+            {
+              "id": "G2",
+              "kind": "evaluate",
+              "output": "branchCondition",
+              "status": "unknown",
+              "value": null,
+              "demands": [
+                {
+                  "kind": "rule",
+                  "subject": "progress",
+                  "role": "provider",
+                  "reason": "no qualified rule",
+                  "goals": [
+                    "G2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "demands": [
+            {
+              "kind": "rule",
+              "subject": "progress",
+              "role": "provider",
+              "reason": "no qualified rule",
+              "goals": [
+                "G2"
+              ]
+            }
+          ],
+          "researchUnion": [
+            "gui/menu/research/name/buildings_handling",
+            "gui/menu/research/name/basic_structures"
+          ],
+          "used": [
+            "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+            "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+            "construction.branch.r1"
+          ],
+          "trace": [
+            {
+              "goal": "G2",
+              "rule": "construction.branch.r1",
+              "output": "branchCondition",
+              "value": null
+            }
+          ],
+          "qualification": "declared relationships and conditional expressions only",
+          "worldEffects": "unproved"
+        },
+        "after": {
+          "status": "supported",
+          "results": [
+            {
+              "id": "G1",
+              "kind": "research_dependencies",
+              "subject": "buildings/resources/carbonium_factory",
+              "status": "known",
+              "order": [
+                "gui/menu/research/name/buildings_handling",
+                "gui/menu/research/name/basic_structures"
+              ]
+            },
+            {
+              "id": "G2",
+              "kind": "evaluate",
+              "output": "branchCondition",
+              "status": "known",
+              "value": false,
+              "demands": []
+            }
+          ],
+          "demands": [],
+          "researchUnion": [
+            "gui/menu/research/name/buildings_handling",
+            "gui/menu/research/name/basic_structures"
+          ],
+          "used": [
+            "award:gui/menu/research/name/basic_structures:buildings/resources/carbonium_factory",
+            "requires:gui/menu/research/name/basic_structures:gui/menu/research/name/buildings_handling",
+            "construction.progress.r1",
+            "construction.branch.r1"
+          ],
+          "trace": [
+            {
+              "goal": "G2",
+              "rule": "construction.progress.r1",
+              "output": "progress",
+              "value": 0.5
+            },
+            {
+              "goal": "G2",
+              "rule": "construction.branch.r1",
+              "output": "branchCondition",
+              "value": false
+            }
+          ],
+          "qualification": "declared relationships and conditional expressions only",
+          "worldEffects": "unproved"
+        }
+      },
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "limitations": [
+    "Authored typed goal vocabulary; no natural-language autonomous interpretation or arbitrary high-level goal decomposition",
+    "Runtime action goal only identifies absent provider; no discovery of detailed action prerequisites",
+    "Real knowledge and expression projection with hypothetical state inputs",
+    "Recovery re-solves; no fine-grained persisted continuation",
+    "Research coverage and completeness limited to existing projection; no new Source acquisition",
+    "No independent original game evidence reread"
+  ]
+}
