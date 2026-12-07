@@ -1,0 +1,100 @@
+{
+  "schema": "ggk.pilot.verification",
+  "scope": "riftbreaker",
+  "revision": "rb-r3-energy-pilot-2",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-1/manifest.json",
+    "revision": "29381c2d06de7c87e22a35b12cef4b47b5f6e325",
+    "digest": "b5803a26fe416c01bda66f5152ca944eb1ca6ff6"
+  },
+  "incrementRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/increment.json",
+    "revision": "ed22af7645ef177309120243d9f2c4d1f4d0396a",
+    "digest": "459b03ca78b3f7336047278333d4a41910896f3a",
+    "selector": "records"
+  },
+  "checks": {
+    "records": 18,
+    "uniqueIds": true,
+    "properties": 3,
+    "priorReferences": 58,
+    "newReferences": 66,
+    "sourceAcquisitionReused": 3,
+    "sourceNew": 0,
+    "comparison": [
+      {
+        "subject": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:object:building:P00",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "token": "0.5",
+        "unit": "unknown"
+      },
+      {
+        "subject": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:object:building:P02",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "token": "0.5",
+        "unit": "unknown"
+      },
+      {
+        "subject": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:object:building:P03",
+          "revision": "rb-r3-energy-pilot-1"
+        },
+        "token": "0.5",
+        "unit": "unknown"
+      }
+    ],
+    "faults": [
+      {
+        "name": "invented seconds",
+        "rejected": true,
+        "reason": "claim projection mismatch"
+      },
+      {
+        "name": "invented cycle duration",
+        "rejected": true,
+        "reason": "claim projection mismatch"
+      },
+      {
+        "name": "wrong definition revision",
+        "rejected": true,
+        "reason": "definition/qualification"
+      },
+      {
+        "name": "unreviewed promotion",
+        "rejected": true,
+        "reason": "definition/qualification"
+      }
+    ],
+    "appResult": "partial",
+    "unresolved": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:reset-interval-effective-unit",
+        "revision": "rb-r3-energy-pilot-2"
+      }
+    ],
+    "duplicateComparisonOnly": {
+      "identicalPayload": true,
+      "changedPayload": true,
+      "actualResubmission": false
+    }
+  },
+  "review": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/increment.json",
+    "revision": "ed22af7645ef177309120243d9f2c4d1f4d0396a",
+    "digest": "459b03ca78b3f7336047278333d4a41910896f3a",
+    "selector": "review"
+  },
+  "limits": [
+    "Same-agent separate readback and narrowly scoped programmatic verification, not independent AI",
+    "No registry admission or fresh raw source read",
+    "No full R3 validator; no actual duplicate contribution submission"
+  ]
+}
