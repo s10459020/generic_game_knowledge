@@ -1,0 +1,90 @@
+{
+  "status": "pass",
+  "task": "GGK FACT-02 R1 real-source acceptance and MVP-Static-0.1 regression",
+  "baseline_commit": "5c2a668150483b76c345cd4c781bd942e26afc66",
+  "branch": "handoff/arc-06",
+  "authority": {
+    "main_commit": "437c6e6be876fb670be4f6abca5c0c9bd8a9100d",
+    "agents_blob": "357a0ad25bac859422a06ffaea662ca22367a4f2",
+    "active_blob": "bdc21cf6bb6bb8c544cc32a4ec4615abc48fe71c",
+    "active_scope": "T08/T11 FACT-02 Wiki fact service 0.2",
+    "return_path": "handoffs/T08/return/FACT-02/R1/"
+  },
+  "fixed_inputs": {
+    "service_blob": "d6ae19f6326d30fddd015aa68ec137ae22a43b12",
+    "r1_test_blob": "a059a60a392c348a86b64a589b0d40c1e4a605f1",
+    "real_verifier_blob": "37f37d741ba3d618fc9c93781664ba542d2a3460",
+    "static01_verifier_blob": "a939e5b4c4dd1f2e4af43faa047d056897c2132e",
+    "independent_raw_blob": "db0951c7af8ab91d769b6fe09445022ecafd3074",
+    "independent_reader_blob": "cae76432fd3bff8ec5e9f9733c2e24ec9461999e"
+  },
+  "source_revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "independent_reproduction": {
+    "method": "PowerShell 7.7.0 / .NET 11.0.0 direct ZipArchive",
+    "matches_fixed_raw": true,
+    "p_sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+    "k_sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+    "p_member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+    "k_member": "entities/buildings/resources/carbonium_factory.ent"
+  },
+  "acceptance": {
+    "r1_real": {
+      "status": "pass",
+      "check_count": 27,
+      "failed": []
+    },
+    "static01_real": {
+      "status": "pass",
+      "cases": {
+        "plant_biomass_powerplant": {
+          "passed": 31,
+          "total": 31,
+          "failed": []
+        },
+        "carbonium_factory": {
+          "passed": 31,
+          "total": 31,
+          "failed": []
+        }
+      }
+    },
+    "static01_synthetic": {
+      "status": "pass",
+      "check_count": 27,
+      "failed": []
+    },
+    "r1_synthetic_unittest": {
+      "status": "pass",
+      "tests": 10,
+      "failed": 0
+    }
+  },
+  "execution": {
+    "python_compile_exit": 0,
+    "independent_reader_exit": 0,
+    "r1_real_exit": 0,
+    "static01_real_exit": 0,
+    "static01_synthetic_exit": 0,
+    "r1_unittest_exit": 0
+  },
+  "repair": {
+    "status": "none_required",
+    "reason": "All fixed R1 real and regression gates passed; source code was not changed."
+  },
+  "raw_outputs": {
+    "RAW/baseline_INDEPENDENT.raw.json": "B57E3EB5A9C1CE3D17EF0F56CD4FE4968FBE97EC9EFAC306ECD33147D2145D85",
+    "RAW/baseline_TEST_R1.raw.txt": "4850522E0BB1571F8D20E2640BEC4EECAB97A67B1D14E48509A8A1F352B18907",
+    "RAW/baseline_VERIFY_STATIC01_synthetic.raw.txt": "3071122A89883571B6F2D6547FB06B8F9BC20E01168EE0D60CA212EA50CCA276",
+    "RAW/baseline_VERIFY_STATIC01_real.raw.json": "CB2355A3509A3705510312B0A0A9812F3C8B5DD88AA318A6F5F9086E9201A80C",
+    "RAW/baseline_VERIFY_REAL_R1.raw.json": "344DB9CCCEFB72F170A0522315941919978444047073811C9F1C6F99184B987A"
+  },
+  "limitations": [
+    "No gameplay, Lua execution, behavior observation, game modification, or private path was submitted.",
+    "Native tokens remain lexical; effective payment, condition semantics, time units, and runtime effects remain unknown.",
+    "Synthetic controls are regression controls only and do not replace the real P/K acceptance."
+  ]
+}
