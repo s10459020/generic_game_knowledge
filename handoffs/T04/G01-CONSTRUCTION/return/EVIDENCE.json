@@ -1,0 +1,846 @@
+{
+  "status": "pass",
+  "delivery": "ARC-06 / T04 / G01-CONSTRUCTION",
+  "fixed_request": {
+    "repository": "s10459020/generic_game_knowledge",
+    "branch": "handoff/arc-06",
+    "commit": "48d4153536b846b2e8b88a58a898964dbb786fa2",
+    "path": "handoffs/T04/G01-CONSTRUCTION/REQUEST.md"
+  },
+  "authority_read": {
+    "main_agents_commit": "dea2fa3c610c2f94d1771c5ca98eee095170f51b",
+    "main_active_commit": "12a09f467b4892d113b803cbbbf97780ee3bb7c2",
+    "note": "The fixed REQUEST governs this delivery scope; no ACTIVE item was broadened."
+  },
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "scope": {
+    "native_members": [
+      [
+        "00_win_data.zip",
+        "entities/buildings/resources/carbonium_factory.ent"
+      ],
+      [
+        "03_win_data.zip",
+        "entities/buildings/resources/carbonium_factory.ent"
+      ],
+      [
+        "00_win_data.zip",
+        "entities/buildings/energy/plant_biomass_powerplant.ent"
+      ]
+    ],
+    "consumers": [
+      "04_win_data.zip::lua/buildings/building_creator.lua",
+      "04_win_data.zip::lua/buildings/building_base.lua"
+    ],
+    "research_member": "04_win_data.zip::scripts/research/research_tree.rt",
+    "no_full_extraction": true
+  },
+  "native_observations": {
+    "K00": {
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "central_index_0": 63524,
+        "bytes": 9056,
+        "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+      },
+      "roots": [
+        {
+          "ordinal": 1,
+          "native_name": "buildings/resources/carbonium_factory",
+          "line_start": 2,
+          "line_end": 414,
+          "role": "building_candidate",
+          "building_desc": {
+            "line_start": 6,
+            "line_end": 32
+          },
+          "identity": {
+            "name": {
+              "line": 7,
+              "native_key": "name",
+              "native_token": "\"carbonium_factory\""
+            },
+            "bp": {
+              "line": 8,
+              "native_key": "bp",
+              "native_token": "\"buildings/resources/carbonium_factory\""
+            },
+            "category": {
+              "line": 9,
+              "native_key": "category",
+              "native_token": "\"resources\""
+            }
+          },
+          "configuration": {
+            "entry": [
+              21,
+              28
+            ],
+            "building_cost": [
+              25,
+              27
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "native_name": "buildings/resources/carbonium_factory_shard",
+          "line_start": 417,
+          "line_end": 425,
+          "role": "shard_candidate"
+        }
+      ],
+      "claims": [
+        {
+          "root_ordinal": 1,
+          "field": "building_time",
+          "token": "10",
+          "line": 23
+        },
+        {
+          "root_ordinal": 1,
+          "field": "carbonium",
+          "token": "\"50\"",
+          "line": 26
+        },
+        {
+          "root_ordinal": 1,
+          "field": "require",
+          "token": "\"headquarters\"",
+          "line": 15
+        },
+        {
+          "root_ordinal": 1,
+          "field": "script",
+          "token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+          "line": 64
+        }
+      ]
+    },
+    "K03": {
+      "locator": {
+        "archive": "03_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "central_index_0": 1079,
+        "bytes": 9102,
+        "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+      },
+      "roots": [
+        {
+          "ordinal": 1,
+          "native_name": "buildings/resources/carbonium_factory",
+          "line_start": 2,
+          "line_end": 417,
+          "role": "building_candidate",
+          "building_desc": {
+            "line_start": 6,
+            "line_end": 32
+          },
+          "identity": {
+            "name": {
+              "line": 7,
+              "native_key": "name",
+              "native_token": "\"carbonium_factory\""
+            },
+            "bp": {
+              "line": 8,
+              "native_key": "bp",
+              "native_token": "\"buildings/resources/carbonium_factory\""
+            },
+            "category": {
+              "line": 9,
+              "native_key": "category",
+              "native_token": "\"resources\""
+            }
+          },
+          "configuration": {
+            "entry": [
+              21,
+              28
+            ],
+            "building_cost": [
+              25,
+              27
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "native_name": "buildings/resources/carbonium_factory_shard",
+          "line_start": 420,
+          "line_end": 428,
+          "role": "shard_candidate"
+        }
+      ],
+      "claims": [
+        {
+          "root_ordinal": 1,
+          "field": "building_time",
+          "token": "10",
+          "line": 23
+        },
+        {
+          "root_ordinal": 1,
+          "field": "carbonium",
+          "token": "\"50\"",
+          "line": 26
+        },
+        {
+          "root_ordinal": 1,
+          "field": "require",
+          "token": "\"headquarters\"",
+          "line": 15
+        },
+        {
+          "root_ordinal": 1,
+          "field": "script",
+          "token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+          "line": 64
+        },
+        {
+          "root_ordinal": 1,
+          "field": "quicksand",
+          "token": "\"0\"",
+          "line": 140
+        }
+      ]
+    },
+    "P00": {
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "occurrence": 1,
+        "central_index_0": 58520,
+        "bytes": 8169,
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+      },
+      "roots": [
+        {
+          "ordinal": 1,
+          "native_name": "buildings/energy/plant_biomass_powerplant",
+          "line_start": 2,
+          "line_end": 382,
+          "role": "building_candidate",
+          "building_desc": {
+            "line_start": 6,
+            "line_end": 32
+          },
+          "identity": {
+            "name": {
+              "line": 7,
+              "native_key": "name",
+              "native_token": "\"plant_biomass_powerplant\""
+            },
+            "bp": {
+              "line": 8,
+              "native_key": "bp",
+              "native_token": "\"buildings/energy/plant_biomass_powerplant\""
+            },
+            "category": {
+              "line": 9,
+              "native_key": "category",
+              "native_token": "\"energy\""
+            }
+          },
+          "configuration": {
+            "entry": [
+              22,
+              30
+            ],
+            "building_cost": [
+              26,
+              29
+            ]
+          }
+        }
+      ],
+      "claims": [
+        {
+          "root_ordinal": 1,
+          "field": "building_time",
+          "token": "10",
+          "line": 24
+        },
+        {
+          "root_ordinal": 1,
+          "field": "carbonium",
+          "token": "\"100\"",
+          "line": 27
+        },
+        {
+          "root_ordinal": 1,
+          "field": "steel",
+          "token": "\"20\"",
+          "line": 28
+        },
+        {
+          "root_ordinal": 1,
+          "field": "require",
+          "token": "\"headquarters\"",
+          "line": 15
+        },
+        {
+          "root_ordinal": 1,
+          "field": "script",
+          "token": "\"lua/buildings/resources/carbonium_factory.lua\"",
+          "line": 72
+        }
+      ]
+    }
+  },
+  "native_same_name_diff": {
+    "status": "pass",
+    "method": "Python stdlib SequenceMatcher over exact native member lines",
+    "members": {
+      "K00": {
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "central_index_0": 63524,
+        "bytes": 9056,
+        "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+      },
+      "K03": {
+        "archive": "03_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "central_index_0": 1079,
+        "bytes": 9102,
+        "sha256": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+      }
+    },
+    "line_counts": {
+      "K00": 425,
+      "K03": 428
+    },
+    "non_equal_opcodes": 1,
+    "semantic_differences": [
+      {
+        "kind": "added_block",
+        "target": "ResistanceComponent",
+        "k00_line_range": [
+          138,
+          138
+        ],
+        "k03_line_range": [
+          138,
+          141
+        ],
+        "projected_field": "quicksand",
+        "projected_value": "0"
+      }
+    ],
+    "scope_note": "The projected semantic difference is bounded to the inserted ResistanceComponent block; no full native bytes are emitted."
+  },
+  "research_observations": {
+    "locator": {
+      "archive": "04_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrence": 1,
+      "central_index_0": 15,
+      "bytes": 621785,
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+    },
+    "relevant_nodes": [
+      {
+        "line_start": 2673,
+        "line_end": 2743,
+        "research_name": "gui/menu/research/name/basic_energy_production",
+        "requirements": [
+          {
+            "line": 2681,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ],
+        "awards": [
+          {
+            "line": 2700,
+            "blueprint": "buildings/energy/carbonium_powerplant"
+          },
+          {
+            "line": 2706,
+            "blueprint": "buildings/energy/energy_connector"
+          },
+          {
+            "line": 2712,
+            "blueprint": "buildings/energy/energy_storage"
+          },
+          {
+            "line": 2718,
+            "blueprint": "buildings/energy/plant_biomass_powerplant"
+          },
+          {
+            "line": 2724,
+            "blueprint": "buildings/energy/solar_panels"
+          },
+          {
+            "line": 2730,
+            "blueprint": "buildings/energy/wind_turbine"
+          },
+          {
+            "line": 2736,
+            "blueprint": "items/loot/resources/biomass_plant_item"
+          }
+        ]
+      },
+      {
+        "line_start": 2746,
+        "line_end": 2834,
+        "research_name": "gui/menu/research/name/basic_structures",
+        "requirements": [
+          {
+            "line": 2754,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ],
+        "awards": [
+          {
+            "line": 2773,
+            "blueprint": "buildings/main/communications_hub"
+          },
+          {
+            "line": 2779,
+            "blueprint": "buildings/main/headquarters"
+          },
+          {
+            "line": 2785,
+            "blueprint": "buildings/main/headquarters_lvl_2"
+          },
+          {
+            "line": 2791,
+            "blueprint": "buildings/main/mining_elevator"
+          },
+          {
+            "line": 2797,
+            "blueprint": "buildings/main/outpost"
+          },
+          {
+            "line": 2803,
+            "blueprint": "buildings/main/repellent_drone_hub"
+          },
+          {
+            "line": 2809,
+            "blueprint": "buildings/main/seismic_laboratory"
+          },
+          {
+            "line": 2815,
+            "blueprint": "buildings/resources/carbonium_factory"
+          },
+          {
+            "line": 2821,
+            "blueprint": "buildings/resources/solid_material_storage"
+          },
+          {
+            "line": 2827,
+            "blueprint": "buildings/resources/steel_factory"
+          }
+        ]
+      },
+      {
+        "line_start": 2986,
+        "line_end": 3068,
+        "research_name": "gui/menu/research/name/basic_decorations",
+        "requirements": [
+          {
+            "line": 2994,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ],
+        "awards": [
+          {
+            "line": 3013,
+            "blueprint": "buildings/decorations/base_lamp"
+          },
+          {
+            "line": 3019,
+            "blueprint": "buildings/decorations/floor_1x1"
+          },
+          {
+            "line": 3025,
+            "blueprint": "buildings/decorations/floor_2x2"
+          },
+          {
+            "line": 3031,
+            "blueprint": "buildings/decorations/floor_3x3"
+          },
+          {
+            "line": 3037,
+            "blueprint": "buildings/decorations/floor_4x4"
+          },
+          {
+            "line": 3043,
+            "blueprint": "buildings/decorations/floor_reflective_1x1"
+          },
+          {
+            "line": 3049,
+            "blueprint": "buildings/decorations/floor_reflective_2x2"
+          },
+          {
+            "line": 3055,
+            "blueprint": "buildings/decorations/floor_reflective_3x3"
+          },
+          {
+            "line": 3061,
+            "blueprint": "buildings/decorations/floor_reflective_4x4"
+          }
+        ]
+      },
+      {
+        "line_start": 3071,
+        "line_end": 3153,
+        "research_name": "gui/menu/research/name/defensive_buildings_lvl1",
+        "requirements": [
+          {
+            "line": 3079,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ],
+        "awards": [
+          {
+            "line": 3098,
+            "blueprint": "buildings/defense/ai_hub"
+          },
+          {
+            "line": 3104,
+            "blueprint": "buildings/defense/portal"
+          },
+          {
+            "line": 3110,
+            "blueprint": "buildings/defense/tower_basic"
+          },
+          {
+            "line": 3116,
+            "blueprint": "buildings/defense/wall_gate"
+          },
+          {
+            "line": 3122,
+            "blueprint": "buildings/defense/wall_small_corner_01"
+          },
+          {
+            "line": 3128,
+            "blueprint": "buildings/defense/wall_small_floor_01"
+          },
+          {
+            "line": 3134,
+            "blueprint": "buildings/defense/wall_small_straight_01"
+          },
+          {
+            "line": 3140,
+            "blueprint": "buildings/defense/wall_small_t_01"
+          },
+          {
+            "line": 3146,
+            "blueprint": "buildings/defense/wall_small_x_01"
+          }
+        ]
+      },
+      {
+        "line_start": 3371,
+        "line_end": 3467,
+        "research_name": "gui/menu/research/name/buildings_handling",
+        "requirements": [],
+        "awards": [
+          {
+            "line": 3388,
+            "blueprint": "buildings/tools/eraser_1x1"
+          },
+          {
+            "line": 3394,
+            "blueprint": "buildings/tools/eraser_2x2"
+          },
+          {
+            "line": 3400,
+            "blueprint": "buildings/tools/eraser_3x3"
+          },
+          {
+            "line": 3406,
+            "blueprint": "buildings/tools/eraser_4x4"
+          },
+          {
+            "line": 3412,
+            "blueprint": "buildings/tools/picker"
+          },
+          {
+            "line": 3418,
+            "blueprint": "buildings/tools/repair"
+          },
+          {
+            "line": 3424,
+            "blueprint": "buildings/tools/sell"
+          },
+          {
+            "line": 3430,
+            "blueprint": "buildings/tools/switch"
+          },
+          {
+            "line": 3436,
+            "blueprint": "buildings/tools/upgrade"
+          },
+          {
+            "line": 3442,
+            "blueprint": "items/loot/resources/shard_carbonium_item"
+          },
+          {
+            "line": 3448,
+            "blueprint": "items/loot/resources/shard_steel_item"
+          },
+          {
+            "line": 3454,
+            "blueprint": "resources/ai"
+          },
+          {
+            "line": 3460,
+            "blueprint": "resources/energy"
+          }
+        ]
+      },
+      {
+        "line_start": 4509,
+        "line_end": 4561,
+        "research_name": "gui/menu/research/name/rift_technology",
+        "requirements": [
+          {
+            "line": 4517,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ],
+        "awards": [
+          {
+            "line": 4536,
+            "blueprint": "buildings/main/fusion_field_accelerator"
+          },
+          {
+            "line": 4542,
+            "blueprint": "buildings/main/hyper_particle_condenser"
+          },
+          {
+            "line": 4548,
+            "blueprint": "buildings/main/quantum_gate_stabilizer"
+          },
+          {
+            "line": 4554,
+            "blueprint": "buildings/main/rift_station"
+          }
+        ]
+      }
+    ]
+  },
+  "construction_consumers": {
+    "building_creator": {
+      "locator": {
+        "archive": "04_win_data.zip",
+        "member": "lua/buildings/building_creator.lua",
+        "occurrence": 1,
+        "central_index_0": 25,
+        "bytes": 29646,
+        "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+      },
+      "selected": [
+        {
+          "line": 16,
+          "context": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+        },
+        {
+          "line": 17,
+          "context": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+        },
+        {
+          "line": 20,
+          "context": "if ( BuildingService.CalculateBuildTime ) then"
+        },
+        {
+          "line": 21,
+          "context": "return BuildingService:CalculateBuildTime( self.parent, self.owner );"
+        },
+        {
+          "line": 24,
+          "context": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+        },
+        {
+          "line": 41,
+          "context": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+        },
+        {
+          "line": 43,
+          "context": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+        },
+        {
+          "line": 45,
+          "context": "self:RegisterHandler( self.parent, \"BuildingModifiedEvent\", \"_OnBuildingModifiedEvent\" )"
+        },
+        {
+          "line": 248,
+          "context": "BuildingService:PauseGuiTimer( self.timerEnt )"
+        },
+        {
+          "line": 269,
+          "context": "local buildStarted = buildingComponent:GetField( \"build_started\" ):GetValue()"
+        },
+        {
+          "line": 275,
+          "context": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+        },
+        {
+          "line": 333,
+          "context": "local progress = currentDuration / state:GetDurationLimit()"
+        },
+        {
+          "line": 335,
+          "context": "local offset1 = math.sin( progress * 45 * self.width / 20 )"
+        },
+        {
+          "line": 336,
+          "context": "local progress2 = progress * 45 * self.width / 100"
+        },
+        {
+          "line": 337,
+          "context": "local offset2 = 2 *  math.asin( math.sin( 2 * 3.14 * progress2 ) ) / 3.14"
+        },
+        {
+          "line": 344,
+          "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+        }
+      ]
+    },
+    "building_base": {
+      "locator": {
+        "archive": "04_win_data.zip",
+        "member": "lua/buildings/building_base.lua",
+        "occurrence": 1,
+        "central_index_0": 21,
+        "bytes": 41765,
+        "sha256": "041adb6f18ef43fc1b08c4385dde88258b086a16b9f80fbec666d533a222585b"
+      },
+      "selected": [
+        {
+          "line": 24,
+          "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+        },
+        {
+          "line": 25,
+          "context": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+        },
+        {
+          "line": 35,
+          "context": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+        },
+        {
+          "line": 36,
+          "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+        },
+        {
+          "line": 53,
+          "context": "local time = BuildingService:CalculateBuildTime( self.entity, self.owner )"
+        },
+        {
+          "line": 155,
+          "context": "local buildingComponent  = EntityService:GetConstComponent(self.entity, \"BuildingDesc\")"
+        },
+        {
+          "line": 166,
+          "context": "function building_base:OnStartBuildingEvent()"
+        },
+        {
+          "line": 1049,
+          "context": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+        },
+        {
+          "line": 1050,
+          "context": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+        },
+        {
+          "line": 1062,
+          "context": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+        }
+      ]
+    }
+  },
+  "construction_path": [
+    {
+      "step": "definition",
+      "evidence": "native_static",
+      "finding": "The selected building definitions expose a BuildingDesc configuration with a default entry, building_time, cost claims and require \"headquarters\"; the exact effective definition is not resolved across all pack precedence layers."
+    },
+    {
+      "step": "blueprint_availability",
+      "evidence": "research_static",
+      "finding": "basic_structures requires buildings_handling and awards buildings/resources/carbonium_factory; basic_energy_production requires buildings_handling and awards buildings/energy/plant_biomass_powerplant."
+    },
+    {
+      "step": "start_and_timer",
+      "evidence": "consumer_static",
+      "finding": "building_base registers StartBuildingEvent, BuildingBuildEvent and BuildingBuildEndEvent and calls BuildingService:CalculateBuildTime; building_creator has a BuildingService calculation path plus a data building_time fallback, GUI timer pause/resume, build_started observation and progress state."
+    },
+    {
+      "step": "placement_and_spatial_state",
+      "evidence": "partial_static",
+      "finding": "The bounded creator slice contains floor/collision and wait_for_space/build_started candidates, but the engine predicate and actual placement state transition are unavailable."
+    },
+    {
+      "step": "payment",
+      "evidence": "unavailable",
+      "finding": "The bounded native and consumer observations establish cost fields but do not establish the runtime resource deduction, reservation, refund or failure transaction."
+    },
+    {
+      "step": "completion",
+      "evidence": "partial_static",
+      "finding": "BuildingBuildEndEvent, BuildingService:IsBuildingFinished and a finished-building component recreation path are present as candidates; runtime event ordering and engine truth are not proven."
+    },
+    {
+      "step": "concrete_initial_state",
+      "evidence": "unavailable",
+      "finding": "No actual runtime initial state is asserted because gameplay, engine observation and Lua execution are prohibited by the fixed REQUEST."
+    }
+  ],
+  "reusability": {
+    "shared_static_candidates": [
+      "BuildingDesc lookup",
+      "BuildingService:CalculateBuildTime",
+      "building_time fallback",
+      "StartBuildingEvent/BuildingBuildEndEvent lifecycle",
+      "research prerequisite/award relationship"
+    ],
+    "object_specific": [
+      "native cost values",
+      "blueprint award",
+      "03-pack ResistanceComponent addition",
+      "actual engine resolution and payment behavior"
+    ]
+  },
+  "independent_verification": {
+    "status": "pass",
+    "method": "Python-vs-PowerShell independent static comparison",
+    "checks": {
+      "python_pass": true,
+      "powershell_pass": true,
+      "fixed_revision_equal": true,
+      "fixed_locators_equal": true,
+      "consumer_context_equal": true,
+      "research_tree_locator_equal": true,
+      "research_targets_present": true,
+      "methods_distinct": true
+    },
+    "locators_checked": [
+      "K00",
+      "K03",
+      "P00",
+      "building_creator",
+      "building_base",
+      "research_tree"
+    ],
+    "research_nodes_checked": 6
+  },
+  "limitations": [
+    "No native payload or private filesystem path is included.",
+    "No gameplay, Lua execution, modification, external guide or engine reverse engineering was performed.",
+    "The delivery is a bounded static mechanism slice; it does not claim a complete runtime truth table where evidence is unavailable."
+  ]
+}
+
