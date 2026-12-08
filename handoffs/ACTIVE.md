@@ -1,5 +1,14 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (user-triggered function-first engineering)
+- Delivery: GGK-R3-FUNCTION-FIRST-EXPLORATION-MVP-R1
+- Fixed REQUEST: [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/c7afb88bc17d9fd51e2e2030af5424b3dab4da71/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/REQUEST.md), commit `c7afb88bc17d9fd51e2e2030af5424b3dab4da71`, blob `cfe5417604ad45eb197c3d1f4410c350215704f5`.
+- Branch: `handoff/arc-06`; return: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/return/`.
+- Library authority: TWINMOD v2.0, GGK AI-Native-R3; config v17, planning v21, record v87, verified readback. User prioritizes usable autonomous exploration, stable storage and continuation for unfamiliar games; suspend dedicated T09 comparison, preserve all evidence and incomplete obligations.
+- Build and test runnable minimum workspace using existing authorized historical projections even if new native source is unavailable. Genuine native discovery/second-game verification only when actually authorized source is accessible. Do not repeat historical five-file gate, do not invent game facts or publish restricted originals. No new Task/Check admission, no background execution.
+- User starts Codex with normal "繼續 GGK". Read fixed REQUEST, implement/test/repair within scope, return actual artifacts. Historical deliveries remain retired, not new authorization.
+
+## Previous entry (retired)
 ## Current — idle (native work not executed; no repeat gate)
 - R3-NATIVE-MECHANISM-EXPLORATION-R1 return received at `1a4cfc318d02a4403716c9ee2e8bce41b0ba7944`; bounded engineering-file metadata report accepted only, native source access outside scope unknown. No new Game knowledge, native acquisition or Task/Check closure.
 - [Receiver review](https://github.com/s10459020/generic_game_knowledge/blob/d0e65b6c214ad652fe62fe334364c01973da03d5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/receiving-review-r1.json). Do not repeat this delivery or the same engineering-file gate. Hardcoded flags are not observations.
