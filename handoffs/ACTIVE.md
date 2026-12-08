@@ -1,5 +1,13 @@
 # GGK｜現行工程交付入口
 
+## Current — idle (native work not executed; no repeat gate)
+- R3-NATIVE-MECHANISM-EXPLORATION-R1 return received at `1a4cfc318d02a4403716c9ee2e8bce41b0ba7944`; bounded engineering-file metadata report accepted only, native source access outside scope unknown. No new Game knowledge, native acquisition or Task/Check closure.
+- [Receiver review](https://github.com/s10459020/generic_game_knowledge/blob/d0e65b6c214ad652fe62fe334364c01973da03d5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/receiving-review-r1.json). Do not repeat this delivery or the same engineering-file gate. Hardcoded flags are not observations.
+- [Historical source recovery basis](https://github.com/s10459020/generic_game_knowledge/blob/d0745ce68b3d15649c08f2b2c0178008770ea2e4/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/source-recovery-basis-r1.json): known historical installation identity and read-only anchors; actual root binding/current access unknown. Resume native work only when actual authorized source environment changes or becomes accessible.
+- Library management authority: GGK R3, TWINMOD v2.0 (Core, Planning, Reconciliation, Feedback, Collaboration, Reliability); config v17, planning v20, record v80. Fixed historical REQUEST remains unchanged. No new Codex request or background work.
+- Existing reconciled manifest remains unchanged. Continue ChatGPT independent research on qualified existing native-derived evidence; no external game facts.
+
+## Prior native mechanism dispatch (retired; do not repeat)
 ## Current — ready for user-triggered Codex execution (conditional native access)
 - Delivery: R3-NATIVE-MECHANISM-EXPLORATION-R1.
 - Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/1b0bfad8eb72ac5f97a35fa9fd47787f50cb36e0/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/REQUEST.md) @ `1b0bfad8eb72ac5f97a35fa9fd47787f50cb36e0`, blob `70e961e7ee004fb169d090ce7a7c9e6cdc98e716`.
