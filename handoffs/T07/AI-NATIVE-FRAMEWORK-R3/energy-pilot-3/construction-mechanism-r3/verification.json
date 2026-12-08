@@ -1,0 +1,241 @@
+{
+  "schema": "ggk.pilot.verification",
+  "revision": "rb-r3-construction-mechanism-1",
+  "status": "bounded_pass",
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+      "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T10/CONSTRUCTION-PROGRESS-R1/result.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "765294cd0f35bfe52c6bc5cced148896df3316a5"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-evidence/return/CONTRIBUTION.json",
+      "revision": "1c875d234f4146e49b74c0f57b0ccc98d0a41660",
+      "digest": "343c31495526b0683a1d92a6af45edbd4d518cd4"
+    }
+  ],
+  "checks": {
+    "historicalRuleComparison": 2,
+    "originalNativeLinesMatched": [
+      {
+        "variant": "00_creator",
+        "line": 333,
+        "context": "local progress = currentDuration / state:GetDurationLimit()"
+      },
+      {
+        "variant": "00_creator",
+        "line": 344,
+        "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+      },
+      {
+        "variant": "04_creator",
+        "line": 333,
+        "context": "local progress = currentDuration / state:GetDurationLimit()"
+      },
+      {
+        "variant": "04_creator",
+        "line": 344,
+        "context": "if ( progress >= 1 or (buildingComponent ~= nil and reflection_helper(buildingComponent).mode == 2) ) then"
+      }
+    ],
+    "sourceSnapshotMatch": true,
+    "typedAcquisitionRefs": 4,
+    "referenceOccurrences": 81,
+    "recordCount": 16,
+    "syntheticLocalCases": [
+      {
+        "id": "below",
+        "input": {
+          "duration": 5,
+          "limit": 10,
+          "compatibleUnits": true,
+          "componentExists": false
+        },
+        "expected": {
+          "progress": 0.5,
+          "branch": false,
+          "status": "conditional_local",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "conditional_local",
+          "progress": 0.5,
+          "branch": false,
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "threshold",
+        "input": {
+          "duration": 10,
+          "limit": 10,
+          "compatibleUnits": true,
+          "componentExists": false
+        },
+        "expected": {
+          "progress": 1,
+          "branch": true,
+          "status": "conditional_local",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "conditional_local",
+          "progress": 1,
+          "branch": true,
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "alternate",
+        "input": {
+          "duration": 2,
+          "limit": 10,
+          "compatibleUnits": true,
+          "componentExists": true,
+          "mode": 2
+        },
+        "expected": {
+          "progress": 0.2,
+          "branch": true,
+          "status": "conditional_local",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "conditional_local",
+          "progress": 0.2,
+          "branch": true,
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "missingMode",
+        "input": {
+          "duration": 2,
+          "limit": 10,
+          "compatibleUnits": true,
+          "componentExists": true
+        },
+        "expected": {
+          "progress": 0.2,
+          "branch": "unknown",
+          "status": "conditional_local",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "conditional_local",
+          "progress": 0.2,
+          "branch": "unknown",
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "unknownUnits",
+        "input": {
+          "duration": 5,
+          "limit": 10
+        },
+        "expected": {
+          "progress": null,
+          "branch": "unknown",
+          "status": "unknown",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "unknown",
+          "progress": null,
+          "branch": "unknown",
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "zeroLimit",
+        "input": {
+          "duration": 5,
+          "limit": 0,
+          "compatibleUnits": true
+        },
+        "expected": {
+          "progress": null,
+          "branch": "unknown",
+          "status": "rejected",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "rejected",
+          "progress": null,
+          "branch": "unknown",
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "above",
+        "input": {
+          "duration": 12,
+          "limit": 10,
+          "compatibleUnits": true
+        },
+        "expected": {
+          "progress": 1.2,
+          "branch": true,
+          "status": "conditional_local",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "conditional_local",
+          "progress": 1.2,
+          "branch": true,
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      },
+      {
+        "id": "negative",
+        "input": {
+          "duration": -1,
+          "limit": 10,
+          "compatibleUnits": true
+        },
+        "expected": {
+          "progress": null,
+          "branch": "unknown",
+          "status": "rejected",
+          "worldEffect": "unknown"
+        },
+        "actual": {
+          "status": "rejected",
+          "progress": null,
+          "branch": "unknown",
+          "worldEffect": "unknown"
+        },
+        "pass": true
+      }
+    ]
+  },
+  "returnAcceptance": {
+    "evidence": "accepted as fixed historical projection and scoped comparison",
+    "records": "not admitted as R3: missing acquisitionRef/nativeLocator/nativeKey/token/sequence/parentContext; rebuilt only necessary local mechanism subset",
+    "collaboration": "partial; execution operations and manual intervention summary present; missing actual event sequence timestamps, origin/evidence per event, duration and retry measurement; no retrospective fabrication",
+    "independence": "Historical two distinct extraction methods reported in G01; receiving direct fixed projection comparisons and synthetic arithmetic, not fresh extraction or independent semantic definition review"
+  },
+  "limits": [
+    "Candidate mechanism not registered; App result insufficient evidence",
+    "No full R3 validator or production integration",
+    "No fresh local access, game execution or world state inference"
+  ]
+}
