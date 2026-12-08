@@ -1,0 +1,393 @@
+{
+  "schema": "ggk.research.low-cost-boundary-audit.v1",
+  "qualification": "historical projection receiving research; no new Source acquisition",
+  "inputs": [
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/INDEX.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "d443139e2592ee1c32afdace580be06a6db46b39"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/SOURCE_MAP.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "56cdbf3662deebd86299f9298647e2daccf54c93"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/SOURCE_INDEX.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "a6f0638474c0f02c8ee312e315dc6dba2afbe3bb"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/TYPE_NOTES.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "ca87ce01cdf002c6784740c2435a2026c13df1f8"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/NATIVE_UNITS_REFERENCES.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "7b3f60f841de506fb58ecff69b7d8355b8b35dcc"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/RESULT_EXECUTION.md",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "5fc498e9d4609b9b090f4cc44e7c6b7a4d0d1acc"
+    }
+  ],
+  "method": "function audit(i){\n const idx=i[\"INDEX.json\"].data,m=i[\"SOURCE_MAP.json\"].data,s=i[\"SOURCE_INDEX.json\"].data.samples,rr=i[\"NATIVE_UNITS_REFERENCES.json\"].data.references,exe=i[\"RESULT_EXECUTION.md\"].data;\n const sum=arr=>arr.reduce((a,b)=>a+b,0), N=m.members;\n const breakdown=(o)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({name,count,percent:+(100*count/N).toFixed(3)}));\n const sampleBytes=sum(s.map(x=>x.bytes)), singleLine=s.filter(x=>x.lines===1), max=s.reduce((a,b)=>a.bytes>b.bytes?a:b);\n const containers=m.containers.map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);\n const groups={exact:rr.filter(r=>r[2]===\"resolved\").length,ambiguous:rr.filter(r=>r[2].startsWith(\"ambiguous\")).length,unresolved:rr.filter(r=>r[2].startsWith(\"unresolved\")).length};\n const report={\n snapshot:idx.source,scope:{rootListed:m.direct_items,actualEnumeration:\"GAME_ROOT/packs/*.zip metadata per historical execution report\",metadataMembers:N,containers:m.containers.length,duplicateNameGroups:m.duplicate_name_groups,scopeQualification:\"historical executor report; no current native access; membership ledger, directory-entry convention and installation-wide coverage unknown\"},\n counts:{containerSum:sum(containers.map(x=>x.count)),directorySum:sum(Object.values(m.top_dirs)),listedExtensionSum:sum(Object.values(m.top_extensions)),extensionRemainder:N-sum(Object.values(m.top_extensions)),largestContainer:containers[0],largestContainerShare:+(100*containers[0].count/N).toFixed(3),meshMaterialDirShare:+(100*(m.top_dirs.meshes+m.top_dirs.materials)/N).toFixed(3),logicScriptLuaDirMembers:m.top_dirs.logic+m.top_dirs.scripts+m.top_dirs.lua,dirs:breakdown(m.top_dirs),extensions:breakdown(m.top_extensions)},\n bodySamples:{count:s.length,bytes:sampleBytes,reportedBytes:idx.scope.body_bytes_read,singleLine:singleLine.map(x=>({locator:x.locator,bytes:x.bytes,braceCounts:x.braces})),maxSample:{locator:max.locator,bytes:max.bytes,lines:max.lines,braces:max.braces},sampleMemberFraction:+(100*s.length/N).toFixed(6),sampleSelection:i[\"SOURCE_INDEX.json\"].data.selection,qualification:\"deliberately selected historical samples, not random nor representative; UTF-8/brace hints are not grammar evidence\"},\n references:{count:rr.length,groups,records:rr,qualification:\"reported first-hop locator matches; no call graph or effective target identity; verify parent context and edge direction before use\"},\n review:[\n {id:\"B1\",finding:\"metadata scope limited to reported packs/*.zip; root direct items including conf, mods, bin and another zip are not proven covered\",next:\"reconcile authorized root/container boundaries, include/exclude reasons and nested/outer container distinction; do not assume permission\"},\n {id:\"B2\",finding:\"top_extensions not exhaustive; same totals for entities directory and .ent extension do not establish membership equality\",next:\"produce exact scoped cross-tab of directory x extension when useful, with other/no-extension/unknown; list population unit\"},\n {id:\"B3\",finding:\"one container dominates; archive name is not effective load precedence\",next:\"return per-container distribution and duplicate group size, same-name same/different content when necessary; preserve occurrences and exact archive/index\"},\n {id:\"B4\",finding:\"multiple single-line samples including large research tree; line-only retrieval risks overlong context or wrong structural boundaries\",next:\"use bounded bytes/tokens or parser parent blocks when verified, preserve offsets and structure, reject brace count as grammar proof\"},\n {id:\"B5\",finding:\"Lua/logic/research reference edges and unresolved self.ent point to reference resolution beyond selected entities\",next:\"inspect scoped reference targets and context before inference; separately select representative data families\"},\n {id:\"B6\",finding:\"published metadata and non-semantic samples only; common access blocked in historical return\",next:\"keep original and restricted content local; share permitted compact factual projections and fixed pointers only\"},\n {id:\"B7\",finding:\"body sample fraction is not semantic or native-class coverage; reference hits have separate denominator\",next:\"keep independent coverage measures, no additive overlap or global completeness\"},\n {id:\"B8\",finding:\"metadata counts say nothing about actual runtime cost or effectiveness\",next:\"measure locally by stage when available: entries, metadata/body bytes, wall time, failures, output size and token estimate only if observable\"}\n ],\n limits:[\"No new native scan; no direct verification of historical membership enumeration or source bytes.\",\"Root entries and historical count notation do not prove independent populations.\",\"Metadata discovery does not authorize wider access or transmission.\",\"No current full coverage, source/parser effectiveness, semantic knowledge, or cost superiority established.\"]};\n const checks={\n containersAgree:report.counts.containerSum===N&&m.containers.length===idx.scope.containers,\n directoriesAgree:report.counts.directorySum===N,\n extensionSubset:report.counts.extensionRemainder===2297,\n indexMemberCount:idx.scope.member_metadata===N&&idx.scope.duplicate_groups===m.duplicate_name_groups,\n samplesCountAndBytes:s.length===idx.scope.body_entries_read&&sampleBytes===idx.scope.body_bytes_read,\n allSampleLocatorsUnique:new Set(s.map(x=>x.locator)).size===s.length,\n referencePartition:groups.exact+groups.ambiguous+groups.unresolved===rr.length,\n scopedEnumeration:exe.includes(\"GAME_ROOT/packs/*.zip metadata\"),\n noSemanticUpgrade:exe.includes(\"P-TRUTH: unchanged\"),\n legalLimit:idx.legal.public_originals===\"not authorized/confirmed\",\n oneLineCounterexample:singleLine.length===6&&max.lines===1&&max.bytes===621785\n };\n return {report,checks};\n}",
+  "report": {
+    "snapshot": {
+      "appid": 780310,
+      "buildid": "22623738",
+      "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+      "package_list_sha256": "c4f1680f4fbcab360db2b65ad1c10bd386e9aeb02478c42a0bf2f8936219014d"
+    },
+    "scope": {
+      "rootListed": [
+        "bin/",
+        "conf/",
+        "licenses/",
+        "mods/",
+        "packs/",
+        "rift_breaker/",
+        "changed_content_full_05.txt (477)",
+        "Riftbreaker_Game_Content_Data.zip (34113)"
+      ],
+      "actualEnumeration": "GAME_ROOT/packs/*.zip metadata per historical execution report",
+      "metadataMembers": 74872,
+      "containers": 13,
+      "duplicateNameGroups": 835,
+      "scopeQualification": "historical executor report; no current native access; membership ledger, directory-entry convention and installation-wide coverage unknown"
+    },
+    "counts": {
+      "containerSum": 74872,
+      "directorySum": 74872,
+      "listedExtensionSum": 72575,
+      "extensionRemainder": 2297,
+      "largestContainer": {
+        "name": "00_win_data.zip",
+        "count": 67628
+      },
+      "largestContainerShare": 90.325,
+      "meshMaterialDirShare": 78.124,
+      "logicScriptLuaDirMembers": 5064,
+      "dirs": [
+        {
+          "name": "meshes",
+          "count": 40199,
+          "percent": 53.69
+        },
+        {
+          "name": "materials",
+          "count": 18294,
+          "percent": 24.434
+        },
+        {
+          "name": "entities",
+          "count": 4575,
+          "percent": 6.11
+        },
+        {
+          "name": "sound",
+          "count": 3862,
+          "percent": 5.158
+        },
+        {
+          "name": "biomes",
+          "count": 2510,
+          "percent": 3.352
+        },
+        {
+          "name": "logic",
+          "count": 2055,
+          "percent": 2.745
+        },
+        {
+          "name": "scripts",
+          "count": 1983,
+          "percent": 2.649
+        },
+        {
+          "name": "lua",
+          "count": 1026,
+          "percent": 1.37
+        },
+        {
+          "name": "gui",
+          "count": 247,
+          "percent": 0.33
+        },
+        {
+          "name": "missions",
+          "count": 72,
+          "percent": 0.096
+        },
+        {
+          "name": "campaigns",
+          "count": 29,
+          "percent": 0.039
+        },
+        {
+          "name": "editor",
+          "count": 20,
+          "percent": 0.027
+        }
+      ],
+      "extensions": [
+        {
+          "name": ".mesh",
+          "count": 20648,
+          "percent": 27.578
+        },
+        {
+          "name": ".nxs",
+          "count": 19050,
+          "percent": 25.443
+        },
+        {
+          "name": ".dds",
+          "count": 17818,
+          "percent": 23.798
+        },
+        {
+          "name": ".ent",
+          "count": 4575,
+          "percent": 6.11
+        },
+        {
+          "name": ".logic",
+          "count": 2055,
+          "percent": 2.745
+        },
+        {
+          "name": ".wav",
+          "count": 1904,
+          "percent": 2.543
+        },
+        {
+          "name": ".ogg",
+          "count": 1856,
+          "percent": 2.479
+        },
+        {
+          "name": ".pu",
+          "count": 1672,
+          "percent": 2.233
+        },
+        {
+          "name": ".lua",
+          "count": 1025,
+          "percent": 1.369
+        },
+        {
+          "name": ".skeleton",
+          "count": 486,
+          "percent": 0.649
+        },
+        {
+          "name": ".variant",
+          "count": 304,
+          "percent": 0.406
+        },
+        {
+          "name": ".scene",
+          "count": 245,
+          "percent": 0.327
+        },
+        {
+          "name": ".tile",
+          "count": 245,
+          "percent": 0.327
+        },
+        {
+          "name": ".gui",
+          "count": 240,
+          "percent": 0.321
+        },
+        {
+          "name": ".editor",
+          "count": 237,
+          "percent": 0.317
+        },
+        {
+          "name": ".material",
+          "count": 204,
+          "percent": 0.272
+        },
+        {
+          "name": ".rt",
+          "count": 11,
+          "percent": 0.015
+        }
+      ]
+    },
+    "bodySamples": {
+      "count": 10,
+      "bytes": 665309,
+      "reportedBytes": 665309,
+      "singleLine": [
+        {
+          "locator": "04_win_data.zip::scripts/research/research_tree.rt",
+          "bytes": 621785,
+          "braceCounts": [
+            5824,
+            5824
+          ]
+        },
+        {
+          "locator": "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua",
+          "bytes": 1662,
+          "braceCounts": [
+            0,
+            0
+          ]
+        },
+        {
+          "locator": "00_win_data.zip::logic/objectives/build_carbonium_factory.logic",
+          "bytes": 11069,
+          "braceCounts": [
+            128,
+            128
+          ]
+        },
+        {
+          "locator": "00_win_data.zip::logic/hq_upgrade/upgrade_lvl2_easy.bindings",
+          "bytes": 323,
+          "braceCounts": [
+            9,
+            9
+          ]
+        },
+        {
+          "locator": "00_win_data.zip::scripts/animation_graph/carbonium_factory.ag",
+          "bytes": 2044,
+          "braceCounts": [
+            26,
+            26
+          ]
+        },
+        {
+          "locator": "00_win_data.zip::meshes/buildings/energy/plant_biomass_powerplant.att",
+          "bytes": 713,
+          "braceCounts": [
+            9,
+            9
+          ]
+        }
+      ],
+      "maxSample": {
+        "locator": "04_win_data.zip::scripts/research/research_tree.rt",
+        "bytes": 621785,
+        "lines": 1,
+        "braces": [
+          5824,
+          5824
+        ]
+      },
+      "sampleMemberFraction": 0.013356,
+      "sampleSelection": "preferred RT/ENT/Lua/logic plus distinct representations; no original text",
+      "qualification": "deliberately selected historical samples, not random nor representative; UTF-8/brace hints are not grammar evidence"
+    },
+    "references": {
+      "count": 6,
+      "groups": {
+        "exact": 4,
+        "ambiguous": 1,
+        "unresolved": 1
+      },
+      "records": [
+        [
+          "plant_biomass_powerplant.ent",
+          "lua/buildings/resources/carbonium_factory.lua",
+          "resolved"
+        ],
+        [
+          "research_tree.rt",
+          "lua/research/requirements/building_exists.lua",
+          "resolved"
+        ],
+        [
+          "research_tree.rt",
+          "lua/research/limit_increase.lua",
+          "resolved"
+        ],
+        [
+          "carbonium_factory.lua",
+          "self.ent",
+          "unresolved: relative scope"
+        ],
+        [
+          "acid_scout.mission",
+          "lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+          "resolved"
+        ],
+        [
+          "query",
+          "entities/buildings/resources/carbonium_factory.ent",
+          "ambiguous: 2 occurrences"
+        ]
+      ],
+      "qualification": "reported first-hop locator matches; no call graph or effective target identity; verify parent context and edge direction before use"
+    },
+    "review": [
+      {
+        "id": "B1",
+        "finding": "metadata scope limited to reported packs/*.zip; root direct items including conf, mods, bin and another zip are not proven covered",
+        "next": "reconcile authorized root/container boundaries, include/exclude reasons and nested/outer container distinction; do not assume permission"
+      },
+      {
+        "id": "B2",
+        "finding": "top_extensions not exhaustive; same totals for entities directory and .ent extension do not establish membership equality",
+        "next": "produce exact scoped cross-tab of directory x extension when useful, with other/no-extension/unknown; list population unit"
+      },
+      {
+        "id": "B3",
+        "finding": "one container dominates; archive name is not effective load precedence",
+        "next": "return per-container distribution and duplicate group size, same-name same/different content when necessary; preserve occurrences and exact archive/index"
+      },
+      {
+        "id": "B4",
+        "finding": "multiple single-line samples including large research tree; line-only retrieval risks overlong context or wrong structural boundaries",
+        "next": "use bounded bytes/tokens or parser parent blocks when verified, preserve offsets and structure, reject brace count as grammar proof"
+      },
+      {
+        "id": "B5",
+        "finding": "Lua/logic/research reference edges and unresolved self.ent point to reference resolution beyond selected entities",
+        "next": "inspect scoped reference targets and context before inference; separately select representative data families"
+      },
+      {
+        "id": "B6",
+        "finding": "published metadata and non-semantic samples only; common access blocked in historical return",
+        "next": "keep original and restricted content local; share permitted compact factual projections and fixed pointers only"
+      },
+      {
+        "id": "B7",
+        "finding": "body sample fraction is not semantic or native-class coverage; reference hits have separate denominator",
+        "next": "keep independent coverage measures, no additive overlap or global completeness"
+      },
+      {
+        "id": "B8",
+        "finding": "metadata counts say nothing about actual runtime cost or effectiveness",
+        "next": "measure locally by stage when available: entries, metadata/body bytes, wall time, failures, output size and token estimate only if observable"
+      }
+    ],
+    "limits": [
+      "No new native scan; no direct verification of historical membership enumeration or source bytes.",
+      "Root entries and historical count notation do not prove independent populations.",
+      "Metadata discovery does not authorize wider access or transmission.",
+      "No current full coverage, source/parser effectiveness, semantic knowledge, or cost superiority established."
+    ]
+  },
+  "checks": {
+    "containersAgree": true,
+    "directoriesAgree": true,
+    "extensionSubset": true,
+    "indexMemberCount": true,
+    "samplesCountAndBytes": true,
+    "allSampleLocatorsUnique": true,
+    "referencePartition": true,
+    "scopedEnumeration": true,
+    "noSemanticUpgrade": true,
+    "legalLimit": true,
+    "oneLineCounterexample": true
+  }
+}
