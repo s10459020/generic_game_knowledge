@@ -1,0 +1,2084 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:energy-cohort-reuse-1",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json",
+    "revision": "b96d06c1185e85c70b5198f79793e14766314e1f",
+    "digest": "d26c48dd90cc9ee62209b73b25a4c34f202d5b88"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:source:snapshot",
+      "revision": "rb-r3-energy-pilot-1"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:storage-max-native-declaration",
+      "revision": "rb-r3-energy-cohort-reuse-1"
+    }
+  ],
+  "changes": {
+    "source": {
+      "source.acquisition": [
+        {
+          "id": "riftbreaker:acquisition:storage:P00",
+          "schema": "ggk.record.r3",
+          "kind": "source.acquisition",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P00"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "snapshotRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "operation": "read fixed historical R2 storage projection",
+            "resultRef": {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            },
+            "nativeContext": {
+              "variant": "P00",
+              "rootLines": [
+                2,
+                382
+              ],
+              "rowBlock": [
+                62,
+                65
+              ]
+            },
+            "integrityEvidence": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+                "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+              }
+            ],
+            "diagnostics": "historical projection reuse; no raw reread"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:acquisition:storage:P02",
+          "schema": "ggk.record.r3",
+          "kind": "source.acquisition",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P02"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "snapshotRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "operation": "read fixed historical R2 storage projection",
+            "resultRef": {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            "nativeContext": {
+              "variant": "P02",
+              "rootLines": [
+                2,
+                178
+              ],
+              "rowBlock": [
+                65,
+                68
+              ]
+            },
+            "integrityEvidence": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+                "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+              },
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+                "selector": "/expectations/P02_storage"
+              }
+            ],
+            "diagnostics": "historical projection reuse; no raw reread"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P02_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:acquisition:storage:P03",
+          "schema": "ggk.record.r3",
+          "kind": "source.acquisition",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P03"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "snapshotRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "operation": "read fixed historical R2 storage projection",
+            "resultRef": {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            "nativeContext": {
+              "variant": "P03",
+              "rootLines": [
+                2,
+                178
+              ],
+              "rowBlock": [
+                65,
+                68
+              ]
+            },
+            "integrityEvidence": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+                "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+              },
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+                "selector": "/expectations/P03_storage"
+              }
+            ],
+            "diagnostics": "historical projection reuse; no raw reread"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P03_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.rule": [
+        {
+          "id": "riftbreaker:rule:storage-max-native-map",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.rule",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "ruleId": "storage-max-native-map",
+            "version": "rb-r3-energy-cohort-reuse-1",
+            "ruleKind": "semantic_mapping",
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variants": [
+                "P00",
+                "P02",
+                "P03"
+              ]
+            },
+            "inputs": "fixed historical storage rows",
+            "procedure": "Map each resource/max pair in selected native storage row, preserve block and line coordinates and exact token; do not map missing fields to zero.",
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "validation": [
+              "exact historical projection/legacy match",
+              "independent expectations for P02/P03"
+            ],
+            "failurePolicy": "candidate or unknown; no operational inference"
+          },
+          "inputs": [],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ],
+      "analyze.observation": [
+        {
+          "id": "riftbreaker:observation:storage:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P00"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "acquisitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "nativeLocator": {
+              "archive": "00_win_data.zip",
+              "bytes": 8169,
+              "central_index_0": 58520,
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+              "occurrence": 1,
+              "qualification": "direct_local_zip_member",
+              "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+              "source_id": "P00",
+              "block": [
+                62,
+                65
+              ],
+              "lines": {
+                "max": 64,
+                "resource": 63
+              }
+            },
+            "nativeKey": "resource/max",
+            "nativeToken": {
+              "block_lines": [
+                62,
+                65
+              ],
+              "line": {
+                "max": 64,
+                "resource": 63
+              },
+              "max_token": "\"100\"",
+              "resource": "energy"
+            },
+            "sequenceOrOccurrence": 0,
+            "parentContext": {
+              "root": [
+                2,
+                382
+              ],
+              "variant": "P00",
+              "kind": "storage row"
+            },
+            "observationLimits": "historical bounded projection; no runtime meaning"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:observation:storage:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P02"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "acquisitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "nativeLocator": {
+              "archive": "00_win_data.zip",
+              "bytes": 3687,
+              "central_index_0": 55143,
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+              "occurrence": 1,
+              "qualification": "direct_local_zip_member",
+              "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+              "source_id": "P02",
+              "block": [
+                65,
+                68
+              ],
+              "lines": {
+                "max": 67,
+                "resource": 66
+              }
+            },
+            "nativeKey": "resource/max",
+            "nativeToken": {
+              "block_lines": [
+                65,
+                68
+              ],
+              "line": {
+                "max": 67,
+                "resource": 66
+              },
+              "max_token": "\"150\"",
+              "resource": "energy"
+            },
+            "sequenceOrOccurrence": 0,
+            "parentContext": {
+              "root": [
+                2,
+                178
+              ],
+              "variant": "P02",
+              "kind": "storage row"
+            },
+            "observationLimits": "historical bounded projection; no runtime meaning"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P02_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:observation:storage:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P03"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "acquisitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "nativeLocator": {
+              "archive": "00_win_data.zip",
+              "bytes": 3692,
+              "central_index_0": 921,
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+              "occurrence": 1,
+              "qualification": "direct_local_zip_member",
+              "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+              "source_id": "P03",
+              "block": [
+                65,
+                68
+              ],
+              "lines": {
+                "max": 67,
+                "resource": 66
+              }
+            },
+            "nativeKey": "resource/max",
+            "nativeToken": {
+              "block_lines": [
+                65,
+                68
+              ],
+              "line": {
+                "max": 67,
+                "resource": 66
+              },
+              "max_token": "\"200\"",
+              "resource": "energy"
+            },
+            "sequenceOrOccurrence": 0,
+            "parentContext": {
+              "root": [
+                2,
+                178
+              ],
+              "variant": "P03",
+              "kind": "storage row"
+            },
+            "observationLimits": "historical bounded projection; no runtime meaning"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:acquisition:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P03_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ],
+      "analyze.mapping": [
+        {
+          "id": "riftbreaker:mapping:storage:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P00"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P00",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "bindings": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:storage-max-native-declaration",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "participants": [
+                {
+                  "role": "building_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:building:P00",
+                    "revision": "rb-r3-energy-pilot-1"
+                  }
+                },
+                {
+                  "role": "resource_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              ],
+              "groupRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P00",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "attributes": {
+                "max": {
+                  "token": "\"100\"",
+                  "numeric": "100",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                },
+                "nativeBlock": [
+                  62,
+                  65
+                ]
+              },
+              "presence": "present"
+            },
+            "outcome": "literal storage max row",
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:mapping:storage:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P02"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P02",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "bindings": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:storage-max-native-declaration",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "participants": [
+                {
+                  "role": "building_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:building:P02",
+                    "revision": "rb-r3-energy-pilot-1"
+                  }
+                },
+                {
+                  "role": "resource_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              ],
+              "groupRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P02",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "attributes": {
+                "max": {
+                  "token": "\"150\"",
+                  "numeric": "150",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                },
+                "nativeBlock": [
+                  65,
+                  68
+                ]
+              },
+              "presence": "present"
+            },
+            "outcome": "literal storage max row",
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P02_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:mapping:storage:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P03"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P03",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "bindings": {
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:storage-max-native-declaration",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "participants": [
+                {
+                  "role": "building_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:building:P03",
+                    "revision": "rb-r3-energy-pilot-1"
+                  }
+                },
+                {
+                  "role": "resource_reference",
+                  "ref": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              ],
+              "groupRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:storage:P03",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              },
+              "attributes": {
+                "max": {
+                  "token": "\"200\"",
+                  "numeric": "200",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                },
+                "nativeBlock": [
+                  65,
+                  68
+                ]
+              },
+              "presence": "present"
+            },
+            "outcome": "literal storage max row",
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-native-map",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P03_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ],
+      "analyze.claim": [
+        {
+          "id": "riftbreaker:claim:storage:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P00"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage:P00",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-native-declaration",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "participants": [
+                  {
+                    "role": "building_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:building:P00",
+                      "revision": "rb-r3-energy-pilot-1"
+                    }
+                  },
+                  {
+                    "role": "resource_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  }
+                ],
+                "groupRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:observation:storage:P00",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "attributes": {
+                  "max": {
+                    "token": "\"100\"",
+                    "numeric": "100",
+                    "quantityKind": "declared_token",
+                    "dimension": "unknown",
+                    "unit": "unknown",
+                    "basis": "unknown",
+                    "resourceRef": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  },
+                  "nativeBlock": [
+                    62,
+                    65
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P00"
+            },
+            "qualificationBasis": "primary projection and legacy same-source corroboration; independent storage check not established",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:claim:storage:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P02"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage:P02",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-native-declaration",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "participants": [
+                  {
+                    "role": "building_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:building:P02",
+                      "revision": "rb-r3-energy-pilot-1"
+                    }
+                  },
+                  {
+                    "role": "resource_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  }
+                ],
+                "groupRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:observation:storage:P02",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "attributes": {
+                  "max": {
+                    "token": "\"150\"",
+                    "numeric": "150",
+                    "quantityKind": "declared_token",
+                    "dimension": "unknown",
+                    "unit": "unknown",
+                    "basis": "unknown",
+                    "resourceRef": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  },
+                  "nativeBlock": [
+                    65,
+                    68
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P02"
+            },
+            "qualificationBasis": "primary projection plus historical independent storage expectation",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P02_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:claim:storage:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P03"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage:P03",
+                "revision": "rb-r3-energy-cohort-reuse-1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-native-declaration",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "participants": [
+                  {
+                    "role": "building_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:building:P03",
+                      "revision": "rb-r3-energy-pilot-1"
+                    }
+                  },
+                  {
+                    "role": "resource_reference",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  }
+                ],
+                "groupRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:observation:storage:P03",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "attributes": {
+                  "max": {
+                    "token": "\"200\"",
+                    "numeric": "200",
+                    "quantityKind": "declared_token",
+                    "dimension": "unknown",
+                    "unit": "unknown",
+                    "basis": "unknown",
+                    "resourceRef": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:object:resource:energy",
+                      "revision": "rb-r3-energy-pilot-3-native-registry"
+                    }
+                  },
+                  "nativeBlock": [
+                    65,
+                    68
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P03"
+            },
+            "qualificationBasis": "primary projection plus historical independent storage expectation",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P03_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ]
+    },
+    "game": {
+      "game.definition": [
+        {
+          "id": "riftbreaker:definition:storage-max-native-declaration",
+          "schema": "ggk.record.r3",
+          "kind": "game.definition",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionId": "riftbreaker:definition:storage-max-native-declaration",
+            "definitionRevision": "rb-r3-energy-cohort-reuse-1",
+            "knowledgeKind": "relationship",
+            "meaning": "Literal resource and max tokens within a selected native storage row; not effective capacity or delivery",
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variants": [
+                "P00",
+                "P02",
+                "P03"
+              ]
+            },
+            "valueOrRoleSpec": {
+              "participants": [
+                {
+                  "role": "building_reference",
+                  "cardinality": "1"
+                },
+                {
+                  "role": "resource_reference",
+                  "cardinality": "1"
+                }
+              ],
+              "attributes": {
+                "max": "Quantity with quantityKind declared_token, unknown dimension/unit/basis"
+              }
+            },
+            "validation": [
+              "match exact parent, row, resource token and max token",
+              "preserve native variant identity",
+              "do not infer effective capacity"
+            ],
+            "uncertaintyPolicy": "candidate; no operational semantics",
+            "provenance": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+              },
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+              }
+            ]
+          },
+          "inputs": [],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ],
+      "game.relationship": [
+        {
+          "id": "riftbreaker:relationship:storage:P00",
+          "schema": "ggk.record.r3",
+          "kind": "game.relationship",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P00"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "participants": [
+              {
+                "role": "building_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              },
+              {
+                "role": "resource_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              }
+            ],
+            "groupRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "attributes": {
+              "max": {
+                "token": "\"100\"",
+                "numeric": "100",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              },
+              "nativeBlock": [
+                62,
+                65
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P00",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2/definitions/0/resource_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:relationship:storage:P02",
+          "schema": "ggk.record.r3",
+          "kind": "game.relationship",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P02"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "participants": [
+              {
+                "role": "building_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P02",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              },
+              {
+                "role": "resource_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              }
+            ],
+            "groupRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "attributes": {
+              "max": {
+                "token": "\"150\"",
+                "numeric": "150",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              },
+              "nativeBlock": [
+                65,
+                68
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P02",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P02_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:relationship:storage:P03",
+          "schema": "ggk.record.r3",
+          "kind": "game.relationship",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "nativeVariant": "P03"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "participants": [
+              {
+                "role": "building_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P03",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              },
+              {
+                "role": "resource_reference",
+                "ref": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              }
+            ],
+            "groupRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "attributes": {
+              "max": {
+                "token": "\"200\"",
+                "numeric": "200",
+                "quantityKind": "declared_token",
+                "dimension": "unknown",
+                "unit": "unknown",
+                "basis": "unknown",
+                "resourceRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:resource:energy",
+                  "revision": "rb-r3-energy-pilot-3-native-registry"
+                }
+              },
+              "nativeBlock": [
+                65,
+                68
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-native-declaration",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage:P03",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03/definitions/0/resource_storage"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b",
+              "selector": "/expectations/P03_storage"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ]
+    },
+    "app": {
+      "app.question": [
+        {
+          "id": "riftbreaker:question:biomass-variant-comparison",
+          "schema": "ggk.record.r3",
+          "kind": "app.question",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "userRequest": "Research Wiki: compare biomass plant variants by declared construction costs, energy output and storage max; can upgrades solve G-01?",
+            "goalRefs": [],
+            "initialStateRef": "unknown",
+            "constraints": [
+              "no effective rate, payment or upgrade inference"
+            ],
+            "gameScope": {
+              "scope": "riftbreaker",
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              }
+            },
+            "requiredEvidence": "existing fixed variant projections",
+            "successCriteria": "exact separate declarations, no inferred effective upgrade"
+          },
+          "inputs": [],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ],
+      "app.result": [
+        {
+          "id": "riftbreaker:result:biomass-variant-comparison",
+          "schema": "ggk.record.r3",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:biomass-variant-comparison",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            "knowledgeRevision": "rb-r3-energy-cohort-reuse-1",
+            "usedKnowledgeRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "assumptions": [],
+            "goalEvaluation": "Research candidate comparison of three distinct native variant references; G-01 alternatives not proven feasible",
+            "answer": [
+              {
+                "variant": "P00",
+                "blueprint": "buildings/energy/plant_biomass_powerplant",
+                "carbonium": "\"100\"",
+                "steel": "\"20\"",
+                "energyOutput": "\"100\"",
+                "storageMax": "\"100\"",
+                "relationRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P00",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "independentStorage": false
+              },
+              {
+                "variant": "P02",
+                "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+                "carbonium": "\"200\"",
+                "steel": "\"40\"",
+                "energyOutput": "\"150\"",
+                "storageMax": "\"150\"",
+                "relationRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P02",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "independentStorage": true
+              },
+              {
+                "variant": "P03",
+                "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+                "carbonium": "\"300\"",
+                "steel": "\"80\"",
+                "energyOutput": "\"200\"",
+                "storageMax": "\"200\"",
+                "relationRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P03",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                "independentStorage": true
+              }
+            ],
+            "resultKind": "partial",
+            "unresolvedDemandRefs": [],
+            "verificationRefs": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+                "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+                "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+              }
+            ],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ],
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P00",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P02",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:storage:P03",
+                  "revision": "rb-r3-energy-cohort-reuse-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:biomass-variant-comparison",
+              "revision": "rb-r3-energy-cohort-reuse-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+              "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+              "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [],
+  "verificationRefs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/receiver-reuse-1/verification.json",
+      "revision": "827f57b85675a8449144dd7c277f028939fbdec0",
+      "digest": "e83792a6541ab26bd9af5f9c81508273c56e392e"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/receiver-reuse-1/execution.json",
+    "revision": "5f01c922fc20a8b0d890c3f90f4ca9334538c1de",
+    "digest": "f76ec0484d6dc6b88fad5655fc263cb35db39b98"
+  },
+  "extensions": {
+    "candidateOnly": true,
+    "cohortBaselineRef": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/baseline.json",
+      "revision": "6d883c42dfc1c633300a419f1a046d522c4d98e8",
+      "digest": "128e2278b393c3da4858c03245b0450dee835635"
+    },
+    "pendingOriginalDelivery": true
+  }
+}
