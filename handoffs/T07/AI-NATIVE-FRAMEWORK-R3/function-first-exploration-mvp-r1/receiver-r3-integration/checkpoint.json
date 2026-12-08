@@ -1,6 +1,6 @@
 {
   "schema": "ggk.integration.checkpoint.r1",
-  "mode": "error-handling",
+  "mode": "error-handling-recovered-partial",
   "date": "2026-12-08",
   "scope": "riftbreaker",
   "manifest": {
@@ -14,8 +14,8 @@
     "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r2/README.md",
     "revision": "cc5aee6235fbe55a05c8c15b83cb6fd72638bd60"
   },
-  "lastConfirmed": "OP02 native converter asset indexed",
-  "next": "OP03 generic asset selector and next accepted energy asset",
+  "lastConfirmed": "OP03 persisted continuation; complete prior connector index recovered and validated; OP04 full local sync not executed",
+  "next": "Use existing manifest_sync.py in actual lawful checkout with fixed Git objects; do not rerun source-index gate. Preserve R2 local workspace and full connector-backed access. New native source requires actual authorization/access.",
   "events": [
     {
       "seq": 1,
@@ -65,6 +65,76 @@
       "phase": "START",
       "operation": "OP03",
       "status": "pending"
+    },
+    {
+      "seq": 6,
+      "phase": "RECOVERY",
+      "operation": "OP03",
+      "status": "pass",
+      "observed": "Recovered full access index and local adapter from earlier interrupted turns; OP01/02 were redundant rechecks, not required remaining work.",
+      "evidence": {
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/manifest-access-r1/manifest-access.json",
+        "commit": "9cc4183fbeeeb22e1c18b58cdb135c77cc26dbeb",
+        "blob": "6ae20e6038f3f70a0d4d4299e83f403580e99598"
+      },
+      "counts": {
+        "allDatasetRecordOccurrences": 597,
+        "active": 234,
+        "supported": 231,
+        "activeKinds": {
+          "analyze.rule": 8,
+          "analyze.mapping": 60,
+          "analyze.claim": 60,
+          "game.definition": 8,
+          "game.object": 44,
+          "app.question": 1,
+          "app.result": 2,
+          "game.relationship": 39,
+          "game.property": 10,
+          "source.search": 2
+        },
+        "gameInstances": 93,
+        "referenceOccurrencesResolved": 2448,
+        "referenceOccurrencesToNonactive": 1085,
+        "unresolvedDistinct": 0,
+        "ambiguousDistinct": 0
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "CHECK",
+      "operation": "OP03",
+      "status": "failed_then_repaired",
+      "observed": "Initial check expected 93 total Game rows; actual 101 includes 8 definitions. Revised 8 definitions + 93 instances; 7 checks passed.",
+      "cause": "Incorrect count predicate in receiver operation; not platform interruption cause."
+    },
+    {
+      "seq": 8,
+      "phase": "RESULT",
+      "operation": "OP03",
+      "status": "pass",
+      "evidence": {
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/continuation-r3.json",
+        "commit": "9929c2efbd40541912742283ccc6caf7771ef18a",
+        "blob": "833cae18f4a58555576d5f829a5cd72c61ef26e7"
+      },
+      "counts": {
+        "gameRecords": 101,
+        "definitions": 8,
+        "instances": 93,
+        "fetchedAssets": 3,
+        "awards": 7,
+        "lexicallyMatched": 1,
+        "unmatched": 6
+      }
+    },
+    {
+      "seq": 9,
+      "phase": "ENVIRONMENT",
+      "operation": "OP04",
+      "status": "blocked",
+      "observed": "Local container DNS lookups for github.com and api.github.com returned gaierror -3; no local repository objects available in manifest-access directory. Full local Python sync not executed; connector access remains available.",
+      "cause": "Observed environment limitation, no inference about platform turn interruption."
     }
   ]
 }
