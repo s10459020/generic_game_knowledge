@@ -1,0 +1,223 @@
+{
+  "command": "python tools/R3_SOURCE_DISCOVERY_R1.py",
+  "checks": {
+    "fixedInputIntegrity": {
+      "request": true,
+      "spec": true,
+      "manifest": true,
+      "sourceRecords": true,
+      "historicalSearches": true,
+      "nativeRegistry": true,
+      "blocker": true,
+      "receiverVerification": true
+    },
+    "typedSourceRecords": {
+      "locatorCount": 13,
+      "searchCount": 2,
+      "allLocatorsHaveRecordShape": true
+    },
+    "historicalOverlap": {
+      "historicalSearchCount": 4,
+      "integratedSearchCount": 2,
+      "uniqueFingerprintCount": 20,
+      "overlapPairCount": 10,
+      "notAddedByHistory": true
+    },
+    "partition": {
+      "totalUnique": 20,
+      "eligible": 20,
+      "excluded": 0,
+      "allPartitioned": true
+    },
+    "methodTests": {
+      "duplicateDoesNotInflateUnique": {
+        "pass": true,
+        "inputCount": 2,
+        "uniqueCount": 1
+      },
+      "missingFingerprintRejected": {
+        "pass": true,
+        "result": "rejected"
+      },
+      "staleSnapshotRejected": {
+        "pass": true,
+        "result": "rejected"
+      },
+      "unknownUniverseCannotClaimCompleteness": {
+        "pass": true,
+        "result": "rejected"
+      }
+    },
+    "nativeAvailability": {
+      "status": "not_executed_source_unavailable",
+      "availabilityChanged": false,
+      "basis": {
+        "blockerCommit": "60085d35a53934e749c93d8b6eab7172b6fcf650",
+        "blockerStatus": "blocked_source_unavailable",
+        "sourceCheck": {
+          "workspace": "E:\\Desktop\\riftbreaker-codex",
+          "nativeLikeFiles": [],
+          "zipInventory": [
+            {
+              "path": "GGK_ARC-04_Return.zip",
+              "entryCount": 5,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Job_001.zip",
+              "entryCount": 14,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Job_002.zip",
+              "entryCount": 8,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Return.zip",
+              "entryCount": 6,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Return_002.zip",
+              "entryCount": 3,
+              "nativeLikeEntries": []
+            }
+          ]
+        }
+      },
+      "action": "No new workspace-wide archive search; no authorized source or new source path was supplied. Persisted blocker reused once.",
+      "newNativeProfiles": [],
+      "scope": "no native region entered; no new native acquisition/search performed"
+    },
+    "receiverComparison": {
+      "readAfterIndependentReconstruction": true,
+      "receiverCommit": "48306cbe611d0b47777935c781a527f9eb2141c5",
+      "receiverScalarEvidence": [],
+      "independentCounts": {
+        "historicalSearchCount": 4,
+        "integratedSearchCount": 2,
+        "locatorCount": 13,
+        "inputFingerprintMentions": 73,
+        "uniqueFingerprints": 20,
+        "eligibleStrictFingerprints": 20,
+        "excludedStrictFingerprints": 0,
+        "admittedNativeOccurrenceMatches": 7,
+        "overlapPairCount": 10
+      },
+      "conclusion": "receiver output is comparison evidence only; independent reconstruction did not use its frontier or expected answers"
+    },
+    "noSemanticPromotion": true,
+    "noFormalClosure": true,
+    "overallPass": true
+  },
+  "execution": {
+    "schema": "ggk.execution.r3",
+    "id": "riftbreaker:execution:source-discovery-recovery-r1",
+    "commands": [
+      "python tools/R3_SOURCE_DISCOVERY_R1.py"
+    ],
+    "tool": {
+      "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "implementation": "CPython"
+    },
+    "fixedInputs": {
+      "request": {
+        "commit": "2063d476351858bbde1deb5f6c66fcc7606c4b4c",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/native-discovery/REQUEST.md",
+        "sha256": "5208ff4929cf16d13b461e384f2f32562e0ef33f48c89b64e23e959d0a2aa9dc",
+        "gitBlobSha": "21f07d5c0276b40f3476ca937534dec9a954220f",
+        "bytes": 4094,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "spec": {
+        "commit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+        "path": "ggk/GGK-AI-Native-Framework-R3.md",
+        "sha256": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183",
+        "gitBlobSha": "8549610f9abb561d9ffa5174b8ddf1be65991b72",
+        "bytes": 22925,
+        "expectedSha256": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183",
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "manifest": {
+        "commit": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+        "sha256": "20aff472a2495997f7fa16a60f4eea4be1380d790753402b7f1139f9b100c0fe",
+        "gitBlobSha": "d66a4ffc64d52ffb2c74879f64042dec8cdea530",
+        "bytes": 71435,
+        "expectedSha256": null,
+        "expectedGitBlobSha": "d66a4ffc64d52ffb2c74879f64042dec8cdea530",
+        "integrityPass": true
+      },
+      "sourceRecords": {
+        "commit": "5561db4748499a60707b14d04e90cbfc0d9cd054",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/source-records.json",
+        "sha256": "72e8ff9bdb16f163cc8a38b5f74b940ecdfa4d5168c5fa9511ae8b9b6eb8c703",
+        "gitBlobSha": "5de295b88574185aa42fbcf4b341be443c31b78f",
+        "bytes": 113953,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "historicalSearches": {
+        "commit": "a1df6c9b9fedf477cc2af1229bbaa6e1b2a3ad45",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/source-search.json",
+        "sha256": "de5da65fe6ca7d652fadfddf27d9c29ff4faaaa5cb00ff9f4bedc46b76456a0c",
+        "gitBlobSha": "6de9c4184cee14a0a7061ab9b0e88462b6aa0761",
+        "bytes": 58070,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "nativeRegistry": {
+        "commit": "a2fab6606cfb0adbdef7f9664c805a7e528e2da7",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+        "sha256": "c3881ec501a4bb2246a7b80627419e8a87d085ec6709a9371d99403ede74b818",
+        "gitBlobSha": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4",
+        "bytes": 303097,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "blocker": {
+        "commit": "60085d35a53934e749c93d8b6eab7172b6fcf650",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/return/BLOCKER.json",
+        "sha256": "0e77b16a5d8ad3cf40a3b8541064847569220d41a0d54ac6ab9f0138782b02fa",
+        "gitBlobSha": "36f563035216e5290988876a611ff7ec7b944b25",
+        "bytes": 2765,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      },
+      "receiverVerification": {
+        "commit": "48306cbe611d0b47777935c781a527f9eb2141c5",
+        "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/verification.json",
+        "sha256": "ddb1bb197c4512b8a26b142ed7f501c5a13a6d630853457659c9b2da03eb4899",
+        "gitBlobSha": "2e62e40872918cc7dae870970c34f68651729df2",
+        "bytes": 34472,
+        "expectedSha256": null,
+        "expectedGitBlobSha": null,
+        "integrityPass": true
+      }
+    },
+    "result": "pass",
+    "failures": [],
+    "nativeAction": "not executed because fixed blocker remained unchanged; no new source path supplied",
+    "outputs": [
+      "R3_SOURCE_DISCOVERY_R1.py",
+      "REVIEW.json",
+      "CONTRIBUTION.json",
+      "RECONSTRUCTION.json",
+      "VERIFICATION.json",
+      "EXECUTION.json",
+      "COLLABORATION.md",
+      "REPORT.md",
+      "RAW_RUN.json"
+    ]
+  }
+}
+

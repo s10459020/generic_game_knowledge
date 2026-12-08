@@ -1,0 +1,115 @@
+{
+  "schema": "ggk.verification.r3",
+  "checks": {
+    "fixedInputIntegrity": {
+      "request": true,
+      "spec": true,
+      "manifest": true,
+      "sourceRecords": true,
+      "historicalSearches": true,
+      "nativeRegistry": true,
+      "blocker": true,
+      "receiverVerification": true
+    },
+    "typedSourceRecords": {
+      "locatorCount": 13,
+      "searchCount": 2,
+      "allLocatorsHaveRecordShape": true
+    },
+    "historicalOverlap": {
+      "historicalSearchCount": 4,
+      "integratedSearchCount": 2,
+      "uniqueFingerprintCount": 20,
+      "overlapPairCount": 10,
+      "notAddedByHistory": true
+    },
+    "partition": {
+      "totalUnique": 20,
+      "eligible": 20,
+      "excluded": 0,
+      "allPartitioned": true
+    },
+    "methodTests": {
+      "duplicateDoesNotInflateUnique": {
+        "pass": true,
+        "inputCount": 2,
+        "uniqueCount": 1
+      },
+      "missingFingerprintRejected": {
+        "pass": true,
+        "result": "rejected"
+      },
+      "staleSnapshotRejected": {
+        "pass": true,
+        "result": "rejected"
+      },
+      "unknownUniverseCannotClaimCompleteness": {
+        "pass": true,
+        "result": "rejected"
+      }
+    },
+    "nativeAvailability": {
+      "status": "not_executed_source_unavailable",
+      "availabilityChanged": false,
+      "basis": {
+        "blockerCommit": "60085d35a53934e749c93d8b6eab7172b6fcf650",
+        "blockerStatus": "blocked_source_unavailable",
+        "sourceCheck": {
+          "workspace": "E:\\Desktop\\riftbreaker-codex",
+          "nativeLikeFiles": [],
+          "zipInventory": [
+            {
+              "path": "GGK_ARC-04_Return.zip",
+              "entryCount": 5,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Job_001.zip",
+              "entryCount": 14,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Job_002.zip",
+              "entryCount": 8,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Return.zip",
+              "entryCount": 6,
+              "nativeLikeEntries": []
+            },
+            {
+              "path": "RiftBreaker_Codex_Return_002.zip",
+              "entryCount": 3,
+              "nativeLikeEntries": []
+            }
+          ]
+        }
+      },
+      "action": "No new workspace-wide archive search; no authorized source or new source path was supplied. Persisted blocker reused once.",
+      "newNativeProfiles": [],
+      "scope": "no native region entered; no new native acquisition/search performed"
+    },
+    "receiverComparison": {
+      "readAfterIndependentReconstruction": true,
+      "receiverCommit": "48306cbe611d0b47777935c781a527f9eb2141c5",
+      "receiverScalarEvidence": [],
+      "independentCounts": {
+        "historicalSearchCount": 4,
+        "integratedSearchCount": 2,
+        "locatorCount": 13,
+        "inputFingerprintMentions": 73,
+        "uniqueFingerprints": 20,
+        "eligibleStrictFingerprints": 20,
+        "excludedStrictFingerprints": 0,
+        "admittedNativeOccurrenceMatches": 7,
+        "overlapPairCount": 10
+      },
+      "conclusion": "receiver output is comparison evidence only; independent reconstruction did not use its frontier or expected answers"
+    },
+    "noSemanticPromotion": true,
+    "noFormalClosure": true,
+    "overallPass": true
+  }
+}
+
