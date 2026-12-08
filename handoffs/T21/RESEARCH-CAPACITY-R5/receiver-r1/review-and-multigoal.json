@@ -1,0 +1,343 @@
+{
+  "schema": "ggk.t21.r5.receiver-review-r1",
+  "input_blobs": {
+    "INDEX.json": "942cea6f906043168f1e779398acc513103405d3",
+    "ROLE_MAPPING_SELECTED.json": "a5bcc455b7f2b0921cc9f1d965f8543bfcf2d247",
+    "CAPACITY_OCCURRENCES.json": "a1a39c7f7831cfa29c69a9c0fa5a26adda698ea7",
+    "CAPACITY_SCRIPT.json": "723bfe7a499618c328318bd98b4620fa67e24d9a",
+    "LAB_PATH.json": "06ab299ffa0efd14a0997d8bbd2621f4da9a0086",
+    "INDEPENDENT_VERIFY.json": "9fc1111ecfda5f1b2a9365b865f1c049dd669126",
+    "EXECUTION.json": "bcb886ece595e6232e4393f3beea7bc8092ddcef"
+  },
+  "prior": {
+    "review": "ec9f6f203b7d6344caa8c356d16d99af4838ad71",
+    "pre": "c9aeee9d799abe990a4107c93eee941e4f8a57e7"
+  },
+  "checks": {
+    "fixedRequest": true,
+    "sourceBuild": true,
+    "sameResearchSource": true,
+    "roles": true,
+    "priorCandidateEdges": true,
+    "scriptIdentity": true,
+    "occurrences": true,
+    "dbIndependentProjection": true,
+    "roleCrossJoin": true,
+    "groupCounts": true,
+    "reportedChecks": true,
+    "labContext": true
+  },
+  "newChecks": {
+    "doubleGoalRequests": true,
+    "lab5Requests": true,
+    "lab5HQ7": true,
+    "noAliasing": true,
+    "residual": true,
+    "trapRequests": true
+  },
+  "groups": {
+    "communications_hub": {
+      "occurrences": 4,
+      "totalRequestedIncrement": 4,
+      "values": [
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "headquarters_lvl4",
+        "headquarters_lvl3"
+      ]
+    },
+    "ammo_storage": {
+      "occurrences": 2,
+      "totalRequestedIncrement": 4,
+      "values": [
+        "tower_ammunition_handling_lvl2",
+        "tower_ammunition_handling_lvl3"
+      ]
+    },
+    "traps": {
+      "occurrences": 2,
+      "totalRequestedIncrement": 50,
+      "values": [
+        "trap_fire_lvl2",
+        "trap_fire_lvl3"
+      ]
+    },
+    "laboratory": {
+      "occurrences": 4,
+      "totalRequestedIncrement": 4,
+      "values": [
+        "alien_research_lvl3",
+        "alien_research_lvl2",
+        "alien_research_lvl5",
+        "alien_research_lvl4"
+      ]
+    }
+  },
+  "roleRepair": {
+    "priorSelf": 17,
+    "afterSelf": 0,
+    "priorCategoryCandidates": 26,
+    "confirmedRequirementRows": 26,
+    "matched": 26
+  },
+  "scenarios": [
+    {
+      "goals": [
+        "alien_research_lvl3",
+        "tower_ammunition_handling_lvl3"
+      ],
+      "assumed": [],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "tower_ammunition_handling_lvl2",
+        "tower_ammunition_handling_lvl3"
+      ],
+      "unknown": [
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1",
+        "tower_ammunition_handling_lvl1"
+      ],
+      "missingCountProjection": [
+        "buildings_handling"
+      ],
+      "emptyCountRows": [
+        "alien_research_lvl1",
+        "basic_structures"
+      ],
+      "countSubtotal": {
+        "carbonium": 31000,
+        "download": 6750,
+        "steel": 63000,
+        "analysis": 1300
+      },
+      "conditionalRequestArgumentSum": {
+        "laboratory": 2,
+        "communications_hub": 4,
+        "ammo_storage": 4
+      },
+      "buildingExistsScriptGates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4"
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5"
+        }
+      ]
+    },
+    {
+      "goals": [
+        "alien_research_lvl5"
+      ],
+      "assumed": [],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "alien_research_lvl4",
+        "alien_research_lvl5",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "headquarters_lvl7"
+      ],
+      "unknown": [
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1"
+      ],
+      "missingCountProjection": [
+        "buildings_handling"
+      ],
+      "emptyCountRows": [
+        "alien_research_lvl1",
+        "basic_structures"
+      ],
+      "countSubtotal": {
+        "carbonium": 57000,
+        "download": 9650,
+        "steel": 91500,
+        "analysis": 9300
+      },
+      "conditionalRequestArgumentSum": {
+        "laboratory": 4,
+        "communications_hub": 4
+      },
+      "buildingExistsScriptGates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4"
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5"
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6"
+        }
+      ]
+    },
+    {
+      "goals": [
+        "alien_research_lvl3",
+        "tower_ammunition_handling_lvl3",
+        "basic_structures",
+        "basic_energy_production"
+      ],
+      "assumed": [],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "basic_energy_production",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "tower_ammunition_handling_lvl2",
+        "tower_ammunition_handling_lvl3"
+      ],
+      "unknown": [
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1",
+        "tower_ammunition_handling_lvl1"
+      ],
+      "missingCountProjection": [
+        "basic_energy_production",
+        "buildings_handling"
+      ],
+      "emptyCountRows": [
+        "alien_research_lvl1",
+        "basic_structures"
+      ],
+      "countSubtotal": {
+        "carbonium": 31000,
+        "download": 6750,
+        "steel": 63000,
+        "analysis": 1300
+      },
+      "conditionalRequestArgumentSum": {
+        "laboratory": 2,
+        "communications_hub": 4,
+        "ammo_storage": 4
+      },
+      "buildingExistsScriptGates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3"
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4"
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5"
+        }
+      ]
+    },
+    {
+      "goals": [
+        "alien_research_lvl3"
+      ],
+      "assumed": [
+        "alien_research_lvl2",
+        "headquarters_lvl5"
+      ],
+      "selected": [
+        "alien_research_lvl3"
+      ],
+      "unknown": [],
+      "missingCountProjection": [],
+      "emptyCountRows": [],
+      "countSubtotal": {
+        "analysis": 1000,
+        "carbonium": 4000,
+        "steel": 3000
+      },
+      "conditionalRequestArgumentSum": {
+        "laboratory": 1
+      },
+      "buildingExistsScriptGates": []
+    },
+    {
+      "goals": [
+        "trap_fire_lvl3"
+      ],
+      "assumed": [],
+      "selected": [
+        "trap_fire_lvl2",
+        "trap_fire_lvl3"
+      ],
+      "unknown": [
+        "defensive_buildings_lvl2",
+        "defensive_buildings_lvl3",
+        "trap_fire_lvl1"
+      ],
+      "missingCountProjection": [],
+      "emptyCountRows": [],
+      "countSubtotal": {
+        "carbonium": 4000,
+        "download": 4000,
+        "steel": 10000
+      },
+      "conditionalRequestArgumentSum": {
+        "traps": 50
+      },
+      "buildingExistsScriptGates": []
+    }
+  ],
+  "scope": "R5 role and parameter projections plus historical same-source nodes. This is selected research reference closure, not a complete legal Guide. Conditional argument totals assume each included acquisition callback is invoked once and completes; no actual invocation, addition, cap, cost, or affordability proven. Missing source nodes and scripts may affect total. Empty returned count rows not proof of zero cost. Assumed prior acquired research cuts recursion, not proof of runtime eligibility. Original source not reread by receiver.",
+  "reportedExecution": {
+    "checks": 13,
+    "repair": [
+      "Initial independent verifier had one expectation mismatch because native limit_increase.lua uses `return true` without a semicolon.",
+      "Saved initial failing output, corrected only the verifier predicate, reran original ZIP reads, and obtained 13/13 PASS."
+    ],
+    "cost": "No fabricated wall-time or efficiency claim; command timing not instrumented.",
+    "intervention": "User-triggered run; no manual native data or gameplay operation."
+  },
+  "remaining": [
+    "Engine effect/persistence and payment semantics unknown",
+    "Additional external prerequisites unresolved",
+    "Original G-01 and independent AI continuation remain unproven",
+    "19 extended nodes claimed in INDEX, only selected17 plus context and historical bounded projections consumed; no entire source coverage claim"
+  ]
+}
