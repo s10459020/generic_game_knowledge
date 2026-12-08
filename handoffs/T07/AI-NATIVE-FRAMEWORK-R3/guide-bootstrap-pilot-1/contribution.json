@@ -1,0 +1,1348 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:guide-bootstrap-pilot-1",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/manifest.json",
+    "revision": "f3dcb18933fdc5f51ab5ac3994588579f6b2f476",
+    "digest": "6ccbff32b6c1dc5dfb79527c25d41964074f19e8"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:source:snapshot",
+      "revision": "rb-r3-energy-pilot-1"
+    }
+  ],
+  "definitionRevisionRefs": [],
+  "changes": {
+    "app": {
+      "app.goal": [
+        {
+          "id": "riftbreaker:goal:bootstrap-operating-pair",
+          "schema": "ggk.record.r3",
+          "kind": "app.goal",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "goalCondition": "One operational Carbonium Factory and one operational Biomass Powerplant with supply sustained as required",
+            "stateScope": "actual player/world state",
+            "constraints": [
+              "no actual initial state supplied",
+              "no assumed world transition"
+            ],
+            "successTest": "legal complete path and verified operation/supply"
+          },
+          "inputs": [],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json",
+              "revision": "88d44ab3725439e5841493783d12871c7a23dbe5",
+              "digest": "047c454d10801ad4606a68db897545fbca512388"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        }
+      ],
+      "app.question": [
+        {
+          "id": "riftbreaker:question:bootstrap-operating-pair",
+          "schema": "ggk.record.r3",
+          "kind": "app.question",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "userRequest": "Research case: can a player obtain and operate the two selected buildings with a limited initial shared stock, and what preconditions must be verified?",
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "initialStateRef": "unknown",
+            "constraints": [
+              "authorized static evidence only",
+              "separate conditional budget screen from world state"
+            ],
+            "gameScope": {
+              "scope": "riftbreaker",
+              "versions": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:source:snapshot",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            },
+            "requiredEvidence": "effective research, construction, payment, completion, supply and initial state",
+            "successCriteria": "complete verified path or explicit scoped unknown"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json",
+              "revision": "88d44ab3725439e5841493783d12871c7a23dbe5",
+              "digest": "047c454d10801ad4606a68db897545fbca512388"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        }
+      ],
+      "app.demand": [
+        {
+          "id": "riftbreaker:demand:bootstrap:1",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "requiredKnowledge": "research award enforcement, actual player mode, initial research and blueprint state",
+            "reason": "Needed for actual world-state path; declaration-only relations insufficient",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "missing": "research award enforcement, actual player mode, initial research and blueprint state",
+            "sufficiencyCondition": "verified applicable rule/condition/effect or actual state provided by user within allowed policy",
+            "statusDetail": "blocked",
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:2",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "requiredKnowledge": "actual payment, omitted cost components, unit compatibility, refunds and reservations",
+            "reason": "Needed for actual world-state path; declaration-only relations insufficient",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "missing": "actual payment, omitted cost components, unit compatibility, refunds and reservations",
+            "sufficiencyCondition": "verified applicable rule/condition/effect or actual state provided by user within allowed policy",
+            "statusDetail": "blocked",
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:3",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "requiredKnowledge": "site/placement predicate, selected effective variant, finished/operational effect",
+            "reason": "Needed for actual world-state path; declaration-only relations insufficient",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "missing": "site/placement predicate, selected effective variant, finished/operational effect",
+            "sufficiencyCondition": "verified applicable rule/condition/effect or actual state provided by user within allowed policy",
+            "statusDetail": "blocked",
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:4",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "requiredKnowledge": "fuel and vein availability, network transfer, unit/cycle rates, activation and blocking",
+            "reason": "Needed for actual world-state path; declaration-only relations insufficient",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "missing": "fuel and vein availability, network transfer, unit/cycle rates, activation and blocking",
+            "sufficiencyCondition": "verified applicable rule/condition/effect or actual state provided by user within allowed policy",
+            "statusDetail": "blocked",
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:5",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "goalRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:goal:bootstrap-operating-pair",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "requiredKnowledge": "connector construction and effective behavior if needed",
+            "reason": "Needed for actual world-state path; declaration-only relations insufficient",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "missing": "connector construction and effective behavior if needed",
+            "sufficiencyCondition": "verified applicable rule/condition/effect or actual state provided by user within allowed policy",
+            "statusDetail": "blocked",
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ]
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:goal:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        }
+      ],
+      "app.result": [
+        {
+          "id": "riftbreaker:result:bootstrap-budget-screen",
+          "schema": "ggk.record.r3",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1",
+            "usedKnowledgeRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "assumptions": [
+              "Selected K00/P00 are the applicable definitions (not established).",
+              "Only for the hypothetical budget screen: selected declared cost tokens equal direct one-time debits in compatible resource amounts; no other costs, no income/refunds/production between the two budget steps; omitted cost components assumed zero in this toy model only (not true of game).",
+              "Research, placement, headquarters, resource-site and other non-budget conditions assumed satisfied for budget simulation only; no research action or completion effect simulated.",
+              "Paying listed costs is not building creation, completion, activation or power supply."
+            ],
+            "goalEvaluation": "Conditional shared-budget screen only. Two orders meet assumed budget at 150 carbonium and 20 steel; no complete actual Guide or state transition established.",
+            "routeTransitionRefs": [],
+            "resultKind": "conditional",
+            "unresolvedDemandRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:1",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:2",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:3",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:4",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:5",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "verificationRefs": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+                "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+                "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+              }
+            ],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ],
+            "extensions": {
+              "modelRef": {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+                "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+                "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+              },
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ],
+              "conditionalResults": [
+                {
+                  "id": "zero_seed",
+                  "status": "no_order_under_assumptions",
+                  "orders": []
+                },
+                {
+                  "id": "one_building_budget",
+                  "status": "no_order_under_assumptions",
+                  "orders": []
+                },
+                {
+                  "id": "both_declared_costs",
+                  "status": "budget_compatible_under_assumptions",
+                  "orders": [
+                    [
+                      "K00",
+                      "P00"
+                    ],
+                    [
+                      "P00",
+                      "K00"
+                    ]
+                  ]
+                },
+                {
+                  "id": "steel_shortage",
+                  "status": "no_order_under_assumptions",
+                  "orders": []
+                },
+                {
+                  "id": "unknown_steel",
+                  "status": "unknown_budget",
+                  "orders": []
+                }
+              ],
+              "actualGuideStatus": "insufficient_evidence"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:1",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:2",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:3",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:4",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:5",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+              "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+              "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:result:bootstrap-world-guide",
+          "schema": "ggk.record.r3",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-guide-bootstrap-pilot-1",
+            "usedKnowledgeRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            ],
+            "assumptions": [],
+            "goalEvaluation": "No actual initial state or admitted applicable research/payment/completion/network mechanism; budget compatibility alone cannot establish goal.",
+            "routeTransitionRefs": [],
+            "resultKind": "insufficient_evidence",
+            "unresolvedDemandRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:1",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:2",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:3",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:4",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:bootstrap:5",
+                "revision": "rb-r3-guide-bootstrap-pilot-1"
+              }
+            ],
+            "verificationRefs": [
+              {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+                "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+                "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+              }
+            ],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ],
+            "extensions": {
+              "candidateRefs": [
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:K00",
+                  "revision": "rb-r3-energy-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                  "revision": "rb-r3-research-path-pilot-1"
+                },
+                {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:relationship:P00",
+                  "revision": "rb-r3-energy-pilot-1"
+                }
+              ],
+              "modelRef": {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+                "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+                "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+              }
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:bootstrap-operating-pair",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:1",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:2",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:3",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:4",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:demand:bootstrap:5",
+              "revision": "rb-r3-guide-bootstrap-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbonium",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:energy",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:carbon_vein",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:resource:biomass_plant",
+              "revision": "rb-r3-energy-pilot-3-native-registry"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+              "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+              "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+              "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+              "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+              "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+              "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+              "No actual player initial state supplied. All examples are synthetic.",
+              "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:bootstrap:1",
+      "revision": "rb-r3-guide-bootstrap-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:bootstrap:2",
+      "revision": "rb-r3-guide-bootstrap-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:bootstrap:3",
+      "revision": "rb-r3-guide-bootstrap-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:bootstrap:4",
+      "revision": "rb-r3-guide-bootstrap-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:bootstrap:5",
+      "revision": "rb-r3-guide-bootstrap-pilot-1"
+    }
+  ],
+  "verificationRefs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+      "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+      "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/execution.json",
+    "revision": "05ea92aa2ab9cde5f92ba3ad7f7e141dddc44ee3",
+    "digest": "223b6f922b4ba751cdfe395eb41033aba5a8a390"
+  },
+  "extensions": {
+    "candidateOnly": true,
+    "modelRef": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+      "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+      "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+    },
+    "noNewGameTruth": true
+  }
+}
