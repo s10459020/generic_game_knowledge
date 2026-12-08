@@ -1,0 +1,57 @@
+{
+  "schema": "ggk.t07.r3.review-r2.verification",
+  "deliveryId": "T07-R3-REVIEW-R2",
+  "status": "pass",
+  "fixedInputs": {
+    "spec": {
+      "commit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+      "sha256": "4183eaad6b6299d03743b825e1672dca4603c4fd0c9a0d541b916b051c6a6183"
+    },
+    "baseline": {
+      "commit": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json"
+    },
+    "priorReturn": {
+      "commit": "a1f96bf1e4ec4d41f00c394fc07b4206c6426d27",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/cross-ai-return"
+    }
+  },
+  "reviewed": {
+    "priorRecordCount": 16,
+    "newDefinitionCount": 3
+  },
+  "checks": [
+    {
+      "id": "distinct_variant_identity",
+      "pass": true
+    },
+    {
+      "id": "source_independence",
+      "pass": true
+    },
+    {
+      "id": "exact_fixed_asset_refs",
+      "pass": true
+    },
+    {
+      "id": "immutable_prior_records",
+      "pass": true
+    },
+    {
+      "id": "duplicate_handling",
+      "pass": true
+    }
+  ],
+  "admission": {
+    "definitions": "retain_candidate; no unilateral promotion",
+    "instances": "K00/K03 adequate only as bounded native-reference candidates",
+    "effectiveRuntimeIdentity": "unknown"
+  },
+  "notRun": [
+    "fresh local acquisition",
+    "runtime/gameplay observation",
+    "full earlier R3 experiment",
+    "effective loader or route resolution"
+  ]
+}
+

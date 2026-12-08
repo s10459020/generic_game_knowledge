@@ -1,0 +1,30 @@
+{
+  "schema": "ggk.t07.r3.review-r2.execution",
+  "deliveryId": "T07-R3-REVIEW-R2",
+  "status": "pass",
+  "command": "python tools/CROSS_AI_R3_REVIEW_R2.py --out-dir review-r2/return",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "network": "read-only urllib fetch from fixed raw.githubusercontent.com commits",
+  "inputs": {
+    "specCommit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+    "baselineCommit": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+    "priorReturnCommit": "a1f96bf1e4ec4d41f00c394fc07b4206c6426d27",
+    "observationCommit": "750e1fa5e351506da13e6c62a92e6b83caaeed4f"
+  },
+  "operations": [
+    "read fixed R3 specification and verify SHA-256",
+    "read manifest and baseline candidate",
+    "read prior contribution, verification and execution evidence",
+    "construct versioned Source and K00/K03 corrections",
+    "run five independent targeted checks",
+    "write return artifacts without modifying prior return"
+  ],
+  "failures": [],
+  "unrun": [
+    "fresh local acquisition",
+    "runtime/gameplay observation",
+    "full earlier R3 experiment",
+    "effective loader or route resolution"
+  ]
+}
+
