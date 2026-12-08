@@ -3,11 +3,11 @@
 ## Current — no pending Codex delivery
 - Status: idle; ChatGPT continues application-oriented research directly.
 - Latest return: R3-CONSTRUCTION-CONSUME-R1 at `cf97a79f0d8b18fca5b7144cbdaa252664811e7d`, bounded review and expression replication accepted; no world-effect admission or formal Task closure.
-- Current manifest: [R3 research-path candidate](https://github.com/s10459020/generic_game_knowledge/blob/f3dcb18933fdc5f51ab5ac3994588579f6b2f476/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/manifest.json).
-- Latest research: 3 selected technology nodes, 32 native relations verified, candidate Wiki/Guide research results. No effective unlock or complete Guide established.
+- Current manifest: [R3 cross-system Guide candidate](https://github.com/s10459020/generic_game_knowledge/blob/b96d06c1185e85c70b5198f79793e14766314e1f/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json).
+- Latest research: cross-system research/building/resource identity join and conditional shared-budget order screening; 5 synthetic tests passed; no real world transition established. Historical T15 declaration ordering retained, not recounted.
 - [Stage review and receiving tests](https://github.com/s10459020/generic_game_knowledge/blob/73500c03de231759d2a66068a0d75557cc2fc042/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/stage-review-20261208.json).
 - [Practical application case](https://github.com/s10459020/generic_game_knowledge/blob/88d44ab3725439e5841493783d12871c7a23dbe5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json).
-- Next research: independent semantic review where genuinely useful, and concrete cross-system Wiki/Guide demands (research availability, initial state, actual effects). ChatGPT continues directly; no new Codex work until a necessary fixed request is published as ready.
+- Next research: prioritize actual user Guide goal and explicit initial state; consolidate only genuinely new evidence needed for research availability, payment and operational effects; evaluate candidate admission independently where useful. No new Codex work until a necessary fixed request is ready; do not repeat static projections or toy budget arithmetic.
 
 ## Discovery and completion
 When the user says continue GGK, read current main AGENTS and ACTIVE. If idle, report no pending Codex work; do not rerun a completed request or invent a new one. When ready, use fixed REQUEST, branch and return location as usual. User need not copy task metadata. ChatGPT publishes the next useful delivery when necessary. No unattended execution.
