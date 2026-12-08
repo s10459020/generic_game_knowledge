@@ -1,0 +1,4376 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:wiki-admission-review-r1",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/manifest.json",
+    "revision": "a2fab6606cfb0adbdef7f9664c805a7e528e2da7",
+    "digest": "cb50ecb50f2a0ca83682e9f310d310d3a7c403b8"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:source:snapshot",
+      "revision": "rb-r3-energy-pilot-1"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:default-build-entry-projection",
+      "revision": "rb-r3-variant-comparison-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:storage-max-declaration-projection",
+      "revision": "rb-r3-variant-comparison-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:research-token-ref",
+      "revision": "rb-r3-research-path-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:research-prerequisite-declaration",
+      "revision": "rb-r3-research-path-pilot-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:research-award-declaration",
+      "revision": "rb-r3-research-path-pilot-1"
+    }
+  ],
+  "changes": {
+    "game": {
+      "game.property": [
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:K00",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                21,
+                28
+              ],
+              "costBlock": [
+                25,
+                27
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 23,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "\"50\"",
+                        "numeric": "50",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K00",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/0"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:K03",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                21,
+                28
+              ],
+              "costBlock": [
+                25,
+                27
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 23,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "\"50\"",
+                        "numeric": "50",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K03",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/1"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                22,
+                30
+              ],
+              "costBlock": [
+                26,
+                29
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 24,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "\"100\"",
+                        "numeric": "100",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 28,
+                      "value": {
+                        "token": "\"20\"",
+                        "numeric": "20",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P00",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:storage-max-declaration-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": [
+              {
+                "blockLines": [
+                  62,
+                  65
+                ],
+                "fieldLines": {
+                  "max": 64,
+                  "resource": 63
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"100\"",
+                  "numeric": "100",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P00",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:K02",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                24,
+                31
+              ],
+              "costBlock": [
+                28,
+                30
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 29,
+                      "value": {
+                        "token": "\"150\"",
+                        "numeric": "150",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 34,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K02",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03L3",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                24,
+                31
+              ],
+              "costBlock": [
+                28,
+                30
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 29,
+                      "value": {
+                        "token": "\"400\"",
+                        "numeric": "400",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 33,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K03L3",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03L3",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:K03L3",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/4"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                25,
+                33
+              ],
+              "costBlock": [
+                29,
+                32
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 30,
+                      "value": {
+                        "token": "\"200\"",
+                        "numeric": "200",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 31,
+                      "value": {
+                        "token": "\"40\"",
+                        "numeric": "40",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P02",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:storage-max-declaration-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": [
+              {
+                "blockLines": [
+                  65,
+                  68
+                ],
+                "fieldLines": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"150\"",
+                  "numeric": "150",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P02",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:default-build-entry-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": {
+              "entryLines": [
+                25,
+                33
+              ],
+              "costBlock": [
+                29,
+                32
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 30,
+                      "value": {
+                        "token": "\"300\"",
+                        "numeric": "300",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 31,
+                      "value": {
+                        "token": "\"80\"",
+                        "numeric": "80",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P03",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:default-build-entry-projection:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        },
+        {
+          "id": "riftbreaker:property:storage-max-declaration-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "game.property",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "subjectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "value": [
+              {
+                "blockLines": [
+                  65,
+                  68
+                ],
+                "fieldLines": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"200\"",
+                  "numeric": "200",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "presence": "present",
+            "analysisClaimRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P03",
+              "revision": "rb-r3-wiki-admission-review-r1"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:claim:storage-max-declaration-projection:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Rebind subject to the admitted native occurrence object after exact snapshot/archive/member/occurrence/SHA-256 comparison; preserve literal projection and candidate definition."
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.mapping": [
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:K00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:K00",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                21,
+                28
+              ],
+              "costBlock": [
+                25,
+                27
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 23,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "\"50\"",
+                        "numeric": "50",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:K00",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/0"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:K00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:K03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:K03",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                21,
+                28
+              ],
+              "costBlock": [
+                25,
+                27
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 23,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "\"50\"",
+                        "numeric": "50",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:K03",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/1"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:K03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P00",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                22,
+                30
+              ],
+              "costBlock": [
+                26,
+                29
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 24,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "\"100\"",
+                        "numeric": "100",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 28,
+                      "value": {
+                        "token": "\"20\"",
+                        "numeric": "20",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:storage-max-declaration-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P00",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": [
+              {
+                "blockLines": [
+                  62,
+                  65
+                ],
+                "fieldLines": {
+                  "max": 64,
+                  "resource": 63
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"100\"",
+                  "numeric": "100",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:storage-max-declaration-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:K02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:K02",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                24,
+                31
+              ],
+              "costBlock": [
+                28,
+                30
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 29,
+                      "value": {
+                        "token": "\"150\"",
+                        "numeric": "150",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 34,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:K02",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:K02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:K03L3",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:K03L3",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                24,
+                31
+              ],
+              "costBlock": [
+                28,
+                30
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 26,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 29,
+                      "value": {
+                        "token": "\"400\"",
+                        "numeric": "400",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "unobserved",
+                  "entries": []
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": [
+                {
+                  "line": 33,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ]
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:K03L3",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/4"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P02",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                25,
+                33
+              ],
+              "costBlock": [
+                29,
+                32
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 30,
+                      "value": {
+                        "token": "\"200\"",
+                        "numeric": "200",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 31,
+                      "value": {
+                        "token": "\"40\"",
+                        "numeric": "40",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:storage-max-declaration-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P02",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": [
+              {
+                "blockLines": [
+                  65,
+                  68
+                ],
+                "fieldLines": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"150\"",
+                  "numeric": "150",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:storage-max-declaration-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:default-build-entry-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P03",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": {
+              "entryLines": [
+                25,
+                33
+              ],
+              "costBlock": [
+                29,
+                32
+              ],
+              "fields": [
+                {
+                  "name": "building_time",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 27,
+                      "value": {
+                        "token": "10",
+                        "numeric": "10",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "not_applicable"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "carbonium",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 30,
+                      "value": {
+                        "token": "\"300\"",
+                        "numeric": "300",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": {
+                          "scope": "riftbreaker",
+                          "id": "riftbreaker:object:resource:carbonium",
+                          "revision": "rb-r3-energy-pilot-3-native-registry"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "steel",
+                  "presence": "present",
+                  "entries": [
+                    {
+                      "line": 31,
+                      "value": {
+                        "token": "\"80\"",
+                        "numeric": "80",
+                        "quantityKind": "declared_token",
+                        "dimension": "unknown",
+                        "unit": "unknown",
+                        "basis": "unknown",
+                        "resourceRef": "unknown"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requireReferences": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteReferences": []
+            },
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:default-build-entry-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:mapping:storage-max-declaration-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.mapping",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "observationRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:observation:variant-profile:P03",
+                "revision": "rb-r3-variant-comparison-1"
+              }
+            ],
+            "ruleRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "targetDefinitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "bindings": [
+              {
+                "blockLines": [
+                  65,
+                  68
+                ],
+                "fieldLines": {
+                  "max": 67,
+                  "resource": 66
+                },
+                "resourceToken": "energy",
+                "max": {
+                  "token": "\"200\"",
+                  "numeric": "200",
+                  "quantityKind": "declared_token",
+                  "dimension": "unknown",
+                  "unit": "unknown",
+                  "basis": "unknown",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:energy",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  }
+                }
+              }
+            ],
+            "outcome": "bounded native projection",
+            "limits": "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:observation:variant-profile:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:rule:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:mapping:storage-max-declaration-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version mapping with the same historical observation and literal bindings while updating its claim/projection subject reference to the admitted native object."
+        }
+      ],
+      "analyze.claim": [
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:K00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:K00",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:K00",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    21,
+                    28
+                  ],
+                  "costBlock": [
+                    25,
+                    27
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 23,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 26,
+                          "value": {
+                            "token": "\"50\"",
+                            "numeric": "50",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "unobserved",
+                      "entries": []
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 15,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": [
+                    {
+                      "line": 31,
+                      "native_key": "resource_requirement",
+                      "native_token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "K00",
+              "member": "entities/buildings/resources/carbonium_factory.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:K00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/0"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:K00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:K03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:K03",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:K03",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    21,
+                    28
+                  ],
+                  "costBlock": [
+                    25,
+                    27
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 23,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 26,
+                          "value": {
+                            "token": "\"50\"",
+                            "numeric": "50",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "unobserved",
+                      "entries": []
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 15,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": [
+                    {
+                      "line": 31,
+                      "native_key": "resource_requirement",
+                      "native_token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "K03",
+              "member": "entities/buildings/resources/carbonium_factory.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:K03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/1"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:K03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:P00",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P00",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    22,
+                    30
+                  ],
+                  "costBlock": [
+                    26,
+                    29
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 24,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 27,
+                          "value": {
+                            "token": "\"100\"",
+                            "numeric": "100",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 28,
+                          "value": {
+                            "token": "\"20\"",
+                            "numeric": "20",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "unknown"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 15,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": []
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P00",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:storage-max-declaration-projection:P00",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage-max-declaration-projection:P00",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-declaration-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P00",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": [
+                  {
+                    "blockLines": [
+                      62,
+                      65
+                    ],
+                    "fieldLines": {
+                      "max": 64,
+                      "resource": 63
+                    },
+                    "resourceToken": "energy",
+                    "max": {
+                      "token": "\"100\"",
+                      "numeric": "100",
+                      "quantityKind": "declared_token",
+                      "dimension": "unknown",
+                      "unit": "unknown",
+                      "basis": "unknown",
+                      "resourceRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:resource:energy",
+                        "revision": "rb-r3-energy-pilot-3-native-registry"
+                      }
+                    }
+                  }
+                ],
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P00",
+              "member": "entities/buildings/energy/plant_biomass_powerplant.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage-max-declaration-projection:P00",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/2"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:storage-max-declaration-projection:P00",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:K02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:K02",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:K02",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    24,
+                    31
+                  ],
+                  "costBlock": [
+                    28,
+                    30
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 26,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 29,
+                          "value": {
+                            "token": "\"150\"",
+                            "numeric": "150",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "unobserved",
+                      "entries": []
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 18,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": [
+                    {
+                      "line": 34,
+                      "native_key": "resource_requirement",
+                      "native_token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "K02",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:K02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/3"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:K02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:K03L3",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:K03L3",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:K03L3",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    24,
+                    31
+                  ],
+                  "costBlock": [
+                    28,
+                    30
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 26,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 29,
+                          "value": {
+                            "token": "\"400\"",
+                            "numeric": "400",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "unobserved",
+                      "entries": []
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 18,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": [
+                    {
+                      "line": 33,
+                      "native_key": "resource_requirement",
+                      "native_token": "\"carbon_vein\""
+                    }
+                  ]
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "K03L3",
+              "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:K03L3",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/core_parent_hierarchy/4"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:P02",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P02",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    25,
+                    33
+                  ],
+                  "costBlock": [
+                    29,
+                    32
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 27,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 30,
+                          "value": {
+                            "token": "\"200\"",
+                            "numeric": "200",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 31,
+                          "value": {
+                            "token": "\"40\"",
+                            "numeric": "40",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "unknown"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 18,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": []
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P02",
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:storage-max-declaration-projection:P02",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage-max-declaration-projection:P02",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-declaration-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P02",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": [
+                  {
+                    "blockLines": [
+                      65,
+                      68
+                    ],
+                    "fieldLines": {
+                      "max": 67,
+                      "resource": 66
+                    },
+                    "resourceToken": "energy",
+                    "max": {
+                      "token": "\"150\"",
+                      "numeric": "150",
+                      "quantityKind": "declared_token",
+                      "dimension": "unknown",
+                      "unit": "unknown",
+                      "basis": "unknown",
+                      "resourceRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:resource:energy",
+                        "revision": "rb-r3-energy-pilot-3-native-registry"
+                      }
+                    }
+                  }
+                ],
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P02",
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage-max-declaration-projection:P02",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P02"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:storage-max-declaration-projection:P02",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:default-build-entry-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:default-build-entry-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:default-build-entry-projection:P03",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:default-build-entry-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P03",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": {
+                  "entryLines": [
+                    25,
+                    33
+                  ],
+                  "costBlock": [
+                    29,
+                    32
+                  ],
+                  "fields": [
+                    {
+                      "name": "building_time",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 27,
+                          "value": {
+                            "token": "10",
+                            "numeric": "10",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "not_applicable"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "carbonium",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 30,
+                          "value": {
+                            "token": "\"300\"",
+                            "numeric": "300",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": {
+                              "scope": "riftbreaker",
+                              "id": "riftbreaker:object:resource:carbonium",
+                              "revision": "rb-r3-energy-pilot-3-native-registry"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "steel",
+                      "presence": "present",
+                      "entries": [
+                        {
+                          "line": 31,
+                          "value": {
+                            "token": "\"80\"",
+                            "numeric": "80",
+                            "quantityKind": "declared_token",
+                            "dimension": "unknown",
+                            "unit": "unknown",
+                            "basis": "unknown",
+                            "resourceRef": "unknown"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "requireReferences": [
+                    {
+                      "line": 18,
+                      "native_key": "require",
+                      "native_token": "\"headquarters\""
+                    }
+                  ],
+                  "siteReferences": []
+                },
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P03",
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:default-build-entry-projection:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:default-build-entry-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        },
+        {
+          "id": "riftbreaker:claim:storage-max-declaration-projection:P03",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-wiki-admission-review-r1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:storage-max-declaration-projection",
+              "revision": "rb-r3-variant-comparison-1"
+            },
+            "mappingRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mapping:storage-max-declaration-projection:P03",
+                "revision": "rb-r3-wiki-admission-review-r1"
+              }
+            ],
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:storage-max-declaration-projection",
+                  "revision": "rb-r3-variant-comparison-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:object:building:P03",
+                  "revision": "rb-r3-native-converter-registry-1"
+                },
+                "value": [
+                  {
+                    "blockLines": [
+                      65,
+                      68
+                    ],
+                    "fieldLines": {
+                      "max": 67,
+                      "resource": 66
+                    },
+                    "resourceToken": "energy",
+                    "max": {
+                      "token": "\"200\"",
+                      "numeric": "200",
+                      "quantityKind": "declared_token",
+                      "dimension": "unknown",
+                      "unit": "unknown",
+                      "basis": "unknown",
+                      "resourceRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:resource:energy",
+                        "revision": "rb-r3-energy-pilot-3-native-registry"
+                      }
+                    }
+                  }
+                ],
+                "presence": "present"
+              }
+            },
+            "applicability": {
+              "snapshot": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:source:snapshot",
+                "revision": "rb-r3-energy-pilot-1"
+              },
+              "variant": "P03",
+              "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent"
+            },
+            "qualificationBasis": "Exact historical native parent projection; overlapping legacy claims checked; no fresh raw read",
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mapping:storage-max-declaration-projection:P03",
+              "revision": "rb-r3-variant-comparison-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+              "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+              "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+              "selector": "/observations/biomass_variants/P03"
+            },
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+              "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+              "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+            ]
+          },
+          "priorRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:claim:storage-max-declaration-projection:P03",
+            "revision": "rb-r3-variant-comparison-1"
+          },
+          "reason": "Version claim with the same evidence and literal assertion while updating its subject reference to the admitted native object."
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:gap:effective-construction-payment-and-time",
+      "revision": "rb-r3-wiki-admission-review-r1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:gap:research-enforcement-and-unlock",
+      "revision": "rb-r3-wiki-admission-review-r1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:gap:steel-resource-identity",
+      "revision": "rb-r3-wiki-admission-review-r1"
+    }
+  ],
+  "verificationRefs": [
+    {
+      "location": "return/VERIFICATION.json",
+      "revision": "rb-r3-wiki-admission-review-r1",
+      "selector": "/checks"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "return/EXECUTION.json",
+    "revision": "rb-r3-wiki-admission-review-r1",
+    "selector": "/commands"
+  },
+  "extensions": {
+    "admissionRecommendation": "candidate_only_no_unilateral_registry_promotion",
+    "definitionReview": [
+      {
+        "definitionId": "riftbreaker:definition:default-build-entry-projection",
+        "revision": "rb-r3-variant-comparison-1",
+        "independentFinding": "candidate_bounded_literal",
+        "boundedMeaning": "bounded literal selected build-entry declaration; not effective payment or duration",
+        "checks": {
+          "definitionRevisionPresent": true,
+          "meaningPresent": true,
+          "applicabilityPresent": true,
+          "valueOrRoleSpecPresent": true,
+          "validationPresent": true,
+          "uncertaintyPolicyPresent": true,
+          "provenancePresent": true
+        },
+        "noAdmission": true
+      },
+      {
+        "definitionId": "riftbreaker:definition:storage-max-declaration-projection",
+        "revision": "rb-r3-variant-comparison-1",
+        "independentFinding": "candidate_bounded_literal",
+        "boundedMeaning": "bounded literal declared max; not effective capacity",
+        "checks": {
+          "definitionRevisionPresent": true,
+          "meaningPresent": true,
+          "applicabilityPresent": true,
+          "valueOrRoleSpecPresent": true,
+          "validationPresent": true,
+          "uncertaintyPolicyPresent": true,
+          "provenancePresent": true
+        },
+        "noAdmission": true
+      },
+      {
+        "definitionId": "riftbreaker:definition:research-token-ref",
+        "revision": "rb-r3-research-path-pilot-1",
+        "independentFinding": "candidate_bounded_literal",
+        "boundedMeaning": "literal research namespace token/reference; not a blueprint or UI state",
+        "checks": {
+          "definitionRevisionPresent": true,
+          "meaningPresent": true,
+          "applicabilityPresent": true,
+          "valueOrRoleSpecPresent": true,
+          "validationPresent": true,
+          "uncertaintyPolicyPresent": true,
+          "provenancePresent": true
+        },
+        "noAdmission": true
+      },
+      {
+        "definitionId": "riftbreaker:definition:research-prerequisite-declaration",
+        "revision": "rb-r3-research-path-pilot-1",
+        "independentFinding": "candidate_bounded_literal",
+        "boundedMeaning": "literal declared research prerequisite relation; not proven enforcement or unlock",
+        "checks": {
+          "definitionRevisionPresent": true,
+          "meaningPresent": true,
+          "applicabilityPresent": true,
+          "valueOrRoleSpecPresent": true,
+          "validationPresent": true,
+          "uncertaintyPolicyPresent": true,
+          "provenancePresent": true
+        },
+        "noAdmission": true
+      },
+      {
+        "definitionId": "riftbreaker:definition:research-award-declaration",
+        "revision": "rb-r3-research-path-pilot-1",
+        "independentFinding": "candidate_bounded_literal",
+        "boundedMeaning": "literal declared award relation; not proven blueprint type, unlock or UI visibility",
+        "checks": {
+          "definitionRevisionPresent": true,
+          "meaningPresent": true,
+          "applicabilityPresent": true,
+          "valueOrRoleSpecPresent": true,
+          "validationPresent": true,
+          "uncertaintyPolicyPresent": true,
+          "provenancePresent": true
+        },
+        "noAdmission": true
+      }
+    ],
+    "rebindSummary": {
+      "properties": 10,
+      "mappings": 10,
+      "claims": 10,
+      "exactMatches": 10
+    },
+    "steelReview": {
+      "rows": [
+        {
+          "propertyId": "riftbreaker:property:default-build-entry-projection:P00",
+          "line": 28,
+          "token": "\"20\"",
+          "numeric": "20",
+          "resourceRef": "unknown",
+          "registeredSteelObject": false
+        },
+        {
+          "propertyId": "riftbreaker:property:default-build-entry-projection:P02",
+          "line": 31,
+          "token": "\"40\"",
+          "numeric": "40",
+          "resourceRef": "unknown",
+          "registeredSteelObject": false
+        },
+        {
+          "propertyId": "riftbreaker:property:default-build-entry-projection:P03",
+          "line": 31,
+          "token": "\"80\"",
+          "numeric": "80",
+          "resourceRef": "unknown",
+          "registeredSteelObject": false
+        }
+      ],
+      "finding": "three literal steel tokens are present with unknown resourceRef; no registered steel identity or zero fabricated; any bounded resource-token extension needs separate review"
+    },
+    "researchReview": {
+      "definitionCount": 3,
+      "objectCount": 33,
+      "relationCount": 32,
+      "mappingCount": 32,
+      "claimCount": 32,
+      "awardCount": 30,
+      "prerequisiteCount": 2,
+      "allGroupsCovered": true,
+      "allParticipantsPresent": true
+    }
+  }
+}
+
