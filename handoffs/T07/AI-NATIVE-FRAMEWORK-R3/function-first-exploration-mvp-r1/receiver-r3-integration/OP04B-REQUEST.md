@@ -1,0 +1,14 @@
+# GGK-R3-P1-OP04B｜完整知識匯入與續接驗收
+2026-12-08；承接現行 AI-Native R3、TWINMOD v2.0 與功能優先路線。Library /ggk/ 為管理權威。只完成 P1 已有資產的本地全量匯入及實際續接；不重新研究、重建來源索引、重跑來源 gate 或另建 Task。使用者要求錯誤處理模式：在必要操作前後保存精簡事件/檢查點、實際錯誤及修復，工具回傳最小摘要；中斷後先讀回已存成果，續做未完成操作。正常工程優先，不作根因猜測或額外管理流程。
+## 已核對的固定輸入
+- manifest: handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json @3807eda37e1fb39e5203f88a45c597ffd3b1c5f3 blob d66a4ffc64d52ffb2c74879f64042dec8cdea530.
+- handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/manifest-access-r1/manifest-access.json @9cc4183fbeeeb22e1c18b58cdb135c77cc26dbeb blob 6ae20e6038f3f70a0d4d4299e83f403580e99598. 已完成 15 資產／75 資料集固定取件與有界引用檢查；234 active、231 supported、Game 8 定義及 93 實例為既有實測預期，不是待猜測值。
+- handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/manifest-access-r1/manifest_sync.py @5f55ef867718d914b3b42d273e410c42a86fadd3 blob 079f05a23d7b5328f54fcea7b1b00680cb6f31f2; test_sync.py @7683fb1a9cab474ac5530ed29d74ce5e5c562fac blob 0bc48b1cb0782dc2ecaa15a9adafd139b099f6ba（相同目錄）. 先前兩筆真實歷史投影局部測試已通過；全量未執行。
+- handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r2/workspace_r2.py @d933cff90e08f4d4edd4d12876804a2b6dcc4688 blob bb339cfd3aa5a23280fa008eb2c1bf9f366b0eb8.
+- handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/continuation-r3.json @9929c2efbd40541912742283ccc6caf7771ef18a blob 833cae18f4a58555576d5f829a5cd72c61ef26e7. 已有同一研究端跨中斷續接，不冒認另一 AI。
+- handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04a-result.json @9b9b85b8a406aff8569ae3f5a63c4746291190b3 blob 889b107fc19cc50ba3d6e25fe5522b082344a530. ChatGPT 本地缺乏已證固定 Git objects；替代下載未取得 bytes。平台中斷根因未知。
+## 實際工程
+1. 從 main ACTIVE 固定本 REQUEST，使用真正可用的合法 repo Git objects（實際查證 commit/path/blob）；有正常 git fetch/checkout 能力即可取得固定歷史 assets，不要求新原生遊戲根。若無 git checkout 但可用已授權 connector 取得固定資產，按真實固定路徑、commit、Git blob 驗證完整原件，以可重跑的本地受限資產讀取 adapter 代替 git_blob；不得製造假的原始 commit、用摘要冒充完整內容、要求使用者搬運。無真實可用 bytes 才報具體阻礙，保留已完成的工程及檢查點；不重新做五檔 gate。
+2. 在新的隔離 workspace 以現有 workspace_r2.py + manifest_sync.py 跑完整 sync。預期 231 supported、234 active、75 datasets；實際記錄、核對不硬寫預期。驗證全部已匯入 record 及來源引用符合 fixed assets、observed/candidate 不作支持真值、錯誤不破壞工作區、重送新增 0。若有實際錯誤，自主修復最小接縫並固定差異及回歸證據；不另建平行權威或改原 manifest。
+3. 在獨立新 Python 程序/可用新 AI 上下文從已保存 workspace 及固定入口恢復，不依賴先前對話；使用未預寫答案的新研究問題，自主選取既有知識並查詢／追溯證據，保存結果、未決義務、下次續接點。至少一項實際 supported declaration、未匹配/不足證據、以及一項指向非 active 歷史記錄的 exact scope/id/revision 引用實際解析，並明示非 active 不等於採用真值。若新 AI 隔離實際未做，只認列程序級續接。不得推定有效能量、解鎖、支付或真實 Guide。
+4. 保留實際命令、工具回傳精簡結果、固定版本、原始執行與測試證據及必要協作紀錄。回傳在 handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04b-return/，branch handoff/arc-06。僅公開合法程式、固定引用及必要事實性摘要；不公開原始遊戲檔、私人路徑、秘密或無必要的大型 workspace 全文。可用工作區留合法本機，依固定輸入可重建。暫不自認 Task/Check/P1 全面完成。無背景啟動。
