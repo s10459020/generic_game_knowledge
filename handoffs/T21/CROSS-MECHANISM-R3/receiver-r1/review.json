@@ -1,0 +1,128 @@
+{
+  "schema": "ggk.t21.receiver.cross-mechanism-r3",
+  "inputs": {
+    "index": "9b5ced3346e05865721e451e6ac00a735bad4754",
+    "query": "16f6d07ab5254ac042c5191f5801df4c25483b4f",
+    "verify": "873880c8855f3e896568ded80de55b201ee33882",
+    "execution": "83e1ec457366d3270d4f14773cd4b65d3193ae42",
+    "native": "afa57945b551886b1a48eeaa769b52ee6aee340b",
+    "prior": "09024d024a9d5bdb34aef6c1a902751f51c74377"
+  },
+  "checks": {
+    "request": true,
+    "scope": true,
+    "same12": true,
+    "spawnerFields": true,
+    "variantFields": true,
+    "reportedChecks": true,
+    "heldSteel": true,
+    "lootToken": true,
+    "guideBoundary": true
+  },
+  "actual": {
+    "before": 5,
+    "after": 10,
+    "denominator": 12,
+    "suffixSlots": 24,
+    "present": 20,
+    "absent": 4,
+    "indexPresent": 18,
+    "indexAbsent": 6,
+    "eggGroups": [
+      {
+        "id": "units/ground/spawner_morirot",
+        "base": "units/ground/egg_morirot",
+        "tuple": [
+          "5",
+          "100",
+          "8"
+        ],
+        "egg": "units/ground/morirot",
+        "hatch": "10"
+      },
+      {
+        "id": "units/ground/spawner_canoptrix",
+        "base": "units/ground/egg_canoptrix",
+        "tuple": [
+          "5",
+          "100",
+          "8"
+        ],
+        "egg": "units/ground/canoptrix",
+        "hatch": "10"
+      },
+      {
+        "id": "units/ground/krocoon_spawner",
+        "base": "units/ground/egg_krocoon",
+        "tuple": [
+          "1",
+          "5",
+          "50"
+        ],
+        "egg": "units/ground/krocoon",
+        "hatch": "10"
+      },
+      {
+        "id": "units/ground/spawner_granan",
+        "base": "units/ground/egg_granan",
+        "tuple": [
+          "5",
+          "100",
+          "8"
+        ],
+        "egg": "units/ground/granan",
+        "hatch": "10"
+      },
+      {
+        "id": "units/ground/spawner_mushbit",
+        "base": "units/ground/egg_mushbit",
+        "tuple": [
+          "5",
+          "100",
+          "8"
+        ],
+        "egg": "units/ground/mushbit",
+        "hatch": "10"
+      }
+    ],
+    "normalCount": 7,
+    "newlyResolved": [
+      "units/ground/egg_morirot",
+      "units/ground/egg_canoptrix",
+      "units/ground/egg_krocoon",
+      "units/ground/egg_granan",
+      "units/ground/egg_mushbit"
+    ],
+    "remaining": [
+      "units/ground/mudroner",
+      "units/ground/kermon_ultra"
+    ],
+    "cost": {
+      "elapsed": "not measured across full round",
+      "retries": 1,
+      "manual_intervention": 0
+    },
+    "repairs": [
+      {
+        "phase": "independent_verify_attempt_1",
+        "outcome": "failed",
+        "reason": "incorrect expected mushbit tuple in verifier; native source was not changed",
+        "origin": "direct_observation",
+        "repair": "reread selected spawner member, corrected fixed expectation, reran"
+      },
+      {
+        "phase": "independent_verify_attempt_2",
+        "outcome": "passed",
+        "evidence": "31 checks + 7 script checks"
+      }
+    ]
+  },
+  "qualification": [
+    "Receiver recomputed exact cohort joins and independently compared returned fields and reported verification rows, not native source rerun.",
+    "INDEX 18/24 and 6/24 contradict query and independent verification 20/24 and 4/24; quarantine INDEX counts. Exact variant definition claim bounded to verified projection, not effective runtime.",
+    "Native observation full JSON exceeded connector output; do not claim full projection verification. Verification expectation corrected after initial mushbit failure; no fully blind independent truth claim.",
+    "Five egg definition pairs newly located; four egg spawners share tuple 5/100/8 and one differs (Krocoon 1/5/50). All five declare hatch 10; unit/time/cap semantics unknown.",
+    "Steel was known in prior projection; direct native reread adds evidence, not a genuinely new item. Five LootDesc tokens are not concrete item IDs; FlyItemToInventory to resource_giver event unproven. Gnerot source-visible drill path not proven general death-drop mechanism.",
+    "No full Guide, formal Check/Task/Target closure or actual efficiency comparison. Preserve all original artifacts."
+  ]
+}
