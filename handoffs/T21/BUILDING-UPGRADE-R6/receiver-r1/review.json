@@ -1,0 +1,67 @@
+{
+  "schema": "ggk.r5.r6-receiver-review.r1",
+  "inputBlobs": {
+    "INDEX.json": "5c61cfb0a1c4b3ac55fb390c40f759dc27b876a6",
+    "HQ_DEFINITIONS.json": "40184179093aa65bef8f7baea5e4056bb0dba1a6",
+    "UPGRADE_CHAIN.json": "54813e7bd0df233743ab40f667cbba311cad2003",
+    "RESEARCH_CONTEXT.json": "456f8251a2ca015195dcda9041d9edbf75c032d4",
+    "SOURCE_CONSUMERS.json": "e10379fc34e2e7fe04173ca3b8c9988ed5957ffd",
+    "INDEPENDENT_VERIFY.json": "3ea60802751e8fb2acfaf61a94835b89aca49e5c",
+    "SEARCH_RESULTS.json": "fc4c27153614c97c6ac6bbaa97202aa4957afd12",
+    "GUIDE_RESULT.json": "fb466f0f2bea2d4fbc5022f5c7011870e299a90d",
+    "EXECUTION.json": "03b9b440dafc6b47df83ba171e3dac935e108658"
+  },
+  "checks": {
+    "input": true,
+    "definitionCount": true,
+    "originalProjectionMatch": true,
+    "chain": true,
+    "sourceIdentity": true,
+    "roles": true,
+    "gates": true,
+    "hq7": true,
+    "creator": true,
+    "counts": true,
+    "reportedIndependent": true,
+    "search": true
+  },
+  "identityNote": "UPGRADE_CHAIN source_visible_chain text labels the first level headquarters_lvl_1, whereas exact chain row identity is buildings/main/headquarters; use exact rows, not summary alias.",
+  "accepted": {
+    "definitions": 14,
+    "researchNodes": 11,
+    "sourceGateOccurrences": [
+      {
+        "research": "headquarters_lvl7",
+        "building_blueprint": "buildings/main/headquarters_lvl_6"
+      },
+      {
+        "research": "headquarters_lvl5",
+        "building_blueprint": "buildings/main/headquarters_lvl_4"
+      },
+      {
+        "research": "headquarters_lvl6",
+        "building_blueprint": "buildings/main/headquarters_lvl_5"
+      },
+      {
+        "research": "headquarters_lvl4",
+        "building_blueprint": "buildings/main/headquarters_lvl_3"
+      },
+      {
+        "research": "alien_research",
+        "building_blueprint": "buildings/main/headquarters_lvl_3"
+      }
+    ],
+    "declaredSubtotal": {
+      "carbonium": 30000,
+      "steel": 30000,
+      "building_time": 480
+    },
+    "sourceConsumer": "creator L159 event flag, L167/L174 branches, L175 timer request, L364 mesh/skeleton recreate request, L387 local reset; HQ OnBuildingEnd level lookup and portal/radar/energy calls. No world transition asserted.",
+    "reportedNativeChecks": 36,
+    "reportedVerifierRepairs": [
+      "Initial independent verifier had two expectation errors in its synthetic upgrade-chain list, expecting a nonexistent HQ8 after HQ7.",
+      "Saved initial failure, corrected only the verifier expectation to match the six declared edges ending at HQ7, reran original reads, and obtained 36/36 PASS."
+    ]
+  },
+  "boundary": "Receiver projection consistency only; no independent receiver native original read. R6 does not resolve event producer, effective payment, physical entity replacement, HasBuildingWithBp match/cache lifetime or complete legal guide. Prior exact/inclusive hypothesis remains conditional; no formal Check/Task/Target closure. No repeat search for same engine gap."
+}
