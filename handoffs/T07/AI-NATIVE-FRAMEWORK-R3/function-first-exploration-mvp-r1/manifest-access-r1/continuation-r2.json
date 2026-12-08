@@ -1,0 +1,214 @@
+{
+  "schema": "ggk.workspace.continuation.r1",
+  "scope": "riftbreaker",
+  "manifest": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "commit": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530",
+    "scope": "riftbreaker",
+    "revision": "rb-r3-source-discovery-reconciled-1"
+  },
+  "accessRef": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/manifest-access-r1/manifest-access.json",
+    "commit": "9cc4183fbeeeb22e1c18b58cdb135c77cc26dbeb",
+    "blob": "6ae20e6038f3f70a0d4d4299e83f403580e99598"
+  },
+  "priorRef": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/manifest-access-r1/continuation.json",
+    "commit": "e1000ca7f84b3a4fd1763cd017eb138cf7482252",
+    "blob": "53f6e6af1d39bf7ab1cb48151df9f7448aa39a83"
+  },
+  "goal": "Use fixed accessRef to inspect P03 and steel_factory research declarations; compare only compatible declared tokens, retain unobserved versus absent and unknown effects.",
+  "results": [
+    {
+      "record": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:property:storage-max-declaration-projection:P03",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "definition": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:storage-max-declaration-projection",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "value": [
+        {
+          "token": "energy",
+          "numeric": "200",
+          "unit": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "/observations/biomass_variants/P03"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/admission-review/return/REVIEW.json",
+          "revision": "2fbc4b823bca7a730d30b2c5a388069751fba0b6",
+          "digest": "4924b725b26e884a49306a9f03e444d141006eaf"
+        }
+      ],
+      "coverage": {
+        "state": "partial",
+        "demandRefs": [],
+        "limits": [
+          "Seven selected historical native member occurrences, six distinct blueprint names; no effective loader, payment, duration unit, operational rate or capacity semantics. Missing selected evidence is not absence."
+        ]
+      }
+    },
+    {
+      "record": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "definition": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:converter-declaration",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "value": [
+        {
+          "direction": "in",
+          "resource": "biomass_plant",
+          "numeric": "1",
+          "unit": "unknown"
+        },
+        {
+          "direction": "out",
+          "resource": "energy",
+          "numeric": "200",
+          "unit": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+          "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+          "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+          "selector": "converter_projections.P03"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+          "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+          "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+          "selector": "converter_projections.P03"
+        }
+      ],
+      "coverage": {
+        "state": "partial",
+        "demandRefs": [],
+        "limits": [
+          "Seven selected fixed native member occurrences and complete selected ResourceConverterDesc groups. Literal identity, direction and tokens only. Effective loader, identity, rates, units, cycle and world effects unknown."
+        ]
+      }
+    },
+    {
+      "record": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/steel_factory",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "definition": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:research-award-declaration",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "value": {
+        "parentResearchName": "gui/menu/research/name/basic_structures",
+        "targetToken": "buildings/resources/steel_factory",
+        "line": 2827,
+        "sourceVariants": [
+          "research_00",
+          "research_03",
+          "research_04"
+        ],
+        "isVisibleToken": "1"
+      },
+      "evidence": [
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O03.context.research"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "independent_verification"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/admission-review/return/REVIEW.json",
+          "revision": "2fbc4b823bca7a730d30b2c5a388069751fba0b6",
+          "digest": "4924b725b26e884a49306a9f03e444d141006eaf"
+        }
+      ],
+      "coverage": {
+        "state": "partial",
+        "demandRefs": [],
+        "limits": [
+          "Three selected research nodes in three fixed native archive variants. No effective loader, initial research state, engine enforcement, visibility behavior, exhaustive full tree or real unlock established."
+        ]
+      }
+    }
+  ],
+  "retainedResults": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:property:default-build-entry-projection:K02",
+      "revision": "rb-r3-wiki-adoption-receiving-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:property:storage-max-declaration-projection:P02",
+      "revision": "rb-r3-wiki-adoption-receiving-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:relationship:P02",
+      "revision": "rb-r3-native-converter-registry-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/solid_material_storage",
+      "revision": "rb-r3-wiki-adoption-receiving-1"
+    }
+  ],
+  "retainedDemands": [
+    {
+      "id": "D1",
+      "subject": "P02 declared conversion and storage",
+      "missing": [
+        "effective loader and occurrence applicability",
+        "effective units and time basis",
+        "storage/transfer/operation semantics"
+      ]
+    },
+    {
+      "id": "D2",
+      "subject": "solid_material_storage research award",
+      "missing": [
+        "effective unlock/enforcement and resolved native building identity"
+      ]
+    }
+  ],
+  "additionalDemands": [
+    {
+      "id": "D3",
+      "subject": "steel_factory",
+      "missing": [
+        "resolved native building occurrence",
+        "actual resource conversion and effective mechanism"
+      ]
+    }
+  ],
+  "decision": "P02/P03 declarations both retrieved; respective storage max and energy out tokens 150 and 200 can be stated as declared values, not proven capacity/rate or comparable effective units. Steel factory award is lexical, not proof of unlock/production.",
+  "next": "Continue only when actual legal native source available or a new user question needs existing knowledge; use manifest-backed R2 workspace in local environment.",
+  "limits": [
+    "Separate connector invocation resumed from persisted state, same ChatGPT turn, not an independent AI or fresh chat. No local full manifest import, no gameplay or fresh original."
+  ]
+}
