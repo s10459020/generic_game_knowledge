@@ -1,0 +1,1440 @@
+{
+  "schema": "ggk.research.t09.construction-update-comparison.v1",
+  "inputs": [
+    {
+      "path": "handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+      "commit": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+      "blob": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+    },
+    {
+      "path": "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    }
+  ],
+  "method": "function study(a,b){\nconst clone=x=>JSON.parse(JSON.stringify(x)),eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y),byte=s=>[...s].reduce((n,c)=>n+(c.codePointAt(0)<128?1:c.codePointAt(0)<2048?2:c.codePointAt(0)<65536?3:4),0),revision=a.revision.manifest_sha256;\nconst initial=a.observations.core_parent_hierarchy,added=Object.values(a.observations.biomass_variants),research=b.obligations.O03.context.research;\nconst all=[...initial,...added],origin=x=>({snapshot:revision,archive:x.locator.archive,member:x.locator.member,occurrence:x.locator.occurrence,digest:x.locator.sha256}),id=x=>JSON.stringify(origin(x)),unquote=t=>String(t).replace(/^\"|\"$/g,\"\");\nconst awardRows=[];for(const [variant,f] of Object.entries(research))for(const p of f.nodes)for(const r of p.awards)awardRows.push({variant,parent:p.research_name,target:r.blueprint,visible:r.is_visible,line:r.line,source:{snapshot:revision,archive:f.locator.archive,member:f.locator.member,occurrence:f.locator.occurrence,digest:f.locator.sha256}});\nconst expected=x=>{const d=x.definitions.find(z=>z.ordinal===1&&z.building_desc?.fields?.bp?.length===1);return {key:id(x),sourceId:x.source_id,blueprint:d.native_name,rootOrdinal:d.ordinal,excluded:x.definitions.filter(z=>z!==d).map(z=>z.ordinal),converter:d.resource_converter.rows.map(r=>({direction:r.direction,token:r.resource,value:unquote(r.value_token),line:r.line})),cost:Object.fromEntries(Object.entries(d.building_desc.default_cost.fields).map(([k,v])=>[k,v.length?{presence:\"present\",values:v.map(y=>({value:unquote(y.native_token),line:y.line}))}:{presence:\"unobserved\",values:[]} ])),storage:d.resource_storage.map(r=>({token:r.resource,max:unquote(r.max_token),line:r.line})),qualification:\"declared_only\"}};\nfunction baseline(x){const d=x.definitions.filter(z=>z.ordinal===1)[0],cost={};for(const k of [\"building_time\",\"carbonium\",\"steel\"]){const f=d.building_desc.default_cost.fields[k]??[];cost[k]={presence:f.length?\"present\":\"unobserved\",values:f.map(t=>({value:unquote(t.native_token),line:t.line}))}}return {key:id(x),sourceId:x.source_id,blueprint:unquote(d.building_desc.fields.bp[0].native_token),rootOrdinal:1,excluded:x.definitions.filter(z=>z.ordinal!==1).map(z=>z.ordinal),converter:d.resource_converter.rows.map(t=>({direction:t.direction,token:t.resource,value:unquote(t.value_token),line:t.line})),cost,storage:d.resource_storage.map(t=>({token:t.resource,max:unquote(t.max_token),line:t.line})),qualification:\"declared_only\"}}\nfunction ggk(x){const d=x.definitions.find(z=>z.ordinal===1),source={...origin(x),selector:{rootOrdinal:1,rootLines:d.root_lines}},sourceKey=id(x),claims=[];\nfunction claim(role,selector,value){const key=sourceKey+\"#\"+role;claims.push({key,role,selector,value,qualification:\"native_declaration\",sourceRef:sourceKey});return key}\nconst refs={converter:claim(\"converter\",d.resource_converter.block_lines,d.resource_converter.rows.map(t=>({direction:t.direction,token:t.resource,value:unquote(t.value_token),line:t.line}))),cost:claim(\"cost\",d.building_desc.default_cost.entry_lines,Object.fromEntries(Object.entries(d.building_desc.default_cost.fields).map(([k,v])=>[k,{presence:v.length?\"present\":\"unobserved\",values:v.map(t=>({value:unquote(t.native_token),line:t.line}))}]))),storage:claim(\"storage\",d.resource_storage.map(t=>t.block_lines),d.resource_storage.map(t=>({token:t.resource,max:unquote(t.max_token),line:t.line})))};\nconst game={key:sourceKey,sourceId:x.source_id,blueprint:d.native_name,rootOrdinal:1,excluded:x.definitions.filter(z=>z.ordinal!==1).map(z=>z.ordinal),refs,qualification:\"declared_only\"};\nreturn {source,claims,game}}\nfunction project(x){const get=k=>x.claims.find(c=>c.key===x.game.refs[k]).value;const {refs,...g}=x.game;return {...g,converter:get(\"converter\"),cost:get(\"cost\"),storage:get(\"storage\")}}\nconst norm=x=>({key:x.key,sourceId:x.sourceId,blueprint:x.blueprint,rootOrdinal:x.rootOrdinal,excluded:x.excluded,converter:x.converter,cost:Object.fromEntries([\"building_time\",\"carbonium\",\"steel\"].map(k=>[k,x.cost[k]])),storage:x.storage,qualification:x.qualification});\nconst B=new Map(),C=new Map();let buildsB=0,buildsC=0;\nfunction add(x){const k=id(x),bb=baseline(x),cc=ggk(x);if(B.has(k)){return {status:eq(norm(B.get(k)),norm(bb))&&eq(C.get(k),cc)?\"no_op\":\"conflict\"}}B.set(k,bb);C.set(k,cc);buildsB++;buildsC++;return {status:\"added\"}}\ninitial.forEach(add);const beforeB=[...B.values()].map(norm),beforeC=[...C.values()].map(x=>norm(project(x))),retainedKeys=[...B.keys()];const appended=added.map(add);const afterB=[...B.values()].map(norm),afterC=[...C.values()].map(x=>norm(project(x)));\nconst selected=all.map(x=>norm(expected(x)));const queries=[\n{id:\"J1\",type:\"award+converter\",token:\"energy\",direction:\"out\"},\n{id:\"J2\",type:\"award+converter\",token:\"carbonium\",direction:\"out\"},\n{id:\"J3\",type:\"converter+storage\",token:\"energy\",direction:\"out\"},\n{id:\"J4\",type:\"converter+cost\",token:\"energy\",direction:\"in\"},\n{id:\"J5\",type:\"effective_transfer\",token:\"energy\",direction:\"out\"},\n{id:\"J6\",type:\"effective_unlock\",token:\"carbonium\",direction:\"out\"}];\nfunction query(rows,q){const candidates=rows.filter(x=>x.converter.some(r=>r.token===q.token&&r.direction===q.direction));return candidates.map(x=>({key:x.key,sourceId:x.sourceId,blueprint:x.blueprint,converter:x.converter.filter(r=>r.token===q.token&&r.direction===q.direction),related:q.type===\"converter+storage\"?x.storage.filter(s=>s.token===q.token):q.type===\"converter+cost\"?x.cost:awardRows.filter(r=>r.target===x.blueprint).map(r=>({variant:r.variant,parent:r.parent,line:r.line,visible:r.visible})),qualification:q.type.startsWith(\"effective\")?\"unknown\":\"declared_join_only\",reason:q.type.startsWith(\"effective\")?\"missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect\":\"exact selected token relation; unmatched is not absence\"}))}\nconst comparisons=queries.map(q=>{const bq=query(afterB,q),cq=query(afterC,q),oracle=query(selected,q);return {q,B:bq,C:cq,checks:{b:eq(bq,oracle),c:eq(cq,oracle)}}});\nconst bytesBefore={B:byte(JSON.stringify(beforeB)),C:byte(JSON.stringify([...C.values()].filter(x=>retainedKeys.includes(x.game.key))))};const bytesAfter={B:byte(JSON.stringify([...B.values()])),C:byte(JSON.stringify([...C.values()]))};\nconst duplicate=add(initial[0]);const conflict=clone(initial[0]);conflict.definitions[0].resource_converter.rows[0].value_token=\"\\\"999\\\"\";const rejected=add(conflict);\nconst changed=clone(added[0]);changed.locator.sha256=\"synthetic-replacement-not-native\";changed.definitions[0].resource_converter.rows.find(r=>r.direction===\"out\").value_token=\"\\\"999\\\"\";const oldKey=id(added[0]),newKey=id(changed);\nconst syntheticB=new Map(B),syntheticC=new Map(C);syntheticB.delete(oldKey);syntheticC.delete(oldKey);syntheticB.set(newKey,baseline(changed));syntheticC.set(newKey,ggk(changed));\nconst unchanged=[...B.keys()].filter(k=>k!==oldKey);const updateCheck=unchanged.every(k=>eq(B.get(k),syntheticB.get(k))&&eq(C.get(k),syntheticC.get(k)));\nconst checks={sourceSnapshotAgree:eq(a.revision,b.revision),initialBoth:eq(beforeB,beforeC),afterBoth:eq(afterB,afterC),allSourceExpected:eq(afterB,selected),actualAdded2:appended.every(x=>x.status===\"added\")&&appended.length===2,retainedFive:retainedKeys.length===5&&retainedKeys.every((k,i)=>eq(norm(B.get(k)),beforeB[i])&&eq(norm(project(C.get(k))),beforeC[i])),distinctVariants:id(initial[0])!==id(initial[1]),exclusions:afterB.filter(x=>x.excluded.length).length===2,unknownSteel:afterB.find(x=>x.sourceId===\"K00\").cost.steel.presence===\"unobserved\",duplicateNoop:duplicate.status===\"no_op\",conflictRejected:rejected.status===\"conflict\",syntheticOneReplacement:updateCheck&&syntheticB.size===7&&syntheticC.size===7&&!syntheticB.has(oldKey)&&!syntheticC.has(oldKey),syntheticNotPublished:B.has(oldKey)&&C.has(oldKey)&&!B.has(newKey)&&!C.has(newKey),crossQueries:comparisons.every(q=>q.checks.b&&q.checks.c),noEffective:comparisons.filter(q=>q.q.type.startsWith(\"effective\")).every(q=>q.C.every(r=>r.qualification===\"unknown\")),allClaimsResolve:[...C.values()].every(x=>Object.values(x.game.refs).every(k=>x.claims.some(c=>c.key===k&&c.sourceRef===x.game.key)))};\nreturn {checks,builds:{B:buildsB,C:buildsC},bytesBefore,bytesAfter,counts:{initial:initial.length,added:added.length,final:all.length,awardRows:awardRows.length,converterRows:afterB.reduce((s,x)=>s+x.converter.length,0),ggkSource:C.size,ggkClaims:[...C.values()].reduce((s,x)=>s+x.claims.length,0),ggkGame:C.size},comparisons,duplicate,conflict:rejected,synthetic:{changedSource:changed.source_id,unaffected:unchanged.length,oldKey,newKey,qualification:\"synthetic only\"},limits:[\"Same shared historical low-layer projections and common semantic selection; B uses ordinary keyed rows and scoped provenance, C uses a reduced Source/Analyze/Game reference model, not complete R3 implementation or independent AI.\",\"Staged insertion of two already-existing historical occurrences is actual processing of real projection rows, not new native acquisition, holdout against model knowledge or real source-version change. Replacement/conflict are synthetic; no actual manifest altered.\",\"Independent expected extraction reads same historical source projection; cross-query uses shared query routine and same award rows, tests representation consistency rather than independently discovered causal truth.\",\"Serialized UTF-8 sizes measure these experimental representations only; source retrieval, full GGK storage, indexes, maintenance/human/model time not measured; shared awards excluded from both size figures.\",\"Both methods intentionally support identity, local updates and conservative unknowns; no baseline handicap, no measured GGK superiority. Effective state transitions remain unknown.\"]};\n}",
+  "result": {
+    "checks": {
+      "sourceSnapshotAgree": true,
+      "initialBoth": true,
+      "afterBoth": true,
+      "allSourceExpected": true,
+      "actualAdded2": true,
+      "retainedFive": true,
+      "distinctVariants": true,
+      "exclusions": true,
+      "unknownSteel": true,
+      "duplicateNoop": true,
+      "conflictRejected": true,
+      "syntheticOneReplacement": true,
+      "syntheticNotPublished": true,
+      "crossQueries": true,
+      "noEffective": true,
+      "allClaimsResolve": true
+    },
+    "builds": {
+      "B": 7,
+      "C": 7
+    },
+    "bytesBefore": {
+      "B": 4565,
+      "C": 20832
+    },
+    "bytesAfter": {
+      "B": 6417,
+      "C": 29338
+    },
+    "counts": {
+      "initial": 5,
+      "added": 2,
+      "final": 7,
+      "awardRows": 90,
+      "converterRows": 18,
+      "ggkSource": 7,
+      "ggkClaims": 21,
+      "ggkGame": 7
+    },
+    "comparisons": [
+      {
+        "q": {
+          "id": "J1",
+          "type": "award+converter",
+          "token": "energy",
+          "direction": "out"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      },
+      {
+        "q": {
+          "id": "J2",
+          "type": "award+converter",
+          "token": "carbonium",
+          "direction": "out"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1.5",
+                "line": {
+                  "resource": 58,
+                  "value": 59
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "2.5",
+                "line": {
+                  "resource": 57,
+                  "value": 58
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1.5",
+                "line": {
+                  "resource": 58,
+                  "value": 59
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "2.5",
+                "line": {
+                  "resource": 57,
+                  "value": 58
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      },
+      {
+        "q": {
+          "id": "J3",
+          "type": "converter+storage",
+          "token": "energy",
+          "direction": "out"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "100",
+                "line": {
+                  "max": 64,
+                  "resource": 63
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "150",
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "200",
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "100",
+                "line": {
+                  "max": 64,
+                  "resource": 63
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "150",
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [
+              {
+                "token": "energy",
+                "max": "200",
+                "line": {
+                  "max": 67,
+                  "resource": 66
+                }
+              }
+            ],
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      },
+      {
+        "q": {
+          "id": "J4",
+          "type": "converter+cost",
+          "token": "energy",
+          "direction": "in"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "20",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 23
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "50",
+                    "line": 26
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "20",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 23
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "50",
+                    "line": 26
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "35",
+                "line": {
+                  "resource": 43,
+                  "value": 44
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 26
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "150",
+                    "line": 29
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "50",
+                "line": {
+                  "resource": 42,
+                  "value": 43
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 26
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "400",
+                    "line": 29
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "20",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 23
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "50",
+                    "line": 26
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "20",
+                "line": {
+                  "resource": 40,
+                  "value": 41
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 23
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "50",
+                    "line": 26
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "35",
+                "line": {
+                  "resource": 43,
+                  "value": 44
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 26
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "150",
+                    "line": 29
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "in",
+                "token": "energy",
+                "value": "50",
+                "line": {
+                  "resource": 42,
+                  "value": 43
+                }
+              }
+            ],
+            "related": {
+              "building_time": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "10",
+                    "line": 26
+                  }
+                ]
+              },
+              "carbonium": {
+                "presence": "present",
+                "values": [
+                  {
+                    "value": "400",
+                    "line": 29
+                  }
+                ]
+              },
+              "steel": {
+                "presence": "unobserved",
+                "values": []
+              }
+            },
+            "qualification": "declared_join_only",
+            "reason": "exact selected token relation; unmatched is not absence"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      },
+      {
+        "q": {
+          "id": "J5",
+          "type": "effective_transfer",
+          "token": "energy",
+          "direction": "out"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"occurrence\":1,\"digest\":\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"}",
+            "sourceId": "P00",
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "100",
+                "line": {
+                  "resource": 49,
+                  "value": 50
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_energy_production",
+                "line": 2718,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+            "sourceId": "P02",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "150",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent\",\"occurrence\":1,\"digest\":\"36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d\"}",
+            "sourceId": "P03",
+            "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "energy",
+                "value": "200",
+                "line": {
+                  "resource": 52,
+                  "value": 53
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      },
+      {
+        "q": {
+          "id": "J6",
+          "type": "effective_unlock",
+          "token": "carbonium",
+          "direction": "out"
+        },
+        "B": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1.5",
+                "line": {
+                  "resource": 58,
+                  "value": 59
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "2.5",
+                "line": {
+                  "resource": 57,
+                  "value": 58
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          }
+        ],
+        "C": [
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"}",
+            "sourceId": "K00",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"03_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory.ent\",\"occurrence\":1,\"digest\":\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"}",
+            "sourceId": "K03",
+            "blueprint": "buildings/resources/carbonium_factory",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1",
+                "line": {
+                  "resource": 55,
+                  "value": 56
+                }
+              }
+            ],
+            "related": [
+              {
+                "variant": "research_00",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_03",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              },
+              {
+                "variant": "research_04",
+                "parent": "gui/menu/research/name/basic_structures",
+                "line": 2815,
+                "visible": "1"
+              }
+            ],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_2.ent\",\"occurrence\":1,\"digest\":\"c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518\"}",
+            "sourceId": "K02",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_2",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "1.5",
+                "line": {
+                  "resource": 58,
+                  "value": 59
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          },
+          {
+            "key": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/resources/carbonium_factory_lvl_3.ent\",\"occurrence\":1,\"digest\":\"75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289\"}",
+            "sourceId": "K03L3",
+            "blueprint": "buildings/resources/carbonium_factory_lvl_3",
+            "converter": [
+              {
+                "direction": "out",
+                "token": "carbonium",
+                "value": "2.5",
+                "line": {
+                  "resource": 57,
+                  "value": 58
+                }
+              }
+            ],
+            "related": [],
+            "qualification": "unknown",
+            "reason": "missing effective units/operation/delivery or loader/enforcement; lexical match is not causal effect"
+          }
+        ],
+        "checks": {
+          "b": true,
+          "c": true
+        }
+      }
+    ],
+    "duplicate": {
+      "status": "no_op"
+    },
+    "conflict": {
+      "status": "conflict"
+    },
+    "synthetic": {
+      "changedSource": "P02",
+      "unaffected": 6,
+      "oldKey": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48\"}",
+      "newKey": "{\"snapshot\":\"4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37\",\"archive\":\"00_win_data.zip\",\"member\":\"entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent\",\"occurrence\":1,\"digest\":\"synthetic-replacement-not-native\"}",
+      "qualification": "synthetic only"
+    },
+    "limits": [
+      "Same shared historical low-layer projections and common semantic selection; B uses ordinary keyed rows and scoped provenance, C uses a reduced Source/Analyze/Game reference model, not complete R3 implementation or independent AI.",
+      "Staged insertion of two already-existing historical occurrences is actual processing of real projection rows, not new native acquisition, holdout against model knowledge or real source-version change. Replacement/conflict are synthetic; no actual manifest altered.",
+      "Independent expected extraction reads same historical source projection; cross-query uses shared query routine and same award rows, tests representation consistency rather than independently discovered causal truth.",
+      "Serialized UTF-8 sizes measure these experimental representations only; source retrieval, full GGK storage, indexes, maintenance/human/model time not measured; shared awards excluded from both size figures.",
+      "Both methods intentionally support identity, local updates and conservative unknowns; no baseline handicap, no measured GGK superiority. Effective state transitions remain unknown."
+    ]
+  }
+}
