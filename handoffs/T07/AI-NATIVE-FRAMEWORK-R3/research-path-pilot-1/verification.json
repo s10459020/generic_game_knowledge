@@ -1,0 +1,136 @@
+{
+  "schema": "ggk.pilot.verification",
+  "revision": "rb-r3-research-path-pilot-1",
+  "status": "bounded_pass",
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+      "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/manifest.json",
+      "revision": "3954cabab2a75316616932f4b66b182951ed9dd6",
+      "digest": "f399784c84e5ba3a36a943a4064b69cf67df6e3d"
+    }
+  ],
+  "checks": {
+    "archiveVariants": [
+      "research_00",
+      "research_03",
+      "research_04"
+    ],
+    "selectedNodeCount": 3,
+    "exactNodeProjectionAgreement": true,
+    "legacyRelationRowsMatched": 32,
+    "prerequisiteRows": 2,
+    "awardRows": 30,
+    "uniqueRevisionRefs": 1630,
+    "typedAcquisitionRefs": 9,
+    "actualCandidateGraphQueries": {
+      "targets": [
+        {
+          "target": "buildings/resources/carbonium_factory",
+          "awards": [
+            {
+              "research": "gui/menu/research/name/basic_structures",
+              "visibility": "1",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+                "revision": "rb-r3-research-path-pilot-1"
+              }
+            }
+          ]
+        },
+        {
+          "target": "buildings/energy/plant_biomass_powerplant",
+          "awards": [
+            {
+              "research": "gui/menu/research/name/basic_energy_production",
+              "visibility": "1",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+                "revision": "rb-r3-research-path-pilot-1"
+              }
+            }
+          ]
+        },
+        {
+          "target": "buildings/energy/energy_connector",
+          "awards": [
+            {
+              "research": "gui/menu/research/name/basic_energy_production",
+              "visibility": "1",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_connector",
+                "revision": "rb-r3-research-path-pilot-1"
+              }
+            }
+          ]
+        }
+      ],
+      "energyAwards": [
+        {
+          "target": "buildings/energy/carbonium_powerplant",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "buildings/energy/energy_connector",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "buildings/energy/energy_storage",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "buildings/energy/plant_biomass_powerplant",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "buildings/energy/solar_panels",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "buildings/energy/wind_turbine",
+          "isVisibleToken": "1"
+        },
+        {
+          "target": "items/loot/resources/biomass_plant_item",
+          "isVisibleToken": "0"
+        }
+      ],
+      "unobservedTarget": {
+        "matches": 0,
+        "scope": "selected nodes only"
+      },
+      "declarationTopologicalOrder": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_structures",
+        "gui/menu/research/name/basic_energy_production"
+      ],
+      "edges": [
+        {
+          "from": "gui/menu/research/name/buildings_handling",
+          "to": "gui/menu/research/name/basic_structures"
+        },
+        {
+          "from": "gui/menu/research/name/buildings_handling",
+          "to": "gui/menu/research/name/basic_energy_production"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Historical independent Python/PowerShell verification reported; receiver compared fixed projections and legacy rows, not fresh independent original acquisition",
+    "Three candidate definitions not registered; research-only query, not effective Game/App inference",
+    "No complete Guide; no actual user state provided"
+  ]
+}
