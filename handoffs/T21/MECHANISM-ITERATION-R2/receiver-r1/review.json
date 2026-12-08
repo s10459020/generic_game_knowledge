@@ -1,0 +1,736 @@
+{
+  "schema": "ggk.t21.receiver.mechanism-r2",
+  "return_commit": "90790476956b60979f3fbb233f1934cf794de68a",
+  "inputs": {
+    "observations": "c4ec42ac1bf15eaa6736294dacb5f44fb654ab6f",
+    "verify": "8708d45f26d865f14a94e462f9eefee6979990e1",
+    "frontier": "834618f6a8d297a1b01df1ee00a5d2cc726bae76",
+    "units": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+    "consumer": "1b91a5ca1e331832633034f5c3b35c0b52de3f7f"
+  },
+  "checks": {
+    "fixed_scope": true,
+    "local_report_13": true,
+    "script_hashes": true,
+    "consumer_identity": true,
+    "direct00": true,
+    "variant_join": true,
+    "new_steel": true,
+    "resource_cases": true,
+    "branch_cases": true
+  },
+  "code_commit": "01f4821e4c36c5b71a1f2f283dc54f186b2f0eb6",
+  "resource_reuse": {
+    "steel": {
+      "id": "items/loot/resources/shard_steel_item",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/loot/resources/shard_steel.ent",
+      "occurrence": 1,
+      "sha256": "815eab603f9d5a1b12ab94cfd2c3e47de07d6bb8f592646f19480cf4bb7ab790",
+      "definition_start": 12,
+      "resource": "steel",
+      "initial_amount": "1",
+      "script_refs": [
+        {
+          "key": "script",
+          "line": 22,
+          "value": "lua/items/misc/resource_giver.lua"
+        }
+      ],
+      "item_bp": "items/loot/resources/shard_steel"
+    },
+    "cases": [
+      {
+        "input": {
+          "added": false,
+          "amount": 1,
+          "resource": "steel",
+          "playerComponent": true,
+          "playerId": 2
+        },
+        "expect": "credit_call_requested",
+        "result": {
+          "status": "credit_call_requested",
+          "added": true,
+          "player": 2,
+          "resource": "steel",
+          "amount": 1,
+          "finalFlag": false
+        }
+      },
+      {
+        "input": {
+          "added": true,
+          "amount": 1,
+          "resource": "steel",
+          "playerComponent": true,
+          "playerId": 2
+        },
+        "expect": "no_credit_call",
+        "result": {
+          "status": "no_credit_call",
+          "added": true
+        }
+      },
+      {
+        "input": {
+          "added": false,
+          "amount": 0,
+          "resource": "steel",
+          "playerComponent": true,
+          "playerId": 2
+        },
+        "expect": "no_credit_call",
+        "result": {
+          "status": "no_credit_call",
+          "added": true
+        }
+      },
+      {
+        "input": {
+          "added": false,
+          "amount": 1,
+          "resource": "steel",
+          "playerComponent": false
+        },
+        "expect": "credit_call_requested",
+        "result": {
+          "status": "credit_call_requested",
+          "added": true,
+          "player": 0,
+          "resource": "steel",
+          "amount": 1,
+          "finalFlag": false
+        }
+      },
+      {
+        "input": {
+          "added": false,
+          "amount": null,
+          "resource": "steel",
+          "playerComponent": true,
+          "playerId": 2
+        },
+        "expect": "unknown_amount",
+        "result": {
+          "status": "unknown_amount",
+          "added": true
+        }
+      }
+    ],
+    "qualification": "Steel source projection direct script reference is a new downstream consumer; actual runtime inputs stipulated; no fresh steel raw reread, no engine action success. OnDrop changes amount through API, exact result unproven. Latch set before positive amount test; zero amount still sets latch."
+  },
+  "difficulty_reuse": {
+    "rows": [
+      {
+        "id": "units/ground/mudroner_spawner",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/mudroner_spawner.ent",
+        "sha256": "6343fb0277a85ef337853af98b63af4fed52c84df2e7112b127019b1d2bba2eb",
+        "base": "units/ground/mudroner",
+        "variants": [
+          {
+            "id": "units/ground/mudroner",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/mudroner.ent",
+                "sha256": "b211cd11511a80add4735e67dae35d9d474526ea96390f7e21496ccc969b8a12",
+                "health": {
+                  "health": "750",
+                  "max_health": "750",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": {
+                  "acid": "1.0",
+                  "area": "1.0",
+                  "cryo": "3.0",
+                  "energy": "2.0",
+                  "fire": "1.0",
+                  "physical": "0.5"
+                }
+              }
+            ]
+          },
+          {
+            "id": "units/ground/mudroner_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/mudroner_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_wingmite",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_wingmite.ent",
+        "sha256": "810f801736051bd6eafbdcf9b36680ac367dcf0ac6dac429d17b6bce25d5bb0b",
+        "base": "units/ground/wingmite",
+        "variants": [
+          {
+            "id": "units/ground/wingmite",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/wingmite.ent",
+                "sha256": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+                "health": {
+                  "health": "15",
+                  "max_health": "15",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/wingmite_alpha",
+            "suffix": "_alpha",
+            "matches": [
+              {
+                "member": "entities/units/ground/wingmite_alpha.ent",
+                "sha256": "75288ee9d1420679806992256ca6dc1e0e31bc2b05c8bd72c30b3266b44fcc9f",
+                "health": {
+                  "health": "30",
+                  "max_health": "30",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/wingmite_ultra",
+            "suffix": "_ultra",
+            "matches": [
+              {
+                "member": "entities/units/ground/wingmite_ultra.ent",
+                "sha256": "ee07314c334917a067c08e03cabea5bfe58c4083e06d4df7bf99069d0c0406cb",
+                "health": {
+                  "health": "50",
+                  "max_health": "50",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_swamp_canceroth",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_swamp_canceroth.ent",
+        "sha256": "58356c1aff1e335d0cc81e794fa4f3b56e3b01014e7a6d3ed814a51f3754731c",
+        "base": "units/ground/canceroth",
+        "variants": [
+          {
+            "id": "units/ground/canceroth",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/canceroth.ent",
+                "sha256": "8026177ad61c34367b6f35122b45eb97c3a0aceec61337343034b827c72d25f6",
+                "health": {
+                  "health": "4500",
+                  "max_health": "4500"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/canceroth_alpha",
+            "suffix": "_alpha",
+            "matches": [
+              {
+                "member": "entities/units/ground/canceroth_alpha.ent",
+                "sha256": "217cc9361eac74d674db362404033b9b74c34f2dd8d4b275c9b424f1f284bac5",
+                "health": {
+                  "health": "6500",
+                  "max_health": "6500"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/canceroth_ultra",
+            "suffix": "_ultra",
+            "matches": [
+              {
+                "member": "entities/units/ground/canceroth_ultra.ent",
+                "sha256": "d76bdbe350aa801bfed02dc351c016cc5a75545c8b5ecbc0f895f7999d6eaa64",
+                "health": {
+                  "health": "9000",
+                  "max_health": "9000"
+                },
+                "resistance": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "units/ground/baxmoth_spawner",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/baxmoth_spawner.ent",
+        "sha256": "590b0069365b2c069aac1e10c22aeef369b5ddc61077df374abd231b0f946017",
+        "base": "units/ground/baxmoth",
+        "variants": [
+          {
+            "id": "units/ground/baxmoth",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/baxmoth.ent",
+                "sha256": "f6f295b6ea54bfee6b53cab1f37e8bf2d2411d059042e89ef9389ba64f7df68d",
+                "health": {
+                  "health": "1000",
+                  "max_health": "1000",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/baxmoth_alpha",
+            "suffix": "_alpha",
+            "matches": [
+              {
+                "member": "entities/units/ground/baxmoth_alpha.ent",
+                "sha256": "61bee4d5ddc9c38a7c095c21e6ff0fea80bda5db61195a63e33e8f154faf7ed7",
+                "health": {
+                  "health": "1300",
+                  "max_health": "1300",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/baxmoth_ultra",
+            "suffix": "_ultra",
+            "matches": [
+              {
+                "member": "entities/units/ground/baxmoth_ultra.ent",
+                "sha256": "8651cad4d6e5cbfbfcb6119c20600aef9b8ce0ef7f54cfd4a992f7e646c5a9a7",
+                "health": {
+                  "health": "1600",
+                  "max_health": "1600",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_morirot",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_morirot.ent",
+        "sha256": "18a45ac76f1227121a2c523d42fddd61d6aafcaff62b99d64fa3a571e94174c7",
+        "base": "units/ground/egg_morirot",
+        "variants": [
+          {
+            "id": "units/ground/egg_morirot",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/egg_morirot.ent",
+                "sha256": "56be8a863547aa39a2735be5be316b25e7127a8130a8b2034cdf9eaf91bb054a",
+                "health": {
+                  "health": "3",
+                  "max_health": "3"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/egg_morirot_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/egg_morirot_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/stregaros_spawner",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/stregaros_spawner.ent",
+        "sha256": "df3fd913e304c4320bf6f0bf2d191edff5ea91ec3dbc4e56bfb0be3a95983b5c",
+        "base": "units/ground/stregaros",
+        "variants": [
+          {
+            "id": "units/ground/stregaros",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/stregaros.ent",
+                "sha256": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab",
+                "health": {
+                  "health": "300",
+                  "max_health": "300",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/stregaros_alpha",
+            "suffix": "_alpha",
+            "matches": [
+              {
+                "member": "entities/units/ground/stregaros_alpha.ent",
+                "sha256": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0",
+                "health": {
+                  "health": "800",
+                  "max_health": "800",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/stregaros_ultra",
+            "suffix": "_ultra",
+            "matches": [
+              {
+                "member": "entities/units/ground/stregaros_ultra.ent",
+                "sha256": "080e5da31512631e872ee95fb3cefa549455c0f872d63006f83c923856fa699b",
+                "health": {
+                  "health": "1600",
+                  "max_health": "1600",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_canoptrix",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_canoptrix.ent",
+        "sha256": "e1bbb05a2e7e38a576ebedebcdf0a1ac2892bb98f1087e9f1cfb2552c22f85ca",
+        "base": "units/ground/egg_canoptrix",
+        "variants": [
+          {
+            "id": "units/ground/egg_canoptrix",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/egg_canoptrix.ent",
+                "sha256": "65d793d929ce7f6115ad3eb19b6858be72499b6b56fc0c7964dd5f8705235140",
+                "health": {
+                  "health": "3",
+                  "max_health": "3"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/egg_canoptrix_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/egg_canoptrix_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/krocoon_spawner",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/krocoon_spawner.ent",
+        "sha256": "1fef83a5d6d864dd5d0caf4e8b4276b2dc48da97a0b3a5fa788dd969c53ecbd0",
+        "base": "units/ground/egg_krocoon",
+        "variants": [
+          {
+            "id": "units/ground/egg_krocoon",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/egg_krocoon.ent",
+                "sha256": "f2e4d222969c52adfae7789fb96cb6760171a8bd6894c50e3e3dc677464dfef6",
+                "health": {
+                  "health": "3",
+                  "max_health": "3"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/egg_krocoon_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/egg_krocoon_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_elite_support_unit",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_elite_support_unit.ent",
+        "sha256": "2eb8a5a4cf7926a8edca6d1c079a24f3330d822337eb0ca710d5c19a4ce792a4",
+        "base": "units/ground/stickrid",
+        "variants": [
+          {
+            "id": "units/ground/stickrid",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/stickrid.ent",
+                "sha256": "590095e5e5a088f619f5ef409e7f8049cb1e79a65a43bdaf0274816466582e34",
+                "health": {
+                  "health": "45",
+                  "max_health": "45",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/stickrid_alpha",
+            "suffix": "_alpha",
+            "matches": [
+              {
+                "member": "entities/units/ground/stickrid_alpha.ent",
+                "sha256": "b284a7f69eefb03930e46c54a515874e79b74b38afd7f33f4334eccbeaf67b96",
+                "health": {
+                  "health": "125",
+                  "max_health": "125",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/stickrid_ultra",
+            "suffix": "_ultra",
+            "matches": [
+              {
+                "member": "entities/units/ground/stickrid_ultra.ent",
+                "sha256": "d018b09d75fa341f3ef21601331d342b2d3ca169070252daeace1c86eb21d3b9",
+                "health": {
+                  "health": "200",
+                  "max_health": "200",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_granan",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_granan.ent",
+        "sha256": "d852e4c275a53acda4c14f94917ad6462d89187cab20255303eed44f60812980",
+        "base": "units/ground/egg_granan",
+        "variants": [
+          {
+            "id": "units/ground/egg_granan",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/egg_granan.ent",
+                "sha256": "7f659887f9c97752162035ee427b584c334a951689c1923efa4b2bc146bbff76",
+                "health": {
+                  "health": "3",
+                  "max_health": "3"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/egg_granan_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/egg_granan_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/spawner_mushbit",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/spawner_mushbit.ent",
+        "sha256": "b50fb709b0851c5ff317ec1d9f081080be6401bf02ac6cee5a92bcf77cf53a82",
+        "base": "units/ground/egg_mushbit",
+        "variants": [
+          {
+            "id": "units/ground/egg_mushbit",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/egg_mushbit.ent",
+                "sha256": "2a2948db0301f913e8363fc4a85040499228b5658abb8834f58d4b946215c9cb",
+                "health": {
+                  "health": "3",
+                  "max_health": "3"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/egg_mushbit_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/egg_mushbit_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      },
+      {
+        "id": "units/ground/kermon_spawner_for_nurglax",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/kermon_spawner_for_nurglax.ent",
+        "sha256": "0aba3fa30c7659ea3ef09fbaead18c190636b287d5c7ff7b0ab505c620d7ec1e",
+        "base": "units/ground/kermon_ultra",
+        "variants": [
+          {
+            "id": "units/ground/kermon_ultra",
+            "suffix": "",
+            "matches": [
+              {
+                "member": "entities/units/ground/kermon_ultra.ent",
+                "sha256": "13d1498adcd545034ae719846c23e402a42df688934d4aafb713008a8f9e98d2",
+                "health": {
+                  "health": "1000",
+                  "max_health": "1000",
+                  "regeneration": "0",
+                  "regeneration_cooldown": "0"
+                },
+                "resistance": null
+              }
+            ]
+          },
+          {
+            "id": "units/ground/kermon_ultra_alpha",
+            "suffix": "_alpha",
+            "matches": []
+          },
+          {
+            "id": "units/ground/kermon_ultra_ultra",
+            "suffix": "_ultra",
+            "matches": []
+          }
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "difficulty": "hard",
+          "currentBlueprint": "units/ground/stregaros",
+          "exists": true
+        },
+        "expect": "replacement_call_requested",
+        "result": {
+          "status": "replacement_call_requested",
+          "target": "units/ground/stregaros_alpha"
+        }
+      },
+      {
+        "input": {
+          "difficulty": "brutal",
+          "currentBlueprint": "units/ground/stregaros",
+          "exists": true
+        },
+        "expect": "replacement_call_requested",
+        "result": {
+          "status": "replacement_call_requested",
+          "target": "units/ground/stregaros_ultra"
+        }
+      },
+      {
+        "input": {
+          "difficulty": "hard",
+          "currentBlueprint": "units/ground/mudroner",
+          "exists": null
+        },
+        "expect": "unknown_blueprint_existence",
+        "result": {
+          "status": "unknown_blueprint_existence",
+          "target": "units/ground/mudroner_alpha"
+        }
+      },
+      {
+        "input": {
+          "difficulty": "hard",
+          "currentBlueprint": "units/ground/mudroner",
+          "exists": false
+        },
+        "expect": "no_replacement_in_this_branch",
+        "result": {
+          "status": "no_replacement_in_this_branch",
+          "target": "units/ground/mudroner_alpha"
+        }
+      },
+      {
+        "input": {
+          "difficulty": "normal",
+          "currentBlueprint": "units/ground/stregaros",
+          "exists": true
+        },
+        "expect": "no_replacement_in_this_branch",
+        "result": {
+          "status": "no_replacement_in_this_branch"
+        }
+      }
+    ],
+    "qualification": "same archive exact internal-name matches are leads, not engine IsBlueprintExist truth. Missing projection is unknown; current blueprint and existence supplied conditionally. No effective pack selection, spawn or subsequent overrides inferred."
+  },
+  "limits": [
+    "Reported independent 10 declaration/context and 3 script checks; receiver checks fixed projections only. Native script marker tests do not independently prove all branches. Conditional decision cases are synthetic input checks against source-derived rule, not gameplay or complete legal Guide. No CK077/078 closure or independent new-AI proof. Local return includes selected excerpts, no further raw publication. Original G-01 remains open."
+  ],
+  "decision": "accept bounded mechanisms and new cross-cohort consumer; next deepen integrated game system knowledge and actual independent proof rather than repeating engine search"
+}
