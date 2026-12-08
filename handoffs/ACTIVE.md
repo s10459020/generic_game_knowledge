@@ -1,17 +1,20 @@
 # GGK｜現行工程交付入口
 
-## Current — no pending Codex delivery
-- Status: idle; independent Wiki review received and bounded literal admission completed by receiver.
-- Latest return: R3-WIKI-ADMISSION-REVIEW-R1 at 2fbc4b823bca7a730d30b2c5a388069751fba0b6; ordinary version reference repair completed; no repeat review.
-- Current manifest: https://github.com/s10459020/generic_game_knowledge/blob/92ff2841bff47e779de015ebef2ee581af48b25b/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/manifest.json
-- Source search records: https://github.com/s10459020/generic_game_knowledge/blob/a1df6c9b9fedf477cc2af1229bbaa6e1b2a3ad45/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/source-search.json
-- Derived discovery continuation (not separate authority): https://github.com/s10459020/generic_game_knowledge/blob/cf25167e9d267f45db8206386d5706006c95f91d/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/verification.json
-- Latest exploration: four R3 Source search records stored, historical coverage restored by same receiver from readback, six tests passed; independent consumer and actual native search not yet verified. Prior frontier retained as historical evidence only.
-- Eight admitted bounded literal definitions; no actual world-state effects. Source availability blocker retained; resume structural discovery when authorized source is available, without named target list.
-- No new formal Task/Check closure or unattended work.
+## Current — R3-SOURCE-DISCOVERY-R1
+- Status: ready (user-triggered continuation; not background automation).
+- Delivery ID: `R3-SOURCE-DISCOVERY-R1`
+- REQUEST: [fixed REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/2063d476351858bbde1deb5f6c66fcc7606c4b4c/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/native-discovery/REQUEST.md)
+- Request commit: `2063d476351858bbde1deb5f6c66fcc7606c4b4c`
+- Request path: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/native-discovery/REQUEST.md`
+- Work/return branch: `handoff/arc-06`
+- Return directory: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/native-discovery/return/`
+- [Current reconciled Source-integrated manifest](https://github.com/s10459020/generic_game_knowledge/blob/3807eda37e1fb39e5203f88a45c597ffd3b1c5f3/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json).
+- [Receiver recovery evidence](https://github.com/s10459020/generic_game_knowledge/blob/48306cbe611d0b47777935c781a527f9eb2141c5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/verification.json). Derive frontier from Source and Game; historical searches overlap, not additive.
+- Scope: independent Source continuation and boundary verification; autonomous original discovery only if authorized native source actually available. No named target list or repeated source gate. Eight admitted Game definitions unchanged.
+- G-01 effective-transition and prior source-availability limits retained. No formal Task/Check closure.
 
 ## Discovery and completion
-Read main AGENTS and ACTIVE. If idle, do not restart old requests. ChatGPT continues useful research and publishes necessary fixed requests. No user copying of metadata.
+Read main AGENTS and ACTIVE, then fixed REQUEST. Check matching return before work. No user copying metadata; no unattended work. ChatGPT continues substantial cohesive research and consolidates necessary independent/native work.
 
 ## Previous indexed deliveries (not selected for continuation)
 - R3-ENERGY-COHORT-R1 request 356e052b290661c3747155556ab03e5e21af13a7; return 60085d35a53934e749c93d8b6eab7172b6fcf650; receiving review a6d4862519a931a112ad5ea31840d381762ef9e7. Blocked pending authorized native source.
