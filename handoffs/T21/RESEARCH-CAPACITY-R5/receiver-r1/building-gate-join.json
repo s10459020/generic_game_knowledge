@@ -1,0 +1,111 @@
+{
+  "schema": "ggk.t21.r5.guide-building-gate-join-r1",
+  "inputs": {
+    "role": "a5bcc455b7f2b0921cc9f1d965f8543bfcf2d247",
+    "lab": "06ab299ffa0efd14a0997d8bbd2621f4da9a0086",
+    "support": "6efb55c33fdc86ae30bab4073644b00ac45832d4",
+    "review": "0ad5c01938b65ec79d2f045c5df5cf2df41b307f"
+  },
+  "question": "Which concrete building blueprint predicates appear on the selected lab5 path and can they be related to exact research award declarations?",
+  "gates": [
+    {
+      "node": "alien_research",
+      "blueprint": "buildings/main/headquarters_lvl_3",
+      "matchingAwardNodes": [
+        {
+          "id": "headquarters_lvl3",
+          "award": {
+            "line_start": 3821,
+            "line_end": 3825,
+            "blueprint": "buildings/main/headquarters_lvl_3",
+            "is_visible": "1"
+          }
+        }
+      ],
+      "source": "building_exists script database",
+      "actualBuildingExistence": "unknown",
+      "cacheState": "unknown"
+    },
+    {
+      "node": "headquarters_lvl4",
+      "blueprint": "buildings/main/headquarters_lvl_3",
+      "matchingAwardNodes": [
+        {
+          "id": "headquarters_lvl3",
+          "award": {
+            "line_start": 3821,
+            "line_end": 3825,
+            "blueprint": "buildings/main/headquarters_lvl_3",
+            "is_visible": "1"
+          }
+        }
+      ],
+      "source": "building_exists script database",
+      "actualBuildingExistence": "unknown",
+      "cacheState": "unknown"
+    },
+    {
+      "node": "headquarters_lvl5",
+      "blueprint": "buildings/main/headquarters_lvl_4",
+      "matchingAwardNodes": [
+        {
+          "id": "headquarters_lvl4",
+          "award": {
+            "line_start": 2249,
+            "line_end": 2253,
+            "blueprint": "buildings/main/headquarters_lvl_4",
+            "is_visible": "1"
+          }
+        }
+      ],
+      "source": "building_exists script database",
+      "actualBuildingExistence": "unknown",
+      "cacheState": "unknown"
+    },
+    {
+      "node": "headquarters_lvl6",
+      "blueprint": "buildings/main/headquarters_lvl_5",
+      "matchingAwardNodes": [
+        {
+          "id": "headquarters_lvl5",
+          "award": {
+            "line_start": 1991,
+            "line_end": 1995,
+            "blueprint": "buildings/main/headquarters_lvl_5",
+            "is_visible": "1"
+          }
+        }
+      ],
+      "source": "building_exists script database",
+      "actualBuildingExistence": "unknown",
+      "cacheState": "unknown"
+    },
+    {
+      "node": "headquarters_lvl7",
+      "blueprint": "buildings/main/headquarters_lvl_6",
+      "matchingAwardNodes": [
+        {
+          "id": "headquarters_lvl6",
+          "award": {
+            "line_start": 2120,
+            "line_end": 2124,
+            "blueprint": "buildings/main/headquarters_lvl_6",
+            "is_visible": "1"
+          }
+        }
+      ],
+      "source": "building_exists script database",
+      "actualBuildingExistence": "unknown",
+      "cacheState": "unknown"
+    }
+  ],
+  "checks": {
+    "fiveGates": true,
+    "exactAwardJoin": true,
+    "distinctBuildingTypes": true,
+    "repeatHQ3": true,
+    "providerSelected": true,
+    "cacheSource": true
+  },
+  "qualification": "Matching award declarations does not establish construction permission, build success or current building existence. building_exists cache may retain true after a prior successful predicate; actual instance state and call history are unknown. The five source script references are not five proven live checks or a complete legal path. No actual world state or runtime."
+}
