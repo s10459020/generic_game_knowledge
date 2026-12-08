@@ -1,0 +1,847 @@
+{
+  "schema": "ggk.t21.iteration-depth.r1.source",
+  "native_buildings": [
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/solar_panels.ent",
+      "central_index_0": 48160,
+      "bytes": 5948,
+      "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+      "native_name": "buildings/energy/solar_panels",
+      "root_line": 2,
+      "root_line_end": 345,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 32,
+        "fields": {
+          "name": [
+            "solar_panels"
+          ],
+          "bp": [
+            "buildings/energy/solar_panels"
+          ],
+          "category": [
+            "energy"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "type": [
+            "solar"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ],
+          "going_green_state": [
+            "2"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "2.5",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "30",
+                "line": 8
+              }
+            ],
+            "line_start": 19,
+            "line_end": 26
+          }
+        ]
+      },
+      "converter": {
+        "entries": [
+          {
+            "direction": "in",
+            "entries": []
+          },
+          {
+            "direction": "out",
+            "entries": [
+              {
+                "resource": "energy",
+                "value": "20",
+                "line": 44
+              }
+            ]
+          }
+        ],
+        "priority": null,
+        "reset_interval": null
+      },
+      "storage": [
+        {
+          "resource": "energy",
+          "max": "20",
+          "distribution_radius": null,
+          "line": 61
+        }
+      ],
+      "lua_script": "lua/buildings/energy/solar_panels.lua"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/wind_turbine.ent",
+      "central_index_0": 3122,
+      "bytes": 5503,
+      "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+      "native_name": "buildings/energy/wind_turbine",
+      "root_line": 2,
+      "root_line_end": 313,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 32,
+        "fields": {
+          "name": [
+            "wind_turbine"
+          ],
+          "bp": [
+            "buildings/energy/wind_turbine"
+          ],
+          "category": [
+            "energy"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "type": [
+            "wind"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ],
+          "going_green_state": [
+            "2"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "10",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "40",
+                "line": 8
+              }
+            ],
+            "line_start": 19,
+            "line_end": 26
+          }
+        ]
+      },
+      "converter": {
+        "entries": [
+          {
+            "direction": "in",
+            "entries": []
+          },
+          {
+            "direction": "out",
+            "entries": [
+              {
+                "resource": "energy",
+                "value": "12",
+                "line": 44
+              }
+            ]
+          }
+        ],
+        "priority": null,
+        "reset_interval": null
+      },
+      "storage": [
+        {
+          "resource": "energy",
+          "max": "12",
+          "distribution_radius": null,
+          "line": 61
+        }
+      ],
+      "lua_script": "lua/buildings/energy/wind_turbine.lua"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/carbonium_powerplant.ent",
+      "central_index_0": 14058,
+      "bytes": 8448,
+      "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+      "native_name": "buildings/energy/carbonium_powerplant",
+      "root_line": 2,
+      "root_line_end": 395,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 33,
+        "fields": {
+          "name": [
+            "carbonium_powerplant"
+          ],
+          "bp": [
+            "buildings/energy/carbonium_powerplant"
+          ],
+          "category": [
+            "energy"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "resource_requirement": [
+            "carbon_vein"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ],
+          "going_green_state": [
+            "1"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "10",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "50",
+                "line": 8
+              }
+            ],
+            "line_start": 18,
+            "line_end": 25
+          }
+        ]
+      },
+      "converter": {
+        "entries": [
+          {
+            "direction": "in",
+            "entries": [
+              {
+                "resource": "carbon_vein",
+                "value": "1",
+                "line": 40
+              }
+            ]
+          },
+          {
+            "direction": "out",
+            "entries": [
+              {
+                "resource": "energy",
+                "value": "60",
+                "line": 49
+              }
+            ]
+          }
+        ],
+        "priority": "9",
+        "reset_interval": "0.5"
+      },
+      "storage": [
+        {
+          "resource": "energy",
+          "max": "60",
+          "distribution_radius": null,
+          "line": 63
+        }
+      ],
+      "lua_script": "lua/buildings/resources/carbonium_factory.lua"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "central_index_0": 58520,
+      "bytes": 8169,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "native_name": "buildings/energy/plant_biomass_powerplant",
+      "root_line": 2,
+      "root_line_end": 382,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 32,
+        "fields": {
+          "name": [
+            "plant_biomass_powerplant"
+          ],
+          "bp": [
+            "buildings/energy/plant_biomass_powerplant"
+          ],
+          "category": [
+            "energy"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ],
+          "going_green_state": [
+            "2"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "10",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "100",
+                "line": 8
+              },
+              {
+                "resource": "steel",
+                "value": "20",
+                "line": 9
+              }
+            ],
+            "line_start": 18,
+            "line_end": 26
+          }
+        ]
+      },
+      "converter": {
+        "entries": [
+          {
+            "direction": "in",
+            "entries": [
+              {
+                "resource": "biomass_plant",
+                "value": "1",
+                "line": 39
+              }
+            ]
+          },
+          {
+            "direction": "out",
+            "entries": [
+              {
+                "resource": "energy",
+                "value": "100",
+                "line": 48
+              }
+            ]
+          }
+        ],
+        "priority": "9",
+        "reset_interval": "0.5"
+      },
+      "storage": [
+        {
+          "resource": "energy",
+          "max": "100",
+          "distribution_radius": null,
+          "line": 62
+        }
+      ],
+      "lua_script": "lua/buildings/resources/carbonium_factory.lua"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/energy/energy_connector.ent",
+      "central_index_0": 43155,
+      "bytes": 5542,
+      "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+      "native_name": "buildings/energy/energy_connector",
+      "root_line": 2,
+      "root_line_end": 266,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 31,
+        "fields": {
+          "name": [
+            "energy_connector"
+          ],
+          "bp": [
+            "buildings/energy/energy_connector"
+          ],
+          "category": [
+            "energy"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "type": [
+            "energy"
+          ],
+          "building_mode": [
+            "radius"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "1",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "5",
+                "line": 8
+              }
+            ],
+            "line_start": 18,
+            "line_end": 25
+          }
+        ]
+      },
+      "converter": {
+        "entries": [],
+        "priority": null,
+        "reset_interval": null
+      },
+      "storage": [
+        {
+          "resource": "energy",
+          "max": null,
+          "distribution_radius": "5",
+          "line": 38
+        }
+      ],
+      "lua_script": "lua/buildings/energy/energy_connector.lua"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "central_index_0": 63524,
+      "bytes": 9056,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "native_name": "buildings/resources/carbonium_factory",
+      "root_line": 2,
+      "root_line_end": 414,
+      "building_desc": {
+        "line_start": 6,
+        "line_end": 32,
+        "fields": {
+          "name": [
+            "carbonium_factory"
+          ],
+          "bp": [
+            "buildings/resources/carbonium_factory"
+          ],
+          "category": [
+            "resources"
+          ],
+          "require": [
+            "headquarters"
+          ],
+          "resource_requirement": [
+            "carbon_vein"
+          ],
+          "exclude_terrain_types": [
+            "magma_hot_ground,magma_very_hot_ground"
+          ]
+        },
+        "costs": [
+          {
+            "name": "default",
+            "building_time": "10",
+            "costs": [
+              {
+                "resource": "carbonium",
+                "value": "50",
+                "line": 8
+              }
+            ],
+            "line_start": 17,
+            "line_end": 24
+          }
+        ]
+      },
+      "converter": {
+        "entries": [
+          {
+            "direction": "in",
+            "entries": [
+              {
+                "resource": "energy",
+                "value": "20",
+                "line": 39
+              },
+              {
+                "resource": "carbon_vein",
+                "value": "1",
+                "line": 45
+              }
+            ]
+          },
+          {
+            "direction": "out",
+            "entries": [
+              {
+                "resource": "carbonium",
+                "value": "1",
+                "line": 54
+              }
+            ]
+          }
+        ],
+        "priority": "4",
+        "reset_interval": null
+      },
+      "storage": [],
+      "lua_script": "lua/buildings/resources/carbonium_factory.lua"
+    }
+  ],
+  "biomass_item": {
+    "archive": "00_win_data.zip",
+    "member": "entities/items/loot/resources/biomass_plant.ent",
+    "central_index_0": 62682,
+    "bytes": 1621,
+    "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+    "claims": [
+      {
+        "line": 14,
+        "text": "\tname \"items/loot/resources/biomass_plant_item\""
+      },
+      {
+        "line": 18,
+        "text": "\t\ttype_produced \tbiomass_plant"
+      },
+      {
+        "line": 19,
+        "text": "\t\tinitial_amount\t1\t\t"
+      }
+    ]
+  },
+  "code_consumers": [
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/misc/ghost.lua",
+      "bytes": 7456,
+      "sha256": "1ebdbb35a33b280951f0ade3dc541870df8d5c8795f7db3a14ce3663e88b137e",
+      "hits": [
+        {
+          "line": 88,
+          "text": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+        },
+        {
+          "line": 96,
+          "text": "test = BuildingService:CheckGhostFloorStatus( self.playerId, entity, transform, self.blueprint )"
+        },
+        {
+          "line": 98,
+          "text": "test = BuildingService:CheckGhostBuildingStatus( self.playerId, entity, transform, self.blueprint, id)"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/building_creator.lua",
+      "bytes": 29629,
+      "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "hits": [
+        {
+          "line": 16,
+          "text": "if ( database:HasFloat( \"building_time_left\") == true ) then"
+        },
+        {
+          "line": 17,
+          "text": "return database:GetFloat( \"building_time_left\"  ) - GetLogicTime()"
+        },
+        {
+          "line": 24,
+          "text": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+        },
+        {
+          "line": 103,
+          "text": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+        },
+        {
+          "line": 250,
+          "text": "self.buildingSM:ChangeState(\"wait_for_space\")"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/building_base.lua",
+      "bytes": 41819,
+      "sha256": "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e",
+      "hits": [
+        {
+          "line": 18,
+          "text": "local time self.data:GetFloatOrDefault( \"building_time\", 1 )"
+        },
+        {
+          "line": 38,
+          "text": "self:RegisterHandler( self.entity, \"BuildingPoweredEvent\",  \"_OnBuildingPoweredEvent\" )"
+        },
+        {
+          "line": 39,
+          "text": "self:RegisterHandler( self.entity, \"BuildingPowerOffEvent\", \"_OnBuildingPowerOffEvent\" )"
+        },
+        {
+          "line": 40,
+          "text": "self:RegisterHandler( self.entity, \"BuildingResourceGrantedEvent\",  \"_OnBuildingResourceGranted\" )"
+        },
+        {
+          "line": 41,
+          "text": "self:RegisterHandler( self.entity, \"BuildingResourceMissingEvent\", \"_OnBuildingResourceMissing\" )"
+        },
+        {
+          "line": 44,
+          "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+        },
+        {
+          "line": 115,
+          "text": "self.buildingSM:AddState( \"wait_for_space\", { from=\"*\", execute=\"_OnWaitForSpace\" } )"
+        },
+        {
+          "line": 271,
+          "text": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+        },
+        {
+          "line": 294,
+          "text": "self.buildingSM:ChangeState(\"wait_for_space\")"
+        },
+        {
+          "line": 336,
+          "text": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+        },
+        {
+          "line": 881,
+          "text": "BuildingService:OperateBuildingStorage(self.entity, true)"
+        },
+        {
+          "line": 895,
+          "text": "BuildingService:OperateBuildingStorage(self.entity, false )"
+        },
+        {
+          "line": 944,
+          "text": "function building_base:_OnBuildingPoweredEvent()"
+        },
+        {
+          "line": 954,
+          "text": "function building_base:_OnBuildingPowerOffEvent()"
+        },
+        {
+          "line": 1053,
+          "text": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+        },
+        {
+          "line": 1054,
+          "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/objectives/construct_building.lua",
+      "bytes": 4336,
+      "sha256": "4b4a0a19c175aab44ae3fad6781bc93cced2e69d2c88ed860cb3e9345fc441b1",
+      "hits": [
+        {
+          "line": 57,
+          "text": "local count = BuildingService:GetFinishedBuildingByBp( self.searchTarget, self.blueprint, self.searchRadius )"
+        },
+        {
+          "line": 58,
+          "text": "self:DebugCounter( #count, \"construct_building:GetCurrentCounter() - BuildingService:GetFinishedBuildingByBp : \" .. self.blueprint .. \" count : \" .. tostring( #count ) )"
+        },
+        {
+          "line": 71,
+          "text": "local count = BuildingService:GetFinishedBuildingByBp( self.blueprint )"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/research/requirements/building_exists.lua",
+      "bytes": 558,
+      "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df",
+      "hits": [
+        {
+          "line": 16,
+          "text": "self.buildingBuild = BuildingService:HasBuildingWithBp(self.building_blueprint)"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/energy/solar_panels.lua",
+      "bytes": 2878,
+      "sha256": "9316d322085a6a8061b51e38d92a9aa0eec37598d80bfe53eb66bb84abcc08cb",
+      "hits": [
+        {
+          "line": 67,
+          "text": "local modificator = BuildingService:GetSolarPowerModificator( self.entity )"
+        },
+        {
+          "line": 91,
+          "text": "local modificator = BuildingService:GetSolarPowerModificator( self.entity )"
+        },
+        {
+          "line": 93,
+          "text": "BuildingService:SetResourceConverterEfficientyModificator( self.entity, modificator, \"biome\" )"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/energy/wind_turbine.lua",
+      "bytes": 1565,
+      "sha256": "fb8bb0e4ff7964f0bf8557aaf79541f615962d224559ddb42d6db26b98217cff",
+      "hits": [
+        {
+          "line": 30,
+          "text": "self.data:SetFloat(\"is_working\", BuildingService:GetWindPowerModificator( self.entity ) )"
+        },
+        {
+          "line": 45,
+          "text": "local modificator = BuildingService:GetWindPowerModificator(self.entity )"
+        },
+        {
+          "line": 51,
+          "text": "BuildingService:SetResourceConverterEfficientyModificator( self.entity, modificator, \"biome\" )"
+        }
+      ]
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/resources/carbonium_factory.lua",
+      "bytes": 1662,
+      "sha256": "194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787",
+      "hits": []
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/buildings/energy/energy_connector.lua",
+      "bytes": 243,
+      "sha256": "9084e5d91091b9dbaeed284416e60a345a375105c4c48c86dcdda4b8c396ae90",
+      "hits": []
+    },
+    {
+      "archive": "00_win_data.zip",
+      "member": "lua/objectives/connect_local_resource_to_building.lua",
+      "bytes": 2703,
+      "sha256": "65bc3e56d89da8d02c95d2932722ff361f515a5bc58cd3810337b31031f22cf0",
+      "hits": [
+        {
+          "line": 62,
+          "text": "local connected = BuildingService:GetResourceConnected(entity, self.resourceName )"
+        }
+      ]
+    }
+  ],
+  "bounded_payment_search_hits": [
+    {
+      "member": "lua/misc/ghost.lua",
+      "line": 88,
+      "terms": [
+        "BuildBuildingRequest"
+      ],
+      "text": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+    },
+    {
+      "member": "lua/buildings/energy/solar_panels.lua",
+      "line": 92,
+      "terms": [
+        "RemoveResource"
+      ],
+      "text": "BuildingService:RemoveResourceConverterEfficientyModificator( self.entity, \"biome\" )"
+    },
+    {
+      "member": "lua/buildings/energy/wind_turbine.lua",
+      "line": 50,
+      "terms": [
+        "RemoveResource"
+      ],
+      "text": "BuildingService:RemoveResourceConverterEfficientyModificator( self.entity, \"biome\" )"
+    },
+    {
+      "member": "lua/misc/sell_tool.lua",
+      "line": 102,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+    },
+    {
+      "member": "lua/misc/sell_tool.lua",
+      "line": 103,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+    },
+    {
+      "member": "lua/misc/sell_tool.lua",
+      "line": 105,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+    },
+    {
+      "member": "lua/misc/sell_tool.lua",
+      "line": 106,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+    },
+    {
+      "member": "lua/misc/time_repair.lua",
+      "line": 55,
+      "terms": [
+        "PayRepairCosts"
+      ],
+      "text": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, PlayerService:GetLeadingPlayer(), self.repairAmount )"
+    },
+    {
+      "member": "lua/misc/time_repair.lua",
+      "line": 57,
+      "terms": [
+        "PayRepairCosts"
+      ],
+      "text": "canAffordRepair = BuildingService:PayRepairCosts( self.parent, self.player, self.repairAmount )"
+    },
+    {
+      "member": "lua/misc/floor_eraser_tool.lua",
+      "line": 220,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.infoChild, self.playerId, self.repairCosts)"
+    },
+    {
+      "member": "lua/misc/floor_eraser_tool.lua",
+      "line": 221,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.corners, self.playerId, {})"
+    },
+    {
+      "member": "lua/misc/floor_eraser_tool.lua",
+      "line": 223,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.infoChild , self.playerId,{})"
+    },
+    {
+      "member": "lua/misc/floor_eraser_tool.lua",
+      "line": 224,
+      "terms": [
+        "OperateSellCosts"
+      ],
+      "text": "BuildingService:OperateSellCosts( self.corners, self.playerId, self.repairCosts)"
+    }
+  ],
+  "unresolved_engine_evidence": [
+    {
+      "question": "construction payment/reservation/refund",
+      "result": "not exposed in bounded Lua sources",
+      "evidence": "searched targeted construction/building/repair/sell consumers; BuildBuildingRequest is visible, but no direct construction deduction call is visible"
+    }
+  ],
+  "qualification": "static original declarations and documented code consumers; no engine-side semantics inferred"
+}
+

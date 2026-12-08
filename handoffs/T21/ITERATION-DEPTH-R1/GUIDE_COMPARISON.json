@@ -1,0 +1,204 @@
+{
+  "schema": "ggk.t21.iteration-depth.r1.guide",
+  "historical_hypothetical_budget": {
+    "carbonium": 100,
+    "steel": 20
+  },
+  "historical_state_qualification": "HQ present; Buildings Handling complete; Basic Structures and Basic Energy Production incomplete; actual mode/state unknown",
+  "connector_candidate_cost": {
+    "carbonium": 5.0
+  },
+  "alternatives": [
+    {
+      "option": "solar",
+      "source_blueprint": "buildings/energy/solar_panels",
+      "source_declared_cost": {
+        "carbonium": 30.0
+      },
+      "source_declared_energy_output": 20.0,
+      "source_declared_inputs": [],
+      "factory_declared_cost": {
+        "carbonium": 50.0
+      },
+      "factory_declared_energy_input": [
+        {
+          "resource": "energy",
+          "value": "20",
+          "line": 39
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1",
+          "line": 45
+        }
+      ],
+      "factory_declared_output": 1.0,
+      "declared_total_without_connector": {
+        "carbonium": 80.0
+      },
+      "declared_total_with_one_connector_candidate": {
+        "carbonium": 85.0
+      },
+      "comparison_only": true,
+      "budget_check_without_connector": {
+        "carbonium": true
+      },
+      "budget_check_with_one_connector_candidate": {
+        "carbonium": true
+      },
+      "declared_output_vs_factory_input": {
+        "source_output": 20.0,
+        "factory_input": 20,
+        "one_source_satisfies_token_comparison": true
+      }
+    },
+    {
+      "option": "wind",
+      "source_blueprint": "buildings/energy/wind_turbine",
+      "source_declared_cost": {
+        "carbonium": 40.0
+      },
+      "source_declared_energy_output": 12.0,
+      "source_declared_inputs": [],
+      "factory_declared_cost": {
+        "carbonium": 50.0
+      },
+      "factory_declared_energy_input": [
+        {
+          "resource": "energy",
+          "value": "20",
+          "line": 39
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1",
+          "line": 45
+        }
+      ],
+      "factory_declared_output": 1.0,
+      "declared_total_without_connector": {
+        "carbonium": 90.0
+      },
+      "declared_total_with_one_connector_candidate": {
+        "carbonium": 95.0
+      },
+      "comparison_only": true,
+      "budget_check_without_connector": {
+        "carbonium": true
+      },
+      "budget_check_with_one_connector_candidate": {
+        "carbonium": true
+      },
+      "declared_output_vs_factory_input": {
+        "source_output": 12.0,
+        "factory_input": 20,
+        "one_source_satisfies_token_comparison": false
+      }
+    },
+    {
+      "option": "carbonium_powerplant",
+      "source_blueprint": "buildings/energy/carbonium_powerplant",
+      "source_declared_cost": {
+        "carbonium": 50.0
+      },
+      "source_declared_energy_output": 60.0,
+      "source_declared_inputs": [
+        {
+          "resource": "carbon_vein",
+          "value": "1",
+          "line": 40
+        }
+      ],
+      "factory_declared_cost": {
+        "carbonium": 50.0
+      },
+      "factory_declared_energy_input": [
+        {
+          "resource": "energy",
+          "value": "20",
+          "line": 39
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1",
+          "line": 45
+        }
+      ],
+      "factory_declared_output": 1.0,
+      "declared_total_without_connector": {
+        "carbonium": 100.0
+      },
+      "declared_total_with_one_connector_candidate": {
+        "carbonium": 105.0
+      },
+      "comparison_only": true,
+      "budget_check_without_connector": {
+        "carbonium": true
+      },
+      "budget_check_with_one_connector_candidate": {
+        "carbonium": false
+      },
+      "declared_output_vs_factory_input": {
+        "source_output": 60.0,
+        "factory_input": 20,
+        "one_source_satisfies_token_comparison": true
+      }
+    },
+    {
+      "option": "plant_biomass",
+      "source_blueprint": "buildings/energy/plant_biomass_powerplant",
+      "source_declared_cost": {
+        "carbonium": 100.0,
+        "steel": 20.0
+      },
+      "source_declared_energy_output": 100.0,
+      "source_declared_inputs": [
+        {
+          "resource": "biomass_plant",
+          "value": "1",
+          "line": 39
+        }
+      ],
+      "factory_declared_cost": {
+        "carbonium": 50.0
+      },
+      "factory_declared_energy_input": [
+        {
+          "resource": "energy",
+          "value": "20",
+          "line": 39
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1",
+          "line": 45
+        }
+      ],
+      "factory_declared_output": 1.0,
+      "declared_total_without_connector": {
+        "carbonium": 150.0,
+        "steel": 20.0
+      },
+      "declared_total_with_one_connector_candidate": {
+        "carbonium": 155.0,
+        "steel": 20.0
+      },
+      "comparison_only": true,
+      "budget_check_without_connector": {
+        "carbonium": false,
+        "steel": true
+      },
+      "budget_check_with_one_connector_candidate": {
+        "carbonium": false,
+        "steel": true
+      },
+      "declared_output_vs_factory_input": {
+        "source_output": 100.0,
+        "factory_input": 20,
+        "one_source_satisfies_token_comparison": true
+      }
+    }
+  ],
+  "supported_result": "The static declarations support a conditional arithmetic comparison only. Solar is the only one-source option whose declared output token reaches the factory's declared energy-input token at the stated budget; this is not a legal runtime path because research acquisition, placement, connection, payment and engine precedence remain unresolved."
+}
+
