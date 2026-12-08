@@ -1,0 +1,162 @@
+{
+  "schema": "ggk.research.verification",
+  "revision": "rb-r3-energy-cohort-reuse-1",
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json",
+      "revision": "b96d06c1185e85c70b5198f79793e14766314e1f",
+      "digest": "d26c48dd90cc9ee62209b73b25a4c34f202d5b88"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/baseline.json",
+      "revision": "6d883c42dfc1c633300a419f1a046d522c4d98e8",
+      "digest": "128e2278b393c3da4858c03245b0450dee835635"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+      "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+      "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/contribution.json",
+      "revision": "68ad837ca905328b776df5e93409a3de3dc9c865",
+      "digest": "8c924dabae97727e0aab7dcc7f2ba4bf1986cdca"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+      "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+      "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_INDEPENDENT.json",
+      "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+      "digest": "e317dcfcc5c9657e291440e9ce6b8e3b3446e98b"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+    }
+  ],
+  "checks": {
+    "sevenVariantProfileExtraction": [
+      {
+        "variant": "K00",
+        "root": "buildings/resources/carbonium_factory",
+        "converterRows": 3,
+        "storageRows": 0
+      },
+      {
+        "variant": "K03",
+        "root": "buildings/resources/carbonium_factory",
+        "converterRows": 3,
+        "storageRows": 0
+      },
+      {
+        "variant": "P00",
+        "root": "buildings/energy/plant_biomass_powerplant",
+        "converterRows": 2,
+        "storageRows": 1
+      },
+      {
+        "variant": "K02",
+        "root": "buildings/resources/carbonium_factory_lvl_2",
+        "converterRows": 3,
+        "storageRows": 0
+      },
+      {
+        "variant": "K03L3",
+        "root": "buildings/resources/carbonium_factory_lvl_3",
+        "converterRows": 3,
+        "storageRows": 0
+      },
+      {
+        "variant": "P02",
+        "root": "buildings/energy/plant_biomass_powerplant_lvl_2",
+        "converterRows": 2,
+        "storageRows": 1
+      },
+      {
+        "variant": "P03",
+        "root": "buildings/energy/plant_biomass_powerplant_lvl_3",
+        "converterRows": 2,
+        "storageRows": 1
+      }
+    ],
+    "converterRowsMatchR3": 7,
+    "storageRowsMatchLegacy": 3,
+    "independentStorageExpectationsMatched": 2,
+    "referenceOccurrences": 141,
+    "cohortCorrection": {
+      "field": "storageGroup",
+      "previous": {
+        "present": 0,
+        "partial": 2,
+        "unobserved": 4
+      },
+      "revised": {
+        "present": 1,
+        "partial": 2,
+        "unobserved": 3
+      },
+      "variant": "P00",
+      "basis": "one grouped historical storage row, not full effective storage knowledge"
+    },
+    "newNativeMembers": 0,
+    "heldOutNewBlueprints": 0
+  },
+  "wiki": [
+    {
+      "variant": "P00",
+      "blueprint": "buildings/energy/plant_biomass_powerplant",
+      "carbonium": "\"100\"",
+      "steel": "\"20\"",
+      "energyOutput": "\"100\"",
+      "storageMax": "\"100\"",
+      "relationRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:storage:P00",
+        "revision": "rb-r3-energy-cohort-reuse-1"
+      },
+      "independentStorage": false
+    },
+    {
+      "variant": "P02",
+      "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_2",
+      "carbonium": "\"200\"",
+      "steel": "\"40\"",
+      "energyOutput": "\"150\"",
+      "storageMax": "\"150\"",
+      "relationRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:storage:P02",
+        "revision": "rb-r3-energy-cohort-reuse-1"
+      },
+      "independentStorage": true
+    },
+    {
+      "variant": "P03",
+      "blueprint": "buildings/energy/plant_biomass_powerplant_lvl_3",
+      "carbonium": "\"300\"",
+      "steel": "\"80\"",
+      "energyOutput": "\"200\"",
+      "storageMax": "\"200\"",
+      "relationRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:storage:P03",
+        "revision": "rb-r3-energy-cohort-reuse-1"
+      },
+      "independentStorage": true
+    }
+  ],
+  "limits": [
+    "Selected fixed historical R2 parent projections, not new source access or effective storage capacity.",
+    "New storage maximum definition and instances candidate only pending independent semantic review; historical independent storage comparison covers P02/P03, not P00.",
+    "No runtime storage, effective units, transfer, actual upgrade, or Guide transition established."
+  ]
+}
