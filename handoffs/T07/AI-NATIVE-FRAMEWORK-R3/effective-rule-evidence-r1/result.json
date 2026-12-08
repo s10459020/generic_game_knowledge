@@ -1,0 +1,662 @@
+{
+  "schema": "ggk.research.effective-rule-evidence.v1",
+  "inputs": [
+    {
+      "path": "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "path": "handoffs/T10/CONSTRUCTION-PROGRESS-R1/result.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "765294cd0f35bfe52c6bc5cced148896df3316a5"
+    },
+    {
+      "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    }
+  ],
+  "method": "function study(native,prior,view){\n const keys=[\"p\",\"c\",\"m\"]; // p: progress>=1, c: componentExists, m: mode==2\n const rule=view.rules.find(r=>r.id===\"construction.branch.r1\"),pr=view.rules.find(r=>r.id===\"construction.progress.r1\");\n const evalAst=(a,s)=>a.ref!==undefined?s[a.ref]:a.literal!==undefined?a.literal:({or:()=>a.args.some(x=>evalAst(x,s)),and:()=>a.args.every(x=>evalAst(x,s)),gte:()=>evalAst(a.args[0],s)>=evalAst(a.args[1],s),eq:()=>evalAst(a.args[0],s)===evalAst(a.args[1],s),divide:()=>evalAst(a.args[0],s)/evalAst(a.args[1],s)}[a.op]());\n const full=[];for(const p of [false,true])for(const c of [false,true])for(const m of [false,true])full.push({p,c,m,result:evalAst(rule.ast,{progress:p?1:.5,componentExists:c,mode:m?2:1})});\n const compatible=(x,y)=>keys.every(k=>x[k]===null||x[k]===y[k]);\n const decide=x=>{const vals=new Set(full.filter(y=>compatible(x,y)).map(y=>y.result));return vals.size===1?[...vals][0]:null};\n const partial=[];for(const p of [null,false,true])for(const c of [null,false,true])for(const m of [null,false,true]){const x={p,c,m};const result=decide(x);const known=keys.filter(k=>x[k]!==null);const certificates=[];if(result!==null){for(let mask=0;mask<2**known.length;mask++){const y={p:null,c:null,m:null};for(let i=0;i<known.length;i++)if(mask&(1<<i))y[known[i]]=x[known[i]];if(decide(y)!==result)continue;const used=keys.filter(k=>y[k]!==null);if(used.every(k=>decide({...y,[k]:null})!==result))certificates.push(y)}}partial.push({input:x,result,certificates})}\n const minimal=partial.filter(x=>x.certificates.some(c=>JSON.stringify(c)===JSON.stringify(x.input))).map(x=>({input:x.input,result:x.result}));\n const oracle=x=>x.p===true||(x.c===true&&x.m===true)?true:x.p===false&&(x.c===false||x.m===false)?false:null;\n const ctx=(o,k,l)=>native.obligations[o].context[k].find(x=>x.line===l)?.context;\n const variants=[\"00\",\"04\"].map(v=>{const k=\"creator_\"+v;const src=v+\"_creator\";const loc=native.source_locators[src];const e=rule.evidence.find(x=>x.source===src);const pe=pr.evidence.find(x=>x.source===src);return {variant:src,source:{archive:e.locator.archive,member:e.locator.member,occurrence:e.locator.occurrence,sha256:e.locator.sha256},progressLine:333,branchLine:344,progressObserved:ctx(\"O06\",k,333),branchObserved:ctx(\"O08\",k,344),serviceCall:ctx(\"O06\",k,21),timeCandidates:[16,17,20,21,24].map(line=>({line,observed:!!ctx(\"O06\",k,line)})),locatorMatches:loc.sha256===e.locator.sha256&&loc.sha256===pe.locator.sha256,scope:\"script local, applicability unknown\"}});\n const proofDemands=[\n {question:\"numeric script-local progress\",requires:[\"qualified duration\",\"qualified positive limit\",\"compatible units\",\"same scoped evaluation\"],missing:[\"actual bindings\"]},\n {question:\"branch true\",requiresAny:[[\"p=true\"],[\"c=true\",\"m=true\"]],shared:[\"same occurrence/revision\",\"qualified local predicate\"],missing:[\"actual operands\"]},\n {question:\"branch false\",requiresAny:[[\"p=false\",\"c=false\"],[\"p=false\",\"m=false\"]],shared:[\"same occurrence/revision\",\"qualified local predicate\"],missing:[\"actual operands\"]},\n {question:\"effective build time\",requires:[\"selected creator variant\",\"selected time-provider branch\",\"parameter binding and unit\",\"service result if service path\",\"duration-limit mapping\"],evidence:[\"O06\"],missing:[\"loader/branch selection\",\"engine provider or valid static projection\",\"effective units/binding\"]},\n {question:\"building completed\",requires:[\"qualified active object/script binding\",\"actual event/state path\",\"effect semantics and instance scope\"],evidence:[\"O05\",\"O08\"],missing:[\"request acceptance\",\"causal connection from local branch to world effect\",\"effective finished-state predicate\"]},\n {question:\"construction cost deducted\",requires:[\"effective cost rule\",\"accepted action\",\"payment/reservation/refund transition\",\"scope and unit\"],evidence:[\"O04\",\"O07\"],missing:[\"payment semantics\"]}];\n const checks={allEight:full.length===8,all27:partial.length===27,oracleAgreement:partial.every(x=>x.result===oracle(x.input)),exactFourMinimal:minimal.length===4,minimalTruth:minimal.filter(x=>x.result===true).length===2,minimalFalse:minimal.filter(x=>x.result===false).length===2,allDecisionsCertified:partial.every(x=>x.result===null?x.certificates.length===0:x.certificates.length>0),certificateMinimal:partial.every(x=>x.certificates.every(y=>keys.filter(k=>y[k]!==null).every(k=>decide({...y,[k]:null})!==x.result))),ruleSourceAgreement:JSON.stringify(prior.rules.map(x=>x.expression))===JSON.stringify(view.rules.map(x=>x.expression)),bothLocators:variants.every(x=>x.locatorMatches),bothProgress:variants.every(x=>x.progressObserved?.includes(\"currentDuration / state:GetDurationLimit()\")),bothBranch:variants.every(x=>x.branchObserved?.includes(\"progress\")&&x.branchObserved?.includes(\"2\")),variantServiceDifferent:variants[0].serviceCall!==variants[1].serviceCall};\n return {full,partial,minimal,variants:variants.map(({progressObserved,branchObserved,serviceCall,...x})=>({...x,observedProgress:!!progressObserved,observedBranch:!!branchObserved,serviceArgumentCount:x.variant===\"00_creator\"?1:2})),proofDemands,checks,limits:[\"Predicate truth table and exhaustive partial assignments are logical derivations from historical qualified expression projections, not new native observations or live states.\",\"Certificate minimality concerns Boolean atomic predicates under the represented abstraction, not native file acquisition costs, applicability, Lua short-circuit reachability or world effect.\",\"Numeric progress assumes finite nonnegative duration, finite positive limit, compatible units and correct scoped bindings; no implied building_time=limit.\",\"Source variants agree on selected local expressions only; full consumer behavior and loader selection unknown.\",\"No new Game admission or Task/Check closure.\"]};\n}",
+  "result": {
+    "full": [
+      {
+        "p": false,
+        "c": false,
+        "m": false,
+        "result": false
+      },
+      {
+        "p": false,
+        "c": false,
+        "m": true,
+        "result": false
+      },
+      {
+        "p": false,
+        "c": true,
+        "m": false,
+        "result": false
+      },
+      {
+        "p": false,
+        "c": true,
+        "m": true,
+        "result": true
+      },
+      {
+        "p": true,
+        "c": false,
+        "m": false,
+        "result": true
+      },
+      {
+        "p": true,
+        "c": false,
+        "m": true,
+        "result": true
+      },
+      {
+        "p": true,
+        "c": true,
+        "m": false,
+        "result": true
+      },
+      {
+        "p": true,
+        "c": true,
+        "m": true,
+        "result": true
+      }
+    ],
+    "partial": [
+      {
+        "input": {
+          "p": null,
+          "c": null,
+          "m": null
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": null,
+          "m": false
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": null,
+          "m": true
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": false,
+          "m": null
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": false,
+          "m": false
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": false,
+          "m": true
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": true,
+          "m": null
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": true,
+          "m": false
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": null,
+          "c": true,
+          "m": true
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": null,
+            "c": true,
+            "m": true
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": null,
+          "m": null
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": false,
+          "c": null,
+          "m": false
+        },
+        "result": false,
+        "certificates": [
+          {
+            "p": false,
+            "c": null,
+            "m": false
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": null,
+          "m": true
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": false,
+          "c": false,
+          "m": null
+        },
+        "result": false,
+        "certificates": [
+          {
+            "p": false,
+            "c": false,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": false,
+          "m": false
+        },
+        "result": false,
+        "certificates": [
+          {
+            "p": false,
+            "c": false,
+            "m": null
+          },
+          {
+            "p": false,
+            "c": null,
+            "m": false
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": false,
+          "m": true
+        },
+        "result": false,
+        "certificates": [
+          {
+            "p": false,
+            "c": false,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": true,
+          "m": null
+        },
+        "result": null,
+        "certificates": []
+      },
+      {
+        "input": {
+          "p": false,
+          "c": true,
+          "m": false
+        },
+        "result": false,
+        "certificates": [
+          {
+            "p": false,
+            "c": null,
+            "m": false
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": false,
+          "c": true,
+          "m": true
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": null,
+            "c": true,
+            "m": true
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": null,
+          "m": null
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": null,
+          "m": false
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": null,
+          "m": true
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": false,
+          "m": null
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": false,
+          "m": false
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": false,
+          "m": true
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": true,
+          "m": null
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": true,
+          "m": false
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          }
+        ]
+      },
+      {
+        "input": {
+          "p": true,
+          "c": true,
+          "m": true
+        },
+        "result": true,
+        "certificates": [
+          {
+            "p": true,
+            "c": null,
+            "m": null
+          },
+          {
+            "p": null,
+            "c": true,
+            "m": true
+          }
+        ]
+      }
+    ],
+    "minimal": [
+      {
+        "input": {
+          "p": null,
+          "c": true,
+          "m": true
+        },
+        "result": true
+      },
+      {
+        "input": {
+          "p": false,
+          "c": null,
+          "m": false
+        },
+        "result": false
+      },
+      {
+        "input": {
+          "p": false,
+          "c": false,
+          "m": null
+        },
+        "result": false
+      },
+      {
+        "input": {
+          "p": true,
+          "c": null,
+          "m": null
+        },
+        "result": true
+      }
+    ],
+    "variants": [
+      {
+        "variant": "00_creator",
+        "source": {
+          "archive": "00_win_data.zip",
+          "member": "lua/buildings/building_creator.lua",
+          "occurrence": 1,
+          "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+        },
+        "progressLine": 333,
+        "branchLine": 344,
+        "timeCandidates": [
+          {
+            "line": 16,
+            "observed": true
+          },
+          {
+            "line": 17,
+            "observed": true
+          },
+          {
+            "line": 20,
+            "observed": true
+          },
+          {
+            "line": 21,
+            "observed": true
+          },
+          {
+            "line": 24,
+            "observed": true
+          }
+        ],
+        "locatorMatches": true,
+        "scope": "script local, applicability unknown",
+        "observedProgress": true,
+        "observedBranch": true,
+        "serviceArgumentCount": 1
+      },
+      {
+        "variant": "04_creator",
+        "source": {
+          "archive": "04_win_data.zip",
+          "member": "lua/buildings/building_creator.lua",
+          "occurrence": 1,
+          "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+        },
+        "progressLine": 333,
+        "branchLine": 344,
+        "timeCandidates": [
+          {
+            "line": 16,
+            "observed": true
+          },
+          {
+            "line": 17,
+            "observed": true
+          },
+          {
+            "line": 20,
+            "observed": true
+          },
+          {
+            "line": 21,
+            "observed": true
+          },
+          {
+            "line": 24,
+            "observed": true
+          }
+        ],
+        "locatorMatches": true,
+        "scope": "script local, applicability unknown",
+        "observedProgress": true,
+        "observedBranch": true,
+        "serviceArgumentCount": 2
+      }
+    ],
+    "proofDemands": [
+      {
+        "question": "numeric script-local progress",
+        "requires": [
+          "qualified duration",
+          "qualified positive limit",
+          "compatible units",
+          "same scoped evaluation"
+        ],
+        "missing": [
+          "actual bindings"
+        ]
+      },
+      {
+        "question": "branch true",
+        "requiresAny": [
+          [
+            "p=true"
+          ],
+          [
+            "c=true",
+            "m=true"
+          ]
+        ],
+        "shared": [
+          "same occurrence/revision",
+          "qualified local predicate"
+        ],
+        "missing": [
+          "actual operands"
+        ]
+      },
+      {
+        "question": "branch false",
+        "requiresAny": [
+          [
+            "p=false",
+            "c=false"
+          ],
+          [
+            "p=false",
+            "m=false"
+          ]
+        ],
+        "shared": [
+          "same occurrence/revision",
+          "qualified local predicate"
+        ],
+        "missing": [
+          "actual operands"
+        ]
+      },
+      {
+        "question": "effective build time",
+        "requires": [
+          "selected creator variant",
+          "selected time-provider branch",
+          "parameter binding and unit",
+          "service result if service path",
+          "duration-limit mapping"
+        ],
+        "evidence": [
+          "O06"
+        ],
+        "missing": [
+          "loader/branch selection",
+          "engine provider or valid static projection",
+          "effective units/binding"
+        ]
+      },
+      {
+        "question": "building completed",
+        "requires": [
+          "qualified active object/script binding",
+          "actual event/state path",
+          "effect semantics and instance scope"
+        ],
+        "evidence": [
+          "O05",
+          "O08"
+        ],
+        "missing": [
+          "request acceptance",
+          "causal connection from local branch to world effect",
+          "effective finished-state predicate"
+        ]
+      },
+      {
+        "question": "construction cost deducted",
+        "requires": [
+          "effective cost rule",
+          "accepted action",
+          "payment/reservation/refund transition",
+          "scope and unit"
+        ],
+        "evidence": [
+          "O04",
+          "O07"
+        ],
+        "missing": [
+          "payment semantics"
+        ]
+      }
+    ],
+    "checks": {
+      "allEight": true,
+      "all27": true,
+      "oracleAgreement": true,
+      "exactFourMinimal": true,
+      "minimalTruth": true,
+      "minimalFalse": true,
+      "allDecisionsCertified": true,
+      "certificateMinimal": true,
+      "ruleSourceAgreement": true,
+      "bothLocators": true,
+      "bothProgress": true,
+      "bothBranch": true,
+      "variantServiceDifferent": true
+    },
+    "limits": [
+      "Predicate truth table and exhaustive partial assignments are logical derivations from historical qualified expression projections, not new native observations or live states.",
+      "Certificate minimality concerns Boolean atomic predicates under the represented abstraction, not native file acquisition costs, applicability, Lua short-circuit reachability or world effect.",
+      "Numeric progress assumes finite nonnegative duration, finite positive limit, compatible units and correct scoped bindings; no implied building_time=limit.",
+      "Source variants agree on selected local expressions only; full consumer behavior and loader selection unknown.",
+      "No new Game admission or Task/Check closure."
+    ]
+  }
+}
