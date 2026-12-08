@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "riftbreaker:search:historical-register-enumeration",
+    "schema": "ggk.record.r3",
+    "kind": "source.search",
+    "scope": "riftbreaker",
+    "context": {
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "knowledgeRevision": "rb-r3-source-discovery-1"
+    },
+    "status": "ok",
+    "qualification": "observed",
+    "content": {
+      "snapshotRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "scope": {
+        "kind": "fixed_historical_projection_arrays",
+        "inputs": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/SOURCE_REGISTER.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "b6942a39afe8ea252c0b7a603d6b7b4387774093"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/R02/SOURCE_REGISTER.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "673eb64b9afd25881322f4caaade1a83134c1ccc"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/SRC-PREP-R1/SOURCE_MAP.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "56cdbf3662deebd86299f9298647e2daccf54c93"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-strategy-r1/inventory.json",
+            "revision": "1c1b2178357344fa03a11c31bc259d3e2cde193d",
+            "digest": "d9ae217e06fd84094fa77322d21ba934eea90f10"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+          }
+        ]
+      },
+      "methodRef": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-boundary-r1/enumerate.js",
+        "revision": "1ccdd7aab37681fb7317c0a5659a1858ec0be007",
+        "digest": "5738cdb1165c8d80f7ee04198ed57b5935547747"
+      },
+      "selector": {
+        "memberPath": "entities/buildings/**/*.ent",
+        "identity": "archive/member/hash fingerprint; not occurrence"
+      },
+      "coverageBound": {
+        "universe": "supplied register rows only",
+        "inputRows": 26,
+        "uniqueFingerprints": 17,
+        "eligible": 15,
+        "excluded": 2,
+        "enumerationComplete": true,
+        "structuralClassificationComplete": false,
+        "counts": {
+          "converter_group_observed": 7,
+          "storage_marker_observed": 1,
+          "structure_unresolved": 7
+        },
+        "nativeUniverse": "open"
+      },
+      "hits": [
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "hash": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 1,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 1,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 2,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 2,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 3,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 4,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "hash": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 4,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 3,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "hash": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 5,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 5,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "hash": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 6,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 6,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_2.ent",
+          "hash": "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 7,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 7,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_3.ent",
+          "hash": "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 8,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 8,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "hash": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 9,
+              "read": "success"
+            },
+            {
+              "source": "b",
+              "index": 11,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "hash": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 10,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 11,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+          "registerRefs": [
+            {
+              "source": "a",
+              "index": 12,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "storage_marker_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "hash": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "registerRefs": [
+            {
+              "source": "b",
+              "index": 9,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "hash": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "registerRefs": [
+            {
+              "source": "b",
+              "index": 10,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "converter_group_observed",
+          "projectionCount": 1
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "hash": "324197c350c3026e8ad6d9f924d672e5f48cbe6785c6427e40ac343404389289",
+          "registerRefs": [
+            {
+              "source": "b",
+              "index": 12,
+              "read": "success"
+            }
+          ],
+          "scope": "historical fingerprint; occurrence not independently established",
+          "classification": "structure_unresolved",
+          "projectionCount": 0
+        }
+      ],
+      "unsearched": [
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_2.ent",
+          "hash": "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_3.ent",
+          "hash": "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "hash": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+          "reason": "no corresponding structural projection"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "hash": "324197c350c3026e8ad6d9f924d672e5f48cbe6785c6427e40ac343404389289",
+          "reason": "no corresponding structural projection"
+        }
+      ],
+      "limits": [
+        "Fingerprint deduplication does not establish occurrence identity; same archive/member/hash can have multiple occurrences.",
+        "No new native acquisition, no held-out sample, no formal Check closure.",
+        "Existing pending admission request unchanged."
+      ]
+    },
+    "inputs": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    ],
+    "evidence": [
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-boundary-r1/verification.json",
+        "revision": "844c37dc9b66c2751b0f0e611b6df23c9c13c477",
+        "digest": "8a581e97535046243a129f4ea4e5fcd9f5f050c1"
+      }
+    ],
+    "coverage": {
+      "state": "partial",
+      "demandRefs": [],
+      "limits": [
+        "Fingerprint deduplication does not establish occurrence identity; same archive/member/hash can have multiple occurrences.",
+        "No new native acquisition, no held-out sample, no formal Check closure.",
+        "Existing pending admission request unchanged."
+      ]
+    }
+  },
+  {
+    "id": "riftbreaker:search:historical-cross-index",
+    "schema": "ggk.record.r3",
+    "kind": "source.search",
+    "scope": "riftbreaker",
+    "context": {
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "knowledgeRevision": "rb-r3-source-discovery-1"
+    },
+    "status": "ok",
+    "qualification": "observed",
+    "content": {
+      "snapshotRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "scope": {
+        "kind": "fixed_historical_source_projection_indexes",
+        "inputs": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/manifest.json",
+            "revision": "3635ce1337b89a1afbf31c3e3b53dc5080db6c86",
+            "digest": "686b54fd5d5caee293ee3920a02acfdfae449d3c"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/discovery-frontier.json",
+            "revision": "672750f5eb83642f37bf505453995b286bb4ad91",
+            "digest": "4f928efd2ea5d36b69bd98aaf2bc6d6261ba65cd"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+            "revision": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+            "digest": "b8b268481bea58693d5046c20eb586ccae563608"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+            "revision": "60175050d373a55430917a3d69f5dac1260e9bb9",
+            "digest": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+          }
+        ]
+      },
+      "methodRef": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/explore.js",
+        "revision": "3598af7e58fc6a09bc63bba6dffabece404f0810",
+        "digest": "cf8f5ab3dc9fefe3ea6d7be896215d54820e75ed"
+      },
+      "selector": {
+        "mergeKey": "archive/member/hash",
+        "buildingPath": "entities/buildings/**/*.ent",
+        "markers": [
+          "BuildingDesc",
+          "ResourceConverterDesc",
+          "ResourceStorageDesc"
+        ],
+        "meaning": "historical structural evidence only"
+      },
+      "coverageBound": {
+        "universe": "supplied indexes only",
+        "fingerprints": 20,
+        "buildingFingerprints": 17,
+        "enumerationCompleteForSuppliedIndexes": true,
+        "nativeOccurrenceEnumeration": "unknown",
+        "nativeUniverse": "open",
+        "semanticClosure": false
+      },
+      "hits": [
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "hash": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "hash": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "hash": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "hash": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_2.ent",
+          "hash": "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_3.ent",
+          "hash": "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "hash": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "hash": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+          "origins": [
+            "historical_register",
+            "native_context"
+          ],
+          "features": [
+            "storage_marker_observed",
+            "BuildingDesc",
+            "ResourceStorageDesc"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "hash": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "hash": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "origins": [
+            "historical_register",
+            "converter_projection"
+          ],
+          "features": [
+            "converter_group_observed"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "hash": "324197c350c3026e8ad6d9f924d672e5f48cbe6785c6427e40ac343404389289",
+          "origins": [
+            "historical_register"
+          ],
+          "features": [],
+          "occurrences": []
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/items/loot/resources/biomass_plant.ent",
+          "hash": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+          "origins": [
+            "native_context"
+          ],
+          "features": [],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_connector.ent",
+          "hash": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+          "origins": [
+            "native_context"
+          ],
+          "features": [
+            "BuildingDesc",
+            "ResourceStorageDesc"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_pylon.ent",
+          "hash": "f3e114f7c4584689c37b9fd8584a529417a0e07a23baae06d9876028d255ac26",
+          "origins": [
+            "native_context"
+          ],
+          "features": [
+            "BuildingDesc",
+            "ResourceConverterDesc",
+            "ResourceStorageDesc"
+          ],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/resources/resource_carbon.ent",
+          "hash": "065d2ecc1e45beeff376efbff4330f53a00bcfa06e211f7709e26cf113c44936",
+          "origins": [
+            "native_context"
+          ],
+          "features": [],
+          "occurrences": [
+            1
+          ]
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/resources/resource_energy.ent",
+          "hash": "8c16a5e35dcecd1fc1c01f8198df6b9753e7a3a6482d3f6eb399f6587717a1d2",
+          "origins": [
+            "native_context"
+          ],
+          "features": [],
+          "occurrences": [
+            1
+          ]
+        }
+      ],
+      "unsearched": [
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "hash": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_2.ent",
+          "hash": "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory_lvl_3.ent",
+          "hash": "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "hash": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/steel_factory.ent",
+          "hash": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+          "reason": "no structural observation in supplied indexes"
+        },
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "hash": "324197c350c3026e8ad6d9f924d672e5f48cbe6785c6427e40ac343404389289",
+          "reason": "no structural observation in supplied indexes"
+        }
+      ],
+      "limits": [
+        "Exact member naming is a search lead, not an effective identity binding; fingerprint is not occurrence identity.",
+        "No new source access; unmatched does not mean absent; historical projection selection is not exhaustive.",
+        "No new admitted knowledge or formal Task closure."
+      ]
+    },
+    "inputs": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:search:historical-register-enumeration",
+        "revision": "rb-r3-source-discovery-1"
+      }
+    ],
+    "evidence": [
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/verification.json",
+        "revision": "be92966ea7ecb396361b8e310dd7fac055e679cf",
+        "digest": "2e17017b1a4b7117222b174300587a3ad53fa962"
+      }
+    ],
+    "coverage": {
+      "state": "partial",
+      "demandRefs": [],
+      "limits": [
+        "Exact member naming is a search lead, not an effective identity binding; fingerprint is not occurrence identity.",
+        "No new source access; unmatched does not mean absent; historical projection selection is not exhaustive.",
+        "No new admitted knowledge or formal Task closure."
+      ]
+    }
+  },
+  {
+    "id": "riftbreaker:search:award-reference-path-leads",
+    "schema": "ggk.record.r3",
+    "kind": "source.search",
+    "scope": "riftbreaker",
+    "context": {
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "knowledgeRevision": "rb-r3-source-discovery-1"
+    },
+    "status": "ok",
+    "qualification": "observed",
+    "content": {
+      "snapshotRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "scope": {
+        "kind": "fixed_admitted_award_tokens_and_historical_indexes",
+        "inputs": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+            "revision": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+            "digest": "b8b268481bea58693d5046c20eb586ccae563608"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+            "revision": "60175050d373a55430917a3d69f5dac1260e9bb9",
+            "digest": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+          },
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/verification.json",
+            "revision": "be92966ea7ecb396361b8e310dd7fac055e679cf",
+            "digest": "2e17017b1a4b7117222b174300587a3ad53fa962"
+          }
+        ]
+      },
+      "methodRef": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/explore.js",
+        "revision": "3598af7e58fc6a09bc63bba6dffabece404f0810",
+        "digest": "cf8f5ab3dc9fefe3ea6d7be896215d54820e75ed"
+      },
+      "selector": {
+        "pathHypothesis": "entities/{literal award token}.ent",
+        "comparison": "exact path only; no effective identity or inheritance"
+      },
+      "coverageBound": {
+        "universe": "30 selected award relations only",
+        "eligible": 30,
+        "admittedProfileNameMatches": 2,
+        "locatorOnly": 3,
+        "unresolved": 25,
+        "nativeUniverse": "open",
+        "semanticClosure": false
+      },
+      "hits": [
+        {
+          "token": "buildings/energy/energy_connector",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_connector",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "namespace": "buildings",
+          "matches": [
+            "[\"00_win_data.zip\",\"entities/buildings/energy/energy_connector.ent\",\"542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685\"]"
+          ],
+          "profiles": [],
+          "state": "locator_only",
+          "qualification": "path search lead only"
+        },
+        {
+          "token": "buildings/energy/energy_storage",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_storage",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "namespace": "buildings",
+          "matches": [
+            "[\"03_win_data.zip\",\"entities/buildings/energy/energy_storage.ent\",\"357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e\"]",
+            "[\"00_win_data.zip\",\"entities/buildings/energy/energy_storage.ent\",\"39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc\"]"
+          ],
+          "profiles": [],
+          "state": "locator_only",
+          "qualification": "path search lead only"
+        },
+        {
+          "token": "buildings/energy/plant_biomass_powerplant",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "namespace": "buildings",
+          "matches": [
+            "[\"00_win_data.zip\",\"entities/buildings/energy/plant_biomass_powerplant.ent\",\"a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7\"]"
+          ],
+          "profiles": [
+            "riftbreaker:object:building:P00"
+          ],
+          "state": "admitted_profile",
+          "qualification": "path search lead only"
+        },
+        {
+          "token": "buildings/resources/carbonium_factory",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "namespace": "buildings",
+          "matches": [
+            "[\"03_win_data.zip\",\"entities/buildings/resources/carbonium_factory.ent\",\"2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347\"]",
+            "[\"00_win_data.zip\",\"entities/buildings/resources/carbonium_factory.ent\",\"d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b\"]"
+          ],
+          "profiles": [
+            "riftbreaker:object:building:K00",
+            "riftbreaker:object:building:K03"
+          ],
+          "state": "admitted_profile",
+          "qualification": "path search lead only"
+        },
+        {
+          "token": "buildings/resources/steel_factory",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/steel_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "namespace": "buildings",
+          "matches": [
+            "[\"03_win_data.zip\",\"entities/buildings/resources/steel_factory.ent\",\"596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768\"]",
+            "[\"00_win_data.zip\",\"entities/buildings/resources/steel_factory.ent\",\"4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876\"]"
+          ],
+          "profiles": [],
+          "state": "locator_only",
+          "qualification": "path search lead only"
+        }
+      ],
+      "unsearched": [
+        {
+          "token": "buildings/energy/carbonium_powerplant",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/carbonium_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/energy/solar_panels",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/solar_panels",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/energy/wind_turbine",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/wind_turbine",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "items/loot/resources/biomass_plant_item",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:items/loot/resources/biomass_plant_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/communications_hub",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/communications_hub",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/headquarters",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/headquarters",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/headquarters_lvl_2",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/headquarters_lvl_2",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/mining_elevator",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/mining_elevator",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/outpost",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/outpost",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/repellent_drone_hub",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/repellent_drone_hub",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/main/seismic_laboratory",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/seismic_laboratory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/resources/solid_material_storage",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/solid_material_storage",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/eraser_1x1",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_1x1",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/eraser_2x2",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_2x2",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/eraser_3x3",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_3x3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/eraser_4x4",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_4x4",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/picker",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/picker",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/repair",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/repair",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/sell",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/sell",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/switch",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/switch",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "buildings/tools/upgrade",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/upgrade",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "items/loot/resources/shard_carbonium_item",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:items/loot/resources/shard_carbonium_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "items/loot/resources/shard_steel_item",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:items/loot/resources/shard_steel_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "resources/ai",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:resources/ai",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        },
+        {
+          "token": "resources/energy",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:resources/energy",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "reason": "no exact path in supplied indexes; other paths/representations unsearched"
+        }
+      ],
+      "limits": [
+        "No effective identity, actual unlock or absence inferred.",
+        "Game award refs provide search demand only; Source reports path matching, not semantic adjudication."
+      ]
+    },
+    "inputs": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:search:historical-cross-index",
+        "revision": "rb-r3-source-discovery-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/carbonium_powerplant",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_connector",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_storage",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/solar_panels",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/wind_turbine",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:items/loot/resources/biomass_plant_item",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/communications_hub",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/headquarters",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/headquarters_lvl_2",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/mining_elevator",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/outpost",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/repellent_drone_hub",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/seismic_laboratory",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/solid_material_storage",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/steel_factory",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_1x1",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_2x2",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_3x3",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/eraser_4x4",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/picker",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/repair",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/sell",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/switch",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:buildings/tools/upgrade",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:items/loot/resources/shard_carbonium_item",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:items/loot/resources/shard_steel_item",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:resources/ai",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:buildings_handling:resources/energy",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      }
+    ],
+    "evidence": [
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/verification.json",
+        "revision": "be92966ea7ecb396361b8e310dd7fac055e679cf",
+        "digest": "2e17017b1a4b7117222b174300587a3ad53fa962"
+      },
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+        "revision": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+        "digest": "b8b268481bea58693d5046c20eb586ccae563608"
+      }
+    ],
+    "coverage": {
+      "state": "partial",
+      "demandRefs": [],
+      "limits": [
+        "No effective identity, actual unlock or absence inferred.",
+        "Game award refs provide search demand only; Source reports path matching, not semantic adjudication."
+      ]
+    }
+  },
+  {
+    "id": "riftbreaker:search:native-structural-frontier",
+    "schema": "ggk.record.r3",
+    "kind": "source.search",
+    "scope": "riftbreaker",
+    "context": {
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "knowledgeRevision": "rb-r3-source-discovery-1"
+    },
+    "status": "unknown",
+    "qualification": "unknown",
+    "content": {
+      "snapshotRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      "scope": {
+        "kind": "authorized native snapshot containers; not yet enumerated in current workspace"
+      },
+      "methodRef": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-discovery-method-r1/assess.js",
+        "revision": "62704aad1af6dbc441239ae2154fd1ba74167a81",
+        "digest": "c101dcea6e55b2c6204f5b65f926ff995b422718"
+      },
+      "selector": {
+        "initialExtension": ".ent",
+        "structuralMarkers": [
+          "BuildingDesc",
+          "ResourceConverterDesc",
+          "ResourceStorageDesc"
+        ],
+        "alternativePaths": "open",
+        "methodQualification": "boundary prototype tested on synthetic data only; actual native parser not tested"
+      },
+      "coverageBound": {
+        "universe": "unknown",
+        "enumerationComplete": false,
+        "predicateComplete": false,
+        "semanticClosure": false,
+        "eligible": null
+      },
+      "hits": [],
+      "unsearched": [
+        {
+          "scope": "authorized native container occurrences and parent-scoped structural predicates",
+          "reason": "last checked workspace lacked accessible original source",
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/return/BLOCKER.json",
+            "revision": "60085d35a53934e749c93d8b6eab7172b6fcf650",
+            "digest": "36f563035216e5290988876a611ff7ec7b944b25"
+          }
+        }
+      ],
+      "limits": [
+        "No actual new native search performed; status unknown, not a negative match.",
+        "MethodRef denotes boundary accounting prototype, not an implemented native scanner."
+      ]
+    },
+    "inputs": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:search:historical-cross-index",
+        "revision": "rb-r3-source-discovery-1"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:search:award-reference-path-leads",
+        "revision": "rb-r3-source-discovery-1"
+      }
+    ],
+    "evidence": [
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-discovery-method-r1/verification.json",
+        "revision": "e8ba383c5548ab9ee92ffed3e53dfc9e3f54045c",
+        "digest": "fe1a59fdc94ceec2c102255c40ec2ebedee5930f"
+      },
+      {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/return/BLOCKER.json",
+        "revision": "60085d35a53934e749c93d8b6eab7172b6fcf650",
+        "digest": "36f563035216e5290988876a611ff7ec7b944b25"
+      }
+    ],
+    "coverage": {
+      "state": "partial",
+      "demandRefs": [],
+      "limits": [
+        "No actual new native search performed; status unknown, not a negative match.",
+        "MethodRef denotes boundary accounting prototype, not an implemented native scanner."
+      ]
+    }
+  }
+]
