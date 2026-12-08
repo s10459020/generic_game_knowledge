@@ -1,0 +1,242 @@
+{
+  "schema": "ggk.research.native-discovery-method.v1",
+  "status": "synthetic_boundary_validation_only",
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/manifest.json",
+      "revision": "3635ce1337b89a1afbf31c3e3b53dc5080db6c86",
+      "digest": "686b54fd5d5caee293ee3920a02acfdfae449d3c"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/frontier.json",
+      "revision": "6da9482daf39f97ec3f2360b3aab28aba03472b9",
+      "digest": "3c7947b6beace0e3003342ae703480ca88c7bcc7"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/SRC-PREP-R1/SOURCE_MAP.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "56cdbf3662deebd86299f9298647e2daccf54c93"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+    }
+  ],
+  "strategy": {
+    "infer": "Use representative native locators, grouped component markers and definition applicability to derive candidate selectors. Start with enumerable .ent members across authorized data containers, not only known directory or object names; classify exact parent-scoped BuildingDesc, ResourceConverterDesc, ResourceStorageDesc and unknown structures. Treat path and literal markers as leads, not effective types.",
+    "enumerate": "Freeze snapshot/container identity, enumerate central directory occurrence/index, preserve duplicate paths even identical bytes; count eligible and excluded, record failures and unknown containers.",
+    "inspect": "Read eligible members in bounded batches, retain parser/version, original field/parent evidence, matched/nonmatched/unreadable/unsupported/ambiguous per occurrence. Unknown or inherited structure remains unresolved; follow references with explicit frontier.",
+    "validate": "Independently verify member counts and sample positive/negative/unreadable classifications; use held-out actual objects after freezing predicate; record unsearched and scope exclusions. Separate enumeration completion, predicate completion, semantic sufficiency.",
+    "resume": "Reuse only matching snapshot, occurrence, content fingerprint and method revision; invalidate changed evidence; never infer absence outside predicate."
+  },
+  "historical": {
+    "containerCount": 13,
+    "memberCount": 74872,
+    "entCount": 4575,
+    "sumContainerCounts": 74872,
+    "limits": "Historical aggregate only; no current per-occurrence list or verified snapshot identity for all containers."
+  },
+  "tests": [
+    {
+      "id": "complete bounded predicate",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 3,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 0
+        },
+        "issues": [],
+        "enumerationComplete": true,
+        "predicateComplete": true,
+        "semanticComplete": false,
+        "unsearched": []
+      }
+    },
+    {
+      "id": "missing result",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 2,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 1
+        },
+        "issues": [],
+        "enumerationComplete": true,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": [
+          "[\"synthetic.zip\",\"entities/c.ent\",1]"
+        ]
+      }
+    },
+    {
+      "id": "unreadable",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 2,
+          "no_match": 1,
+          "unreadable": 1,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 0
+        },
+        "issues": [],
+        "enumerationComplete": true,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": []
+      }
+    },
+    {
+      "id": "stale hash",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 2,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 1
+        },
+        "issues": [
+          {
+            "reason": "invalid observation or stale evidence",
+            "key": "[\"synthetic.zip\",\"entities/a.ent\",1]"
+          }
+        ],
+        "enumerationComplete": false,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": [
+          "[\"synthetic.zip\",\"entities/a.ent\",1]"
+        ]
+      }
+    },
+    {
+      "id": "stale method",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 2,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 1
+        },
+        "issues": [
+          {
+            "reason": "invalid observation or stale evidence",
+            "key": "[\"synthetic.zip\",\"entities/a.ent\",1]"
+          }
+        ],
+        "enumerationComplete": false,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": [
+          "[\"synthetic.zip\",\"entities/a.ent\",1]"
+        ]
+      }
+    },
+    {
+      "id": "duplicate occurrence",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 3,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 0
+        },
+        "issues": [
+          {
+            "reason": "invalid or duplicate occurrence",
+            "key": "[\"synthetic.zip\",\"entities/a.ent\",1]"
+          }
+        ],
+        "enumerationComplete": false,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": []
+      }
+    },
+    {
+      "id": "unknown enumeration",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 3,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 0,
+          "ambiguous": 0,
+          "unsearched": 0
+        },
+        "issues": [],
+        "enumerationComplete": false,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": []
+      }
+    },
+    {
+      "id": "unsupported structure",
+      "pass": true,
+      "result": {
+        "eligible": 4,
+        "excluded": 1,
+        "counts": {
+          "match": 2,
+          "no_match": 1,
+          "unreadable": 0,
+          "unsupported": 1,
+          "ambiguous": 0,
+          "unsearched": 0
+        },
+        "issues": [],
+        "enumerationComplete": true,
+        "predicateComplete": false,
+        "semanticComplete": false,
+        "unsearched": []
+      }
+    }
+  ],
+  "limits": [
+    "Synthetic cases test closure arithmetic and stale-evidence rejection only; no actual native parser or container enumeration tested.",
+    "Input enumerationVerified is an external assertion, not automatically established; real enumeration must be independently checked.",
+    "The prototype treats supplied fingerprints as trusted evidence; production needs actual digest computation and snapshot binding.",
+    "No new source, no held-out object, no registry or formal Task change."
+  ],
+  "program": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-discovery-method-r1/assess.js",
+    "commit": "62704aad1af6dbc441239ae2154fd1ba74167a81",
+    "blob": "c101dcea6e55b2c6204f5b65f926ff995b422718"
+  }
+}
