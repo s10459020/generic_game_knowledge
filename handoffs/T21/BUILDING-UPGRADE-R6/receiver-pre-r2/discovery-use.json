@@ -1,0 +1,98 @@
+{
+  "schema": "ggk.r3.discovery-index.use-test.r1",
+  "index": {
+    "ref": "417ed59031a2f45062449aa5cc4ce2924595b0f8",
+    "blob": "61fea97fb7362c571c84cbbb652f86e956090311"
+  },
+  "question": "For HQ research Lv5 and Lv7, which physical building predicates, award providers and declared energy/health/cost definitions are available across source variants?",
+  "results": [
+    {
+      "research": "headquarters_lvl5",
+      "requiredBlueprint": "buildings/main/headquarters_lvl_4",
+      "provider": "headquarters_lvl4",
+      "definitions": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "sha256": "feef0305c308665440237c049ec4a5ba9057ed71fcca4c3ee2b0cf59b4011b7f",
+          "energy": [
+            "160"
+          ],
+          "health": "8000",
+          "defaultCost": {
+            "building_time": "120",
+            "carbonium": "3500",
+            "name": "default",
+            "steel": "3500"
+          }
+        },
+        {
+          "archive": "packs/02_win_data.zip",
+          "sha256": "96aa1467d35f10c47261b065a0941be8f3aacc1da176ef4c45283ddec69ea6f2",
+          "energy": [
+            "160"
+          ],
+          "health": "8000",
+          "defaultCost": {
+            "building_time": "120",
+            "carbonium": "3500",
+            "name": "default",
+            "steel": "3500"
+          }
+        }
+      ]
+    },
+    {
+      "research": "headquarters_lvl7",
+      "requiredBlueprint": "buildings/main/headquarters_lvl_6",
+      "provider": "headquarters_lvl6",
+      "definitions": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "sha256": "caef00ce46050353520127b66c6c582385718f103d22bf3aa0692c295864d02e",
+          "energy": [
+            "640"
+          ],
+          "health": "10000",
+          "defaultCost": {
+            "building_time": "120",
+            "carbonium": "15000",
+            "name": "default",
+            "steel": "15000"
+          }
+        },
+        {
+          "archive": "packs/02_win_data.zip",
+          "sha256": "2aaec9929d0203ffb1d311677f6d223b7fb7083b4f013b9164e0c31ff6eca3bb",
+          "energy": [
+            "640"
+          ],
+          "health": "10000",
+          "defaultCost": {
+            "building_time": "120",
+            "carbonium": "15000",
+            "name": "default",
+            "steel": "15000"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "selection": true,
+    "exactJoin": true,
+    "values": true,
+    "versionReject": true,
+    "missingNotAbsent": true,
+    "appIsolation": true
+  },
+  "transfer": {
+    "indexChars": 3636,
+    "selectedArtifactChars": 27232,
+    "selectedTotalChars": 30868,
+    "allFourArtifactChars": 47404,
+    "selectedArtifactReads": 2,
+    "indexReads": 1,
+    "comparison": "actual selected reads versus counterfactual reading all four bounded artifacts, not measured end-to-end improvement or platform token count"
+  },
+  "qualification": "Same-agent programmatic use of real evidence; no independent AI, original read, engine effect or canonical schema admission. Index does not replace validation."
+}
