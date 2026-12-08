@@ -1,0 +1,3792 @@
+{
+  "schema": "ggk.research.minimum-evidence-alternatives.v1",
+  "baseResult": {
+    "commit": "ffb6fe223aee4a5355fac4493a13a00a1e282c8b",
+    "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/resource-demand-composition-r1/result.json"
+  },
+  "branchResult": {
+    "commit": "9a4ee6d9fdf3c09b8b57451cea23955139a3b811",
+    "blob": "8a6e5b8956ae7a26fd0d3fa214d9d9e064185f3f"
+  },
+  "method": "function research(input) {\n const profiles=input.profiles, byId=new Map(profiles.map(p=>[p.id.split(\":\").pop(),p]));\n const key=(kind,...parts)=>JSON.stringify([kind,...parts]);\n const leaf=(kind,...parts)=>({op:\"leaf\",key:key(kind,...parts)});\n const and=(...xs)=>({op:\"and\",xs:xs.flat()});\n const or=(...xs)=>({op:\"or\",xs:xs.flat()});\n const producers=new Map();\n for(const p of profiles)for(const row of p.rows.filter(x=>x.direction===\"out\")){const t=row.token;if(!producers.has(t))producers.set(t,[]);producers.get(t).push(p)}\n const info={};\n function need(kind,subject,refs=[],note=\"\"){const x=leaf(kind,...subject);info[x.key]={kind,subject,refs,note};return x}\n const ref=(p)=>[p.objectRef,p.converterRef];\n function access(p,c){\n   const id=p.id.split(\":\").pop(),xs=[];\n   xs.push(need(\"effective_build\",[id],[p.buildRef],\"Effective cost, duration, completion and state effects; selected declaration not effective cost.\"));\n   xs.push(need(\"construction_access\",[id],p.awards.flatMap(a=>[a.ref,...a.prerequisites.relations]),\"Actual availability/upgrade access at context; no award path match is unknown.\"));\n   xs.push(need(\"construction_field_coverage\",[id],[p.buildRef],\"All relevant costs/requirements and missing fields resolved.\"));\n   xs.push(need(\"construction_stock\",[id],[p.buildRef],\"Enough effective resources at time of payment; no self-bootstrap from future output.\"));\n   xs.push(need(\"construction_site_and_requirements\",[id],[p.buildRef],\"Applicable placement, HQ/site and any other necessary conditions.\"));\n   return and(xs);\n }\n function makeSupply(token,consumer,c,stack=[]){\n   if(stack.includes(token))return need(\"cycle_seed_or_alternative\",[token,consumer],[],\"Cycle cannot provide initial resources from its own future output.\");\n   const ps=(producers.get(token)||[]).filter(p=>!c.allowed||c.allowed.includes(p.id.split(\":\").pop()));\n   const options=[];\n   if(c.external?.includes(token))options.push(need(\"external_supply\",[token,consumer],[],\"Adequate supplied input at required context, quantity and time; explicit scenario only.\"));\n   for(const p of ps){\n     const id=p.id.split(\":\").pop(),choices=[];\n     if(c.mode!==\"build\"&&(!c.existingOnly||c.existingOnly.includes(id)))choices.push(need(\"existing_applicable_instance\",[id],[p.objectRef],\"Actual existing building state and exact applicable profile, not path match.\"));\n     if(c.mode!==\"existing\")choices.push(access(p,c));\n     if(!choices.length)continue;\n     const reqs=[or(choices),need(\"effective_operation\",[id],ref(p),\"Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects.\"),\n       need(\"delivery\",[id,token,consumer],ref(p),\"Applicable resource transfer and usable output at consumer/goal; no automatic connectivity.\")];\n     for(const r of p.rows.filter(x=>x.direction===\"in\"))reqs.push(makeSupply(r.token,id,c,[...stack,token]));\n     if(c.goalMode===\"sustained\"&&consumer===\"goal\")reqs.push(need(\"sustained_balance\",[token,id],ref(p),\"Time-basis, repeated supply, shared resource contention, capacity and net output.\"));\n     if(c.goalMode===\"stored\"&&consumer===\"goal\")reqs.push(need(\"effective_storage\",[id,token],p.storageRef?[p.storageRef]:[],\"Verified available capacity and fill/drain/storage effect; not just max token.\"));\n     options.push(and(reqs));\n   }\n   if(!options.length)return need(\"unresolved_supply\",[token,consumer],[],\"No applicable admitted local route; requires actual acquisition knowledge or explicit supply.\");\n   return or(options);\n }\n // Exact finite formula evaluation, no truth inferred from presence of a declaration.\n function solve(expr,status={}){\n   const uniq=x=>[...new Set(x)].sort();\n   function walk(n){\n     if(n.op===\"leaf\"){const s=status[n.key]||\"unknown\";if(s===\"refuted\")return [];return [{unknown:s===\"unknown\"?[n.key]:[],assumed:s===\"assumed\"?[n.key]:[],proved:s===\"verified\"?[n.key]:[]}]}\n     if(n.op===\"or\")return n.xs.flatMap(walk);\n     return n.xs.reduce((acc,x)=>acc.flatMap(a=>walk(x).map(b=>({unknown:uniq([...a.unknown,...b.unknown]),assumed:uniq([...a.assumed,...b.assumed]),proved:uniq([...a.proved,...b.proved])}))),[{unknown:[],assumed:[],proved:[]}]);\n   }\n   const raw=walk(expr);\n   const exact=new Map(raw.map(x=>[JSON.stringify([x.unknown,x.assumed,x.proved]),x]));\n   const all=[...exact.values()];\n   // Inclusion minimal across open obligations AND assumptions, not weighted cost/optimal play.\n   const subset=(a,b)=>a.every(x=>b.includes(x));\n   const minimal=all.filter(a=>!all.some(b=>subset(b.unknown,a.unknown)&&subset(b.assumed,a.assumed)&&(b.unknown.length<a.unknown.length||b.assumed.length<a.assumed.length)));\n   const common=minimal.length?minimal[0].unknown.filter(k=>minimal.every(x=>x.unknown.includes(k))):[];\n   const min=minimal.length?Math.min(...minimal.map(x=>x.unknown.length)):null;\n   return {allCount:all.length,minimalCount:minimal.length,minimumOpenCount:min,maximumOpenCount:minimal.length?Math.max(...minimal.map(x=>x.unknown.length)):null,commonUnknown:common,minimumCountAlternatives:minimal.filter(x=>x.unknown.length===min).length,alternatives:minimal,assessment:!minimal.length?\"no_candidate_in_model\":minimal.some(x=>!x.unknown.length&&!x.assumed.length)?\"obligations_satisfied_in_model\":minimal.some(x=>!x.unknown.length)?\"conditional_obligations_satisfied_in_model\":\"insufficient_evidence\"};\n }\n const c=[\n {id:\"C1\",goal:\"carbonium\",mode:\"either\",goalMode:\"once\",external:[],premises:{}},\n {id:\"C2\",goal:\"carbonium\",mode:\"existing\",goalMode:\"once\",existingOnly:[\"K00\",\"P00\"],external:[],premises:{[key(\"existing_applicable_instance\",\"K00\")]:\"assumed\",[key(\"existing_applicable_instance\",\"P00\")]:\"assumed\"}},\n {id:\"C3\",goal:\"carbonium\",mode:\"existing\",goalMode:\"once\",existingOnly:[\"K00\"],external:[\"energy\",\"carbon_vein\"],premises:{[key(\"existing_applicable_instance\",\"K00\")]:\"assumed\",[key(\"external_supply\",\"energy\",\"K00\")]:\"assumed\",[key(\"external_supply\",\"carbon_vein\",\"K00\")]:\"assumed\"}},\n {id:\"C4\",goal:\"energy\",mode:\"build\",goalMode:\"once\",external:[],premises:{}},\n {id:\"C5\",goal:\"energy\",mode:\"existing\",goalMode:\"stored\",existingOnly:[\"P00\",\"P02\",\"P03\"],external:[],premises:{}},\n {id:\"C6\",goal:\"carbonium\",mode:\"existing\",goalMode:\"sustained\",existingOnly:[\"K00\"],external:[\"energy\",\"carbon_vein\"],premises:{[key(\"existing_applicable_instance\",\"K00\")]:\"assumed\",[key(\"external_supply\",\"energy\",\"K00\")]:\"assumed\",[key(\"external_supply\",\"carbon_vein\",\"K00\")]:\"assumed\"}},\n {id:\"C7\",goal:\"steel\",mode:\"either\",goalMode:\"once\",external:[],premises:{}}\n ];\n const cases=c.map(s=>{const formula=makeSupply(s.goal,\"goal\",s);return {...s,formula,solution:solve(formula,s.premises),worldResult:\"insufficient_evidence\"}});\n // Literal Wiki questions use admitted data, not the world-action formula.\n const wiki=[\"carbonium\",\"energy\",\"steel\"].map(t=>({token:t,question:\"selected declared output groups\",kind:\"supported_bounded_index_query\",groupRefs:(producers.get(t)||[]).map(p=>p.converterRef),count:(producers.get(t)||[]).length,globalAbsence:false}));\n // Synthetic exact logic checks, separate from game observations.\n const A=leaf(\"synthetic\",\"A\"),B=leaf(\"synthetic\",\"B\"),C=leaf(\"synthetic\",\"C\");\n const s=solve(or(and(A,B),A,and(A,C)));\n const testFormula=and(or(A,B),or(B,C));\n const truth=solve(testFormula,{[B.key]:\"verified\"});\n const hyp=solve(testFormula,{[B.key]:\"assumed\"});\n const contradiction=solve(and(A,B),{[A.key]:\"refuted\"});\n const checks={\n  exactLiteralCounts:wiki.map(x=>x.count).join(\",\")===\"4,3,0\",\n  noSteelAbsence:wiki[2].count===0&&!wiki[2].globalAbsence,\n  noActualFeasible:cases.every(x=>x.worldResult===\"insufficient_evidence\"),\n  allLocalAlternatives:cases[0].solution.allCount===48,\n  twoKnownExisting:cases[1].solution.allCount===1,\n  existingAvoidsConstruction:cases[1].solution.alternatives.every(x=>![...x.unknown,...x.assumed].some(k=>JSON.parse(k)[0].startsWith(\"construction\")||JSON.parse(k)[0]===\"effective_build\")),\n  suppliedScenarioStillNeedsMechanism:cases[2].solution.alternatives.every(x=>x.unknown.includes(key(\"effective_operation\",\"K00\"))),\n  suppliedScenarioPremisesRetained:cases[2].solution.alternatives.every(x=>x.assumed.length===3),\n  sustainedAdditionalDuty:cases[5].solution.minimumOpenCount===cases[2].solution.minimumOpenCount+1,\n  storedRequiresStorage:cases[4].solution.alternatives.every(x=>x.unknown.some(k=>JSON.parse(k)[0]===\"effective_storage\")),\n  buildNeverFutureStock:cases[3].solution.alternatives.every(x=>x.unknown.some(k=>JSON.parse(k)[0]===\"construction_stock\")),\n  steelNotInfeasible:cases[6].solution.assessment===\"insufficient_evidence\",\n  inclusionMinimal:s.minimalCount===1&&s.minimumOpenCount===1,\n  verifiedLeafDischarges:truth.assessment===\"obligations_satisfied_in_model\",\n  assumedNotVerified:hyp.assessment===\"conditional_obligations_satisfied_in_model\",\n  contradictionRejects:contradiction.assessment===\"no_candidate_in_model\",\n  syntheticNoDoubleCount:solve(and(A,A)).minimumOpenCount===1,\n  commonNotUnion:solve(and(A,or(B,C))).commonUnknown.length===1\n };\n return {wiki,cases,obligationIndex:info,checks,limits:[\"Finite candidate declaration formula only; not a complete mechanism/state-transition proof or global game search.\",\"Unknown initial state scenarios are research-selected; assumptions are not observed world state.\",\"Minimum means inclusion-minimal within explicit modeled alternatives and granularity; count is not cost/time or game optimality.\",\"A scenario that satisfies all modeled obligations still requires actual supported transition/goal verification before feasible.\",\"External supply is a separate explicit premise; no demand resolved from name or token alone.\",\"Build stock must exist before payment; no circular future output assumption.\"]};\n}",
+  "result": {
+    "wiki": [
+      {
+        "token": "carbonium",
+        "question": "selected declared output groups",
+        "kind": "supported_bounded_index_query",
+        "groupRefs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "count": 4,
+        "globalAbsence": false
+      },
+      {
+        "token": "energy",
+        "question": "selected declared output groups",
+        "kind": "supported_bounded_index_query",
+        "groupRefs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "count": 3,
+        "globalAbsence": false
+      },
+      {
+        "token": "steel",
+        "question": "selected declared output groups",
+        "kind": "supported_bounded_index_query",
+        "groupRefs": [],
+        "count": 0,
+        "globalAbsence": false
+      }
+    ],
+    "cases": [
+      {
+        "id": "C1",
+        "goal": "carbonium",
+        "mode": "either",
+        "goalMode": "once",
+        "external": [],
+        "premises": {},
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K00\"]"
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"K00\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P00\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P00\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P00\",\"energy\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P02\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P02\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P02\",\"energy\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P03\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P03\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P03\",\"energy\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K02\"]"
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"K02\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K02\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P00\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P00\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P00\",\"energy\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P02\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P02\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P02\",\"energy\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P03\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P03\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P03\",\"energy\",\"K02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K03\"]"
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"K03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K03\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P00\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P00\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P00\",\"energy\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P02\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P02\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P02\",\"energy\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P03\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P03\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P03\",\"energy\",\"K03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K03L3\"]"
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"K03L3\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K03L3\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P00\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P00\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P00\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P02\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P02\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P02\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P03\"]"
+                            },
+                            {
+                              "op": "and",
+                              "xs": [
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"effective_build\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_access\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_field_coverage\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_stock\",\"P03\"]"
+                                },
+                                {
+                                  "op": "leaf",
+                                  "key": "[\"construction_site_and_requirements\",\"P03\"]"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 48,
+          "minimalCount": 48,
+          "minimumOpenCount": 8,
+          "maximumOpenCount": 16,
+          "commonUnknown": [],
+          "minimumCountAlternatives": 12,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K00\"]",
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"K00\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"K00\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"K00\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K00\"]",
+                "[\"effective_build\",\"K00\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K02\"]",
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"K02\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"K02\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"K02\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K02\"]",
+                "[\"effective_build\",\"K02\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K02\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03\"]",
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"K03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"K03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"K03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03\"]",
+                "[\"effective_build\",\"K03\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K03\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"K03L3\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"K03L3\"]",
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"K03L3\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"K03L3\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"K03L3\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]",
+                "[\"effective_build\",\"K03L3\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"K03L3\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C2",
+        "goal": "carbonium",
+        "mode": "existing",
+        "goalMode": "once",
+        "existingOnly": [
+          "K00",
+          "P00"
+        ],
+        "external": [],
+        "premises": {
+          "[\"existing_applicable_instance\",\"K00\"]": "assumed",
+          "[\"existing_applicable_instance\",\"P00\"]": "assumed"
+        },
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "or",
+                          "xs": [
+                            {
+                              "op": "leaf",
+                              "key": "[\"existing_applicable_instance\",\"P00\"]"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_operation\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"delivery\",\"P00\",\"energy\",\"K00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 1,
+          "minimalCount": 1,
+          "minimumOpenCount": 6,
+          "maximumOpenCount": 6,
+          "commonUnknown": [
+            "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+            "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+            "[\"effective_operation\",\"K00\"]",
+            "[\"effective_operation\",\"P00\"]",
+            "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+            "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+          ],
+          "minimumCountAlternatives": 1,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"K00\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]",
+                "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]"
+              ],
+              "assumed": [
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"existing_applicable_instance\",\"P00\"]"
+              ],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C3",
+        "goal": "carbonium",
+        "mode": "existing",
+        "goalMode": "once",
+        "existingOnly": [
+          "K00"
+        ],
+        "external": [
+          "energy",
+          "carbon_vein"
+        ],
+        "premises": {
+          "[\"existing_applicable_instance\",\"K00\"]": "assumed",
+          "[\"external_supply\",\"energy\",\"K00\"]": "assumed",
+          "[\"external_supply\",\"carbon_vein\",\"K00\"]": "assumed"
+        },
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"external_supply\",\"energy\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"external_supply\",\"carbon_vein\",\"K00\"]"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 1,
+          "minimalCount": 1,
+          "minimumOpenCount": 2,
+          "maximumOpenCount": 2,
+          "commonUnknown": [
+            "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+            "[\"effective_operation\",\"K00\"]"
+          ],
+          "minimumCountAlternatives": 1,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"effective_operation\",\"K00\"]"
+              ],
+              "assumed": [
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"external_supply\",\"carbon_vein\",\"K00\"]",
+                "[\"external_supply\",\"energy\",\"K00\"]"
+              ],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C4",
+        "goal": "energy",
+        "mode": "build",
+        "goalMode": "once",
+        "external": [],
+        "premises": {},
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"P00\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"P00\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P00\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"P02\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"P02\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P02\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P02\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "and",
+                      "xs": [
+                        {
+                          "op": "leaf",
+                          "key": "[\"effective_build\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_access\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_field_coverage\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_stock\",\"P03\"]"
+                        },
+                        {
+                          "op": "leaf",
+                          "key": "[\"construction_site_and_requirements\",\"P03\"]"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P03\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P03\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 3,
+          "minimalCount": 3,
+          "minimumOpenCount": 8,
+          "maximumOpenCount": 8,
+          "commonUnknown": [],
+          "minimumCountAlternatives": 3,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"construction_access\",\"P00\"]",
+                "[\"construction_field_coverage\",\"P00\"]",
+                "[\"construction_site_and_requirements\",\"P00\"]",
+                "[\"construction_stock\",\"P00\"]",
+                "[\"delivery\",\"P00\",\"energy\",\"goal\"]",
+                "[\"effective_build\",\"P00\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P02\"]",
+                "[\"construction_field_coverage\",\"P02\"]",
+                "[\"construction_site_and_requirements\",\"P02\"]",
+                "[\"construction_stock\",\"P02\"]",
+                "[\"delivery\",\"P02\",\"energy\",\"goal\"]",
+                "[\"effective_build\",\"P02\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"construction_access\",\"P03\"]",
+                "[\"construction_field_coverage\",\"P03\"]",
+                "[\"construction_site_and_requirements\",\"P03\"]",
+                "[\"construction_stock\",\"P03\"]",
+                "[\"delivery\",\"P03\",\"energy\",\"goal\"]",
+                "[\"effective_build\",\"P03\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C5",
+        "goal": "energy",
+        "mode": "existing",
+        "goalMode": "stored",
+        "existingOnly": [
+          "P00",
+          "P02",
+          "P03"
+        ],
+        "external": [],
+        "premises": {},
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"P00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P00\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_storage\",\"P00\",\"energy\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"P02\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P02\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P02\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_storage\",\"P02\",\"energy\"]"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"P03\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"P03\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"P03\",\"energy\",\"goal\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_storage\",\"P03\",\"energy\"]"
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 3,
+          "minimalCount": 3,
+          "minimumOpenCount": 5,
+          "maximumOpenCount": 5,
+          "commonUnknown": [],
+          "minimumCountAlternatives": 3,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"delivery\",\"P00\",\"energy\",\"goal\"]",
+                "[\"effective_operation\",\"P00\"]",
+                "[\"effective_storage\",\"P00\",\"energy\"]",
+                "[\"existing_applicable_instance\",\"P00\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"P02\",\"energy\",\"goal\"]",
+                "[\"effective_operation\",\"P02\"]",
+                "[\"effective_storage\",\"P02\",\"energy\"]",
+                "[\"existing_applicable_instance\",\"P02\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            },
+            {
+              "unknown": [
+                "[\"delivery\",\"P03\",\"energy\",\"goal\"]",
+                "[\"effective_operation\",\"P03\"]",
+                "[\"effective_storage\",\"P03\",\"energy\"]",
+                "[\"existing_applicable_instance\",\"P03\"]",
+                "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C6",
+        "goal": "carbonium",
+        "mode": "existing",
+        "goalMode": "sustained",
+        "existingOnly": [
+          "K00"
+        ],
+        "external": [
+          "energy",
+          "carbon_vein"
+        ],
+        "premises": {
+          "[\"existing_applicable_instance\",\"K00\"]": "assumed",
+          "[\"external_supply\",\"energy\",\"K00\"]": "assumed",
+          "[\"external_supply\",\"carbon_vein\",\"K00\"]": "assumed"
+        },
+        "formula": {
+          "op": "or",
+          "xs": [
+            {
+              "op": "and",
+              "xs": [
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"existing_applicable_instance\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"effective_operation\",\"K00\"]"
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]"
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"external_supply\",\"energy\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "xs": [
+                    {
+                      "op": "leaf",
+                      "key": "[\"external_supply\",\"carbon_vein\",\"K00\"]"
+                    }
+                  ]
+                },
+                {
+                  "op": "leaf",
+                  "key": "[\"sustained_balance\",\"carbonium\",\"K00\"]"
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "allCount": 1,
+          "minimalCount": 1,
+          "minimumOpenCount": 3,
+          "maximumOpenCount": 3,
+          "commonUnknown": [
+            "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+            "[\"effective_operation\",\"K00\"]",
+            "[\"sustained_balance\",\"carbonium\",\"K00\"]"
+          ],
+          "minimumCountAlternatives": 1,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]",
+                "[\"effective_operation\",\"K00\"]",
+                "[\"sustained_balance\",\"carbonium\",\"K00\"]"
+              ],
+              "assumed": [
+                "[\"existing_applicable_instance\",\"K00\"]",
+                "[\"external_supply\",\"carbon_vein\",\"K00\"]",
+                "[\"external_supply\",\"energy\",\"K00\"]"
+              ],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C7",
+        "goal": "steel",
+        "mode": "either",
+        "goalMode": "once",
+        "external": [],
+        "premises": {},
+        "formula": {
+          "op": "leaf",
+          "key": "[\"unresolved_supply\",\"steel\",\"goal\"]"
+        },
+        "solution": {
+          "allCount": 1,
+          "minimalCount": 1,
+          "minimumOpenCount": 1,
+          "maximumOpenCount": 1,
+          "commonUnknown": [
+            "[\"unresolved_supply\",\"steel\",\"goal\"]"
+          ],
+          "minimumCountAlternatives": 1,
+          "alternatives": [
+            {
+              "unknown": [
+                "[\"unresolved_supply\",\"steel\",\"goal\"]"
+              ],
+              "assumed": [],
+              "proved": []
+            }
+          ],
+          "assessment": "insufficient_evidence"
+        },
+        "worldResult": "insufficient_evidence"
+      }
+    ],
+    "obligationIndex": {
+      "[\"existing_applicable_instance\",\"K00\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"K00\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"K00\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"K00\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"K00\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"K00\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"K00\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"K00\",\"carbonium\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "K00",
+          "carbonium",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"existing_applicable_instance\",\"P00\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"P00\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"P00\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"P00\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"P00\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"P00\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"P00\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "P00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"P00\",\"energy\",\"K00\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P00",
+          "energy",
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"biomass_plant\",\"P00\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "biomass_plant",
+          "P00"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"existing_applicable_instance\",\"P02\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"P02\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"P02\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "P02"
+        ],
+        "refs": [],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"P02\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"P02\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"P02\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"P02\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "P02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"P02\",\"energy\",\"K00\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P02",
+          "energy",
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"biomass_plant\",\"P02\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "biomass_plant",
+          "P02"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"existing_applicable_instance\",\"P03\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"P03\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"P03\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "P03"
+        ],
+        "refs": [],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"P03\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"P03\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"P03\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"P03\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "P03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"P03\",\"energy\",\"K00\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P03",
+          "energy",
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"biomass_plant\",\"P03\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "biomass_plant",
+          "P03"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"unresolved_supply\",\"carbon_vein\",\"K00\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "carbon_vein",
+          "K00"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"existing_applicable_instance\",\"K02\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"K02\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"K02\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "K02"
+        ],
+        "refs": [],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"K02\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"K02\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"K02\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"K02\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"K02\",\"carbonium\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "K02",
+          "carbonium",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P00\",\"energy\",\"K02\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P00",
+          "energy",
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P02\",\"energy\",\"K02\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P02",
+          "energy",
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P03\",\"energy\",\"K02\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P03",
+          "energy",
+          "K02"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"carbon_vein\",\"K02\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "carbon_vein",
+          "K02"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"existing_applicable_instance\",\"K03\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"K03\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"K03\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"K03\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"K03\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"K03\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"K03\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"K03\",\"carbonium\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "K03",
+          "carbonium",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P00\",\"energy\",\"K03\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P00",
+          "energy",
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P02\",\"energy\",\"K03\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P02",
+          "energy",
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P03\",\"energy\",\"K03\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P03",
+          "energy",
+          "K03"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"carbon_vein\",\"K03\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "carbon_vein",
+          "K03"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"existing_applicable_instance\",\"K03L3\"]": {
+        "kind": "existing_applicable_instance",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Actual existing building state and exact applicable profile, not path match."
+      },
+      "[\"effective_build\",\"K03L3\"]": {
+        "kind": "effective_build",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Effective cost, duration, completion and state effects; selected declaration not effective cost."
+      },
+      "[\"construction_access\",\"K03L3\"]": {
+        "kind": "construction_access",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [],
+        "note": "Actual availability/upgrade access at context; no award path match is unknown."
+      },
+      "[\"construction_field_coverage\",\"K03L3\"]": {
+        "kind": "construction_field_coverage",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "All relevant costs/requirements and missing fields resolved."
+      },
+      "[\"construction_stock\",\"K03L3\"]": {
+        "kind": "construction_stock",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Enough effective resources at time of payment; no self-bootstrap from future output."
+      },
+      "[\"construction_site_and_requirements\",\"K03L3\"]": {
+        "kind": "construction_site_and_requirements",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Applicable placement, HQ/site and any other necessary conditions."
+      },
+      "[\"effective_operation\",\"K03L3\"]": {
+        "kind": "effective_operation",
+        "subject": [
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Verified effective conversion, activation, positive output, timing/quantity and necessary operating effects."
+      },
+      "[\"delivery\",\"K03L3\",\"carbonium\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "K03L3",
+          "carbonium",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P00\",\"energy\",\"K03L3\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P00",
+          "energy",
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P02\",\"energy\",\"K03L3\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P02",
+          "energy",
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P03\",\"energy\",\"K03L3\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P03",
+          "energy",
+          "K03L3"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"unresolved_supply\",\"carbon_vein\",\"K03L3\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "carbon_vein",
+          "K03L3"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      },
+      "[\"external_supply\",\"energy\",\"K00\"]": {
+        "kind": "external_supply",
+        "subject": [
+          "energy",
+          "K00"
+        ],
+        "refs": [],
+        "note": "Adequate supplied input at required context, quantity and time; explicit scenario only."
+      },
+      "[\"external_supply\",\"carbon_vein\",\"K00\"]": {
+        "kind": "external_supply",
+        "subject": [
+          "carbon_vein",
+          "K00"
+        ],
+        "refs": [],
+        "note": "Adequate supplied input at required context, quantity and time; explicit scenario only."
+      },
+      "[\"delivery\",\"P00\",\"energy\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P00",
+          "energy",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P02\",\"energy\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P02",
+          "energy",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"delivery\",\"P03\",\"energy\",\"goal\"]": {
+        "kind": "delivery",
+        "subject": [
+          "P03",
+          "energy",
+          "goal"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Applicable resource transfer and usable output at consumer/goal; no automatic connectivity."
+      },
+      "[\"effective_storage\",\"P00\",\"energy\"]": {
+        "kind": "effective_storage",
+        "subject": [
+          "P00",
+          "energy"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Verified available capacity and fill/drain/storage effect; not just max token."
+      },
+      "[\"effective_storage\",\"P02\",\"energy\"]": {
+        "kind": "effective_storage",
+        "subject": [
+          "P02",
+          "energy"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Verified available capacity and fill/drain/storage effect; not just max token."
+      },
+      "[\"effective_storage\",\"P03\",\"energy\"]": {
+        "kind": "effective_storage",
+        "subject": [
+          "P03",
+          "energy"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:storage-max-declaration-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "note": "Verified available capacity and fill/drain/storage effect; not just max token."
+      },
+      "[\"sustained_balance\",\"carbonium\",\"K00\"]": {
+        "kind": "sustained_balance",
+        "subject": [
+          "carbonium",
+          "K00"
+        ],
+        "refs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "note": "Time-basis, repeated supply, shared resource contention, capacity and net output."
+      },
+      "[\"unresolved_supply\",\"steel\",\"goal\"]": {
+        "kind": "unresolved_supply",
+        "subject": [
+          "steel",
+          "goal"
+        ],
+        "refs": [],
+        "note": "No applicable admitted local route; requires actual acquisition knowledge or explicit supply."
+      }
+    },
+    "checks": {
+      "exactLiteralCounts": true,
+      "noSteelAbsence": true,
+      "noActualFeasible": true,
+      "allLocalAlternatives": true,
+      "twoKnownExisting": true,
+      "existingAvoidsConstruction": true,
+      "suppliedScenarioStillNeedsMechanism": true,
+      "suppliedScenarioPremisesRetained": true,
+      "sustainedAdditionalDuty": true,
+      "storedRequiresStorage": true,
+      "buildNeverFutureStock": true,
+      "steelNotInfeasible": true,
+      "inclusionMinimal": true,
+      "verifiedLeafDischarges": true,
+      "assumedNotVerified": true,
+      "contradictionRejects": true,
+      "syntheticNoDoubleCount": true,
+      "commonNotUnion": true
+    },
+    "limits": [
+      "Finite candidate declaration formula only; not a complete mechanism/state-transition proof or global game search.",
+      "Unknown initial state scenarios are research-selected; assumptions are not observed world state.",
+      "Minimum means inclusion-minimal within explicit modeled alternatives and granularity; count is not cost/time or game optimality.",
+      "A scenario that satisfies all modeled obligations still requires actual supported transition/goal verification before feasible.",
+      "External supply is a separate explicit premise; no demand resolved from name or token alone.",
+      "Build stock must exist before payment; no circular future output assumption."
+    ]
+  }
+}
