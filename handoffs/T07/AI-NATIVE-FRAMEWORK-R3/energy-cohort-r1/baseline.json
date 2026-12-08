@@ -1,0 +1,634 @@
+{
+  "schema": "ggk.research.cohort-baseline.v1",
+  "scope": "riftbreaker",
+  "status": "research_only",
+  "cohortDefinition": "Six distinct building blueprint references awarded by selected basic_energy_production node; exclude item award; not all game energy buildings.",
+  "snapshot": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+  },
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/contribution.json",
+      "revision": "b243cfe1fe47d299f99b18347e5bd2d84707bf9b",
+      "digest": "e3c76b850b1dc4e08b66f4233393a36d1116c932"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+      "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-scenario-g01/scenario.json",
+      "revision": "d20c039636c7a48fc841ba538164c1eaae2be17e",
+      "digest": "6e3e19db2198a0b9641536fea01b73f2db3bbf6d"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json",
+      "revision": "b96d06c1185e85c70b5198f79793e14766314e1f",
+      "digest": "d26c48dd90cc9ee62209b73b25a4c34f202d5b88"
+    }
+  ],
+  "fields": [
+    "nativeMember",
+    "constructionTimeToken",
+    "constructionCost",
+    "constructionRequire",
+    "converterGroup",
+    "storageGroup"
+  ],
+  "profiles": [
+    {
+      "blueprint": "buildings/energy/carbonium_powerplant",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/carbonium_powerplant",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [],
+      "profile": {
+        "nativeMember": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionTimeToken": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionCost": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionRequire": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "converterGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "storageGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        }
+      }
+    },
+    {
+      "blueprint": "buildings/energy/energy_connector",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_connector",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [
+        {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 5542,
+            "central_index_0": 43155,
+            "member": "entities/buildings/energy/energy_connector.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+            "source_id": "ENERGY_CONNECTOR_ENT"
+          },
+          "projection": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        }
+      ],
+      "profile": {
+        "nativeMember": {
+          "state": "present",
+          "value": {
+            "archive": "00_win_data.zip",
+            "bytes": 5542,
+            "central_index_0": 43155,
+            "member": "entities/buildings/energy/energy_connector.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+            "source_id": "ENERGY_CONNECTOR_ENT"
+          },
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          }
+        },
+        "constructionTimeToken": {
+          "state": "present",
+          "value": [
+            {
+              "context": "building_time 1",
+              "line": 24,
+              "terms": [
+                "building_time"
+              ]
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          },
+          "limit": "Literal token only."
+        },
+        "constructionCost": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionRequire": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "converterGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "storageGroup": {
+          "state": "partial",
+          "value": [
+            {
+              "context": "ResourceStorageDesc",
+              "line": 33,
+              "terms": [
+                "resource",
+                "ResourceStorageDesc"
+              ]
+            },
+            {
+              "context": "resource \t\t\t\"energy\"",
+              "line": 39,
+              "terms": [
+                "resource"
+              ]
+            },
+            {
+              "context": "distribution_radius\t\"5\"",
+              "line": 40,
+              "terms": [
+                "distribution_radius"
+              ]
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_CONNECTOR_ENT"
+          },
+          "limit": "Selected hits only, parent group and all fields not verified."
+        }
+      }
+    },
+    {
+      "blueprint": "buildings/energy/energy_storage",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_storage",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [
+        {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 5568,
+            "central_index_0": 43508,
+            "member": "entities/buildings/energy/energy_storage.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+            "source_id": "ENERGY_STORAGE_ENT"
+          },
+          "projection": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_STORAGE_ENT"
+          }
+        }
+      ],
+      "profile": {
+        "nativeMember": {
+          "state": "present",
+          "value": {
+            "archive": "00_win_data.zip",
+            "bytes": 5568,
+            "central_index_0": 43508,
+            "member": "entities/buildings/energy/energy_storage.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+            "source_id": "ENERGY_STORAGE_ENT"
+          },
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_STORAGE_ENT"
+          }
+        },
+        "constructionTimeToken": {
+          "state": "present",
+          "value": [
+            {
+              "context": "building_time 30",
+              "line": 23,
+              "terms": [
+                "building_time"
+              ]
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_STORAGE_ENT"
+          },
+          "limit": "Literal token only."
+        },
+        "constructionCost": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionRequire": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "converterGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "storageGroup": {
+          "state": "partial",
+          "value": [
+            {
+              "context": "ResourceStorageDesc",
+              "line": 32,
+              "terms": [
+                "resource",
+                "ResourceStorageDesc"
+              ]
+            },
+            {
+              "context": "resource \"energy\"",
+              "line": 38,
+              "terms": [
+                "resource"
+              ]
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "connector_and_resource_contexts.ENERGY_STORAGE_ENT"
+          },
+          "limit": "Selected hits only, parent group and all fields not verified."
+        }
+      }
+    },
+    {
+      "blueprint": "buildings/energy/plant_biomass_powerplant",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [
+        {
+          "locator": {
+            "archive": "00_win_data.zip",
+            "bytes": 8169,
+            "central_index_0": 58520,
+            "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+            "source_id": "P00"
+          },
+          "projection": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00"
+          }
+        }
+      ],
+      "profile": {
+        "nativeMember": {
+          "state": "present",
+          "value": {
+            "archive": "00_win_data.zip",
+            "bytes": 8169,
+            "central_index_0": 58520,
+            "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+            "occurrence": 1,
+            "qualification": "direct_local_zip_member",
+            "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+            "source_id": "P00"
+          },
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00"
+          }
+        },
+        "constructionTimeToken": {
+          "state": "present",
+          "value": [
+            "10"
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+            "selector": "/snapshot/view/claims/5"
+          },
+          "limit": "No time unit established."
+        },
+        "constructionCost": {
+          "state": "present",
+          "value": [
+            {
+              "resource": "carbonium",
+              "token": [
+                "\"100\""
+              ],
+              "ref": {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+                "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+                "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+                "selector": "/snapshot/view/claims/6"
+              }
+            },
+            {
+              "resource": "steel",
+              "token": [
+                "\"20\""
+              ],
+              "ref": {
+                "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+                "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+                "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+                "selector": "/snapshot/view/claims/9"
+              }
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+            "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+            "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+            "selector": "obligations.O04.context.native.P00"
+          },
+          "limit": "Observed components only; completeness and actual debit unproved."
+        },
+        "constructionRequire": {
+          "state": "present",
+          "value": [
+            {
+              "line": 15,
+              "token": "\"headquarters\""
+            }
+          ],
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+            "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+            "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+            "selector": "obligations.O04.context.native.P00"
+          },
+          "limit": "Literal requirement references only."
+        },
+        "converterGroup": {
+          "state": "present",
+          "value": {
+            "block": [
+              35,
+              55
+            ],
+            "rows": [
+              {
+                "direction": "in",
+                "direction_block": [
+                  37,
+                  43
+                ],
+                "field_lines": {
+                  "resource": 40,
+                  "value": 41
+                },
+                "resource": "biomass_plant",
+                "resource_block": [
+                  39,
+                  42
+                ],
+                "value_token": "\"1\""
+              },
+              {
+                "direction": "out",
+                "direction_block": [
+                  46,
+                  52
+                ],
+                "field_lines": {
+                  "resource": 49,
+                  "value": 50
+                },
+                "resource": "energy",
+                "resource_block": [
+                  48,
+                  51
+                ],
+                "value_token": "\"100\""
+              }
+            ],
+            "directFields": {
+              "priority": [
+                {
+                  "line": 53,
+                  "native_key": "priority",
+                  "native_token": "9"
+                }
+              ],
+              "reset_interval": [
+                {
+                  "line": 54,
+                  "native_key": "reset_interval",
+                  "native_token": "0.5"
+                }
+              ]
+            }
+          },
+          "evidence": {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+            "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+            "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+            "selector": "converter_projections.P00"
+          },
+          "limit": "Native grouped declarations only; effective rates unknown."
+        },
+        "storageGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        }
+      }
+    },
+    {
+      "blueprint": "buildings/energy/solar_panels",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/solar_panels",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [],
+      "profile": {
+        "nativeMember": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionTimeToken": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionCost": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionRequire": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "converterGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "storageGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        }
+      }
+    },
+    {
+      "blueprint": "buildings/energy/wind_turbine",
+      "awardRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/wind_turbine",
+        "revision": "rb-r3-research-path-pilot-1"
+      },
+      "isVisibleToken": "1",
+      "sources": [],
+      "profile": {
+        "nativeMember": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionTimeToken": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionCost": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "constructionRequire": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "converterGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        },
+        "storageGroup": {
+          "state": "unobserved",
+          "limit": "No corresponding evidence in the selected prior artifacts; not proven absent."
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "nativeMember": {
+      "present": 3,
+      "partial": 0,
+      "unobserved": 3
+    },
+    "constructionTimeToken": {
+      "present": 3,
+      "partial": 0,
+      "unobserved": 3
+    },
+    "constructionCost": {
+      "present": 1,
+      "partial": 0,
+      "unobserved": 5
+    },
+    "constructionRequire": {
+      "present": 1,
+      "partial": 0,
+      "unobserved": 5
+    },
+    "converterGroup": {
+      "present": 1,
+      "partial": 0,
+      "unobserved": 5
+    },
+    "storageGroup": {
+      "present": 0,
+      "partial": 2,
+      "unobserved": 4
+    }
+  },
+  "unobservedMemberEvidence": [
+    "buildings/energy/carbonium_powerplant",
+    "buildings/energy/solar_panels",
+    "buildings/energy/wind_turbine"
+  ],
+  "knownExternalComparison": {
+    "blueprint": "buildings/energy/energy_pylon",
+    "reason": "outside selected award cohort; available reference for separate generalization check, not denominator",
+    "locator": {
+      "archive": "00_win_data.zip",
+      "bytes": 12559,
+      "central_index_0": 45366,
+      "member": "entities/buildings/energy/energy_pylon.ent",
+      "occurrence": 1,
+      "qualification": "direct_local_zip_member",
+      "sha256": "f3e114f7c4584689c37b9fd8584a529417a0e07a23baae06d9876028d255ac26",
+      "source_id": "ENERGY_PYLON_ENT"
+    },
+    "evidence": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "selector": "connector_and_resource_contexts.ENERGY_PYLON_ENT"
+    }
+  },
+  "limits": [
+    "Coverage is existing evidence availability for six references, not full-game coverage or validated knowledge completion.",
+    "No new native extraction, no claim that unobserved fields are absent.",
+    "All Game projection/semantic admission decisions retained; this is a research baseline not a new registry."
+  ],
+  "next": "Complete bounded same-type profiles using a single common workflow; use existing evidence before new authorized native acquisition; hold distinct new blueprints out of rule design for generalization check. Preserve structural exceptions, do not force all buildings into converter format."
+}
