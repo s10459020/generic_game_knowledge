@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (T21 BUILDING-UPGRADE-R6; adaptive scope)
+- Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/5d013e3759824ebded617bfb8875da4e8f107480/handoffs/T21/BUILDING-UPGRADE-R6/REQUEST.md) @ `5d013e3759824ebded617bfb8875da4e8f107480`, blob `943545368a875c84abab1889ecb45d6e8199b6f5`; branch `handoff/arc-06`; return `handoffs/T21/BUILDING-UPGRADE-R6/return/`.
+- HQ frontier @69eb221396277808b7d105a73d464fa18a4b6ef7, 14 HQ definition projections, exact five research building-gate joins, conditional declared cost subtotals only. Investigate actual upgrade entry, source-visible mechanism and research-to-building transition. Do not conflate technology level, award, physical building, or engine effect; do not repeat known inaccessible engine work.
+- Adaptive L3 with bounded L4, independent static original-context checks, compact shards, practical shared Wiki/Guide use and explicit gaps. Retain G-01 and R5 bounded results. No new formal closure, product version or authority.
+- Library GGK R4, AI-Native R3, TWINMOD v2.6 authoritative; same authorized local read-only source and legal scope, no game execution or restricted original publication. User-triggered only.
+
+## Previous entry (retired)
 ## Current — idle (R5 bounded return received)
 - T21 RESEARCH-CAPACITY-R5 returned; receiver review @`df0fef98f4e989a678262ae4d2935506aed36ead` (blob `0ad5c01938b65ec79d2f045c5df5cf2df41b307f`); building-gate join @`1873779e9700ef0f8de0246d6ae90eda67b7f860` (blob `90ca8296f4d4a71656b05e9192841e9fcb0ecfde`).
 - Accept bounded original-context roles and capacity-call parameters. No verified world-state capacity change, effective payment, complete Guide or formal Task/Check/Target closure. Preserve original return and remaining frontier.
