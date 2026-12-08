@@ -1,0 +1,1422 @@
+{
+  "schema": "ggk.research.branch-sensitive-demand.v1",
+  "baseResult": {
+    "commit": "ffb6fe223aee4a5355fac4493a13a00a1e282c8b",
+    "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/resource-demand-composition-r1/result.json"
+  },
+  "method": "function refine(result){\n const profiles=result.profiles, byId=new Map(profiles.map(p=>[p.id,p]));\n const resourceProducers=new Map();\n for(const p of profiles)for(const row of p.rows.filter(x=>x.direction===\"out\")){if(!resourceProducers.has(row.token))resourceProducers.set(row.token,[]);resourceProducers.get(row.token).push(p.id)}\n // Every route branch is a choice of a selected declaration, never a mandatory all-producer conjunction.\n function expand(token,stack=[]){\n   if(stack.includes(token))return {token,status:\"cycle_requires_initial_supply\",alternatives:[]};\n   const ps=resourceProducers.get(token)||[];\n   if(!ps.length)return {token,status:\"unresolved_supply\",alternatives:[]};\n   return {token,status:\"candidate_declaration_alternatives\",alternatives:ps.map(id=>{\n     const p=byId.get(id);\n     const build=p.buildFields.filter(f=>f.name!==\"building_time\").map(f=>({token:f.name,presence:f.presence,declaredValues:f.entries.map(e=>e.numeric),supplyStatus:f.presence!==\"present\"?\"unknown_field\":resourceProducers.has(f.name)?\"selected_producer_exists_not_bootstrapped\":\"no_selected_producer\",producerOptions:resourceProducers.get(f.name)||[]}));\n     return {profile:id,objectRef:p.objectRef,operationInputs:p.rows.filter(x=>x.direction===\"in\").map(x=>expand(x.token,[...stack,token])),buildInputs:build,buildRequirements:p.requireRefs,siteRequirements:p.siteRefs,access:p.awards.length?\"literal_award_match\":\"unknown_access\",storage:p.storageRef?\"literal_max_only\":\"not_observed\",feasibility:\"unknown\"};\n   })};\n }\n const trees=result.answers.map(a=>({goal:a.goal,tree:expand(a.goal)}));\n // Generate obligations shared across alternate branches versus evidence needed only if a specific branch is chosen.\n const branchDemands=new Map();\n function add(k,t,g,route,why){const key=JSON.stringify([k,t]);if(!branchDemands.has(key))branchDemands.set(key,{kind:k,subject:t,goals:[],branchPaths:[],reasons:[]});const d=branchDemands.get(key);if(!d.goals.includes(g))d.goals.push(g);if(!d.branchPaths.includes(route))d.branchPaths.push(route);if(!d.reasons.includes(why))d.reasons.push(why)}\n function walk(node,g,route){\n   if(!node.alternatives.length){add(\"operating_supply\",node.token,g,route,node.status);return}\n   for(const alt of node.alternatives){const p=route+\"/\"+alt.profile;\n     for(const f of alt.buildInputs){\n       if(f.presence!==\"present\"){add(\"build_field_presence\",alt.profile+\"/\"+f.token,g,p,\"unobserved is not zero\");continue}\n       add(\"construction_supply\",f.token,g,p,f.supplyStatus);\n       if(f.token===node.token||f.producerOptions.includes(alt.profile))add(\"bootstrap_initial_stock\",f.token,g,p,\"declared construction requires same resource as selected output; not proof of runtime deadlock\");\n     }\n     for(const x of alt.operationInputs)walk(x,g,p);\n   }\n }\n for(const a of trees)walk(a.tree,a.goal,a.goal);\n // A same-name fingerprint is a discovery lead only; no effect or identity assertion.\n const leads=new Map();\n for(const f of result.frontier){const key=f.path;if(!leads.has(key))leads.set(key,{path:key,locatorRefs:f.locators,awardRefs:f.researchAwardRefs,demands:[],qualification:\"lexical_lead_only\"});const a=leads.get(key);if(!a.demands.some(d=>JSON.stringify(d)===JSON.stringify(f.demand)))a.demands.push(f.demand)}\n return {trees,branchDemands:[...branchDemands.values()],distinctLeads:[...leads.values()],limits:[\"Alternative profiles are not all mandatory; branch paths show affected candidate alternatives, not validated routes.\",\"Build and operation quantities are not added or compared; bootstrap is a literal dependency, not a proven cycle in world dynamics.\",\"Construction supply discovery is separate from operating-input reachability.\",\"No effective identity, feasibility, or globally exhaustive producer list.\"]};\n}",
+  "result": {
+    "trees": [
+      {
+        "goal": "carbonium",
+        "tree": {
+          "token": "carbonium",
+          "status": "candidate_declaration_alternatives",
+          "alternatives": [
+            {
+              "profile": "riftbreaker:object:building:K00",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:K00",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "energy",
+                  "status": "candidate_declaration_alternatives",
+                  "alternatives": [
+                    {
+                      "profile": "riftbreaker:object:building:P00",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P00",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "100"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "20"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 15,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "literal_award_match",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P02",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P02",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "200"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "40"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P03",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P03",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "300"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "80"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    }
+                  ]
+                },
+                {
+                  "token": "carbon_vein",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "50"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "unobserved",
+                  "declaredValues": [],
+                  "supplyStatus": "unknown_field",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ],
+              "access": "literal_award_match",
+              "storage": "not_observed",
+              "feasibility": "unknown"
+            },
+            {
+              "profile": "riftbreaker:object:building:K02",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:K02",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "energy",
+                  "status": "candidate_declaration_alternatives",
+                  "alternatives": [
+                    {
+                      "profile": "riftbreaker:object:building:P00",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P00",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "100"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "20"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 15,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "literal_award_match",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P02",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P02",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "200"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "40"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P03",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P03",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "300"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "80"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    }
+                  ]
+                },
+                {
+                  "token": "carbon_vein",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "150"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "unobserved",
+                  "declaredValues": [],
+                  "supplyStatus": "unknown_field",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [
+                {
+                  "line": 34,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ],
+              "access": "unknown_access",
+              "storage": "not_observed",
+              "feasibility": "unknown"
+            },
+            {
+              "profile": "riftbreaker:object:building:K03",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:K03",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "energy",
+                  "status": "candidate_declaration_alternatives",
+                  "alternatives": [
+                    {
+                      "profile": "riftbreaker:object:building:P00",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P00",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "100"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "20"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 15,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "literal_award_match",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P02",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P02",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "200"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "40"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P03",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P03",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "300"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "80"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    }
+                  ]
+                },
+                {
+                  "token": "carbon_vein",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "50"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "unobserved",
+                  "declaredValues": [],
+                  "supplyStatus": "unknown_field",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [
+                {
+                  "line": 31,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ],
+              "access": "literal_award_match",
+              "storage": "not_observed",
+              "feasibility": "unknown"
+            },
+            {
+              "profile": "riftbreaker:object:building:K03L3",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:K03L3",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "energy",
+                  "status": "candidate_declaration_alternatives",
+                  "alternatives": [
+                    {
+                      "profile": "riftbreaker:object:building:P00",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P00",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "100"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "20"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 15,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "literal_award_match",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P02",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P02",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "200"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "40"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    },
+                    {
+                      "profile": "riftbreaker:object:building:P03",
+                      "objectRef": {
+                        "scope": "riftbreaker",
+                        "id": "riftbreaker:object:building:P03",
+                        "revision": "rb-r3-native-converter-registry-1"
+                      },
+                      "operationInputs": [
+                        {
+                          "token": "biomass_plant",
+                          "status": "unresolved_supply",
+                          "alternatives": []
+                        }
+                      ],
+                      "buildInputs": [
+                        {
+                          "token": "carbonium",
+                          "presence": "present",
+                          "declaredValues": [
+                            "300"
+                          ],
+                          "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                          "producerOptions": [
+                            "riftbreaker:object:building:K00",
+                            "riftbreaker:object:building:K02",
+                            "riftbreaker:object:building:K03",
+                            "riftbreaker:object:building:K03L3"
+                          ]
+                        },
+                        {
+                          "token": "steel",
+                          "presence": "present",
+                          "declaredValues": [
+                            "80"
+                          ],
+                          "supplyStatus": "no_selected_producer",
+                          "producerOptions": []
+                        }
+                      ],
+                      "buildRequirements": [
+                        {
+                          "line": 18,
+                          "native_key": "require",
+                          "native_token": "\"headquarters\""
+                        }
+                      ],
+                      "siteRequirements": [],
+                      "access": "unknown_access",
+                      "storage": "literal_max_only",
+                      "feasibility": "unknown"
+                    }
+                  ]
+                },
+                {
+                  "token": "carbon_vein",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "400"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "unobserved",
+                  "declaredValues": [],
+                  "supplyStatus": "unknown_field",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [
+                {
+                  "line": 33,
+                  "native_key": "resource_requirement",
+                  "native_token": "\"carbon_vein\""
+                }
+              ],
+              "access": "unknown_access",
+              "storage": "not_observed",
+              "feasibility": "unknown"
+            }
+          ]
+        }
+      },
+      {
+        "goal": "energy",
+        "tree": {
+          "token": "energy",
+          "status": "candidate_declaration_alternatives",
+          "alternatives": [
+            {
+              "profile": "riftbreaker:object:building:P00",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P00",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "biomass_plant",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "100"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "present",
+                  "declaredValues": [
+                    "20"
+                  ],
+                  "supplyStatus": "no_selected_producer",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 15,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [],
+              "access": "literal_award_match",
+              "storage": "literal_max_only",
+              "feasibility": "unknown"
+            },
+            {
+              "profile": "riftbreaker:object:building:P02",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P02",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "biomass_plant",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "200"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "present",
+                  "declaredValues": [
+                    "40"
+                  ],
+                  "supplyStatus": "no_selected_producer",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [],
+              "access": "unknown_access",
+              "storage": "literal_max_only",
+              "feasibility": "unknown"
+            },
+            {
+              "profile": "riftbreaker:object:building:P03",
+              "objectRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:building:P03",
+                "revision": "rb-r3-native-converter-registry-1"
+              },
+              "operationInputs": [
+                {
+                  "token": "biomass_plant",
+                  "status": "unresolved_supply",
+                  "alternatives": []
+                }
+              ],
+              "buildInputs": [
+                {
+                  "token": "carbonium",
+                  "presence": "present",
+                  "declaredValues": [
+                    "300"
+                  ],
+                  "supplyStatus": "selected_producer_exists_not_bootstrapped",
+                  "producerOptions": [
+                    "riftbreaker:object:building:K00",
+                    "riftbreaker:object:building:K02",
+                    "riftbreaker:object:building:K03",
+                    "riftbreaker:object:building:K03L3"
+                  ]
+                },
+                {
+                  "token": "steel",
+                  "presence": "present",
+                  "declaredValues": [
+                    "80"
+                  ],
+                  "supplyStatus": "no_selected_producer",
+                  "producerOptions": []
+                }
+              ],
+              "buildRequirements": [
+                {
+                  "line": 18,
+                  "native_key": "require",
+                  "native_token": "\"headquarters\""
+                }
+              ],
+              "siteRequirements": [],
+              "access": "unknown_access",
+              "storage": "literal_max_only",
+              "feasibility": "unknown"
+            }
+          ]
+        }
+      },
+      {
+        "goal": "steel",
+        "tree": {
+          "token": "steel",
+          "status": "unresolved_supply",
+          "alternatives": []
+        }
+      }
+    ],
+    "branchDemands": [
+      {
+        "kind": "construction_supply",
+        "subject": "carbonium",
+        "goals": [
+          "carbonium",
+          "energy"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K02",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03L3",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P03",
+          "energy/riftbreaker:object:building:P00",
+          "energy/riftbreaker:object:building:P02",
+          "energy/riftbreaker:object:building:P03"
+        ],
+        "reasons": [
+          "selected_producer_exists_not_bootstrapped"
+        ]
+      },
+      {
+        "kind": "bootstrap_initial_stock",
+        "subject": "carbonium",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00",
+          "carbonium/riftbreaker:object:building:K02",
+          "carbonium/riftbreaker:object:building:K03",
+          "carbonium/riftbreaker:object:building:K03L3"
+        ],
+        "reasons": [
+          "declared construction requires same resource as selected output; not proof of runtime deadlock"
+        ]
+      },
+      {
+        "kind": "build_field_presence",
+        "subject": "riftbreaker:object:building:K00/steel",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00"
+        ],
+        "reasons": [
+          "unobserved is not zero"
+        ]
+      },
+      {
+        "kind": "construction_supply",
+        "subject": "steel",
+        "goals": [
+          "carbonium",
+          "energy"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P03",
+          "energy/riftbreaker:object:building:P00",
+          "energy/riftbreaker:object:building:P02",
+          "energy/riftbreaker:object:building:P03"
+        ],
+        "reasons": [
+          "no_selected_producer"
+        ]
+      },
+      {
+        "kind": "operating_supply",
+        "subject": "biomass_plant",
+        "goals": [
+          "carbonium",
+          "energy"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K00/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K02/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03/riftbreaker:object:building:P03",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P00",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P02",
+          "carbonium/riftbreaker:object:building:K03L3/riftbreaker:object:building:P03",
+          "energy/riftbreaker:object:building:P00",
+          "energy/riftbreaker:object:building:P02",
+          "energy/riftbreaker:object:building:P03"
+        ],
+        "reasons": [
+          "unresolved_supply"
+        ]
+      },
+      {
+        "kind": "operating_supply",
+        "subject": "carbon_vein",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K00",
+          "carbonium/riftbreaker:object:building:K02",
+          "carbonium/riftbreaker:object:building:K03",
+          "carbonium/riftbreaker:object:building:K03L3"
+        ],
+        "reasons": [
+          "unresolved_supply"
+        ]
+      },
+      {
+        "kind": "build_field_presence",
+        "subject": "riftbreaker:object:building:K02/steel",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K02"
+        ],
+        "reasons": [
+          "unobserved is not zero"
+        ]
+      },
+      {
+        "kind": "build_field_presence",
+        "subject": "riftbreaker:object:building:K03/steel",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K03"
+        ],
+        "reasons": [
+          "unobserved is not zero"
+        ]
+      },
+      {
+        "kind": "build_field_presence",
+        "subject": "riftbreaker:object:building:K03L3/steel",
+        "goals": [
+          "carbonium"
+        ],
+        "branchPaths": [
+          "carbonium/riftbreaker:object:building:K03L3"
+        ],
+        "reasons": [
+          "unobserved is not zero"
+        ]
+      },
+      {
+        "kind": "operating_supply",
+        "subject": "steel",
+        "goals": [
+          "steel"
+        ],
+        "branchPaths": [
+          "steel"
+        ],
+        "reasons": [
+          "unresolved_supply"
+        ]
+      }
+    ],
+    "distinctLeads": [
+      {
+        "path": "buildings/resources/steel_factory",
+        "locatorRefs": [
+          {
+            "fingerprint": [
+              "03_win_data.zip",
+              "entities/buildings/resources/steel_factory.ent",
+              "596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768"
+            ],
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:discovery-fingerprint:03_win_data.zip:entities/buildings/resources/steel_factory.ent:596110f89b92abe3666b161c41b4d5cd124e7f3d16f9ba7c702c7f64cc0c0768",
+              "revision": "rb-r3-source-discovery-integration-1"
+            }
+          },
+          {
+            "fingerprint": [
+              "00_win_data.zip",
+              "entities/buildings/resources/steel_factory.ent",
+              "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876"
+            ],
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:discovery-fingerprint:00_win_data.zip:entities/buildings/resources/steel_factory.ent:4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+              "revision": "rb-r3-source-discovery-integration-1"
+            }
+          }
+        ],
+        "awardRefs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/steel_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "demands": [
+          [
+            "resource_token_identity",
+            "steel"
+          ],
+          [
+            "resource_supply",
+            "steel"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      },
+      {
+        "path": "buildings/resources/steel_factory_lvl_2",
+        "locatorRefs": [
+          {
+            "fingerprint": [
+              "00_win_data.zip",
+              "entities/buildings/resources/steel_factory_lvl_2.ent",
+              "1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7"
+            ],
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:discovery-fingerprint:00_win_data.zip:entities/buildings/resources/steel_factory_lvl_2.ent:1f7019af376cb801aa7f7aa0dff2707037a69eefa83493432330b9e5759db3e7",
+              "revision": "rb-r3-source-discovery-integration-1"
+            }
+          }
+        ],
+        "awardRefs": [],
+        "demands": [
+          [
+            "resource_token_identity",
+            "steel"
+          ],
+          [
+            "resource_supply",
+            "steel"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      },
+      {
+        "path": "buildings/resources/steel_factory_lvl_3",
+        "locatorRefs": [
+          {
+            "fingerprint": [
+              "00_win_data.zip",
+              "entities/buildings/resources/steel_factory_lvl_3.ent",
+              "cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1"
+            ],
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:discovery-fingerprint:00_win_data.zip:entities/buildings/resources/steel_factory_lvl_3.ent:cd1280d16e6eff1ec347e1d7838a0cfdfc866cdf77ec35de910c805d7b11c0c1",
+              "revision": "rb-r3-source-discovery-integration-1"
+            }
+          }
+        ],
+        "awardRefs": [],
+        "demands": [
+          [
+            "resource_token_identity",
+            "steel"
+          ],
+          [
+            "resource_supply",
+            "steel"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      },
+      {
+        "path": "items/loot/resources/shard_steel_item",
+        "locatorRefs": [],
+        "awardRefs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:buildings_handling:items/loot/resources/shard_steel_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "demands": [
+          [
+            "resource_token_identity",
+            "steel"
+          ],
+          [
+            "resource_supply",
+            "steel"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      },
+      {
+        "path": "items/loot/resources/biomass_plant",
+        "locatorRefs": [
+          {
+            "fingerprint": [
+              "00_win_data.zip",
+              "entities/items/loot/resources/biomass_plant.ent",
+              "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe"
+            ],
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:locator:discovery-context:BIOMASS_ITEM",
+              "revision": "rb-r3-source-discovery-integration-1"
+            }
+          }
+        ],
+        "awardRefs": [],
+        "demands": [
+          [
+            "resource_supply",
+            "biomass_plant"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      },
+      {
+        "path": "items/loot/resources/biomass_plant_item",
+        "locatorRefs": [],
+        "awardRefs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:items/loot/resources/biomass_plant_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "demands": [
+          [
+            "resource_supply",
+            "biomass_plant"
+          ]
+        ],
+        "qualification": "lexical_lead_only"
+      }
+    ],
+    "limits": [
+      "Alternative profiles are not all mandatory; branch paths show affected candidate alternatives, not validated routes.",
+      "Build and operation quantities are not added or compared; bootstrap is a literal dependency, not a proven cycle in world dynamics.",
+      "Construction supply discovery is separate from operating-input reachability.",
+      "No effective identity, feasibility, or globally exhaustive producer list."
+    ]
+  },
+  "tests": {
+    "steelBuildObligation": true,
+    "carboniumBootstrap": true,
+    "unknownSteelNotZero": true,
+    "steelGoalStillUnresolved": true,
+    "distinctLeads": true,
+    "energyAlternativeCount": true,
+    "carboniumAlternativeCount": true
+  }
+}
