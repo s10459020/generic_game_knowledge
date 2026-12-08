@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — idle (limited receiver R2 released; P1 not complete)
+- GGK-R3-FUNCTION-FIRST-EXPLORATION-MVP-R1 returned at `596a3751757e9e64c3edbb2d46f43c2d76d658cd`; partially accepted, original preserved; do not rerun identical delivery.
+- [Limited local workspace R2 — fixed instructions and receiver evidence](https://github.com/s10459020/generic_game_knowledge/blob/cc5aee6235fbe55a05c8c15b83cb6fd72638bd60/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r2/README.md). Receiver independently executed six regression tests and separate CLI processes; code and test blobs match the locally tested files. Two supported historical property records, scoped persistence, directory/ZIP fixture operations and candidate storage are usable; full R3 integration and true native/cross-AI exploration not yet accepted.
+- Library authority: TWINMOD v2.0, GGK AI-Native-R3, config v17, planning v23, record v89. Formal manifest, Task/Check and outcome assessment unchanged. No new Codex request or background execution.
+- Use released R2 in legitimate local context; actual new native root availability remains unknown. Next work: consume full qualified manifest assets and prove new-context continuation; when authorized native source is actually accessible, directly use R2 for P2/P3 bounded autonomous discovery and repair only actual blockers. Do not repeat the retired source gate or disclose restricted originals/private paths. T09 standalone comparison remains suspended.
+
+## Previous entry (retired)
 ## Current — ready (user-triggered function-first engineering)
 - Delivery: GGK-R3-FUNCTION-FIRST-EXPLORATION-MVP-R1
 - Fixed REQUEST: [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/c7afb88bc17d9fd51e2e2030af5424b3dab4da71/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/REQUEST.md), commit `c7afb88bc17d9fd51e2e2030af5424b3dab4da71`, blob `cfe5417604ad45eb197c3d1f4410c350215704f5`.
