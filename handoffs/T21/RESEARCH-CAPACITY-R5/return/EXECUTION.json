@@ -1,0 +1,22 @@
+{
+  "delivery": "T21 RESEARCH-CAPACITY-R5",
+  "commands": [
+    "python t21_research_capacity_r5.py --game-root <GAME_ROOT> --out <RETURN_DIR>",
+    "python t21_research_capacity_verify_r5.py --game-root <GAME_ROOT>",
+    "python t21_research_capacity_package_r5.py --extracted <RETURN_DIR>/R5_EXTRACTED.json --verify <RETURN_DIR>/RAW_RUN/independent_verify.stdout.json --out <RETURN_DIR>",
+    "python t21_research_capacity_check_r5.py --return-dir <RETURN_DIR>"
+  ],
+  "tooling": "Python 3; zipfile; hashlib; independent brace-depth parsers; no game/Lua runtime",
+  "outcomes": {
+    "extract": "success; 17 selected nodes, 19 extended nodes, 12 capacity occurrences",
+    "independent_verify": "13/13 PASS after repair",
+    "package_integrity": "recorded in RAW_RUN/package_check.stdout.json"
+  },
+  "failure_and_repair": [
+    "Initial independent verifier had one expectation mismatch because native limit_increase.lua uses `return true` without a semicolon.",
+    "Saved initial failing output, corrected only the verifier predicate, reran original ZIP reads, and obtained 13/13 PASS."
+  ],
+  "cost": "No fabricated wall-time or efficiency claim; command timing not instrumented.",
+  "intervention": "User-triggered run; no manual native data or gameplay operation."
+}
+

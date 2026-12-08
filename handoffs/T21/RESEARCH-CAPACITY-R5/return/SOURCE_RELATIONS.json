@@ -1,0 +1,42 @@
+{
+  "relations": [
+    {
+      "from": "research/building_limit_cap_increase_* awards",
+      "to": "lua/research/limit_increase.lua",
+      "kind": "ResearchScript reference in all 12 selected nodes",
+      "evidence": "CAPACITY_OCCURRENCES.json"
+    },
+    {
+      "from": "lua/research/limit_increase.lua",
+      "to": "BuildingService:IncreaseBuildingLimits",
+      "kind": "direct source call",
+      "evidence": "CAPACITY_SCRIPT.json"
+    },
+    {
+      "from": "research/building_limit_cap_increase_* entity names",
+      "to": "ResearchAward blueprints",
+      "kind": "name/award identity correspondence",
+      "evidence": "ROLE_MAPPING_SELECTED.json"
+    },
+    {
+      "from": "alien_research_lvl2..5",
+      "to": "research-lab capacity awards",
+      "kind": "four direct node awards",
+      "evidence": "LAB_PATH.json"
+    },
+    {
+      "from": "alien_research_lvl2..5",
+      "to": "alien_research_lvl1 and headquarters_lvl4..7 chain",
+      "kind": "ResearchNodeRequirement",
+      "evidence": "LAB_PATH.json"
+    },
+    {
+      "from": "alien_research",
+      "to": "headquarters_lvl3",
+      "kind": "building_exists script database",
+      "evidence": "ROLE_MAPPING_SELECTED.json"
+    }
+  ],
+  "archive_scope": "limit_increase.lua present in 00_win_data.zip; targeted lookup found no matching entry in 03_win_data.zip or 04_win_data.zip"
+}
+

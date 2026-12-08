@@ -1,0 +1,22 @@
+{
+  "bounded_guide": "To answer whether the lab-capacity request is source-supported, locate the ResearchNode primary (not a nested requirement), verify the ResearchAward, read its limit_increase.lua database pair, then enumerate only its ResearchNodeRequirement children. Report the BuildingService request and stop before claiming the lab cap changed or that declared count fields were paid.",
+  "worked_example": {
+    "node": "gui/menu/research/name/alien_research_lvl5",
+    "award": "research/building_limit_cap_increase_research_lab",
+    "database": {
+      "limit_name": "laboratory",
+      "increase_amount": "1"
+    },
+    "direct_requirements": [
+      "gui/menu/research/name/alien_research_lvl4",
+      "gui/menu/research/name/headquarters_lvl7"
+    ],
+    "stop_boundary": "BuildingService effect, scheduler reachability and complete prerequisite legality remain unknown"
+  },
+  "shared_evidence": [
+    "LAB_PATH.json",
+    "CAPACITY_OCCURRENCES.json",
+    "CAPACITY_SCRIPT.json"
+  ]
+}
+

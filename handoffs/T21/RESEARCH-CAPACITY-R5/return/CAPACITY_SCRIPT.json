@@ -1,0 +1,60 @@
+{
+  "source": {
+    "archive": "00_win_data.zip",
+    "entry": "lua/research/limit_increase.lua",
+    "bytes": 629,
+    "sha256": "f8ab01888b8350d8786b9e1d0a3a3787d511fcb7173dc18358a1ae1771a0bf7c"
+  },
+  "selected_source_rows": [
+    {
+      "line": 3,
+      "text": "function limit_increase:__init()"
+    },
+    {
+      "line": 7,
+      "text": "function limit_increase:init()"
+    },
+    {
+      "line": 8,
+      "text": "Assert( self.data:HasString(\"limit_name\"), \" ERROR: no limit_name in limit_increase.lua script database!\" )"
+    },
+    {
+      "line": 9,
+      "text": "self.limitName = self.data:GetStringOrDefault(\"limit_name\",\"\")"
+    },
+    {
+      "line": 10,
+      "text": "self.limitIncrease = self.data:GetIntOrDefault( \"increase_amount\", 1 )"
+    },
+    {
+      "line": 13,
+      "text": "function limit_increase:IsReadyForResearch()"
+    },
+    {
+      "line": 17,
+      "text": "function limit_increase:OnResearchAcquired()"
+    },
+    {
+      "line": 18,
+      "text": "BuildingService:IncreaseBuildingLimits( self.limitName, self.limitIncrease)"
+    }
+  ],
+  "source_visible_sequence": {
+    "before": "limit_increase node has not initialized its data",
+    "init": [
+      "Assert HasString(limit_name)",
+      "read limit_name with default empty string",
+      "read increase_amount with default 1"
+    ],
+    "readiness": "IsReadyForResearch returns true",
+    "acquired": "OnResearchAcquired calls BuildingService:IncreaseBuildingLimits(limitName, limitIncrease)",
+    "observable_result": "a source-visible BuildingService request with the node's database values"
+  },
+  "negative_or_unknown": [
+    "missing limit_name reaches an Assert in init; no local recovery branch is visible",
+    "missing increase_amount uses the source default 1",
+    "research acquisition invocation, BuildingService implementation and effective capacity persistence are external",
+    "the script contains no local false readiness branch"
+  ]
+}
+

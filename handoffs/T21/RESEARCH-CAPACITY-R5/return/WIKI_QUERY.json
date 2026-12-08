@@ -1,0 +1,12 @@
+{
+  "new_question": "For each research-lab capacity award, what exact limit_name/increase_amount request is source-defined, and which direct research-node requirements surround it?",
+  "answer": "All four lab-capacity award nodes reference lua/research/limit_increase.lua with limit_name=laboratory and increase_amount=1. Their direct requirements are alien_research_lvl1 + headquarters_lvl4, alien_research_lvl2 + headquarters_lvl5, alien_research_lvl3 + headquarters_lvl6, and alien_research_lvl4 + headquarters_lvl7 respectively. The script then delegates to BuildingService:IncreaseBuildingLimits; effective capacity is not established.",
+  "evidence": [
+    "CAPACITY_OCCURRENCES.json",
+    "CAPACITY_SCRIPT.json",
+    "LAB_PATH.json",
+    "INDEPENDENT_VERIFY.json"
+  ],
+  "adds": "Repairs R4's role error and supplies the omitted direct capacity consumer/database chain."
+}
+
