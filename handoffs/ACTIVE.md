@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (T20/T21 SOURCE-STRUCTURE-R7)
+- Fixed REQUEST `handoffs/T20/SOURCE-STRUCTURE-R7/REQUEST.md` @ `74ea017adc54fb67fceee231e82fc4059e549711`, blob `765c8bf87434518ab5c9fff0a0418c8b826b34aa`, branch `handoff/arc-06`; return `handoffs/T20/SOURCE-STRUCTURE-R7/return/INDEX.json`.
+- R5 multi-route research: broader source structure, naming, formats, selected actual new function exploration and reusable discovery/selection methods; reuse existing metadata and evidence; no exhaustive body-read gate. Fixed selected catalog survey @7724fd702a78c1e780c50774c0586581d27dc206.
+- R6 received and reviewed @9b768e4231a70874a95fc0f0eb0c8047306859f2; preserve bounded upgrade declaration/event results, do not assume engine identity, payment or world effects. No new formal closure.
+- GGK planning R5, AI-Native R3, TWINMOD v2.6. Existing legal local read-only source and authorized scope only, no gameplay, modification or restricted original publication. User-triggered.
+
+## Previous entry (retired; R6 bounded return reviewed)
 ## Current — ready (T21 BUILDING-UPGRADE-R6; adaptive scope)
 - Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/5d013e3759824ebded617bfb8875da4e8f107480/handoffs/T21/BUILDING-UPGRADE-R6/REQUEST.md) @ `5d013e3759824ebded617bfb8875da4e8f107480`, blob `943545368a875c84abab1889ecb45d6e8199b6f5`; branch `handoff/arc-06`; return `handoffs/T21/BUILDING-UPGRADE-R6/return/`.
 - HQ frontier @69eb221396277808b7d105a73d464fa18a4b6ef7, 14 HQ definition projections, exact five research building-gate joins, conditional declared cost subtotals only. Investigate actual upgrade entry, source-visible mechanism and research-to-building transition. Do not conflate technology level, award, physical building, or engine effect; do not repeat known inaccessible engine work.
