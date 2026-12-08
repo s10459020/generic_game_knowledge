@@ -1,0 +1,192 @@
+{
+  "schema": "ggk.research.demand-phase-audit.v1",
+  "input": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/goal-directed-effect-demands-r1/result.json",
+    "commit": "719e037108d558f1b8f740d41dfc8378aa8fef56",
+    "blob": "12ae58b62a50572a9e6ee9c72213e5f4f5fad566"
+  },
+  "audit": [
+    {
+      "id": "Q1",
+      "kind": "wiki",
+      "alternatives": [
+        {}
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "wiki",
+      "alternatives": [
+        {
+          "question_input": [
+            "operands",
+            "width"
+          ],
+          "mechanism_knowledge": [
+            "units"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "wiki",
+      "alternatives": [
+        {
+          "question_input": [
+            "p"
+          ]
+        },
+        {
+          "question_input": [
+            "c",
+            "m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "wiki",
+      "alternatives": [
+        {
+          "mechanism_knowledge": [
+            "bind",
+            "provider",
+            "units"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "wiki",
+      "alternatives": [
+        {
+          "mechanism_knowledge": [
+            "bind",
+            "finishedSem"
+          ],
+          "question_input": [
+            "finishedValue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "guide",
+      "alternatives": [
+        {
+          "mechanism_knowledge": [
+            "bind",
+            "dispatch",
+            "effect",
+            "reach"
+          ],
+          "initial_state": [
+            "stock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "kind": "guide",
+      "alternatives": [
+        {
+          "mechanism_knowledge": [
+            "bind",
+            "cost",
+            "dispatch",
+            "effect",
+            "payment",
+            "reach"
+          ],
+          "initial_state": [
+            "stock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "kind": "wiki",
+      "alternatives": [
+        {
+          "question_input": [
+            "count"
+          ],
+          "mechanism_knowledge": [
+            "guard",
+            "objectiveEffect",
+            "query"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "kind": "guide",
+      "alternatives": [
+        {
+          "mechanism_knowledge": [
+            "bind",
+            "dispatch",
+            "effect",
+            "guard",
+            "objectiveEffect",
+            "query",
+            "reach"
+          ],
+          "postcondition_derivation_or_verification": [
+            "count"
+          ],
+          "initial_state": [
+            "stock"
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "distinctMissing": 20,
+    "mechanismKnowledge": 12,
+    "questionOrInitialState": 8
+  },
+  "mechanismCandidates": [
+    "bind",
+    "cost",
+    "dispatch",
+    "effect",
+    "finishedSem",
+    "guard",
+    "objectiveEffect",
+    "payment",
+    "provider",
+    "query",
+    "reach",
+    "units"
+  ],
+  "scenarioInputs": [
+    "c",
+    "count",
+    "finishedValue",
+    "m",
+    "operands",
+    "p",
+    "stock",
+    "width"
+  ],
+  "checks": {
+    "allObligationsClassified": true,
+    "partition": true,
+    "guideQ6NeedsInitial": true,
+    "guideQ9NotDemandFutureAsInitial": true,
+    "wikiCountIsQueryInput": true,
+    "buildTimeNotLiveState": true,
+    "missingSetsReconstructed": true,
+    "noNewStateClaim": true
+  },
+  "qualification": "Classification of modeled obligations, not independently established engine truth. State_input may be hypothetical or unavailable; static native inspection cannot acquire a live player state. The count after a Guide action must be derived from qualified effects or separately verified if permitted; neither is available here. All Guide paths remain incomplete. No separate native dispatch until genuine authorized source access exists."
+}
