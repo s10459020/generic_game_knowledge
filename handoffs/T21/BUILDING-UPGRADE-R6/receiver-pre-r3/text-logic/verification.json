@@ -1,0 +1,459 @@
+{
+  "schema": "ggk.text-logic.prototype-verification.r1",
+  "inputs": {
+    "text": {
+      "commit": "63edff96ffdccc52d4b62cd46a6c5efb770df1cd",
+      "blob": "7bdf4b4a61b0154a6dfe5e14838311b1d48944d9"
+    },
+    "review": "0ad5c01938b65ec79d2f045c5df5cf2df41b307f"
+  },
+  "checks": {
+    "rows": true,
+    "roundtrip": true,
+    "jsonEquivalent": true,
+    "baselineDual": true,
+    "baselineLab5": true,
+    "baselineTrap": true,
+    "wiki": true,
+    "unknownNotFalse": true,
+    "noSelf": true,
+    "gateRefs": true,
+    "impact": true,
+    "strictQual": true,
+    "invalidAlias": true,
+    "conflictReject": true,
+    "auditConflict": true
+  },
+  "queries": [
+    {
+      "goals": [
+        "alien_research_lvl3",
+        "tower_ammunition_handling_lvl3"
+      ],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "tower_ammunition_handling_lvl2",
+        "tower_ammunition_handling_lvl3"
+      ],
+      "unindexed": [
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1",
+        "tower_ammunition_handling_lvl1"
+      ],
+      "count": {
+        "carbonium": 31000,
+        "download": 6750,
+        "steel": 63000,
+        "analysis": 1300
+      },
+      "requests": {
+        "communications_hub": 4,
+        "ammo_storage": 4,
+        "laboratory": 2
+      },
+      "missingCountRows": [
+        "alien_research_lvl1",
+        "basic_structures",
+        "buildings_handling"
+      ],
+      "explicitUnknown": [
+        [
+          "capacity_request",
+          "effective_capacity_change"
+        ],
+        [
+          "count",
+          "effective_payment"
+        ],
+        [
+          "building_gate",
+          "matching_and_cache_lifetime"
+        ],
+        [
+          "upgrade",
+          "world_identity_transition"
+        ]
+      ],
+      "gates": [
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "e": "role:1922"
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "e": "role:2051"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:2180"
+        },
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:6227"
+        }
+      ],
+      "rounds": 3
+    },
+    {
+      "goals": [
+        "alien_research_lvl5"
+      ],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "alien_research_lvl4",
+        "alien_research_lvl5",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "headquarters_lvl7"
+      ],
+      "unindexed": [
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1"
+      ],
+      "count": {
+        "carbonium": 57000,
+        "download": 9650,
+        "steel": 91500,
+        "analysis": 9300
+      },
+      "requests": {
+        "communications_hub": 4,
+        "laboratory": 4
+      },
+      "missingCountRows": [
+        "alien_research_lvl1",
+        "basic_structures",
+        "buildings_handling"
+      ],
+      "explicitUnknown": [
+        [
+          "capacity_request",
+          "effective_capacity_change"
+        ],
+        [
+          "count",
+          "effective_payment"
+        ],
+        [
+          "building_gate",
+          "matching_and_cache_lifetime"
+        ],
+        [
+          "upgrade",
+          "world_identity_transition"
+        ]
+      ],
+      "gates": [
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "e": "role:1922"
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "e": "role:2051"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:2180"
+        },
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:6227"
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "e": "lab:766"
+        }
+      ],
+      "rounds": 4
+    },
+    {
+      "goals": [
+        "trap_fire_lvl3"
+      ],
+      "selected": [
+        "trap_fire_lvl2",
+        "trap_fire_lvl3"
+      ],
+      "unindexed": [
+        "defensive_buildings_lvl2",
+        "defensive_buildings_lvl3",
+        "trap_fire_lvl1"
+      ],
+      "count": {
+        "carbonium": 4000,
+        "download": 4000,
+        "steel": 10000
+      },
+      "requests": {
+        "traps": 50
+      },
+      "missingCountRows": [],
+      "explicitUnknown": [
+        [
+          "capacity_request",
+          "effective_capacity_change"
+        ],
+        [
+          "count",
+          "effective_payment"
+        ],
+        [
+          "building_gate",
+          "matching_and_cache_lifetime"
+        ],
+        [
+          "upgrade",
+          "world_identity_transition"
+        ]
+      ],
+      "gates": [],
+      "rounds": 3
+    },
+    {
+      "goals": [
+        "alien_research_lvl3",
+        "trap_fire_lvl3"
+      ],
+      "selected": [
+        "alien_research",
+        "alien_research_lvl1",
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "basic_structures",
+        "buildings_handling",
+        "headquarters_lvl3",
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "trap_fire_lvl2",
+        "trap_fire_lvl3"
+      ],
+      "unindexed": [
+        "defensive_buildings_lvl2",
+        "defensive_buildings_lvl3",
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1",
+        "trap_fire_lvl1"
+      ],
+      "count": {
+        "carbonium": 17500,
+        "download": 6650,
+        "steel": 33500,
+        "analysis": 1300
+      },
+      "requests": {
+        "communications_hub": 3,
+        "traps": 50,
+        "laboratory": 2
+      },
+      "missingCountRows": [
+        "alien_research_lvl1",
+        "basic_structures",
+        "buildings_handling"
+      ],
+      "explicitUnknown": [
+        [
+          "capacity_request",
+          "effective_capacity_change"
+        ],
+        [
+          "count",
+          "effective_payment"
+        ],
+        [
+          "building_gate",
+          "matching_and_cache_lifetime"
+        ],
+        [
+          "upgrade",
+          "world_identity_transition"
+        ]
+      ],
+      "gates": [
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "e": "role:1922"
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:2180"
+        },
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "e": "role:6227"
+        }
+      ],
+      "rounds": 3
+    }
+  ],
+  "wiki": [
+    {
+      "p": "requires",
+      "a": [
+        "alien_research_lvl3",
+        "alien_research_lvl2"
+      ],
+      "e": "role:23451",
+      "q": "declared"
+    },
+    {
+      "p": "requires",
+      "a": [
+        "alien_research_lvl3",
+        "headquarters_lvl5"
+      ],
+      "e": "role:23458",
+      "q": "declared"
+    },
+    {
+      "p": "award",
+      "a": [
+        "alien_research_lvl3",
+        "buildings/main/laboratory_lvl_3"
+      ],
+      "e": "role:23536",
+      "q": "declared"
+    },
+    {
+      "p": "award",
+      "a": [
+        "alien_research_lvl3",
+        "research/building_limit_cap_increase_research_lab"
+      ],
+      "e": "role:23542",
+      "q": "declared"
+    },
+    {
+      "p": "count",
+      "a": [
+        "alien_research_lvl3",
+        "analysis",
+        "1000"
+      ],
+      "e": "role:23470",
+      "q": "declared_token"
+    },
+    {
+      "p": "count",
+      "a": [
+        "alien_research_lvl3",
+        "carbonium",
+        "4000"
+      ],
+      "e": "role:23477",
+      "q": "declared_token"
+    },
+    {
+      "p": "count",
+      "a": [
+        "alien_research_lvl3",
+        "steel",
+        "3000"
+      ],
+      "e": "role:23484",
+      "q": "declared_token"
+    },
+    {
+      "p": "capacity_request",
+      "a": [
+        "alien_research_lvl3",
+        "laboratory",
+        "1"
+      ],
+      "e": "cap:23495",
+      "q": "conditional_call"
+    }
+  ],
+  "audit": {
+    "unindexedReferences": [
+      "cryo_technology",
+      "defensive_buildings_lvl2",
+      "defensive_buildings_lvl3",
+      "orbital_scanning",
+      "resource_handling_liquid_lvl1",
+      "tower_ammunition_handling_lvl1",
+      "trap_fire_lvl1"
+    ],
+    "explicitUnknown": [
+      [
+        "capacity_request",
+        "effective_capacity_change"
+      ],
+      [
+        "count",
+        "effective_payment"
+      ],
+      [
+        "building_gate",
+        "matching_and_cache_lifetime"
+      ],
+      [
+        "upgrade",
+        "world_identity_transition"
+      ]
+    ],
+    "selfReferences": [],
+    "conflicts": [],
+    "unresolvedGateDefinitions": []
+  },
+  "impact": {
+    "changedNode": "headquarters_lvl3",
+    "affected": [
+      "alien_research_lvl2",
+      "alien_research_lvl3",
+      "alien_research_lvl4",
+      "alien_research_lvl5",
+      "headquarters_lvl3",
+      "headquarters_lvl4",
+      "headquarters_lvl5",
+      "headquarters_lvl6",
+      "headquarters_lvl7",
+      "tower_ammunition_handling_lvl2",
+      "tower_ammunition_handling_lvl3"
+    ],
+    "qualification": "reverse declared requirement graph only; impact candidates, not automatic invalidation or full provenance analysis"
+  },
+  "size": {
+    "factBlockChars": 20072,
+    "jsonCompactChars": 24421,
+    "jsonPrettyChars": 35139,
+    "documentChars": 21455
+  },
+  "limits": [
+    "Controlled line syntax prototype, not OPL/ACE or standard Datalog engine. Positive recursive fixed point implements selected relation closure. No closed-world inference, no general logical negation, time, numeric resource planning or game effect proof.",
+    "No independent native reread, no separate AI. Prior receiver outputs are reference baselines; comparisons not original-source truth. Corruption cases synthetic. No measured end-to-end maintenance or token cost. All facts derived from existing bounded evidence; unknown missing counts not zero.",
+    "Scope and source version verified by caller via fixed blob; production parser would require full manifest and schema validation. Impact is requirement relation only; not full transitive evidence graph."
+  ],
+  "implementation": {
+    "commit": "22e5a0f922e0a09773f49787370520587dccde2d",
+    "blob": "e9d5cfb8fdaed10796e2ce29fc2c24954e3ccf80"
+  }
+}
