@@ -4,7 +4,8 @@
 - Status: idle; independent Wiki review received and bounded literal admission completed by receiver.
 - Latest return: R3-WIKI-ADMISSION-REVIEW-R1 at 2fbc4b823bca7a730d30b2c5a388069751fba0b6; ordinary version reference repair completed; no repeat review.
 - Current manifest: https://github.com/s10459020/generic_game_knowledge/blob/3635ce1337b89a1afbf31c3e3b53dc5080db6c86/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/manifest.json
-- Discovery frontier: https://github.com/s10459020/generic_game_knowledge/blob/672750f5eb83642f37bf505453995b286bb4ad91/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/discovery-frontier.json
+- Discovery frontier: https://github.com/s10459020/generic_game_knowledge/blob/6da9482daf39f97ec3f2360b3aab28aba03472b9/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/discovery-coverage-r1/frontier.json
+- Latest exploration: 20 historical fingerprints, 17 building-path candidates, 30 award references partitioned 2 admitted-profile name matches / 3 candidate locator matches / 25 unresolved; 5 tests passed. No fresh original acquisition or effective identity assertion.
 - Eight admitted bounded literal definitions; no actual world-state effects. Source availability blocker retained; resume structural discovery when authorized source is available, without named target list.
 - No new formal Task/Check closure or unattended work.
 
