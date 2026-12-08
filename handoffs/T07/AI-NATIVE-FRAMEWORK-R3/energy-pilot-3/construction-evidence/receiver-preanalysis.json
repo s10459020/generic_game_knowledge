@@ -1,0 +1,37 @@
+{
+  "schema": "ggk.receiver.research-note",
+  "status": "candidate",
+  "scope": "riftbreaker",
+  "deliveryId": "R3-CONSTRUCTION-EVIDENCE-R1",
+  "source": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+    "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+    "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+    "selector": "snapshot.view.claims"
+  },
+  "findings": [
+    {
+      "claim": "M.action",
+      "nativeEvidence": "ghost.lua lines 88,96,98,112,147: build request, ghost checks and missing-resource reference",
+      "boundary": "Request/check observation does not establish actual accepted placement or cost debit."
+    },
+    {
+      "claim": "M.time",
+      "nativeEvidence": "00 building_creator.lua lines 21,24,333: CalculateBuildTime, building_time default, currentDuration / state:GetDurationLimit()",
+      "boundary": "Local arithmetic only when compatible numeric inputs and nonzero positive limit are established. No proof of elapsed real time or finished state."
+    },
+    {
+      "claim": "M.complete",
+      "nativeEvidence": "04 building_base.lua lines 36,1062,1067: BuildingBuildEndEvent handler, IsBuildingFinished and conditional InteractiveComponent recreation",
+      "boundary": "Event registration and conditional recreation are not proof that a selected building reaches finished/operational state."
+    }
+  ],
+  "next": "Resolve native value bindings, applicable creator/base variant, conditions and effects using current fixed REQUEST. No fresh native acquisition or cross-variant causal chain claimed.",
+  "traceContract": {
+    "librarySha256": "ee69bb4a68bbeef28a83af8a6e93b925cc9be8b7b02a5528cb39850584befa12",
+    "mainAgentsCommit": "dec91ac67a8a416f52c9c14e29e5bcc40504c814",
+    "branchAgentsCommit": "54b3fc8f5a856625f30d26142abfcf44ea78aba6",
+    "agentsBlob": "b5a61919829f9fba60211ba3ede61eb61ecea248",
+    "scope": "event evidence and collaboration only; current REQUEST remains fixed; no rerun"
+  }
+}
