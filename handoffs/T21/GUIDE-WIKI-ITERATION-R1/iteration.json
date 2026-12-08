@@ -1,0 +1,390 @@
+{
+  "schema": "ggk.research.r4.guide-wiki-iteration.r1",
+  "status": "partial",
+  "source_snapshot": {
+    "appid": "780310",
+    "buildid": "22623738"
+  },
+  "inputs": [
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "commit": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/RESEARCH_01.json",
+      "commit": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "1d06d21b253e3611cc59751c892ae70a4c1a0353"
+    },
+    {
+      "path": "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "commit": "4306618d1cbf8827afd924431af1fc790c1bb366",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    }
+  ],
+  "selected_building_declarations": [
+    {
+      "id": "buildings/resources/carbonium_factory",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "occurrence": 1,
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "source_line": 1,
+      "cost": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "building": {
+        "bp": "buildings/resources/carbonium_factory",
+        "category": "resources",
+        "description": "gui/hud/building_description/carbonium_factory",
+        "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+        "localization_id": "gui/hud/building_name/carbonium_factory",
+        "menu_icon": "gui/hud/building_icons/carbonium_factory",
+        "name": "carbonium_factory",
+        "order": "1",
+        "require": "headquarters",
+        "resource_requirement": "carbon_vein",
+        "upgrade": "buildings/resources/carbonium_factory_lvl_2"
+      },
+      "converter": {
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "20"
+          },
+          {
+            "resource": "carbon_vein",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "carbonium",
+            "value": "1"
+          }
+        ],
+        "priority": {
+          "priority": "4"
+        }
+      },
+      "health": {
+        "health": "1000",
+        "max_health": "1000",
+        "regeneration": "0",
+        "regeneration_cooldown": "0"
+      }
+    },
+    {
+      "id": "buildings/energy/solar_panels",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/solar_panels.ent",
+      "occurrence": 1,
+      "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+      "source_line": 1,
+      "cost": {
+        "building_time": "2.5",
+        "carbonium": "30",
+        "name": "default"
+      },
+      "building": {
+        "bp": "buildings/energy/solar_panels",
+        "category": "energy",
+        "description": "gui/hud/building_description/solar_panels",
+        "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+        "going_green_state": "2",
+        "localization_id": "gui/hud/building_name/solar_panels",
+        "menu_icon": "gui/hud/building_icons/solar_panels",
+        "name": "solar_panels",
+        "order": "4",
+        "require": "headquarters",
+        "upgrade": "buildings/energy/solar_panels_lvl_2"
+      },
+      "converter": {
+        "inputs": [],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "20"
+          }
+        ],
+        "priority": {}
+      },
+      "storage": [
+        {
+          "max": "20",
+          "resource": "energy"
+        }
+      ],
+      "health": {
+        "health": "250",
+        "max_health": "250",
+        "regeneration": "0",
+        "regeneration_cooldown": "0"
+      }
+    },
+    {
+      "id": "buildings/energy/wind_turbine",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/wind_turbine.ent",
+      "occurrence": 1,
+      "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+      "source_line": 1,
+      "cost": {
+        "building_time": "10",
+        "carbonium": "40",
+        "name": "default"
+      },
+      "building": {
+        "bp": "buildings/energy/wind_turbine",
+        "category": "energy",
+        "description": "gui/hud/building_description/wind_turbine",
+        "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+        "going_green_state": "2",
+        "localization_id": "gui/hud/building_name/wind_turbine",
+        "menu_icon": "gui/hud/building_icons/wind_turbine",
+        "name": "wind_turbine",
+        "order": "3",
+        "require": "headquarters",
+        "upgrade": "buildings/energy/wind_turbine_lvl_2"
+      },
+      "converter": {
+        "inputs": [],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "12"
+          }
+        ],
+        "priority": {}
+      },
+      "storage": [
+        {
+          "max": "12",
+          "resource": "energy"
+        }
+      ],
+      "health": {
+        "health": "250",
+        "max_health": "250",
+        "regeneration": "0",
+        "regeneration_cooldown": "0"
+      }
+    },
+    {
+      "id": "buildings/energy/carbonium_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/carbonium_powerplant.ent",
+      "occurrence": 1,
+      "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+      "source_line": 1,
+      "cost": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "building": {
+        "bp": "buildings/energy/carbonium_powerplant",
+        "category": "energy",
+        "description": "gui/hud/building_description/carbonium_powerplant",
+        "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+        "going_green_state": "1",
+        "localization_id": "gui/hud/building_name/carbonium_powerplant",
+        "menu_icon": "gui/hud/building_icons/carbonium_powerplant",
+        "name": "carbonium_powerplant",
+        "order": "5",
+        "require": "headquarters",
+        "resource_requirement": "carbon_vein",
+        "upgrade": "buildings/energy/carbonium_powerplant_lvl_2"
+      },
+      "converter": {
+        "inputs": [
+          {
+            "resource": "carbon_vein",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "60"
+          }
+        ],
+        "priority": {
+          "priority": "9",
+          "reset_interval": "0.5"
+        }
+      },
+      "storage": [
+        {
+          "max": "60",
+          "resource": "energy"
+        }
+      ],
+      "health": {
+        "health": "1000",
+        "max_health": "1000",
+        "regeneration": "0",
+        "regeneration_cooldown": "0"
+      }
+    },
+    {
+      "id": "buildings/energy/plant_biomass_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "source_line": 1,
+      "cost": {
+        "building_time": "10",
+        "carbonium": "100",
+        "name": "default",
+        "steel": "20"
+      },
+      "building": {
+        "bp": "buildings/energy/plant_biomass_powerplant",
+        "category": "energy",
+        "description": "gui/hud/building_description/plant_biomass_powerplant",
+        "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+        "going_green_state": "2",
+        "localization_id": "gui/hud/building_name/plant_biomass_powerplant",
+        "menu_icon": "gui/hud/building_icons/plant_biomass_powerplant",
+        "name": "plant_biomass_powerplant",
+        "order": "6",
+        "require": "headquarters",
+        "upgrade": "buildings/energy/plant_biomass_powerplant_lvl_2"
+      },
+      "converter": {
+        "inputs": [
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "100"
+          }
+        ],
+        "priority": {
+          "priority": "9",
+          "reset_interval": "0.5"
+        }
+      },
+      "storage": [
+        {
+          "max": "100",
+          "resource": "energy"
+        }
+      ],
+      "health": {
+        "health": "1000",
+        "max_health": "1000",
+        "regeneration": "0",
+        "regeneration_cooldown": "0"
+      }
+    }
+  ],
+  "scenario": "reuse existing hypothetical budget carbonium 100 steel 20; extend original factory/plant objective to alternative energy providers as an exploratory question only; not a verified initial state or change to approved Guide goal",
+  "alternatives": [
+    {
+      "generator": "buildings/energy/solar_panels",
+      "quantity": 1,
+      "declared_carbonium_sum": 80,
+      "remaining_of_hypothetical_100": 20,
+      "declared_energy_output_token_sum": 20,
+      "declared_factory_input_token": "20",
+      "steel_declared_per_generator": null,
+      "qualification": "arithmetic on declarations only; no effective rates, payment, availability, unlock or world-state transition proven"
+    },
+    {
+      "generator": "buildings/energy/wind_turbine",
+      "quantity": 1,
+      "declared_carbonium_sum": 90,
+      "remaining_of_hypothetical_100": 10,
+      "declared_energy_output_token_sum": 12,
+      "declared_factory_input_token": "20",
+      "steel_declared_per_generator": null,
+      "qualification": "arithmetic on declarations only; no effective rates, payment, availability, unlock or world-state transition proven"
+    },
+    {
+      "generator": "buildings/energy/wind_turbine",
+      "quantity": 2,
+      "declared_carbonium_sum": 130,
+      "remaining_of_hypothetical_100": -30,
+      "declared_energy_output_token_sum": 24,
+      "declared_factory_input_token": "20",
+      "steel_declared_per_generator": null,
+      "qualification": "arithmetic on declarations only; no effective rates, payment, availability, unlock or world-state transition proven"
+    },
+    {
+      "generator": "buildings/energy/carbonium_powerplant",
+      "quantity": 1,
+      "declared_carbonium_sum": 100,
+      "remaining_of_hypothetical_100": 0,
+      "declared_energy_output_token_sum": 60,
+      "declared_factory_input_token": "20",
+      "steel_declared_per_generator": null,
+      "qualification": "arithmetic on declarations only; no effective rates, payment, availability, unlock or world-state transition proven"
+    },
+    {
+      "generator": "buildings/energy/plant_biomass_powerplant",
+      "quantity": 1,
+      "declared_carbonium_sum": 150,
+      "remaining_of_hypothetical_100": -50,
+      "declared_energy_output_token_sum": 100,
+      "declared_factory_input_token": "20",
+      "steel_declared_per_generator": "20",
+      "qualification": "arithmetic on declarations only; no effective rates, payment, availability, unlock or world-state transition proven"
+    }
+  ],
+  "defect": {
+    "affected_projection": "RESEARCH_01.json",
+    "rows": 123,
+    "self_reference_rows": 112,
+    "witness": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "source_line": 2672,
+      "reported_name": "gui/menu/research/name/buildings_handling",
+      "prior_fixed_node": "gui/menu/research/name/basic_energy_production",
+      "prior_node_line": 2673,
+      "prior_requirements": [
+        {
+          "line": 2681,
+          "research_name": "gui/menu/research/name/buildings_handling"
+        }
+      ],
+      "award": "buildings/energy/solar_panels"
+    },
+    "decision": "quarantine new research identities and derived research relations until parent-scope parsing and independent verification; no assumption all self references invalid without original context"
+  },
+  "next_demands": [
+    {
+      "question": "Can solar supply the factory in the same mode/state?",
+      "needs": [
+        "actual effective source/mode selection",
+        "solar environmental/time output rules",
+        "connection topology and common energy accounting",
+        "factory resource site and active behavior"
+      ]
+    },
+    {
+      "question": "Can the two buildings legally be constructed from the specified initial state?",
+      "needs": [
+        "verified initial state",
+        "research node identities, costs and completion effects",
+        "construction eligibility/payment/completion semantics"
+      ]
+    }
+  ],
+  "wiki_feedback": "new comparative question: which power providers have conditional output or resource constraints? distinguish declared output, storage, effective supply and operating conditions; no new mechanism assertion",
+  "supported_world_transitions": 0,
+  "ck077": "partial: Wiki to Guide alternative obtained; Guide to Wiki demand identified, new rule and independent complete route not yet proven",
+  "ck078": "not tested",
+  "limitations": [
+    "This is a remote projection comparison and arithmetic, not independent original-value verification. New research rows quarantined. Original cross-family handoff not fully received/adjudicated. No Task or Check closure."
+  ]
+}
