@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — conditional (T20 OBJECT-CATALOG-R1)
+- New authorized research scope: T20 CK074–076, RPM breadth-first R3. [Fixed REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/f89885bfbcf7237ef00919cc778b24fc13d73f33/handoffs/T20/OBJECT-CATALOG-R1/REQUEST.md) commit `f89885bfbcf7237ef00919cc778b24fc13d73f33`, blob `6b3d84038734fc28ecbf40619facbd5c9050f941`. Branch `handoff/arc-06`; return `handoffs/T20/OBJECT-CATALOG-R1/return/`.
+- Execute only in an already genuinely available lawful native source environment. Do not repeat failed workspace probes or retired gates; no new source authorization. If condition has not changed, stop native work without re-running old work. No background execution.
+- Produce broad actual names/IDs, source-derived families, variants, bounded coverage, representative properties and lawful consumption; do not merely reproduce energy samples. Research side has a historical derived view: 59 exact strings/paths, 50 lexical candidate groups; not 50 verified objects. No new native acquisitions or CK074–076 closure yet.
+- Library /ggk/ authority: GGK R3, TWINMOD v2.0, current RPM R3, T20. Previous OP04B accepted; do not repeat it. User triggers normal continuation.
+
+## Previous entry (retired)
 ## Current — idle (OP04B accepted; temporary recovery mode closed)
 - GGK-R3-P1-OP04B returned at `fb4bd227a9cfa55a945c2702329fcb0fcd04ed79`. [Receiver review](https://github.com/s10459020/generic_game_knowledge/blob/09ffce0e4855684fc83884a434483e24e465ddab/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04b-receiving-review.json), blob `b1b521c1b37c442103b84ae5a7302c2f732f9e6a`. Full fixed-asset Python sync accepted within scope: 231 supported imported, 234 active, 75 datasets, repeated import 0; exact supported and candidate reference cross-check 9/9. Executor evidence, not receiver independent full Python rerun. Do not repeat completed dispatch.
 - Library authority: GGK R3, TWINMOD v2.0, config v17, planning v26, record v92, verified exact readback and historical prefix. Formal manifest, Task/Check and outcome assessment unchanged. P1 comprehensive acceptance remains open; separate AI continuation and true native source discovery not verified.
