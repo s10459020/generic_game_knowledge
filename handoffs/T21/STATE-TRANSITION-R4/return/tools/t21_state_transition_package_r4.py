@@ -156,6 +156,13 @@ def main() -> None:
             "STATE_TRANSITION_SHIELDING.json", "SUPPORT_SCRIPTS.json", "SOURCE_RELATIONS.json", "WIKI_QUERY.json", "GUIDE_RESULT.json",
             "INDEPENDENT_VERIFY.json", "EXECUTION.json", "COLLABORATION.md", "LIMITATIONS.md", "SUMMARY.md",
         ],
+        "raw_evidence": [
+            "RAW_RUN/extract.stdout.json", "RAW_RUN/independent_verify.stdout.json", "RAW_RUN/package_check.stdout.json",
+        ],
+        "reusable_tools": [
+            "tools/t21_state_transition_extract_r4.py", "tools/t21_state_transition_verify_r4.py",
+            "tools/t21_state_transition_package_r4.py", "tools/t21_state_transition_check_r4.py",
+        ],
         "denominators": {"candidate_entities": 3, "selected_research_nodes": 17, "shielding_nodes": 4, "alien_nodes": 1, "limit_cap_award_occurrences": 12, "independent_checks": verify["check_count"]},
         "legal_boundary": "No native archive, full original, private path, runtime output, game execution or secret is included.",
     })
