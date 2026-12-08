@@ -1,0 +1,307 @@
+{
+  "schema": "ggk.t21.guide-evidence-frontier-r1",
+  "inputs": {
+    "crossMechanism": "16f6d07ab5254ac042c5191f5801df4c25483b4f",
+    "join": "195d002fec2022a8e0c2028f4405234a9a7ecc45",
+    "ruleClaims": "9ca5b2ed544209ff17cb65a78ab51c5f69bfb0a7"
+  },
+  "purpose": "Scoped conjunctive dependency evaluator; compare explicit start contexts and separate declaration, conditional call and world effects. Not a complete planner, not runtime verification. Unknown is not false; assumption does not establish actual state. Dependencies are for the selected path, not proof that every alternative requires them.",
+  "facts": {
+    "configured_target": {
+      "kind": "declaration",
+      "value": "units/ground/wingmite",
+      "ok": true,
+      "source": "195d002fec2022a8e0c2028f4405234a9a7ecc45"
+    },
+    "base_loot_token": {
+      "kind": "declaration",
+      "value": "enemy_generic",
+      "ok": true,
+      "source": "195d002fec2022a8e0c2028f4405234a9a7ecc45"
+    },
+    "steel_item_definition": {
+      "kind": "declaration",
+      "value": {
+        "id": "items/loot/resources/shard_steel_item",
+        "type": "steel",
+        "initial_amount": "1"
+      },
+      "ok": true,
+      "source": "16f6d07ab5254ac042c5191f5801df4c25483b4f"
+    },
+    "credit_rule": {
+      "kind": "rule",
+      "ok": true,
+      "source": [
+        "16f6d07ab5254ac042c5191f5801df4c25483b4f",
+        "9ca5b2ed544209ff17cb65a78ab51c5f69bfb0a7"
+      ]
+    },
+    "collector_rule": {
+      "kind": "rule",
+      "ok": true,
+      "source": "16f6d07ab5254ac042c5191f5801df4c25483b4f"
+    },
+    "spawn_effect": {
+      "kind": "missing",
+      "description": "actual configured unit spawns"
+    },
+    "death_effect": {
+      "kind": "missing",
+      "description": "actual death applies selected base award"
+    },
+    "award_to_steel": {
+      "kind": "missing",
+      "description": "enemy_generic resolves to a steel item and concrete production"
+    },
+    "inventory_event": {
+      "kind": "missing",
+      "description": "collector flight request causes matching resource-giver pickup event"
+    },
+    "runtime_item_amount": {
+      "kind": "missing",
+      "description": "event resource type and positive actual amount, not declaration"
+    },
+    "runtime_latch_false": {
+      "kind": "missing",
+      "description": "resource-giver latch initially false"
+    },
+    "runtime_recipient": {
+      "kind": "missing",
+      "description": "recipient and player component state"
+    },
+    "collector_trigger_validation": {
+      "kind": "missing",
+      "description": "collector trigger and target validation succeed"
+    },
+    "credit_effect": {
+      "kind": "missing",
+      "description": "engine applies AddResourceAmount to final player state"
+    }
+  },
+  "rules": [
+    {
+      "out": "unit_award_reference",
+      "requires": [
+        "configured_target",
+        "base_loot_token"
+      ],
+      "kind": "declaration_relation"
+    },
+    {
+      "out": "spawned_unit",
+      "requires": [
+        "configured_target",
+        "spawn_effect"
+      ],
+      "kind": "world"
+    },
+    {
+      "out": "actual_unit_award",
+      "requires": [
+        "spawned_unit",
+        "base_loot_token",
+        "death_effect"
+      ],
+      "kind": "world"
+    },
+    {
+      "out": "steel_item_available",
+      "requires": [
+        "actual_unit_award",
+        "award_to_steel",
+        "steel_item_definition"
+      ],
+      "kind": "world"
+    },
+    {
+      "out": "collector_request",
+      "requires": [
+        "steel_item_available",
+        "collector_rule",
+        "collector_trigger_validation"
+      ],
+      "kind": "call"
+    },
+    {
+      "out": "pickup_handler_entered",
+      "requires": [
+        "collector_request",
+        "inventory_event"
+      ],
+      "kind": "world"
+    },
+    {
+      "out": "credit_request",
+      "requires": [
+        "pickup_handler_entered",
+        "steel_item_definition",
+        "credit_rule",
+        "runtime_item_amount",
+        "runtime_latch_false",
+        "runtime_recipient"
+      ],
+      "kind": "call"
+    },
+    {
+      "out": "steel_balance_increases",
+      "requires": [
+        "credit_request",
+        "credit_effect"
+      ],
+      "kind": "world"
+    }
+  ],
+  "results": [
+    {
+      "id": "A_spawn_to_steel",
+      "question": "從 Wingmite 生成器起點能否證明玩家鋼鐵增加？",
+      "goal": "steel_balance_increases",
+      "assumptions": {},
+      "result": {
+        "id": "steel_balance_increases",
+        "status": "unknown",
+        "missing": [
+          "spawn_effect",
+          "death_effect",
+          "award_to_steel",
+          "collector_trigger_validation",
+          "inventory_event",
+          "runtime_item_amount",
+          "runtime_latch_false",
+          "runtime_recipient",
+          "credit_effect"
+        ],
+        "assumptions": [],
+        "evidence": [
+          "configured_target",
+          "base_loot_token",
+          "steel_item_definition",
+          "collector_rule",
+          "credit_rule"
+        ],
+        "kind": "world"
+      }
+    },
+    {
+      "id": "B_already_entered_pickup_call",
+      "question": "假設鋼鐵碎片的拾取 handler 已進入、實際資源正值且 latch 與收件人已知，能否推導 credit call？",
+      "goal": "credit_request",
+      "assumptions": {
+        "pickup_handler_entered": true,
+        "runtime_item_amount": true,
+        "runtime_latch_false": true,
+        "runtime_recipient": true
+      },
+      "result": {
+        "id": "credit_request",
+        "status": "conditional",
+        "missing": [],
+        "assumptions": [
+          "pickup_handler_entered",
+          "runtime_item_amount",
+          "runtime_latch_false",
+          "runtime_recipient"
+        ],
+        "evidence": [
+          "steel_item_definition",
+          "credit_rule"
+        ],
+        "kind": "call"
+      }
+    },
+    {
+      "id": "C_already_entered_pickup_world",
+      "question": "相同假設能否證明玩家鋼鐵增加？",
+      "goal": "steel_balance_increases",
+      "assumptions": {
+        "pickup_handler_entered": true,
+        "runtime_item_amount": true,
+        "runtime_latch_false": true,
+        "runtime_recipient": true
+      },
+      "result": {
+        "id": "steel_balance_increases",
+        "status": "unknown",
+        "missing": [
+          "credit_effect"
+        ],
+        "assumptions": [
+          "pickup_handler_entered",
+          "runtime_item_amount",
+          "runtime_latch_false",
+          "runtime_recipient"
+        ],
+        "evidence": [
+          "steel_item_definition",
+          "credit_rule"
+        ],
+        "kind": "world"
+      }
+    },
+    {
+      "id": "D_declaration_join",
+      "question": "生成器與掉落類別能否建立來源可見關係？",
+      "goal": "unit_award_reference",
+      "assumptions": {},
+      "result": {
+        "id": "unit_award_reference",
+        "status": "supported",
+        "missing": [],
+        "assumptions": [],
+        "evidence": [
+          "configured_target",
+          "base_loot_token"
+        ],
+        "kind": "declaration_relation"
+      }
+    },
+    {
+      "id": "E_collector_request_without_engine_event",
+      "question": "若鋼鐵物品已存在且 collector 已驗證，能否保證 credit call？",
+      "goal": "credit_request",
+      "assumptions": {
+        "steel_item_available": true,
+        "collector_trigger_validation": true,
+        "runtime_item_amount": true,
+        "runtime_latch_false": true,
+        "runtime_recipient": true
+      },
+      "result": {
+        "id": "credit_request",
+        "status": "unknown",
+        "missing": [
+          "inventory_event"
+        ],
+        "assumptions": [
+          "steel_item_available",
+          "collector_trigger_validation",
+          "runtime_item_amount",
+          "runtime_latch_false",
+          "runtime_recipient"
+        ],
+        "evidence": [
+          "collector_rule",
+          "steel_item_definition",
+          "credit_rule"
+        ],
+        "kind": "call"
+      }
+    }
+  ],
+  "checks": {
+    "sourceIdentity": true,
+    "unsupportedNoWorld": true,
+    "callConditional": true,
+    "worldStillUnknown": true,
+    "declarationNotEffect": true,
+    "collectorNotEvent": true,
+    "dropLatch": true,
+    "noFalseAssumed": true
+  },
+  "limitations": [
+    "No actual event, actual amount or resource credit established. Declared initial_amount does not replace actual amount.",
+    "No source modification or native reread. Test expectations manually specified against typed evidence boundaries; these are evaluator behavior checks, not independent native truth checks.",
+    "Only one proposed chain per goal; alternatives, conflicts and time-dependent state require future implementation. No game-wide impossibility or full G-01 Guide claimed."
+  ]
+}
