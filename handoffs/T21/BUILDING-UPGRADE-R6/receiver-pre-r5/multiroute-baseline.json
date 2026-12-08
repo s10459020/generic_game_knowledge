@@ -1,0 +1,197 @@
+{
+  "schema": "ggk.r5.multiroute-research-baseline.r1",
+  "inputs": [
+    {
+      "key": "frontier",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/source-frontier.json",
+      "ref": "78c337ffcb8aad4828bd868ccac4c3a3912e3e48",
+      "blob": "2506de758c8f2dd093e03114b83c5c80ac44ca3b"
+    },
+    {
+      "key": "logic",
+      "path": "handoffs/T21/BUILDING-UPGRADE-R6/receiver-pre-r3/text-logic/verification.json",
+      "ref": "0f20857dc781077cbacd7202183c26b38f6487df",
+      "blob": "e33c3d06863f94dec1b04236794749ac52d1e403"
+    },
+    {
+      "key": "contrast",
+      "path": "handoffs/T21/BUILDING-UPGRADE-R6/receiver-pre-r4/structural-contrast.json",
+      "ref": "4cc1bec40d21c945553b51a6ab0aec7f5188ad86",
+      "blob": "68bd0eaa6cb762a05ccc19b5d3139e151e0b333e"
+    },
+    {
+      "key": "temporal",
+      "path": "handoffs/T21/BUILDING-UPGRADE-R6/receiver-pre-r1/temporal-gate-analysis.json",
+      "ref": "90fed15f8938fa808ed1223a685518fb85a88965",
+      "blob": "e27e25e8828e516abf488b0a52a36c2e232b5b53"
+    }
+  ],
+  "sourceLed": {
+    "catalogOccurrences": 4603,
+    "distinctPathIds": 4359,
+    "selectedGroups": 33,
+    "categories": [
+      {
+        "prefix": "entities/buildings/megastructures",
+        "occurrences": 48,
+        "identifiers": 24,
+        "declaredBytes": 800558,
+        "examples": [
+          "entities/buildings/megastructures/hydroponic_lab_lvl_2",
+          "entities/buildings/megastructures/quantum_cortex_laboratory_lvl_2",
+          "entities/buildings/megastructures/mega_rift_station",
+          "entities/buildings/megastructures/gravitational_hyper_lens"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "scripts/blueprint_tables",
+        "occurrences": 17,
+        "identifiers": 8,
+        "declaredBytes": 10642933,
+        "examples": [
+          "scripts/blueprint_tables/weapon_stats",
+          "scripts/blueprint_tables/crafting_table",
+          "scripts/blueprint_tables/entity_stats",
+          "scripts/blueprint_tables/weapon_charge_factors"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "entities/items/interactive",
+        "occurrences": 9,
+        "identifiers": 8,
+        "declaredBytes": 20158,
+        "examples": [
+          "entities/items/interactive/activator",
+          "entities/items/interactive/scanner",
+          "entities/items/interactive/detector",
+          "entities/items/interactive/excavator"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "entities/buildings/tools",
+        "occurrences": 6,
+        "identifiers": 6,
+        "declaredBytes": 5939,
+        "examples": [
+          "entities/buildings/tools/picker",
+          "entities/buildings/tools/switch",
+          "entities/buildings/tools/eraser",
+          "entities/buildings/tools/sell"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "entities/items/awards",
+        "occurrences": 4,
+        "identifiers": 2,
+        "declaredBytes": 35918,
+        "examples": [
+          "entities/items/awards/award_giver",
+          "entities/items/awards/awards"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "entities/items/saplings",
+        "occurrences": 1,
+        "identifiers": 1,
+        "declaredBytes": 2403,
+        "examples": [
+          "entities/items/saplings/biomass_sapling"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      },
+      {
+        "prefix": "entities/items/special",
+        "occurrences": 1,
+        "identifiers": 1,
+        "declaredBytes": 4700,
+        "examples": [
+          "entities/items/special/multiplayer_boost"
+        ],
+        "oldLocatorJoinedClaims": 0,
+        "qualification": "historical selected catalog, path leads only; not current zero knowledge or proven gameplay function"
+      }
+    ],
+    "observation": "Paths alone expose multiple candidate mechanism families beyond the current HQ Guide. Select by novelty, actual source relations, size/context and potential reuse. Do not require all members read or declare coverage from counts."
+  },
+  "goalLed": {
+    "goal": "alien_research_lvl5",
+    "discriminatingGap": "exact vs inclusive physical building matching and identity transition; current R6 return now exists but not yet independently received",
+    "unindexedReferences": [
+      "cryo_technology",
+      "defensive_buildings_lvl2",
+      "defensive_buildings_lvl3",
+      "orbital_scanning",
+      "resource_handling_liquid_lvl1",
+      "tower_ammunition_handling_lvl1",
+      "trap_fire_lvl1"
+    ],
+    "explicitUnknown": [
+      [
+        "capacity_request",
+        "effective_capacity_change"
+      ],
+      [
+        "count",
+        "effective_payment"
+      ],
+      [
+        "building_gate",
+        "matching_and_cache_lifetime"
+      ],
+      [
+        "upgrade",
+        "world_identity_transition"
+      ]
+    ]
+  },
+  "relationLed": {
+    "contrasts": [
+      {
+        "id": "C1",
+        "question": "Is the omitted capacity request an intended terminal-level exception, a scope/representation gap, or a different consumer?",
+        "decision": "Keep difference, do not fill missing effect or dispatch duplicate acquisition. R6 can add direct relevant evidence; otherwise unresolved."
+      },
+      {
+        "id": "C2",
+        "question": "Is level1 a progression marker, a structural exception, or incomplete projection? Do not alias base and level1 or infer zero effective cost.",
+        "decision": "Preserve role difference; only targeted original context if consequential to a real Guide."
+      },
+      {
+        "id": "C3",
+        "question": "Is an HQ technology reference sufficient in the alien chain because physical HQ conditions are handled by the preceding HQ chain, or are extra conditions outside this view?",
+        "decision": "Distinguish direct predicates, inherited/indirect obligations and actual eligibility. R6 already studies interface; no unconditional equivalence."
+      }
+    ],
+    "qualification": "differences suggest questions, not errors"
+  },
+  "frameworkLed": {
+    "representationTest": {
+      "factBlockChars": 20072,
+      "jsonCompactChars": 24421,
+      "jsonPrettyChars": 35139,
+      "documentChars": 21455
+    },
+    "checks": 15,
+    "qualification": "bounded text representation test; not full semantics, autonomous performance or measured end-to-end cost"
+  },
+  "checks": {
+    "frontier33": true,
+    "distinctCatalogIds": true,
+    "candidatePrefixes": true,
+    "contrastThree": true,
+    "logicalGaps": true,
+    "temporalDiscrimination": true
+  },
+  "next": "Receive actual R6 bounded evidence first; select a source-structure-led cohort and compare to Guide-led/contrast-led selection on same snapshot, using existing evidence before original reread. Continue framework representation and discovery improvements from actual use. No new fixed dispatch or quotas, no requirement for whole game parse."
+}
