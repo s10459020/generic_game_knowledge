@@ -1,0 +1,852 @@
+{
+  "schema": "ggk.research.iteration.r4.r1",
+  "return_commit": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+  "inputs": {
+    "BUILDINGS_01.json": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+    "UNITS_01.json": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+    "ITEMS_UPGRADES_01.json": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+    "ITEMS_UPGRADES_02.json": "6fabf6745bd8d6e3edcd0551b82ecf0cc0280cfb",
+    "RESEARCH_01.json": "1d06d21b253e3611cc59751c892ae70a4c1a0353",
+    "TABLES.json": "81386e5d77dd729323b52e56712b0093fce832bd",
+    "RELATIONSHIPS_01.json": "4bb73ea5eba63689f3596c04e6bb89409a60d97d",
+    "RELATIONSHIPS_02.json": "0b788e660e647030714c929796536245b70403e3",
+    "RELATIONSHIPS_03.json": "4521abedbfdd9ac1d60d14238b35b377c3fdf3fc"
+  },
+  "historical_research": {
+    "commit": "4306618d1cbf8827afd924431af1fc790c1bb366",
+    "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+  },
+  "counts": {
+    "definition_rows": 1590,
+    "distinct_definition_names": 1294,
+    "distinct_paths": 759,
+    "relationships": 5384,
+    "research_rows": 123,
+    "self_prerequisite_rows": 112,
+    "corrected_historical_matches": 9
+  },
+  "groups": {
+    "buildings_energy": {
+      "rows": 44,
+      "paths": 41,
+      "names": 41
+    },
+    "buildings_resources": {
+      "rows": 99,
+      "paths": 88,
+      "names": 88
+    },
+    "buildings_defense": {
+      "rows": 193,
+      "paths": 155,
+      "names": 170
+    },
+    "buildings_main": {
+      "rows": 46,
+      "paths": 36,
+      "names": 36
+    },
+    "units_ground": {
+      "rows": 386,
+      "paths": 306,
+      "names": 357
+    },
+    "units_air": {
+      "rows": 26,
+      "paths": 26,
+      "names": 26
+    },
+    "items_upgrades": {
+      "rows": 76,
+      "paths": 19,
+      "names": 76
+    },
+    "items_skills": {
+      "rows": 166,
+      "paths": 32,
+      "names": 113
+    },
+    "items_consumables": {
+      "rows": 133,
+      "paths": 22,
+      "names": 125
+    },
+    "items_resources": {
+      "rows": 353,
+      "paths": 17,
+      "names": 194
+    },
+    "items_weapon_mods": {
+      "rows": 68,
+      "paths": 17,
+      "names": 68
+    }
+  },
+  "research_identity": {
+    "status": "quarantine generic node identity and derived relationships; first_scalars descends into requirements",
+    "corrected_known_rows": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2672,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_energy_production",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2700,
+            "blueprint": "buildings/energy/carbonium_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2706,
+            "blueprint": "buildings/energy/energy_connector",
+            "is_visible": "1"
+          },
+          {
+            "line": 2712,
+            "blueprint": "buildings/energy/energy_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2718,
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2724,
+            "blueprint": "buildings/energy/solar_panels",
+            "is_visible": "1"
+          },
+          {
+            "line": 2730,
+            "blueprint": "buildings/energy/wind_turbine",
+            "is_visible": "1"
+          },
+          {
+            "line": 2736,
+            "blueprint": "items/loot/resources/biomass_plant_item",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2681,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2745,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_structures",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2773,
+            "blueprint": "buildings/main/communications_hub",
+            "is_visible": "1"
+          },
+          {
+            "line": 2779,
+            "blueprint": "buildings/main/headquarters",
+            "is_visible": "0"
+          },
+          {
+            "line": 2785,
+            "blueprint": "buildings/main/headquarters_lvl_2",
+            "is_visible": "1"
+          },
+          {
+            "line": 2791,
+            "blueprint": "buildings/main/mining_elevator",
+            "is_visible": "0"
+          },
+          {
+            "line": 2797,
+            "blueprint": "buildings/main/outpost",
+            "is_visible": "0"
+          },
+          {
+            "line": 2803,
+            "blueprint": "buildings/main/repellent_drone_hub",
+            "is_visible": "0"
+          },
+          {
+            "line": 2809,
+            "blueprint": "buildings/main/seismic_laboratory",
+            "is_visible": "0"
+          },
+          {
+            "line": 2815,
+            "blueprint": "buildings/resources/carbonium_factory",
+            "is_visible": "1"
+          },
+          {
+            "line": 2821,
+            "blueprint": "buildings/resources/solid_material_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2827,
+            "blueprint": "buildings/resources/steel_factory",
+            "is_visible": "1"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2754,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 3370,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/buildings_handling",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 3388,
+            "blueprint": "buildings/tools/eraser_1x1",
+            "is_visible": "1"
+          },
+          {
+            "line": 3394,
+            "blueprint": "buildings/tools/eraser_2x2",
+            "is_visible": "0"
+          },
+          {
+            "line": 3400,
+            "blueprint": "buildings/tools/eraser_3x3",
+            "is_visible": "0"
+          },
+          {
+            "line": 3406,
+            "blueprint": "buildings/tools/eraser_4x4",
+            "is_visible": "0"
+          },
+          {
+            "line": 3412,
+            "blueprint": "buildings/tools/picker",
+            "is_visible": "0"
+          },
+          {
+            "line": 3418,
+            "blueprint": "buildings/tools/repair",
+            "is_visible": "1"
+          },
+          {
+            "line": 3424,
+            "blueprint": "buildings/tools/sell",
+            "is_visible": "1"
+          },
+          {
+            "line": 3430,
+            "blueprint": "buildings/tools/switch",
+            "is_visible": "0"
+          },
+          {
+            "line": 3436,
+            "blueprint": "buildings/tools/upgrade",
+            "is_visible": "1"
+          },
+          {
+            "line": 3442,
+            "blueprint": "items/loot/resources/shard_carbonium_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3448,
+            "blueprint": "items/loot/resources/shard_steel_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3454,
+            "blueprint": "resources/ai",
+            "is_visible": "0"
+          },
+          {
+            "line": 3460,
+            "blueprint": "resources/energy",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": []
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2672,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_energy_production",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2700,
+            "blueprint": "buildings/energy/carbonium_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2706,
+            "blueprint": "buildings/energy/energy_connector",
+            "is_visible": "1"
+          },
+          {
+            "line": 2712,
+            "blueprint": "buildings/energy/energy_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2718,
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2724,
+            "blueprint": "buildings/energy/solar_panels",
+            "is_visible": "1"
+          },
+          {
+            "line": 2730,
+            "blueprint": "buildings/energy/wind_turbine",
+            "is_visible": "1"
+          },
+          {
+            "line": 2736,
+            "blueprint": "items/loot/resources/biomass_plant_item",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2681,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2745,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_structures",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2773,
+            "blueprint": "buildings/main/communications_hub",
+            "is_visible": "1"
+          },
+          {
+            "line": 2779,
+            "blueprint": "buildings/main/headquarters",
+            "is_visible": "0"
+          },
+          {
+            "line": 2785,
+            "blueprint": "buildings/main/headquarters_lvl_2",
+            "is_visible": "1"
+          },
+          {
+            "line": 2791,
+            "blueprint": "buildings/main/mining_elevator",
+            "is_visible": "0"
+          },
+          {
+            "line": 2797,
+            "blueprint": "buildings/main/outpost",
+            "is_visible": "0"
+          },
+          {
+            "line": 2803,
+            "blueprint": "buildings/main/repellent_drone_hub",
+            "is_visible": "0"
+          },
+          {
+            "line": 2809,
+            "blueprint": "buildings/main/seismic_laboratory",
+            "is_visible": "0"
+          },
+          {
+            "line": 2815,
+            "blueprint": "buildings/resources/carbonium_factory",
+            "is_visible": "1"
+          },
+          {
+            "line": 2821,
+            "blueprint": "buildings/resources/solid_material_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2827,
+            "blueprint": "buildings/resources/steel_factory",
+            "is_visible": "1"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2754,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 3370,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/buildings_handling",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 3388,
+            "blueprint": "buildings/tools/eraser_1x1",
+            "is_visible": "1"
+          },
+          {
+            "line": 3394,
+            "blueprint": "buildings/tools/eraser_2x2",
+            "is_visible": "0"
+          },
+          {
+            "line": 3400,
+            "blueprint": "buildings/tools/eraser_3x3",
+            "is_visible": "0"
+          },
+          {
+            "line": 3406,
+            "blueprint": "buildings/tools/eraser_4x4",
+            "is_visible": "0"
+          },
+          {
+            "line": 3412,
+            "blueprint": "buildings/tools/picker",
+            "is_visible": "0"
+          },
+          {
+            "line": 3418,
+            "blueprint": "buildings/tools/repair",
+            "is_visible": "1"
+          },
+          {
+            "line": 3424,
+            "blueprint": "buildings/tools/sell",
+            "is_visible": "1"
+          },
+          {
+            "line": 3430,
+            "blueprint": "buildings/tools/switch",
+            "is_visible": "0"
+          },
+          {
+            "line": 3436,
+            "blueprint": "buildings/tools/upgrade",
+            "is_visible": "1"
+          },
+          {
+            "line": 3442,
+            "blueprint": "items/loot/resources/shard_carbonium_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3448,
+            "blueprint": "items/loot/resources/shard_steel_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3454,
+            "blueprint": "resources/ai",
+            "is_visible": "0"
+          },
+          {
+            "line": 3460,
+            "blueprint": "resources/energy",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": []
+      },
+      {
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2672,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_energy_production",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2700,
+            "blueprint": "buildings/energy/carbonium_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2706,
+            "blueprint": "buildings/energy/energy_connector",
+            "is_visible": "1"
+          },
+          {
+            "line": 2712,
+            "blueprint": "buildings/energy/energy_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2718,
+            "blueprint": "buildings/energy/plant_biomass_powerplant",
+            "is_visible": "1"
+          },
+          {
+            "line": 2724,
+            "blueprint": "buildings/energy/solar_panels",
+            "is_visible": "1"
+          },
+          {
+            "line": 2730,
+            "blueprint": "buildings/energy/wind_turbine",
+            "is_visible": "1"
+          },
+          {
+            "line": 2736,
+            "blueprint": "items/loot/resources/biomass_plant_item",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2681,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 2745,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/basic_structures",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 2773,
+            "blueprint": "buildings/main/communications_hub",
+            "is_visible": "1"
+          },
+          {
+            "line": 2779,
+            "blueprint": "buildings/main/headquarters",
+            "is_visible": "0"
+          },
+          {
+            "line": 2785,
+            "blueprint": "buildings/main/headquarters_lvl_2",
+            "is_visible": "1"
+          },
+          {
+            "line": 2791,
+            "blueprint": "buildings/main/mining_elevator",
+            "is_visible": "0"
+          },
+          {
+            "line": 2797,
+            "blueprint": "buildings/main/outpost",
+            "is_visible": "0"
+          },
+          {
+            "line": 2803,
+            "blueprint": "buildings/main/repellent_drone_hub",
+            "is_visible": "0"
+          },
+          {
+            "line": 2809,
+            "blueprint": "buildings/main/seismic_laboratory",
+            "is_visible": "0"
+          },
+          {
+            "line": 2815,
+            "blueprint": "buildings/resources/carbonium_factory",
+            "is_visible": "1"
+          },
+          {
+            "line": 2821,
+            "blueprint": "buildings/resources/solid_material_storage",
+            "is_visible": "1"
+          },
+          {
+            "line": 2827,
+            "blueprint": "buildings/resources/steel_factory",
+            "is_visible": "1"
+          }
+        ],
+        "requirements": [
+          {
+            "line": 2754,
+            "research_name": "gui/menu/research/name/buildings_handling"
+          }
+        ]
+      },
+      {
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "source_line": 3370,
+        "reported": "gui/menu/research/name/buildings_handling",
+        "corrected": "gui/menu/research/name/buildings_handling",
+        "qualification": "historical independent projection exact node boundary, awards and prerequisites; not effective unlock",
+        "awards": [
+          {
+            "line": 3388,
+            "blueprint": "buildings/tools/eraser_1x1",
+            "is_visible": "1"
+          },
+          {
+            "line": 3394,
+            "blueprint": "buildings/tools/eraser_2x2",
+            "is_visible": "0"
+          },
+          {
+            "line": 3400,
+            "blueprint": "buildings/tools/eraser_3x3",
+            "is_visible": "0"
+          },
+          {
+            "line": 3406,
+            "blueprint": "buildings/tools/eraser_4x4",
+            "is_visible": "0"
+          },
+          {
+            "line": 3412,
+            "blueprint": "buildings/tools/picker",
+            "is_visible": "0"
+          },
+          {
+            "line": 3418,
+            "blueprint": "buildings/tools/repair",
+            "is_visible": "1"
+          },
+          {
+            "line": 3424,
+            "blueprint": "buildings/tools/sell",
+            "is_visible": "1"
+          },
+          {
+            "line": 3430,
+            "blueprint": "buildings/tools/switch",
+            "is_visible": "0"
+          },
+          {
+            "line": 3436,
+            "blueprint": "buildings/tools/upgrade",
+            "is_visible": "1"
+          },
+          {
+            "line": 3442,
+            "blueprint": "items/loot/resources/shard_carbonium_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3448,
+            "blueprint": "items/loot/resources/shard_steel_item",
+            "is_visible": "0"
+          },
+          {
+            "line": 3454,
+            "blueprint": "resources/ai",
+            "is_visible": "0"
+          },
+          {
+            "line": 3460,
+            "blueprint": "resources/energy",
+            "is_visible": "0"
+          }
+        ],
+        "requirements": []
+      }
+    ],
+    "unknown_remaining": "no correction from filename, award or requirement alone; raw direct node-level parse required; empty costs not zero"
+  },
+  "guide": {
+    "origin": "R4 new Wiki solar/wind/carbonium/steel projections against historical hypothetical G-01 budget; static conditional arithmetic only",
+    "budget": {
+      "carbonium": 100,
+      "steel": 20
+    },
+    "goal": "investigate a power supply plus carbonium factory; alternative fuel-free declared input candidates",
+    "factory": {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "definition": "buildings/resources/carbonium_factory",
+      "inputs": [
+        {
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "carbonium",
+          "value": "1"
+        }
+      ],
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "50",
+          "name": "default"
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "buildings/energy/wind_turbine",
+        "member": "entities/buildings/energy/wind_turbine.ent",
+        "archive": "packs/00_win_data.zip",
+        "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+        "counts": 2,
+        "output_per_declared_unit": 12,
+        "factory_input": 20,
+        "sum_output_tokens": 24,
+        "declared_carbonium": 130,
+        "declared_steel_subtotal": 0,
+        "within_declared_budget": false,
+        "other_inputs": [],
+        "site": null,
+        "unknowns": [
+          "effective version, timing, units, network and resource availability",
+          "cost completeness and payment",
+          "actual initial world state and technology enforcement"
+        ]
+      },
+      {
+        "id": "buildings/energy/solar_panels",
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "archive": "packs/00_win_data.zip",
+        "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "counts": 1,
+        "output_per_declared_unit": 20,
+        "factory_input": 20,
+        "sum_output_tokens": 20,
+        "declared_carbonium": 80,
+        "declared_steel_subtotal": 0,
+        "within_declared_budget": true,
+        "other_inputs": [],
+        "site": null,
+        "unknowns": [
+          "effective version, timing, units, network and resource availability",
+          "cost completeness and payment",
+          "actual initial world state and technology enforcement"
+        ]
+      },
+      {
+        "id": "buildings/energy/carbonium_powerplant",
+        "member": "entities/buildings/energy/carbonium_powerplant.ent",
+        "archive": "packs/00_win_data.zip",
+        "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+        "counts": 1,
+        "output_per_declared_unit": 60,
+        "factory_input": 20,
+        "sum_output_tokens": 60,
+        "declared_carbonium": 100,
+        "declared_steel_subtotal": 0,
+        "within_declared_budget": true,
+        "other_inputs": [
+          {
+            "resource": "carbon_vein",
+            "value": "1"
+          }
+        ],
+        "site": "carbon_vein",
+        "unknowns": [
+          "effective version, timing, units, network and resource availability",
+          "cost completeness and payment",
+          "actual initial world state and technology enforcement"
+        ]
+      },
+      {
+        "id": "buildings/energy/plant_biomass_powerplant",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "archive": "packs/00_win_data.zip",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "counts": 1,
+        "output_per_declared_unit": 100,
+        "factory_input": 20,
+        "sum_output_tokens": 100,
+        "declared_carbonium": 150,
+        "declared_steel_subtotal": 20,
+        "within_declared_budget": false,
+        "other_inputs": [
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          }
+        ],
+        "site": null,
+        "unknowns": [
+          "effective version, timing, units, network and resource availability",
+          "cost completeness and payment",
+          "actual initial world state and technology enforcement"
+        ]
+      }
+    ],
+    "steel_factory": {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/steel_factory.ent",
+      "sha256": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+      "definition": "buildings/resources/steel_factory",
+      "converter": {
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "20"
+          },
+          {
+            "resource": "iron_vein",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "steel",
+            "value": "1"
+          }
+        ],
+        "priority": {
+          "priority": "4"
+        }
+      },
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "50",
+          "name": "default"
+        }
+      ]
+    },
+    "result": "insufficient_evidence; zero supported world transitions; declaration arithmetic assumes compatible units/timing and additive capacity; no effective supply or budget sufficiency proven",
+    "wiki_feedback": "compare nominal supply alternatives, site/fuel requirements and shared energy/resource dependency; preserve source and unknowns; not an effective guide"
+  },
+  "tests": {
+    "rows": true,
+    "rels": true,
+    "research": true,
+    "building_count": true,
+    "units": true,
+    "items": true,
+    "solar": true,
+    "wind": true,
+    "carbonium_power": true,
+    "biomass": true
+  },
+  "limits": [
+    "Receiver readback and computation on fixed projections; no new direct native verification. Codex independent verification matches patterns in six native members; no full context or previous weapon numeric check demonstrated.",
+    "Do not treat all 5384 relationship rows or 123 node labels as supported Game facts. Actual parser defects must be repaired at source; do not rerun broad catalog.",
+    "CK077/078 not complete; no complete verified Guide route or new-context autonomous continuation."
+  ]
+}
