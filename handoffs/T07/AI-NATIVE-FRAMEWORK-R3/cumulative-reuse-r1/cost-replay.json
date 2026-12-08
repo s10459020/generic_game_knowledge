@@ -1,0 +1,664 @@
+{
+  "schema": "ggk.research.reuse-cost-comparison.v1",
+  "source": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/resource-demand-composition-r1/result.json",
+    "commit": "ffb6fe223aee4a5355fac4493a13a00a1e282c8b",
+    "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2"
+  },
+  "queries": [
+    {
+      "id": "A",
+      "type": "cost",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "archive": "00_win_data.zip",
+      "occurrence": 1
+    },
+    {
+      "id": "B",
+      "type": "out",
+      "token": "energy"
+    },
+    {
+      "id": "C",
+      "type": "in",
+      "token": "energy"
+    },
+    {
+      "id": "D",
+      "type": "cost",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "archive": "03_win_data.zip",
+      "occurrence": 1
+    }
+  ],
+  "method": "function answer(profiles,q){const out=profiles.filter(p=>q.type===\"cost\"?p.identity[2]===q.archive&&p.identity[3]===q.member&&p.identity[4]===q.occurrence:p.rows.some(r=>r.direction===q.type&&r.token===q.token)).map(p=>({identity:p.identity,values:q.type===\"cost\"?p.buildFields:p.rows.filter(r=>r.direction===q.type&&r.token===q.token),qualification:\"declared native projection; effective semantics unknown\"}));return {id:q.id,results:out,scope:\"seven selected profiles; not complete game population\"}}",
+  "fetches": [
+    {
+      "mode": "separate",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+      "utf8Bytes": 98707,
+      "elapsedMs": 530,
+      "parseMs": 0
+    },
+    {
+      "mode": "separate",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+      "utf8Bytes": 98707,
+      "elapsedMs": 984,
+      "parseMs": 0
+    },
+    {
+      "mode": "separate",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+      "utf8Bytes": 98707,
+      "elapsedMs": 405,
+      "parseMs": 0
+    },
+    {
+      "mode": "separate",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+      "utf8Bytes": 98707,
+      "elapsedMs": 558,
+      "parseMs": 1
+    },
+    {
+      "mode": "shared",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2",
+      "utf8Bytes": 98707,
+      "elapsedMs": 668,
+      "parseMs": 1
+    }
+  ],
+  "metrics": {
+    "separate": {
+      "fetches": 4,
+      "bodyUtf8Bytes": 394828,
+      "fetchWallMs": 2477,
+      "parseMs": 1
+    },
+    "shared": {
+      "fetches": 1,
+      "bodyUtf8Bytes": 98707,
+      "fetchWallMs": 668,
+      "parseMs": 1
+    }
+  },
+  "baseline": [
+    {
+      "id": "A",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+          ],
+          "values": [
+            {
+              "name": "building_time",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "10",
+                  "resourceRef": "not_applicable",
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "carbonium",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "50",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:carbonium",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  },
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "steel",
+              "presence": "unobserved",
+              "entries": []
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "B",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant.ent",
+            1,
+            "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "100",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+            1,
+            "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "150",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+            1,
+            "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "200",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "C",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "20",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+            1,
+            "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "35",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "03_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "20",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+            1,
+            "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "50",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "D",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "03_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+          ],
+          "values": [
+            {
+              "name": "building_time",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "10",
+                  "resourceRef": "not_applicable",
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "carbonium",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "50",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:carbonium",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  },
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "steel",
+              "presence": "unobserved",
+              "entries": []
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    }
+  ],
+  "shared": [
+    {
+      "id": "A",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+          ],
+          "values": [
+            {
+              "name": "building_time",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "10",
+                  "resourceRef": "not_applicable",
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "carbonium",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "50",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:carbonium",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  },
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "steel",
+              "presence": "unobserved",
+              "entries": []
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "B",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant.ent",
+            1,
+            "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "100",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+            1,
+            "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "150",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+            1,
+            "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d"
+          ],
+          "values": [
+            {
+              "direction": "out",
+              "token": "energy",
+              "value": "200",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "C",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "20",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+            1,
+            "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "35",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "03_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "20",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        },
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "00_win_data.zip",
+            "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+            1,
+            "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+          ],
+          "values": [
+            {
+              "direction": "in",
+              "token": "energy",
+              "value": "50",
+              "unit": "unknown",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    },
+    {
+      "id": "D",
+      "results": [
+        {
+          "identity": [
+            "riftbreaker:source:snapshot",
+            "rb-r3-energy-pilot-1",
+            "03_win_data.zip",
+            "entities/buildings/resources/carbonium_factory.ent",
+            1,
+            "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+          ],
+          "values": [
+            {
+              "name": "building_time",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "10",
+                  "resourceRef": "not_applicable",
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "carbonium",
+              "presence": "present",
+              "entries": [
+                {
+                  "numeric": "50",
+                  "resourceRef": {
+                    "scope": "riftbreaker",
+                    "id": "riftbreaker:object:resource:carbonium",
+                    "revision": "rb-r3-energy-pilot-3-native-registry"
+                  },
+                  "unit": "unknown"
+                }
+              ]
+            },
+            {
+              "name": "steel",
+              "presence": "unobserved",
+              "entries": []
+            }
+          ],
+          "qualification": "declared native projection; effective semantics unknown"
+        }
+      ],
+      "scope": "seven selected profiles; not complete game population"
+    }
+  ],
+  "checks": {
+    "sameAnswers": true,
+    "fixedBlob": true,
+    "allSeven": true,
+    "counts": true,
+    "variantsSeparate": true,
+    "steelUnknown": true,
+    "noEffective": true
+  },
+  "limits": [
+    "Actual matched connector fetch+parse replay on one fixed historical projection, four queries; baseline intentionally reloads each time while shared loads once in one execution. No actual independent original-game acquisition comparison, no model tokens, no tool envelope size, no total latency/human cost, no cache eviction or persistent cross-turn test.",
+    "Wall times are one sequential run, tool-side Date.now measurement; network/cache/load/order confounds; no general speed claim.",
+    "Byte count is UTF-8 encoding length of returned content string, not raw network bytes. Queries intentionally selected from seven known profiles; no held-out native sample or complete collection claim."
+  ]
+}
