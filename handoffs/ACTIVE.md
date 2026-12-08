@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — idle (OP04B accepted; temporary recovery mode closed)
+- GGK-R3-P1-OP04B returned at `fb4bd227a9cfa55a945c2702329fcb0fcd04ed79`. [Receiver review](https://github.com/s10459020/generic_game_knowledge/blob/09ffce0e4855684fc83884a434483e24e465ddab/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04b-receiving-review.json), blob `b1b521c1b37c442103b84ae5a7302c2f732f9e6a`. Full fixed-asset Python sync accepted within scope: 231 supported imported, 234 active, 75 datasets, repeated import 0; exact supported and candidate reference cross-check 9/9. Executor evidence, not receiver independent full Python rerun. Do not repeat completed dispatch.
+- Library authority: GGK R3, TWINMOD v2.0, config v17, planning v26, record v92, verified exact readback and historical prefix. Formal manifest, Task/Check and outcome assessment unchanged. P1 comprehensive acceptance remains open; separate AI continuation and true native source discovery not verified.
+- Resume ordinary application-first work using R2, fixed manifest access index and sync. P2/P3 real native exploration only with actual lawful source availability; no repeated source gate, no standalone T09 benchmarking, no new dispatch or background execution.
+- Temporary incident recovery mode ends after this successful bounded engineering recovery and readback. Normal Reliability monitoring retained; reactivate on actual interruption. Platform root cause remains unknown; no causal inference from DNS/failed download, tool volume or single successful recovery.
+
+## Previous entry (retired)
 ## Current — ready (OP04B; bounded recovery mode)
 - Delivery: GGK-R3-P1-OP04B; [fixed REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/2ceb27151df412c5176f3d662db7a81105f8b1c9/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/OP04B-REQUEST.md) commit `2ceb27151df412c5176f3d662db7a81105f8b1c9`, blob `72fc6332526b3fce8877ffd1170906a60ca90e05`; branch `handoff/arc-06`; return `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04b-return/`.
 - Only remaining local full fixed-asset sync and resume verification. Prior connector-backed 15 assets/75 datasets/234 active/231 supported, bounded reference checks and persisted continuation are retained; do not repeat indexing or prior source gate.
