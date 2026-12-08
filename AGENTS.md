@@ -10,3 +10,7 @@ Library /ggk/ 為唯一正式管理權威，採 TWINMOD v1.2 Core + Planning。R
 
 ## 跨分支入口與新鮮度（2026-12-08）
 main/handoffs/ACTIVE.md 為唯一現行交付索引；交付分支的同名文件僅是固定導向入口，不另立任務狀態。開始或續接時，若有 Git 工作區則從實際遠端 fetch main 與指定分支，再讀取遠端 main；若沒有 Git checkout，可用授權 GitHub API 直接讀取遠端 main HEAD、AGENTS.md、ACTIVE.md 及固定 REQUEST，不要求為讀取而建立 checkout。不得僅依賴舊聊天、索引摘要或本地快照。記錄實際取得的 main HEAD、ACTIVE blob 及 REQUEST commit；若讀取仍停留舊版本，改用可用的直接遠端讀法，實際不可讀才回報阻礙。使用 main 的現行規則，不讓舊交付分支規則推翻其權威；研究端在修改通用 AGENTS 時同步現行交付分支，保持其接案規則一致。普通新交付只需更新 main 的 ACTIVE，不必逐次更新分支導向文件。所有歷史交付與使用者授權邊界保持不變。
+
+## 實際執行與人機協作紀錄（2026-12-08）
+沿用現有 EXECUTION.json（或等效）、COLLABORATION.md 與 RAW_RUN/測試證據，不新增獨立流程。開始記錄 delivery/run ID、實讀 main/ACTIVE/REQUEST、環境與輸入版本。對主要操作及實際失敗、重試、修復、重要決策、回傳，以既有 events 或追加 JSONL 就地保存精簡事件：seq、實際時間或 unknown、phase、operation/purpose、outcome、evidence、origin（direct_observation/agent_report/reconstructed/inference）。可取得時附實際耗時、退出碼、錯誤摘要與修復前後差異；補記標明來源及時間，不冒充即時紀錄。保留最後確認事件與中斷續接位置；測試須附可核對證據，不能以 payload 比較冒充接受端重複提交測試。
+COLLABORATION 區分使用者啟動、澄清、核可、人工資料或操作介入及其原因/影響。明示實際無介入或無法觀測（unknown），不把零人工工程操作等同零討論。記錄普通自主修復與剩餘問題；可取得的時間/重試/介入次數附測量邊界，不把程式耗時當整輪工時。不要求私有推理、逐字稿、秘密或受限原始資料；公開 repo 僅可合法公開精簡紀錄與引用。既有工作照常進行，已完成交付不因紀錄要求重跑，已開始的工作不補造歷史、不新增核可關卡。
