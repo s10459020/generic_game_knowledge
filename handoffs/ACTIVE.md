@@ -1,16 +1,20 @@
 # GGK｜現行工程交付入口
 
-## Current — no pending Codex delivery
-- Status: idle; ChatGPT continues application-oriented research directly.
-- Latest return: R3-CONSTRUCTION-CONSUME-R1 at `cf97a79f0d8b18fca5b7144cbdaa252664811e7d`, bounded review and expression replication accepted; no world-effect admission or formal Task closure.
-- Current manifest: [R3 cross-system Guide candidate](https://github.com/s10459020/generic_game_knowledge/blob/b96d06c1185e85c70b5198f79793e14766314e1f/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json).
-- Latest research: [Guide scenario G-01 and focused evidence demands](https://github.com/s10459020/generic_game_knowledge/blob/d20c039636c7a48fc841ba538164c1eaae2be17e/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-scenario-g01/scenario.json). Five checkpoint obligations, no supported real world transition. Current knowledge manifest unchanged.
-- [Stage review and receiving tests](https://github.com/s10459020/generic_game_knowledge/blob/73500c03de231759d2a66068a0d75557cc2fc042/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/stage-review-20261208.json).
-- [Practical application case](https://github.com/s10459020/generic_game_knowledge/blob/88d44ab3725439e5841493783d12871c7a23dbe5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json).
-- Next research: resolve first blocking research-access/payment knowledge only when genuine new authorized evidence is available; otherwise retain the G-01 gap and prioritize directly answerable Wiki needs. No repeated projection-only Codex work. If a targeted new request becomes necessary, publish it as ready.
+## Current — R3-ENERGY-COHORT-R1
+- Status: ready (user-triggered continuation; not background automation).
+- Delivery ID: `R3-ENERGY-COHORT-R1`
+- REQUEST: [fixed REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/356e052b290661c3747155556ab03e5e21af13a7/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/REQUEST.md)
+- Request commit: `356e052b290661c3747155556ab03e5e21af13a7`
+- Request path: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/REQUEST.md`
+- Work/return branch: `handoff/arc-06`
+- Return directory: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/return/`
+- Current R3 manifest: [Guide bootstrap candidate](https://github.com/s10459020/generic_game_knowledge/blob/b96d06c1185e85c70b5198f79793e14766314e1f/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json)
+- [Six-building cohort baseline](https://github.com/s10459020/generic_game_knowledge/blob/6d883c42dfc1c633300a419f1a046d522c4d98e8/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/baseline.json)
+- Scope: actual horizontal native evidence and held-out generalization; only if authorized source is accessible. If not, bounded blocker; no duplicate projection work.
+- [G-01 effective-transition scenario retained](https://github.com/s10459020/generic_game_knowledge/blob/d20c039636c7a48fc841ba538164c1eaae2be17e/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-scenario-g01/scenario.json); no change in accepted knowledge or formal task credit.
 
 ## Discovery and completion
-When the user says continue GGK, read current main AGENTS and ACTIVE. If idle, report no pending Codex work; do not rerun a completed request or invent a new one. When ready, use fixed REQUEST, branch and return location as usual. User need not copy task metadata. ChatGPT publishes the next useful delivery when necessary. No unattended execution.
+Read current main AGENTS and ACTIVE, then fixed REQUEST and return location. If matching completed or blocked return exists, do not repeat it; ordinary corrections within authorized scope only. ChatGPT accepts and publishes next useful delivery. No copy of task metadata required; no unattended execution.
 
 ## Previous indexed deliveries (not selected for continuation)
 - R3-CONSTRUCTION-CONSUME-R1 fixed request 28ef47b48113e4ee86eaa5f48eb6638b26bd0e64; actual return cf97a79f0d8b18fca5b7144cbdaa252664811e7d; receiver stage-review 73500c03de231759d2a66068a0d75557cc2fc042. Do not repeat.
