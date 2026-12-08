@@ -1,0 +1,367 @@
+{
+  "schema": "ggk.t21.r6.pre-return.temporal-gate-analysis-r1",
+  "inputs": [
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r3/hq-upgrade-frontier.json",
+      "ref": "69eb221396277808b7d105a73d464fa18a4b6ef7",
+      "blob": "4e9c5520e70b2cd6c78ae4f4a60e7f0746eaca7e"
+    },
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/return/LAB_PATH.json",
+      "ref": "handoff/arc-06",
+      "blob": "06ab299ffa0efd14a0997d8bbd2621f4da9a0086"
+    },
+    {
+      "path": "handoffs/T21/STATE-TRANSITION-R4/return/SUPPORT_SCRIPTS.json",
+      "ref": "handoff/arc-06",
+      "blob": "6efb55c33fdc86ae30bab4073644b00ac45832d4"
+    }
+  ],
+  "goal": "alien_research_lvl5",
+  "sourceResearchNodes": [
+    {
+      "id": "alien_research_lvl1",
+      "requirements": [
+        "alien_research"
+      ],
+      "gate": null,
+      "awards": []
+    },
+    {
+      "id": "alien_research_lvl2",
+      "requirements": [
+        "alien_research_lvl1",
+        "headquarters_lvl4"
+      ],
+      "gate": null,
+      "awards": [
+        "buildings/main/laboratory_lvl_2",
+        "research/building_limit_cap_increase_research_lab"
+      ]
+    },
+    {
+      "id": "alien_research_lvl3",
+      "requirements": [
+        "alien_research_lvl2",
+        "headquarters_lvl5"
+      ],
+      "gate": null,
+      "awards": [
+        "buildings/main/laboratory_lvl_3",
+        "research/building_limit_cap_increase_research_lab"
+      ]
+    },
+    {
+      "id": "alien_research_lvl4",
+      "requirements": [
+        "alien_research_lvl3",
+        "headquarters_lvl6"
+      ],
+      "gate": null,
+      "awards": [
+        "buildings/main/laboratory_lvl_4",
+        "research/building_limit_cap_increase_research_lab"
+      ]
+    },
+    {
+      "id": "alien_research_lvl5",
+      "requirements": [
+        "alien_research_lvl4",
+        "headquarters_lvl7"
+      ],
+      "gate": null,
+      "awards": [
+        "buildings/main/laboratory_lvl_5",
+        "research/building_limit_cap_increase_research_lab"
+      ]
+    },
+    {
+      "id": "headquarters_lvl3",
+      "requirements": [
+        "basic_structures"
+      ],
+      "gate": null,
+      "awards": [
+        "buildings/main/communications_hub_lvl_2",
+        "buildings/main/headquarters_lvl_3",
+        "research/building_limit_cap_increase_comms_hub"
+      ]
+    },
+    {
+      "id": "headquarters_lvl4",
+      "requirements": [
+        "headquarters_lvl3"
+      ],
+      "gate": "buildings/main/headquarters_lvl_3",
+      "awards": [
+        "buildings/main/communications_hub_lvl_3",
+        "buildings/main/headquarters_lvl_4",
+        "research/building_limit_cap_increase_comms_hub"
+      ]
+    },
+    {
+      "id": "headquarters_lvl5",
+      "requirements": [
+        "headquarters_lvl4"
+      ],
+      "gate": "buildings/main/headquarters_lvl_4",
+      "awards": [
+        "buildings/main/communications_hub_lvl_4",
+        "buildings/main/headquarters_lvl_5",
+        "research/building_limit_cap_increase_comms_hub"
+      ]
+    },
+    {
+      "id": "headquarters_lvl6",
+      "requirements": [
+        "headquarters_lvl5"
+      ],
+      "gate": "buildings/main/headquarters_lvl_5",
+      "awards": [
+        "buildings/main/communications_hub_lvl_5",
+        "buildings/main/headquarters_lvl_6",
+        "research/building_limit_cap_increase_comms_hub"
+      ]
+    },
+    {
+      "id": "headquarters_lvl7",
+      "requirements": [
+        "headquarters_lvl6"
+      ],
+      "gate": "buildings/main/headquarters_lvl_6",
+      "awards": [
+        "buildings/main/headquarters_lvl_7"
+      ]
+    },
+    {
+      "id": "alien_research",
+      "requirements": [
+        "resource_handling_liquid_lvl1",
+        "orbital_scanning"
+      ],
+      "gate": "buildings/main/headquarters_lvl_3",
+      "awards": [
+        "buildings/main/laboratory",
+        "items/interactive/scanner_item"
+      ]
+    }
+  ],
+  "sourceGateOccurrences": [
+    {
+      "node": "headquarters_lvl4",
+      "blueprint": "buildings/main/headquarters_lvl_3",
+      "level": 3
+    },
+    {
+      "node": "headquarters_lvl5",
+      "blueprint": "buildings/main/headquarters_lvl_4",
+      "level": 4
+    },
+    {
+      "node": "headquarters_lvl6",
+      "blueprint": "buildings/main/headquarters_lvl_5",
+      "level": 5
+    },
+    {
+      "node": "headquarters_lvl7",
+      "blueprint": "buildings/main/headquarters_lvl_6",
+      "level": 6
+    },
+    {
+      "node": "alien_research",
+      "blueprint": "buildings/main/headquarters_lvl_3",
+      "level": 3
+    }
+  ],
+  "model": {
+    "initial": {
+      "level": 2,
+      "owned": [
+        "basic_structures",
+        "buildings_handling",
+        "orbital_scanning",
+        "resource_handling_liquid_lvl1"
+      ]
+    },
+    "assumptions": [
+      "Single HQ, hypothetical physical upgrade replaces previous exact blueprint and completes immediately when provider research is acquired; no actual upgrade entitlement or effect established.",
+      "Exact mode: HasBuildingWithBp returns true only for current level; no retained true cache or prior instance query. Inclusive mode: hypothetical higher-level matching alternative; no evidence that either engine semantics is actual.",
+      "All other unknown research conditions, costs, timing, mode selection and external eligibility are abstracted; initialOwned stipulated, not acquired-state evidence.",
+      "Only physical levels3–6 are modeled, no extra HQ or downgrade; a no-path result is restricted to that model and action set."
+    ],
+    "actions": [
+      {
+        "id": "research:alien_research_lvl1",
+        "kind": "research",
+        "node": "alien_research_lvl1"
+      },
+      {
+        "id": "research:alien_research_lvl2",
+        "kind": "research",
+        "node": "alien_research_lvl2"
+      },
+      {
+        "id": "research:alien_research_lvl3",
+        "kind": "research",
+        "node": "alien_research_lvl3"
+      },
+      {
+        "id": "research:alien_research_lvl4",
+        "kind": "research",
+        "node": "alien_research_lvl4"
+      },
+      {
+        "id": "research:alien_research_lvl5",
+        "kind": "research",
+        "node": "alien_research_lvl5"
+      },
+      {
+        "id": "research:headquarters_lvl3",
+        "kind": "research",
+        "node": "headquarters_lvl3"
+      },
+      {
+        "id": "research:headquarters_lvl4",
+        "kind": "research",
+        "node": "headquarters_lvl4"
+      },
+      {
+        "id": "research:headquarters_lvl5",
+        "kind": "research",
+        "node": "headquarters_lvl5"
+      },
+      {
+        "id": "research:headquarters_lvl6",
+        "kind": "research",
+        "node": "headquarters_lvl6"
+      },
+      {
+        "id": "research:headquarters_lvl7",
+        "kind": "research",
+        "node": "headquarters_lvl7"
+      },
+      {
+        "id": "research:alien_research",
+        "kind": "research",
+        "node": "alien_research"
+      },
+      {
+        "id": "physical:3",
+        "kind": "physical",
+        "level": 3,
+        "from": "buildings/main/headquarters_lvl_2",
+        "to": "buildings/main/headquarters_lvl_3",
+        "provider": "headquarters_lvl3"
+      },
+      {
+        "id": "physical:4",
+        "kind": "physical",
+        "level": 4,
+        "from": "buildings/main/headquarters_lvl_3",
+        "to": "buildings/main/headquarters_lvl_4",
+        "provider": "headquarters_lvl4"
+      },
+      {
+        "id": "physical:5",
+        "kind": "physical",
+        "level": 5,
+        "from": "buildings/main/headquarters_lvl_4",
+        "to": "buildings/main/headquarters_lvl_5",
+        "provider": "headquarters_lvl5"
+      },
+      {
+        "id": "physical:6",
+        "kind": "physical",
+        "level": 6,
+        "from": "buildings/main/headquarters_lvl_5",
+        "to": "buildings/main/headquarters_lvl_6",
+        "provider": "headquarters_lvl6"
+      }
+    ]
+  },
+  "results": {
+    "exact": {
+      "status": "conditional_model_path",
+      "path": [
+        "research:headquarters_lvl3",
+        "physical:3",
+        "research:headquarters_lvl4",
+        "research:alien_research",
+        "research:alien_research_lvl1",
+        "research:alien_research_lvl2",
+        "physical:4",
+        "research:headquarters_lvl5",
+        "research:alien_research_lvl3",
+        "physical:5",
+        "research:headquarters_lvl6",
+        "research:alien_research_lvl4",
+        "physical:6",
+        "research:headquarters_lvl7",
+        "research:alien_research_lvl5"
+      ],
+      "visited": 42,
+      "finalLevel": 6
+    },
+    "earlyUpgradeExact": {
+      "status": "prefix_completed",
+      "state": {
+        "level": 4,
+        "owned": [
+          "basic_structures",
+          "buildings_handling",
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "orbital_scanning",
+          "resource_handling_liquid_lvl1"
+        ]
+      },
+      "remaining": {
+        "status": "no_path_under_model",
+        "visited": 6
+      }
+    },
+    "earlyUpgradeInclusive": {
+      "status": "prefix_completed",
+      "state": {
+        "level": 4,
+        "owned": [
+          "basic_structures",
+          "buildings_handling",
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "orbital_scanning",
+          "resource_handling_liquid_lvl1"
+        ]
+      },
+      "remaining": {
+        "status": "conditional_model_path",
+        "path": [
+          "research:headquarters_lvl5",
+          "research:alien_research",
+          "research:alien_research_lvl1",
+          "research:alien_research_lvl2",
+          "research:alien_research_lvl3",
+          "physical:5",
+          "research:headquarters_lvl6",
+          "research:alien_research_lvl4",
+          "physical:6",
+          "research:headquarters_lvl7",
+          "research:alien_research_lvl5"
+        ],
+        "visited": 33,
+        "finalLevel": 6
+      }
+    }
+  },
+  "checks": {
+    "sourceGates": true,
+    "modelComplete": true,
+    "deadline": true,
+    "badPrefixAccepted": true,
+    "exclusiveCounterexample": true,
+    "inclusiveContrast": true,
+    "sourceCache": true,
+    "providers": true
+  },
+  "decision": "R6 needs actual HasBuildingWithBp matching semantics (or bounded documented unknown), cache lifetime/call timing and HQ identity transition evidence; do not claim a mandatory order or irreversible lockout in the game. Fixed request already covers these direct obligations; no repeat dispatch."
+}
