@@ -1,0 +1,135 @@
+{
+  "schema": "ggk.pilot.verification",
+  "revision": "rb-r3-energy-pilot-3-native-registry",
+  "inputs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+      "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+      "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/cross-ai-return/REVIEW.json",
+      "revision": "a1f96bf1e4ec4d41f00c394fc07b4206c6426d27",
+      "digest": "d0b457e0caf80732cc118e02fb0362e3cdbad1f5"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/review-r2/return/CONTRIBUTION.json",
+      "revision": "d14d22e649eb96bee05d58c798250b59a257cdb6",
+      "digest": "344326bbcc247cddcfe952c8c7c565580d33a66a"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/review-r2/return/VERIFICATION.json",
+      "revision": "d14d22e649eb96bee05d58c798250b59a257cdb6",
+      "digest": "e8756086f3d2392687b74aa31a9d691036cdecc1"
+    },
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-2/manifest.json",
+      "revision": "4595d79c55d0e4e897ba1fd0faf67d022040dfa7",
+      "digest": "1d05633acd894c3b218558b90a340e01e20c564b"
+    }
+  ],
+  "checks": {
+    "pairedRows": 18,
+    "distinctTokens": 4,
+    "referenceOccurrences": 214,
+    "uniqueRevisionIds": true,
+    "actualInMemoryIngest": {
+      "first": "accepted",
+      "duplicate": "no-op",
+      "conflict": "conflict",
+      "stored": 1
+    },
+    "appReadGameOnly": [
+      {
+        "token": "energy",
+        "variantCount": 7,
+        "variants": [
+          "K00",
+          "K02",
+          "K03",
+          "K03L3",
+          "P00",
+          "P02",
+          "P03"
+        ]
+      },
+      {
+        "token": "carbon_vein",
+        "variantCount": 4,
+        "variants": [
+          "K00",
+          "K02",
+          "K03",
+          "K03L3"
+        ]
+      },
+      {
+        "token": "carbonium",
+        "variantCount": 4,
+        "variants": [
+          "K00",
+          "K02",
+          "K03",
+          "K03L3"
+        ]
+      },
+      {
+        "token": "biomass_plant",
+        "variantCount": 3,
+        "variants": [
+          "P00",
+          "P02",
+          "P03"
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "admittedDefinition": {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:resource-native-ref",
+      "revision": "rb-r3-energy-pilot-3-native-registry"
+    },
+    "admittedInstances": [
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:carbon_vein",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:carbonium",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:biomass_plant",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      }
+    ],
+    "limits": "literal tokens only; no effective inference",
+    "otherDefinitions": "candidate; no registry promotion",
+    "reviewR2": "partial: source hit and variant distinction improvement, but observation -> locator instead of acquisition, unstructured claim and unresolved verification selector remain; previous duplicate test only equality"
+  },
+  "limits": [
+    "No full R3 schema validator",
+    "In-memory acceptance reducer, not production service or repeated remote commit",
+    "No new game file access",
+    "Independent review recommended candidate retention; receiving research decision accepts only a narrowed literal-reference revision, not original broad semantics"
+  ]
+}
