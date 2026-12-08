@@ -1,0 +1,540 @@
+{
+  "schema": "ggk.research.reference-parameterization.v1",
+  "inputs": [
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/NATIVE_UNITS_REFERENCES.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "7b3f60f841de506fb58ecff69b7d8355b8b35dcc"
+    },
+    {
+      "path": "handoffs/ARC-06/return/SRC-PREP-R1/SOURCE_INDEX.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "a6f0638474c0f02c8ee312e315dc6dba2afbe3bb"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/resource-demand-composition-r1/result.json",
+      "commit": "ffb6fe223aee4a5355fac4493a13a00a1e282c8b",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/low-cost-source-boundary-r1/audit.json",
+      "commit": "1e8cc8bc2fb0c0d606cb219155b1de0c55df9416",
+      "blob": "0678a784d225a131e53eb9b8edaf2a062f3513f2"
+    }
+  ],
+  "method": "function study(d){\n const samples=d.samples.j.samples, profiles=d.profiles.j.result.profiles, historical=d.refs.j.references;\n const nodes=new Map(), edges=[];\n const basename=s=>s.split(\"/\").pop();\n const ext=s=>basename(s).includes(\".\")?basename(s).split(\".\").pop():\"unknown\";\n const member=s=>s.includes(\"::\")?s.split(\"::\").slice(1).join(\"::\"):s;\n const sampleMatches=(s,exact)=>samples.filter(x=>exact?member(x.locator)===s:basename(x.locator)===s);\n const node=(id,kind,extra={})=>{if(!nodes.has(id))nodes.set(id,{id,kind,...extra});return id};\n for(const s of samples)node(s.locator,\"historical_sample\",{format:ext(s.locator),bytes:s.bytes,sha256:s.sha256});\n for(const [i,[from,to,status]] of historical.entries()){\n   const fromMatches=sampleMatches(from,from.includes(\"/\"));\n   const toMatches=sampleMatches(to,true);\n   const fromId=fromMatches.length===1?fromMatches[0].locator:node(\"reference-origin:\"+from,\"historical_origin_token\",{matches:fromMatches.map(x=>x.locator)});\n   // Even a unique historical sample match is not a proven occurrence binding.\n   const toId=node(\"target-token:\"+to,\"historical_target_token\",{format:ext(to),samplePathMatches:toMatches.map(x=>x.locator)});\n   edges.push({id:i,from:fromId,to:toId,rawOrigin:from,rawTarget:to,reportedStatus:status,kind:from===\"query\"?\"locator_query\":\"reported_reference\",originQualification:fromMatches.length===1?\"unique_match_in_selected_sample_index_only\":\"not_bound_to_sample\",targetQualification:status===\"resolved\"?\"reported_path_resolution_only\":status.startsWith(\"ambiguous\")?\"ambiguous\":\"unresolved\",semanticEffect:\"unknown\",sourcePointer:\"/references/\"+i});\n   if(status===\"resolved\"&&toMatches.length===1)edges.push({id:\"join-\"+i,from:toId,to:toMatches[0].locator,kind:\"sample_path_join\",semanticEffect:\"unknown\",targetQualification:\"exact_path_in_selected_samples_not_occurrence_or_effect\"});\n }\n const groups=new Map();\n for(const p of profiles){\n   // Literal role/resource sequence, not effective type or identity.\n   const signature=JSON.stringify(p.rows.map(r=>[r.direction,r.token]));\n   if(!groups.has(signature))groups.set(signature,[]);\n   groups.get(signature).push(p);\n }\n const families=[...groups].map(([sig,ps],i)=>{\n   const slots=JSON.parse(sig).map(([direction,token],slot)=>({slot,direction,token,unit:\"unknown\",basis:\"unknown\"}));\n   const bindings=ps.map(p=>({objectRef:p.objectRef,converterRef:p.converterRef,identity:p.identity,values:p.rows.map(r=>r.value),storageObserved:!!p.storageRef,buildRef:p.buildRef}));\n   return {id:\"literal-family-\"+i,signature:slots,bindings,qualification:\"shared declaration shape only\",reconstructable:bindings.every((b,j)=>JSON.stringify(b.values.map((v,k)=>[slots[k].direction,slots[k].token,v]))===JSON.stringify(ps[j].rows.map(r=>[r.direction,r.token,r.value]))),mechanism:\"unknown\",applicability:\"unknown\"};\n });\n // A coarse shape group shows why role counts are not sufficient to prove a shared mechanism.\n const shapeGroups=new Map();\n for(const p of profiles){const k=JSON.stringify(p.rows.map(r=>r.direction));shapeGroups.set(k,(shapeGroups.get(k)||0)+1)}\n const graph={nodes:[...nodes.values()],edges};\n const checks={tenSamples:samples.length===10,sixHistoricalRows:historical.length===6,fourReportedResolved:edges.filter(e=>e.kind===\"reported_reference\"&&e.reportedStatus===\"resolved\").length===4,queryNotReference:edges.filter(e=>e.kind===\"locator_query\").length===1,relativeUnresolved:edges.some(e=>e.rawTarget===\"self.ent\"&&e.targetQualification===\"unresolved\"),noCausalPromotion:edges.every(e=>e.semanticEffect===\"unknown\"),allEdgesBound:edges.every(e=>nodes.has(e.from)&&nodes.has(e.to)),sevenProfiles:families.reduce((n,g)=>n+g.bindings.length,0)===7,twoFamilies:families.length===2,reconstructAll:families.every(f=>f.reconstructable),separateOccurrences:new Set(profiles.map(p=>JSON.stringify(p.identity))).size===profiles.length,unitsUnknown:families.every(f=>f.signature.every(s=>s.unit===\"unknown\"&&s.basis===\"unknown\")),noMechanismAdmission:families.every(f=>f.mechanism===\"unknown\")};\n return {graph,families,shapeGroups:[...shapeGroups],checks,limits:[\"Historical first-hop records do not provide original parent blocks or resolved target occurrence references. Sample-index joins are not independent native proof.\",\"Grouping by ordered literal resource roles intentionally distinguishes different token signatures; no engine semantics or execution implied.\",\"No held-out native samples; replay of selected declarations is representation validation only.\",\"No new Source acquisition or admitted Game records.\"]};\n}",
+  "result": {
+    "graph": {
+      "nodes": [
+        {
+          "id": "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent",
+          "kind": "historical_sample",
+          "format": "ent",
+          "bytes": 8169,
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+        },
+        {
+          "id": "04_win_data.zip::scripts/research/research_tree.rt",
+          "kind": "historical_sample",
+          "format": "rt",
+          "bytes": 621785,
+          "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+        },
+        {
+          "id": "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua",
+          "kind": "historical_sample",
+          "format": "lua",
+          "bytes": 1662,
+          "sha256": "194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787"
+        },
+        {
+          "id": "00_win_data.zip::logic/objectives/build_carbonium_factory.logic",
+          "kind": "historical_sample",
+          "format": "logic",
+          "bytes": 11069,
+          "sha256": "3845dcb1fa35e5aed6a4539ebc7adb6b2fd16743e739a698e245e27191db0fba"
+        },
+        {
+          "id": "00_win_data.zip::logic/hq_upgrade/upgrade_lvl2_easy.bindings",
+          "kind": "historical_sample",
+          "format": "bindings",
+          "bytes": 323,
+          "sha256": "363180b6d9acee6e1dd8f27bc28e00c90e7d7cfbd21a9ec0f98565dff3368aac"
+        },
+        {
+          "id": "00_win_data.zip::scripts/particles/nuclear_powerplant_energy.pu",
+          "kind": "historical_sample",
+          "format": "pu",
+          "bytes": 6581,
+          "sha256": "5eac9e9cf33d7f6def857593ae63facc7ffc912d68b2421cb2cd807fc004cddf"
+        },
+        {
+          "id": "00_win_data.zip::scripts/animation_graph/carbonium_factory.ag",
+          "kind": "historical_sample",
+          "format": "ag",
+          "bytes": 2044,
+          "sha256": "d11bb707848c8240f051da7a5a7f5db392f9286302dc611921412351ca21cf67"
+        },
+        {
+          "id": "00_win_data.zip::meshes/buildings/energy/plant_biomass_powerplant.att",
+          "kind": "historical_sample",
+          "format": "att",
+          "bytes": 713,
+          "sha256": "36661804ce4b1b6c95fd9eba75b8d2459b1925a477225c2db3e4cf2bec60d9cd"
+        },
+        {
+          "id": "00_win_data.zip::missions/campaigns/story/acid_scout.mission",
+          "kind": "historical_sample",
+          "format": "mission",
+          "bytes": 12277,
+          "sha256": "b0565e91e314c8bef6a98c199723297bab8b4bafd620154b9633ae7c42738d49"
+        },
+        {
+          "id": "00_win_data.zip::campaigns/survival/metallic.campaign",
+          "kind": "historical_sample",
+          "format": "campaign",
+          "bytes": 686,
+          "sha256": "d58f310047d999956cdb2f229d069bad0c9e7a0acad59711e081240011121283"
+        },
+        {
+          "id": "target-token:lua/buildings/resources/carbonium_factory.lua",
+          "kind": "historical_target_token",
+          "format": "lua",
+          "samplePathMatches": [
+            "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua"
+          ]
+        },
+        {
+          "id": "target-token:lua/research/requirements/building_exists.lua",
+          "kind": "historical_target_token",
+          "format": "lua",
+          "samplePathMatches": []
+        },
+        {
+          "id": "target-token:lua/research/limit_increase.lua",
+          "kind": "historical_target_token",
+          "format": "lua",
+          "samplePathMatches": []
+        },
+        {
+          "id": "target-token:self.ent",
+          "kind": "historical_target_token",
+          "format": "ent",
+          "samplePathMatches": []
+        },
+        {
+          "id": "target-token:lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+          "kind": "historical_target_token",
+          "format": "lua",
+          "samplePathMatches": []
+        },
+        {
+          "id": "reference-origin:query",
+          "kind": "historical_origin_token",
+          "matches": []
+        },
+        {
+          "id": "target-token:entities/buildings/resources/carbonium_factory.ent",
+          "kind": "historical_target_token",
+          "format": "ent",
+          "samplePathMatches": []
+        }
+      ],
+      "edges": [
+        {
+          "id": 0,
+          "from": "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent",
+          "to": "target-token:lua/buildings/resources/carbonium_factory.lua",
+          "rawOrigin": "plant_biomass_powerplant.ent",
+          "rawTarget": "lua/buildings/resources/carbonium_factory.lua",
+          "reportedStatus": "resolved",
+          "kind": "reported_reference",
+          "originQualification": "unique_match_in_selected_sample_index_only",
+          "targetQualification": "reported_path_resolution_only",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/0"
+        },
+        {
+          "id": "join-0",
+          "from": "target-token:lua/buildings/resources/carbonium_factory.lua",
+          "to": "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua",
+          "kind": "sample_path_join",
+          "semanticEffect": "unknown",
+          "targetQualification": "exact_path_in_selected_samples_not_occurrence_or_effect"
+        },
+        {
+          "id": 1,
+          "from": "04_win_data.zip::scripts/research/research_tree.rt",
+          "to": "target-token:lua/research/requirements/building_exists.lua",
+          "rawOrigin": "research_tree.rt",
+          "rawTarget": "lua/research/requirements/building_exists.lua",
+          "reportedStatus": "resolved",
+          "kind": "reported_reference",
+          "originQualification": "unique_match_in_selected_sample_index_only",
+          "targetQualification": "reported_path_resolution_only",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/1"
+        },
+        {
+          "id": 2,
+          "from": "04_win_data.zip::scripts/research/research_tree.rt",
+          "to": "target-token:lua/research/limit_increase.lua",
+          "rawOrigin": "research_tree.rt",
+          "rawTarget": "lua/research/limit_increase.lua",
+          "reportedStatus": "resolved",
+          "kind": "reported_reference",
+          "originQualification": "unique_match_in_selected_sample_index_only",
+          "targetQualification": "reported_path_resolution_only",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/2"
+        },
+        {
+          "id": 3,
+          "from": "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua",
+          "to": "target-token:self.ent",
+          "rawOrigin": "carbonium_factory.lua",
+          "rawTarget": "self.ent",
+          "reportedStatus": "unresolved: relative scope",
+          "kind": "reported_reference",
+          "originQualification": "unique_match_in_selected_sample_index_only",
+          "targetQualification": "unresolved",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/3"
+        },
+        {
+          "id": 4,
+          "from": "00_win_data.zip::missions/campaigns/story/acid_scout.mission",
+          "to": "target-token:lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+          "rawOrigin": "acid_scout.mission",
+          "rawTarget": "lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+          "reportedStatus": "resolved",
+          "kind": "reported_reference",
+          "originQualification": "unique_match_in_selected_sample_index_only",
+          "targetQualification": "reported_path_resolution_only",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/4"
+        },
+        {
+          "id": 5,
+          "from": "reference-origin:query",
+          "to": "target-token:entities/buildings/resources/carbonium_factory.ent",
+          "rawOrigin": "query",
+          "rawTarget": "entities/buildings/resources/carbonium_factory.ent",
+          "reportedStatus": "ambiguous: 2 occurrences",
+          "kind": "locator_query",
+          "originQualification": "not_bound_to_sample",
+          "targetQualification": "ambiguous",
+          "semanticEffect": "unknown",
+          "sourcePointer": "/references/5"
+        }
+      ]
+    },
+    "families": [
+      {
+        "id": "literal-family-0",
+        "signature": [
+          {
+            "slot": 0,
+            "direction": "in",
+            "token": "energy",
+            "unit": "unknown",
+            "basis": "unknown"
+          },
+          {
+            "slot": 1,
+            "direction": "in",
+            "token": "carbon_vein",
+            "unit": "unknown",
+            "basis": "unknown"
+          },
+          {
+            "slot": 2,
+            "direction": "out",
+            "token": "carbonium",
+            "unit": "unknown",
+            "basis": "unknown"
+          }
+        ],
+        "bindings": [
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/resources/carbonium_factory.ent",
+              1,
+              "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+            ],
+            "values": [
+              "20",
+              "1",
+              "1"
+            ],
+            "storageObserved": false,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:K00",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          },
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+              1,
+              "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518"
+            ],
+            "values": [
+              "35",
+              "1",
+              "1.5"
+            ],
+            "storageObserved": false,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:K02",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          },
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "03_win_data.zip",
+              "entities/buildings/resources/carbonium_factory.ent",
+              1,
+              "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347"
+            ],
+            "values": [
+              "20",
+              "1",
+              "1"
+            ],
+            "storageObserved": false,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:K03",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          },
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K03L3",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K03L3",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+              1,
+              "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289"
+            ],
+            "values": [
+              "50",
+              "1",
+              "2.5"
+            ],
+            "storageObserved": false,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          }
+        ],
+        "qualification": "shared declaration shape only",
+        "reconstructable": true,
+        "mechanism": "unknown",
+        "applicability": "unknown"
+      },
+      {
+        "id": "literal-family-1",
+        "signature": [
+          {
+            "slot": 0,
+            "direction": "in",
+            "token": "biomass_plant",
+            "unit": "unknown",
+            "basis": "unknown"
+          },
+          {
+            "slot": 1,
+            "direction": "out",
+            "token": "energy",
+            "unit": "unknown",
+            "basis": "unknown"
+          }
+        ],
+        "bindings": [
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/energy/plant_biomass_powerplant.ent",
+              1,
+              "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+            ],
+            "values": [
+              "1",
+              "100"
+            ],
+            "storageObserved": true,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:P00",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          },
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P02",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+              1,
+              "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+            ],
+            "values": [
+              "1",
+              "150"
+            ],
+            "storageObserved": true,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:P02",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          },
+          {
+            "objectRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:P03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "converterRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P03",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "identity": [
+              "riftbreaker:source:snapshot",
+              "rb-r3-energy-pilot-1",
+              "00_win_data.zip",
+              "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+              1,
+              "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d"
+            ],
+            "values": [
+              "1",
+              "200"
+            ],
+            "storageObserved": true,
+            "buildRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:P03",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          }
+        ],
+        "qualification": "shared declaration shape only",
+        "reconstructable": true,
+        "mechanism": "unknown",
+        "applicability": "unknown"
+      }
+    ],
+    "shapeGroups": [
+      [
+        "[\"in\",\"in\",\"out\"]",
+        4
+      ],
+      [
+        "[\"in\",\"out\"]",
+        3
+      ]
+    ],
+    "checks": {
+      "tenSamples": true,
+      "sixHistoricalRows": true,
+      "fourReportedResolved": true,
+      "queryNotReference": true,
+      "relativeUnresolved": true,
+      "noCausalPromotion": true,
+      "allEdgesBound": true,
+      "sevenProfiles": true,
+      "twoFamilies": true,
+      "reconstructAll": true,
+      "separateOccurrences": true,
+      "unitsUnknown": true,
+      "noMechanismAdmission": true,
+      "syntheticDifferentTokenSplits": true,
+      "syntheticValueChangeRetainsFamily": true,
+      "syntheticResolutionDowngrade": true
+    },
+    "limits": [
+      "Historical first-hop records do not provide original parent blocks or resolved target occurrence references. Sample-index joins are not independent native proof.",
+      "Grouping by ordered literal resource roles intentionally distinguishes different token signatures; no engine semantics or execution implied.",
+      "No held-out native samples; replay of selected declarations is representation validation only.",
+      "No new Source acquisition or admitted Game records."
+    ]
+  }
+}
