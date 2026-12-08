@@ -1,0 +1,517 @@
+{
+  "schema": "ggk.research.minimum-evidence-independent-audit.v1",
+  "input": {
+    "commit": "4296a0995f8c01f49b7bdda6d75e2aff6710d2bc",
+    "blob": "8f13bd4693f536ff729ed802b76be0b0e00d5d4e",
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/minimum-sufficient-knowledge-r1/result.json"
+  },
+  "method": "function audit(result){\n const ordered=s=>[...s].sort(), signature=(u,a)=>JSON.stringify([ordered(u),ordered(a)]);\n function expand(n){\n   if(n.op===\"leaf\")return [new Set([n.key])];\n   if(n.op===\"or\")return n.xs.flatMap(expand);\n   let a=[new Set()];\n   for(const c of n.xs){const b=expand(c);a=a.flatMap(i=>b.map(j=>new Set([...i,...j])))}\n   return a;\n }\n function evaluate(formula,premises){\n   const rows=new Map();\n   for(const route of expand(formula)){\n     if([...route].some(k=>premises[k]===\"refuted\"))continue;\n     const u=new Set([...route].filter(k=>!premises[k]||premises[k]===\"unknown\"));\n     const a=new Set([...route].filter(k=>premises[k]===\"assumed\"));\n     rows.set(signature(u,a),{u,a});\n   }\n   const v=[...rows.values()],subset=(a,b)=>[...a].every(k=>b.has(k));\n   return v.filter(i=>!v.some(j=>subset(j.u,i.u)&&subset(j.a,i.a)&&(j.u.size<i.u.size||j.a.size<i.a.size)));\n }\n const category=k=>JSON.parse(k)[0];\n const families={\n   effective_operation:\"mechanism\",delivery:\"mechanism\",effective_build:\"mechanism\",construction_access:\"mechanism_or_state\",construction_field_coverage:\"declaration_coverage\",construction_stock:\"state_after_payment_rule\",construction_site_and_requirements:\"mechanism_or_state\",existing_applicable_instance:\"world_state\",external_supply:\"world_state\",unresolved_supply:\"knowledge_or_state\",sustained_balance:\"mechanism_and_state\",effective_storage:\"mechanism_and_state\",cycle_seed_or_alternative:\"knowledge_or_state\"\n };\n const findings=result.cases.map(c=>{\n   const m=evaluate(c.formula,c.premises),got=new Set(m.map(y=>signature(y.u,y.a))),expected=new Set(c.solution.alternatives.map(y=>signature(new Set(y.unknown),new Set(y.assumed))));\n   const allCats=m.map(y=>new Set([...y.u].map(category)));\n   const cats=[...new Set(allCats.flatMap(s=>[...s]))].sort();\n   const coverage=cats.map(k=>({kind:k,branches:allCats.filter(s=>s.has(k)).length,interpretation:families[k]||\"unclassified\"}));\n   const commonKind=coverage.filter(z=>z.branches===m.length).map(z=>z.kind);\n   const leafCoverage=new Map();\n   for(const z of m)for(const k of z.u)leafCoverage.set(k,(leafCoverage.get(k)||0)+1);\n   return {id:c.id,exactAgreement:got.size===expected.size&&[...got].every(k=>expected.has(k)),rawBranches:expand(c.formula).length,uniqueMinimalSets:m.length,min:m.length?Math.min(...m.map(y=>y.u.size)):null,commonKind,coverage,topExactObligations:[...leafCoverage].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([key,branches])=>({key:JSON.parse(key),branches})),worldResult:c.worldResult};\n });\n const c1=result.cases.find(c=>c.id===\"C1\"),c2=result.cases.find(c=>c.id===\"C2\"),c3=result.cases.find(c=>c.id===\"C3\"),c7=result.cases.find(c=>c.id===\"C7\");\n const k=(...xs)=>JSON.stringify(xs);\n const refutedOne=evaluate(c1.formula,{[k(\"existing_applicable_instance\",\"K00\")]:\"refuted\"});\n const refutedOnly=evaluate(c2.formula,{...c2.premises,[k(\"existing_applicable_instance\",\"K00\")]:\"refuted\"});\n const fakeAllVerified=Object.fromEntries(expand(c3.formula).flatMap(s=>[...s]).map(k=>[k,\"verified\"]));\n const simSatisfied=evaluate(c3.formula,fakeAllVerified);\n const partial=evaluate(c3.formula,{...c3.premises,[k(\"effective_operation\",\"K00\")]:\"verified\"});\n const wrongScope=evaluate(c3.formula,{...c3.premises,[k(\"effective_operation\",\"K03\")]:\"verified\"});\n const steel=evaluate(c7.formula,c7.premises);\n const checks={allExactSetsAgree:findings.every(y=>y.exactAgreement),allAlternativesKeepOperationDelivery:findings[0].commonKind.includes(\"effective_operation\")&&findings[0].commonKind.includes(\"delivery\"),noExactUniversalLeaf:c1.solution.commonUnknown.length===0,refutedExistingBranchOnly:refutedOne.length===42,refutedOnlyBranchNoModelCandidate:refutedOnly.length===0,syntheticProofNotWorldFeasibility:simSatisfied.length===1&&simSatisfied[0].u.size===0&&c3.worldResult===\"insufficient_evidence\",scopeSpecificDischarge:partial.length===1&&partial[0].u.size===1&&wrongScope[0].u.size===2,unknownSupplyNotRoute:steel.length===1&&[...steel[0].u].every(k=>category(k)===\"unresolved_supply\")};\n return {findings,checks,synthetic:{refutedExistingAlternativeCount:refutedOne.length,refutedOnlyAlternativeCount:refutedOnly.length,allModelLeavesHypotheticallyVerified:simSatisfied.length===1&&simSatisfied[0].u.size===0,matchingProfileOpen:partial[0].u.size,wrongProfileOpen:wrongScope[0].u.size},policy:[\"Separate knowledge/effect proof from state evidence; a player statement may narrow a scenario but is not verified Game mechanism.\",\"Common obligation family does not mean same evidence instance. Context, profile, applicability, quantity and time remain binding.\",\"Count of branches affected is descriptive only, not cost, probability, utility or priority; branches share evidence and are not independent.\",\"A no-candidate result in the modeled domain is not proven global infeasibility.\",\"Steel unresolved supply is a placeholder obligation, not a candidate executable path.\",\"Completion of a necessary-obligation model does not prove transition or goal without actual effect, state and composition validation.\"]};\n}",
+  "result": {
+    "findings": [
+      {
+        "id": "C1",
+        "exactAgreement": true,
+        "rawBranches": 48,
+        "uniqueMinimalSets": 48,
+        "min": 8,
+        "commonKind": [
+          "delivery",
+          "effective_operation",
+          "unresolved_supply"
+        ],
+        "coverage": [
+          {
+            "kind": "construction_access",
+            "branches": 36,
+            "interpretation": "mechanism_or_state"
+          },
+          {
+            "kind": "construction_field_coverage",
+            "branches": 36,
+            "interpretation": "declaration_coverage"
+          },
+          {
+            "kind": "construction_site_and_requirements",
+            "branches": 36,
+            "interpretation": "mechanism_or_state"
+          },
+          {
+            "kind": "construction_stock",
+            "branches": 36,
+            "interpretation": "state_after_payment_rule"
+          },
+          {
+            "kind": "delivery",
+            "branches": 48,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_build",
+            "branches": 36,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 48,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "existing_applicable_instance",
+            "branches": 36,
+            "interpretation": "world_state"
+          },
+          {
+            "kind": "unresolved_supply",
+            "branches": 48,
+            "interpretation": "knowledge_or_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "effective_operation",
+              "P00"
+            ],
+            "branches": 16
+          },
+          {
+            "key": [
+              "effective_operation",
+              "P02"
+            ],
+            "branches": 16
+          },
+          {
+            "key": [
+              "effective_operation",
+              "P03"
+            ],
+            "branches": 16
+          },
+          {
+            "key": [
+              "unresolved_supply",
+              "biomass_plant",
+              "P00"
+            ],
+            "branches": 16
+          },
+          {
+            "key": [
+              "unresolved_supply",
+              "biomass_plant",
+              "P02"
+            ],
+            "branches": 16
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C2",
+        "exactAgreement": true,
+        "rawBranches": 1,
+        "uniqueMinimalSets": 1,
+        "min": 6,
+        "commonKind": [
+          "delivery",
+          "effective_operation",
+          "unresolved_supply"
+        ],
+        "coverage": [
+          {
+            "kind": "delivery",
+            "branches": 1,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 1,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "unresolved_supply",
+            "branches": 1,
+            "interpretation": "knowledge_or_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "delivery",
+              "K00",
+              "carbonium",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "delivery",
+              "P00",
+              "energy",
+              "K00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "K00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "P00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "unresolved_supply",
+              "biomass_plant",
+              "P00"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C3",
+        "exactAgreement": true,
+        "rawBranches": 1,
+        "uniqueMinimalSets": 1,
+        "min": 2,
+        "commonKind": [
+          "delivery",
+          "effective_operation"
+        ],
+        "coverage": [
+          {
+            "kind": "delivery",
+            "branches": 1,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 1,
+            "interpretation": "mechanism"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "delivery",
+              "K00",
+              "carbonium",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "K00"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C4",
+        "exactAgreement": true,
+        "rawBranches": 3,
+        "uniqueMinimalSets": 3,
+        "min": 8,
+        "commonKind": [
+          "construction_access",
+          "construction_field_coverage",
+          "construction_site_and_requirements",
+          "construction_stock",
+          "delivery",
+          "effective_build",
+          "effective_operation",
+          "unresolved_supply"
+        ],
+        "coverage": [
+          {
+            "kind": "construction_access",
+            "branches": 3,
+            "interpretation": "mechanism_or_state"
+          },
+          {
+            "kind": "construction_field_coverage",
+            "branches": 3,
+            "interpretation": "declaration_coverage"
+          },
+          {
+            "kind": "construction_site_and_requirements",
+            "branches": 3,
+            "interpretation": "mechanism_or_state"
+          },
+          {
+            "kind": "construction_stock",
+            "branches": 3,
+            "interpretation": "state_after_payment_rule"
+          },
+          {
+            "kind": "delivery",
+            "branches": 3,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_build",
+            "branches": 3,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 3,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "unresolved_supply",
+            "branches": 3,
+            "interpretation": "knowledge_or_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "construction_access",
+              "P00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "construction_access",
+              "P02"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "construction_access",
+              "P03"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "construction_field_coverage",
+              "P00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "construction_field_coverage",
+              "P02"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C5",
+        "exactAgreement": true,
+        "rawBranches": 3,
+        "uniqueMinimalSets": 3,
+        "min": 5,
+        "commonKind": [
+          "delivery",
+          "effective_operation",
+          "effective_storage",
+          "existing_applicable_instance",
+          "unresolved_supply"
+        ],
+        "coverage": [
+          {
+            "kind": "delivery",
+            "branches": 3,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 3,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_storage",
+            "branches": 3,
+            "interpretation": "mechanism_and_state"
+          },
+          {
+            "kind": "existing_applicable_instance",
+            "branches": 3,
+            "interpretation": "world_state"
+          },
+          {
+            "kind": "unresolved_supply",
+            "branches": 3,
+            "interpretation": "knowledge_or_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "delivery",
+              "P00",
+              "energy",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "delivery",
+              "P02",
+              "energy",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "delivery",
+              "P03",
+              "energy",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "P00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "P02"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C6",
+        "exactAgreement": true,
+        "rawBranches": 1,
+        "uniqueMinimalSets": 1,
+        "min": 3,
+        "commonKind": [
+          "delivery",
+          "effective_operation",
+          "sustained_balance"
+        ],
+        "coverage": [
+          {
+            "kind": "delivery",
+            "branches": 1,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "effective_operation",
+            "branches": 1,
+            "interpretation": "mechanism"
+          },
+          {
+            "kind": "sustained_balance",
+            "branches": 1,
+            "interpretation": "mechanism_and_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "delivery",
+              "K00",
+              "carbonium",
+              "goal"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "effective_operation",
+              "K00"
+            ],
+            "branches": 1
+          },
+          {
+            "key": [
+              "sustained_balance",
+              "carbonium",
+              "K00"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      },
+      {
+        "id": "C7",
+        "exactAgreement": true,
+        "rawBranches": 1,
+        "uniqueMinimalSets": 1,
+        "min": 1,
+        "commonKind": [
+          "unresolved_supply"
+        ],
+        "coverage": [
+          {
+            "kind": "unresolved_supply",
+            "branches": 1,
+            "interpretation": "knowledge_or_state"
+          }
+        ],
+        "topExactObligations": [
+          {
+            "key": [
+              "unresolved_supply",
+              "steel",
+              "goal"
+            ],
+            "branches": 1
+          }
+        ],
+        "worldResult": "insufficient_evidence"
+      }
+    ],
+    "checks": {
+      "allExactSetsAgree": true,
+      "allAlternativesKeepOperationDelivery": true,
+      "noExactUniversalLeaf": true,
+      "refutedExistingBranchOnly": true,
+      "refutedOnlyBranchNoModelCandidate": true,
+      "syntheticProofNotWorldFeasibility": true,
+      "scopeSpecificDischarge": true,
+      "unknownSupplyNotRoute": true
+    },
+    "synthetic": {
+      "refutedExistingAlternativeCount": 42,
+      "refutedOnlyAlternativeCount": 0,
+      "allModelLeavesHypotheticallyVerified": true,
+      "matchingProfileOpen": 1,
+      "wrongProfileOpen": 2
+    },
+    "policy": [
+      "Separate knowledge/effect proof from state evidence; a player statement may narrow a scenario but is not verified Game mechanism.",
+      "Common obligation family does not mean same evidence instance. Context, profile, applicability, quantity and time remain binding.",
+      "Count of branches affected is descriptive only, not cost, probability, utility or priority; branches share evidence and are not independent.",
+      "A no-candidate result in the modeled domain is not proven global infeasibility.",
+      "Steel unresolved supply is a placeholder obligation, not a candidate executable path.",
+      "Completion of a necessary-obligation model does not prove transition or goal without actual effect, state and composition validation."
+    ]
+  }
+}
