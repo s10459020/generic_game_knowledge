@@ -1,0 +1,150 @@
+{
+  "schema": "ggk.research.t09.invalidation-audit.v1",
+  "input": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/t09-construction-update-comparison-r1/result.json",
+    "commit": "b78625c3422051d8d049a7c09bc981da3ee8484a",
+    "blob": "e180a2a6e7c3e3227e8eab8d6236e5b0492bfd7c"
+  },
+  "method": "function study(prior){\n const qs=prior.comparisons.map(x=>x.q);\n // Extract complete converter rows for every selected occurrence from queries J1, J2 and J4.\n const profiles=new Map();for(const {B} of prior.comparisons.filter(x=>[\"J1\",\"J2\",\"J4\"].includes(x.q.id)))for(const r of B){const k=r.sourceId;const x=profiles.get(k)??{id:k,key:r.key,blueprint:r.blueprint,rows:[]};for(const row of r.converter)if(!x.rows.some(t=>JSON.stringify(t)===JSON.stringify(row)))x.rows.push(row);profiles.set(k,x)}\n // Scope is the energy-in/out and carbonium-out selectors used by the six questions, not the full converter row set.\n const source=[...profiles.values()];\n const matches=(p,q)=>p.rows.filter(r=>r.token===q.token&&r.direction===q.direction);\n const answers=(data,q)=>data.filter(p=>matches(p,q).length).map(p=>({id:p.id,rows:matches(p,q)}));\n const original=new Map(qs.map(q=>[q.id,answers(source,q)]));\n const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);\n const cases=[\n {id:\"U1\",source:\"P02\",change:\"value_only\",edit:r=>({...r,value:\"999\"})},\n {id:\"U2\",source:\"P02\",change:\"token_membership\",edit:r=>({...r,token:\"carbonium\"})}\n ];\n const trials=cases.map(c=>{\n const old=source.find(p=>p.id===c.source),changed={...old,rows:old.rows.map(r=>r.direction===\"out\"&&r.token===\"energy\"?c.edit(r):r)},next=source.map(p=>p.id===c.source?changed:p);\n const full=new Map(qs.map(q=>[q.id,answers(next,q)]));\n const actual=qs.filter(q=>!same(original.get(q.id),full.get(q.id))).map(q=>q.id);\n // Naive positive-result dependency; intentionally a negative control, not baseline B.\n const positive=qs.filter(q=>original.get(q.id).some(p=>p.id===c.source)).map(q=>q.id);\n // B: predicate subscription index over old/new source rows, including previously empty results.\n const B=qs.filter(q=>!same(matches(old,q),matches(changed,q))).map(q=>q.id);\n // C: qualified demand selector + prior evidence dependencies; same result criterion.\n const C=qs.filter(q=>{const oldMatches=matches(old,q),newMatches=matches(changed,q);return !same(oldMatches,newMatches)}).map(q=>q.id);\n const reconstruct=ids=>qs.every(q=>same(ids.includes(q.id)?answers(next,q):original.get(q.id),full.get(q.id)));\n return {id:c.id,change:c.change,actualChanged:actual,positiveOnly:positive,missedByPositive:actual.filter(k=>!positive.includes(k)),B,C,fullRecompute:qs.length,selectiveB:B.length,selectiveC:C.length,checks:{BMatchesFull:reconstruct(B),CMatchesFull:reconstruct(C),BExact:same(B,actual),CExact:same(C,actual),unaffectedRetained:qs.filter(q=>!actual.includes(q.id)).every(q=>same(original.get(q.id),full.get(q.id)))},old:old.rows,changed:changed.rows,qualification:\"synthetic counterfactual; no source/knowledge publication\"}\n });\n const checks={sevenSelected:source.length===7,actualOriginalMatches:prior.comparisons.every(x=>same(x.B.map(r=>({id:r.sourceId,rows:r.converter})),original.get(x.q.id))),allSelective:trials.every(t=>Object.values(t.checks).every(Boolean)),negativeControl:trials.find(x=>x.id===\"U2\").missedByPositive.length>0,stillNoEffective:prior.comparisons.filter(q=>q.q.type.startsWith(\"effective\")).every(q=>q.B.every(r=>r.qualification===\"unknown\"))};\n return {trials,checks,limits:[\"Only six previously defined selector-based result memberships/declared row payloads. No general dependency graph or full causal effect invalidation demonstrated; effective result stays unknown, only supporting declaration rows can change.\",\"Both B and C intentionally use equivalent selector semantics; C adds explicit knowledge/demand provenance conceptually, not a separately implemented full R3 runtime. Positive-only is a negative control, not a fair baseline.\",\"Synthetic value/token changes, no native file modification or admitted knowledge mutation. Counts are recomputed query results, not measured elapsed time or file retrieval savings.\"]};\n}",
+  "result": {
+    "trials": [
+      {
+        "id": "U1",
+        "change": "value_only",
+        "actualChanged": [
+          "J1",
+          "J3",
+          "J5"
+        ],
+        "positiveOnly": [
+          "J1",
+          "J3",
+          "J5"
+        ],
+        "missedByPositive": [],
+        "B": [
+          "J1",
+          "J3",
+          "J5"
+        ],
+        "C": [
+          "J1",
+          "J3",
+          "J5"
+        ],
+        "fullRecompute": 6,
+        "selectiveB": 3,
+        "selectiveC": 3,
+        "checks": {
+          "BMatchesFull": true,
+          "CMatchesFull": true,
+          "BExact": true,
+          "CExact": true,
+          "unaffectedRetained": true
+        },
+        "old": [
+          {
+            "direction": "out",
+            "token": "energy",
+            "value": "150",
+            "line": {
+              "resource": 52,
+              "value": 53
+            }
+          }
+        ],
+        "changed": [
+          {
+            "direction": "out",
+            "token": "energy",
+            "value": "999",
+            "line": {
+              "resource": 52,
+              "value": 53
+            }
+          }
+        ],
+        "qualification": "synthetic counterfactual; no source/knowledge publication"
+      },
+      {
+        "id": "U2",
+        "change": "token_membership",
+        "actualChanged": [
+          "J1",
+          "J2",
+          "J3",
+          "J5",
+          "J6"
+        ],
+        "positiveOnly": [
+          "J1",
+          "J3",
+          "J5"
+        ],
+        "missedByPositive": [
+          "J2",
+          "J6"
+        ],
+        "B": [
+          "J1",
+          "J2",
+          "J3",
+          "J5",
+          "J6"
+        ],
+        "C": [
+          "J1",
+          "J2",
+          "J3",
+          "J5",
+          "J6"
+        ],
+        "fullRecompute": 6,
+        "selectiveB": 5,
+        "selectiveC": 5,
+        "checks": {
+          "BMatchesFull": true,
+          "CMatchesFull": true,
+          "BExact": true,
+          "CExact": true,
+          "unaffectedRetained": true
+        },
+        "old": [
+          {
+            "direction": "out",
+            "token": "energy",
+            "value": "150",
+            "line": {
+              "resource": 52,
+              "value": 53
+            }
+          }
+        ],
+        "changed": [
+          {
+            "direction": "out",
+            "token": "carbonium",
+            "value": "150",
+            "line": {
+              "resource": 52,
+              "value": 53
+            }
+          }
+        ],
+        "qualification": "synthetic counterfactual; no source/knowledge publication"
+      }
+    ],
+    "checks": {
+      "sevenSelected": true,
+      "actualOriginalMatches": true,
+      "allSelective": true,
+      "negativeControl": true,
+      "stillNoEffective": true
+    },
+    "limits": [
+      "Only six previously defined selector-based result memberships/declared row payloads. No general dependency graph or full causal effect invalidation demonstrated; effective result stays unknown, only supporting declaration rows can change.",
+      "Both B and C intentionally use equivalent selector semantics; C adds explicit knowledge/demand provenance conceptually, not a separately implemented full R3 runtime. Positive-only is a negative control, not a fair baseline.",
+      "Synthetic value/token changes, no native file modification or admitted knowledge mutation. Counts are recomputed query results, not measured elapsed time or file retrieval savings."
+    ]
+  }
+}
