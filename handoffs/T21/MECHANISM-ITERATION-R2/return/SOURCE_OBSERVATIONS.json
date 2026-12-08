@@ -1,0 +1,2961 @@
+{
+  "schema": "ggk.t21.mechanism-iteration-r2.native-observations",
+  "status": "bounded_static_native_projection_ready",
+  "revision": {
+    "appid": "780310",
+    "buildid": "22623738",
+    "manifest_sha256": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+    "manifest_present": true,
+    "buildid_matches_expected": true,
+    "manifest_matches_expected": true
+  },
+  "archive_fingerprints": {
+    "00_win_data.zip": {
+      "bytes": 7793598234,
+      "qualification": "container metadata only; member hashes are authoritative"
+    },
+    "03_win_data.zip": {
+      "bytes": 365073836,
+      "qualification": "container metadata only; member hashes are authoritative"
+    }
+  },
+  "scope": {
+    "resource_items": [
+      "biomass_plant_item",
+      "biomass_animal_item",
+      "shard_carbonium_item"
+    ],
+    "spawners": [
+      "units/ground/mudroner_spawner",
+      "units/ground/spawner_wingmite",
+      "units/ground/baxmoth_spawner",
+      "units/ground/spawner_swamp_plutrodon"
+    ],
+    "targets": [
+      "units/ground/mudroner",
+      "units/ground/wingmite",
+      "units/ground/baxmoth",
+      "units/ground/egg_plutrodon"
+    ],
+    "scripts": [
+      "resource_giver",
+      "spawner",
+      "egg",
+      "spawner_swamp_base"
+    ]
+  },
+  "resources": [
+    {
+      "id": "items/loot/resources/biomass_plant_item",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_plant.ent",
+        "occurrence": 1,
+        "bytes": 1621,
+        "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+        "zip_header_offset": 7232937198,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 12,
+        "name_line": 14,
+        "end_line": 111
+      },
+      "fields": {
+        "type_produced": {
+          "line_offset": 7,
+          "native_key": "type_produced",
+          "native_token": "biomass_plant"
+        },
+        "initial_amount": {
+          "line_offset": 8,
+          "native_key": "initial_amount",
+          "native_token": "1"
+        },
+        "item_bp": {
+          "line_offset": 15,
+          "native_key": "item_bp",
+          "native_token": "\"items/loot/resources/biomass_plant\""
+        },
+        "script": {
+          "line_offset": 22,
+          "native_key": "script",
+          "native_token": "\"lua/items/misc/resource_giver.lua\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tResourceComponent"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\ttype_produced \tbiomass_plant"
+        },
+        {
+          "line": 8,
+          "text": "\t\tinitial_amount\t1\t\t"
+        },
+        {
+          "line": 9,
+          "text": "\t}"
+        },
+        {
+          "line": 10,
+          "text": ""
+        },
+        {
+          "line": 11,
+          "text": "\tInventoryItemDesc"
+        },
+        {
+          "line": 12,
+          "text": "\t{"
+        },
+        {
+          "line": 14,
+          "text": "\t\tname \t\t\t\"resource_name/biomass_plant\""
+        },
+        {
+          "line": 15,
+          "text": "\t\titem_bp\t\t\t\"items/loot/resources/biomass_plant\""
+        },
+        {
+          "line": 16,
+          "text": "\t\ticon\t\t\t\"gui/hud/resource_icons/biomas_plant\""
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 21,
+          "text": "\t{"
+        },
+        {
+          "line": 22,
+          "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+        },
+        {
+          "line": 23,
+          "text": "\t}"
+        },
+        {
+          "line": 31,
+          "text": "\t\t\t\ttype \t\t\t\t\"dynamic\""
+        },
+        {
+          "line": 32,
+          "text": "\t\t\t\tgroup_id \t\t\t\"loot\""
+        },
+        {
+          "line": 33,
+          "text": "\t\t\t\tphysics_material \t\"default\""
+        },
+        {
+          "line": 57,
+          "text": "\t{"
+        },
+        {
+          "line": 58,
+          "text": "\t\t//EffectGroup"
+        },
+        {
+          "line": 59,
+          "text": "\t\t//{"
+        },
+        {
+          "line": 60,
+          "text": "\t\t//\tgroup \"loot_spawn\""
+        },
+        {
+          "line": 61,
+          "text": "\t\t//\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 71,
+          "text": ""
+        },
+        {
+          "line": 72,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 73,
+          "text": "\t\t{"
+        },
+        {
+          "line": 74,
+          "text": "\t\t\tgroup \"loot_collect\""
+        },
+        {
+          "line": 75,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 85,
+          "text": ""
+        },
+        {
+          "line": 86,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 87,
+          "text": "\t\t{"
+        },
+        {
+          "line": 88,
+          "text": "\t\t\tgroup \"loot_max\""
+        },
+        {
+          "line": 89,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        }
+      ],
+      "qualified_role": "resource item declaration; static source projection"
+    },
+    {
+      "id": "items/loot/resources/biomass_animal_item",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_animal.ent",
+        "occurrence": 1,
+        "bytes": 1631,
+        "sha256": "f2b21e29695b0257e111aff56533fb446c060283190be9206bf1318484515325",
+        "zip_header_offset": 3534165757,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 12,
+        "name_line": 14,
+        "end_line": 110
+      },
+      "fields": {
+        "type_produced": {
+          "line_offset": 7,
+          "native_key": "type_produced",
+          "native_token": "biomass_animal"
+        },
+        "initial_amount": {
+          "line_offset": 8,
+          "native_key": "initial_amount",
+          "native_token": "1"
+        },
+        "item_bp": {
+          "line_offset": 15,
+          "native_key": "item_bp",
+          "native_token": "\"items/loot/resources/biomass_animal\""
+        },
+        "script": {
+          "line_offset": 22,
+          "native_key": "script",
+          "native_token": "\"lua/items/misc/resource_giver.lua\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tResourceComponent"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\ttype_produced \tbiomass_animal"
+        },
+        {
+          "line": 8,
+          "text": "\t\tinitial_amount\t1\t\t"
+        },
+        {
+          "line": 9,
+          "text": "\t}"
+        },
+        {
+          "line": 10,
+          "text": ""
+        },
+        {
+          "line": 11,
+          "text": "\tInventoryItemDesc"
+        },
+        {
+          "line": 12,
+          "text": "\t{"
+        },
+        {
+          "line": 14,
+          "text": "\t\tname \t\t\t\"resource_name/biomass_animal\""
+        },
+        {
+          "line": 15,
+          "text": "\t\titem_bp\t\t\t\"items/loot/resources/biomass_animal\""
+        },
+        {
+          "line": 16,
+          "text": "\t\ticon\t\t\t\"gui/hud/resource_icons/biomas_animal\""
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 21,
+          "text": "\t{"
+        },
+        {
+          "line": 22,
+          "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+        },
+        {
+          "line": 23,
+          "text": "\t}"
+        },
+        {
+          "line": 31,
+          "text": "\t\t\t\ttype \t\t\t\t\"dynamic\""
+        },
+        {
+          "line": 32,
+          "text": "\t\t\t\tgroup_id \t\t\t\"loot\""
+        },
+        {
+          "line": 33,
+          "text": "\t\t\t\tphysics_material \t\"default\""
+        },
+        {
+          "line": 56,
+          "text": "\t{"
+        },
+        {
+          "line": 57,
+          "text": "\t\t//EffectGroup"
+        },
+        {
+          "line": 58,
+          "text": "\t\t//{"
+        },
+        {
+          "line": 59,
+          "text": "\t\t//\tgroup \"loot_spawn\""
+        },
+        {
+          "line": 60,
+          "text": "\t\t//\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 70,
+          "text": ""
+        },
+        {
+          "line": 71,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 72,
+          "text": "\t\t{"
+        },
+        {
+          "line": 73,
+          "text": "\t\t\tgroup \"loot_collect\""
+        },
+        {
+          "line": 74,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 84,
+          "text": ""
+        },
+        {
+          "line": 85,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 86,
+          "text": "\t\t{"
+        },
+        {
+          "line": 87,
+          "text": "\t\t\tgroup \"loot_max\""
+        },
+        {
+          "line": 88,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        }
+      ],
+      "qualified_role": "resource item declaration; static source projection"
+    },
+    {
+      "id": "items/loot/resources/shard_carbonium_item",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/shard_carbonium.ent",
+        "occurrence": 1,
+        "bytes": 1615,
+        "sha256": "08b49241e864ac1678a55a22016295fd7d1caee5e842b8d6bc492fc0b2f6d821",
+        "zip_header_offset": 4982626306,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 12,
+        "name_line": 14,
+        "end_line": 112
+      },
+      "fields": {
+        "type_produced": {
+          "line_offset": 7,
+          "native_key": "type_produced",
+          "native_token": "carbonium"
+        },
+        "initial_amount": {
+          "line_offset": 8,
+          "native_key": "initial_amount",
+          "native_token": "1"
+        },
+        "item_bp": {
+          "line_offset": 15,
+          "native_key": "item_bp",
+          "native_token": "\"items/loot/resources/shard_carbonium\""
+        },
+        "script": {
+          "line_offset": 22,
+          "native_key": "script",
+          "native_token": "\"lua/items/misc/resource_giver.lua\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tResourceComponent"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\ttype_produced \tcarbonium"
+        },
+        {
+          "line": 8,
+          "text": "\t\tinitial_amount\t1\t\t"
+        },
+        {
+          "line": 9,
+          "text": "\t}"
+        },
+        {
+          "line": 10,
+          "text": ""
+        },
+        {
+          "line": 11,
+          "text": "\tInventoryItemDesc"
+        },
+        {
+          "line": 12,
+          "text": "\t{"
+        },
+        {
+          "line": 14,
+          "text": "\t\tname \t\t\t\"resource_name/carbonium\""
+        },
+        {
+          "line": 15,
+          "text": "\t\titem_bp\t\t\t\"items/loot/resources/shard_carbonium\""
+        },
+        {
+          "line": 16,
+          "text": "\t\ticon\t\t\t\"gui/hud/resource_icons/carbonium\""
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 21,
+          "text": "\t{"
+        },
+        {
+          "line": 22,
+          "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+        },
+        {
+          "line": 23,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "\t\t\t\ttype \t\t\t\t\"dynamic\""
+        },
+        {
+          "line": 33,
+          "text": "\t\t\t\tgroup_id \t\t\t\"loot\""
+        },
+        {
+          "line": 34,
+          "text": "\t\t\t\tphysics_material \t\"default\""
+        },
+        {
+          "line": 58,
+          "text": "\t{"
+        },
+        {
+          "line": 59,
+          "text": "\t\t//EffectGroup"
+        },
+        {
+          "line": 60,
+          "text": "\t\t//{"
+        },
+        {
+          "line": 61,
+          "text": "\t\t//\tgroup \"loot_spawn\""
+        },
+        {
+          "line": 62,
+          "text": "\t\t//\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 72,
+          "text": ""
+        },
+        {
+          "line": 73,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 74,
+          "text": "\t\t{"
+        },
+        {
+          "line": 75,
+          "text": "\t\t\tgroup \"loot_collect\""
+        },
+        {
+          "line": 76,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        },
+        {
+          "line": 86,
+          "text": ""
+        },
+        {
+          "line": 87,
+          "text": "\t\tEffectGroup"
+        },
+        {
+          "line": 88,
+          "text": "\t\t{"
+        },
+        {
+          "line": 89,
+          "text": "\t\t\tgroup \"loot_max\""
+        },
+        {
+          "line": 90,
+          "text": "\t\t\tenabled \"0\"\t\t"
+        }
+      ],
+      "qualified_role": "resource item declaration; static source projection"
+    }
+  ],
+  "spawners": [
+    {
+      "id": "units/ground/mudroner_spawner",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/mudroner_spawner.ent",
+        "occurrence": 1,
+        "bytes": 875,
+        "sha256": "6343fb0277a85ef337853af98b63af4fed52c84df2e7112b127019b1d2bba2eb",
+        "zip_header_offset": 11814251,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 61
+      },
+      "fields": {
+        "script": {
+          "line_offset": 7,
+          "native_key": "script",
+          "native_token": "\"lua/units/ground/spawner.lua\""
+        },
+        "blueprint": {
+          "line_offset": 12,
+          "native_key": "blueprint",
+          "native_token": "\"units/ground/mudroner\""
+        },
+        "amount_on_single_spawn": {
+          "line_offset": 13,
+          "native_key": "amount_on_single_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn": {
+          "line_offset": 14,
+          "native_key": "max_spawn",
+          "native_token": "\"10\""
+        },
+        "time_to_spawn": {
+          "line_offset": 15,
+          "native_key": "time_to_spawn",
+          "native_token": "\"20\""
+        },
+        "unit_state_spawn": {
+          "line_offset": 16,
+          "native_key": "unit_state_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn_distance": {
+          "line_offset": 17,
+          "native_key": "max_spawn_distance",
+          "native_token": "\"20\""
+        },
+        "spawn_type": {
+          "line_offset": 18,
+          "native_key": "spawn_type",
+          "native_token": "\"normal\""
+        },
+        "can_spawn_when_visible": {
+          "line_offset": 21,
+          "native_key": "can_spawn_when_visible",
+          "native_token": "\"0\""
+        },
+        "defend_radius": {
+          "line_offset": 22,
+          "native_key": "defend_radius",
+          "native_token": "\"40\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\tscript \"lua/units/ground/spawner.lua\""
+        },
+        {
+          "line": 8,
+          "text": "\t}"
+        },
+        {
+          "line": 9,
+          "text": ""
+        },
+        {
+          "line": 10,
+          "text": "\tUnitsSpawnerDesc"
+        },
+        {
+          "line": 11,
+          "text": "\t{"
+        },
+        {
+          "line": 12,
+          "text": "\t\tblueprint\t\t\t\t\"units/ground/mudroner\""
+        },
+        {
+          "line": 13,
+          "text": "\t\tamount_on_single_spawn\t\"1\""
+        },
+        {
+          "line": 14,
+          "text": "\t\tmax_spawn\t\t\t\t\"10\""
+        },
+        {
+          "line": 15,
+          "text": "\t\ttime_to_spawn\t\t\t\"20\""
+        },
+        {
+          "line": 16,
+          "text": "\t\tunit_state_spawn\t\t\"1\"  // do not touch"
+        },
+        {
+          "line": 17,
+          "text": "\t\tmax_spawn_distance\t\t\"20\""
+        },
+        {
+          "line": 18,
+          "text": "\t\tspawn_type\t\t\t\t\"normal\""
+        },
+        {
+          "line": 19,
+          "text": "\t\tspawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\""
+        },
+        {
+          "line": 20,
+          "text": "\t\tspawn_marker_life_time\t\"30\""
+        },
+        {
+          "line": 21,
+          "text": "\t\tcan_spawn_when_visible\t\"0\""
+        },
+        {
+          "line": 22,
+          "text": "\t\tdefend_radius\t\t\t\"40\""
+        },
+        {
+          "line": 23,
+          "text": "\t}"
+        }
+      ],
+      "qualified_role": "spawner declaration; static UnitsSpawnerDesc projection"
+    },
+    {
+      "id": "units/ground/spawner_wingmite",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/spawner_wingmite.ent",
+        "occurrence": 1,
+        "bytes": 15026,
+        "sha256": "810f801736051bd6eafbdcf9b36680ac367dcf0ac6dac429d17b6bce25d5bb0b",
+        "zip_header_offset": 45431038,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 740
+      },
+      "fields": {
+        "script": {
+          "line_offset": 7,
+          "native_key": "script",
+          "native_token": "\"lua/units/ground/spawner.lua\""
+        },
+        "blueprint": {
+          "line_offset": 128,
+          "native_key": "blueprint",
+          "native_token": "\"units/ground/wingmite\""
+        },
+        "amount_on_single_spawn": {
+          "line_offset": 129,
+          "native_key": "amount_on_single_spawn",
+          "native_token": "\"3\""
+        },
+        "max_spawn": {
+          "line_offset": 130,
+          "native_key": "max_spawn",
+          "native_token": "\"75\""
+        },
+        "time_to_spawn": {
+          "line_offset": 131,
+          "native_key": "time_to_spawn",
+          "native_token": "\"8\""
+        },
+        "unit_state_spawn": {
+          "line_offset": 132,
+          "native_key": "unit_state_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn_distance": {
+          "line_offset": 133,
+          "native_key": "max_spawn_distance",
+          "native_token": "\"30\""
+        },
+        "spawn_type": {
+          "line_offset": 134,
+          "native_key": "spawn_type",
+          "native_token": "\"normal\""
+        },
+        "can_spawn_when_visible": {
+          "line_offset": 137,
+          "native_key": "can_spawn_when_visible",
+          "native_token": "\"0\""
+        },
+        "defend_radius": {
+          "line_offset": 138,
+          "native_key": "defend_radius",
+          "native_token": "\"40\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\tscript \"lua/units/ground/spawner.lua\""
+        },
+        {
+          "line": 8,
+          "text": "\t\t"
+        },
+        {
+          "line": 125,
+          "text": ""
+        },
+        {
+          "line": 126,
+          "text": "\tUnitsSpawnerDesc"
+        },
+        {
+          "line": 127,
+          "text": "\t{"
+        },
+        {
+          "line": 128,
+          "text": "\t\tblueprint\t\t\t\t\"units/ground/wingmite\""
+        },
+        {
+          "line": 129,
+          "text": "\t\tamount_on_single_spawn\t\"3\""
+        },
+        {
+          "line": 130,
+          "text": "\t\tmax_spawn\t\t\t\t\"75\""
+        },
+        {
+          "line": 131,
+          "text": "\t\ttime_to_spawn\t\t\t\"8\""
+        },
+        {
+          "line": 132,
+          "text": "\t\tunit_state_spawn\t\t\"1\"  // do not touch"
+        },
+        {
+          "line": 133,
+          "text": "\t\tmax_spawn_distance\t\t\"30\""
+        },
+        {
+          "line": 134,
+          "text": "\t\tspawn_type\t\t\t\t\"normal\"\t//normal|egg"
+        },
+        {
+          "line": 135,
+          "text": "\t\tspawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\""
+        },
+        {
+          "line": 136,
+          "text": "\t\tspawn_marker_life_time\t\"30\""
+        },
+        {
+          "line": 137,
+          "text": "\t\tcan_spawn_when_visible\t\"0\""
+        },
+        {
+          "line": 138,
+          "text": "\t\tdefend_radius\t\t\t\"40\""
+        },
+        {
+          "line": 139,
+          "text": "\t}\t"
+        },
+        {
+          "line": 342,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 343,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 344,
+          "text": "\t\t\t\t\tbone \"att_smoke_1\""
+        },
+        {
+          "line": 348,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 349,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 350,
+          "text": "\t\t\t\t\tbone \"att_smoke_2\""
+        },
+        {
+          "line": 354,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 355,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 356,
+          "text": "\t\t\t\t\tbone \"att_smoke_3\""
+        },
+        {
+          "line": 360,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 361,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 362,
+          "text": "\t\t\t\t\tbone \"att_smoke_4\""
+        },
+        {
+          "line": 376,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 377,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_spawner/spawner_mushbit_dust_infinite\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 378,
+          "text": "\t\t\t\t\tbone \"att_blood_1\""
+        },
+        {
+          "line": 392,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 393,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 394,
+          "text": "\t\t\t\t\tbone \"att_smoke_1\""
+        },
+        {
+          "line": 398,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 399,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 400,
+          "text": "\t\t\t\t\tbone \"att_smoke_2\""
+        },
+        {
+          "line": 404,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 405,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 406,
+          "text": "\t\t\t\t\tbone \"att_smoke_3\""
+        },
+        {
+          "line": 410,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 411,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 412,
+          "text": "\t\t\t\t\tbone \"att_smoke_4\""
+        },
+        {
+          "line": 427,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 428,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_spawner/spawner_mushbit_dust_infinite\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 429,
+          "text": "\t\t\t\t\tbone \"att_blood_1\""
+        },
+        {
+          "line": 443,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 444,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 445,
+          "text": "\t\t\t\t\tbone \"att_smoke_1\""
+        },
+        {
+          "line": 449,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 450,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 451,
+          "text": "\t\t\t\t\tbone \"att_smoke_2\""
+        },
+        {
+          "line": 455,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 456,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_small_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 457,
+          "text": "\t\t\t\t\tbone \"att_smoke_3\""
+        },
+        {
+          "line": 461,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 462,
+          "text": "\t\t\t\t\tblueprint \"effects/buildings_generic/explosion_medium_random\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 463,
+          "text": "\t\t\t\t\tbone \"att_smoke_4\""
+        },
+        {
+          "line": 478,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 479,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_spawner/spawner_mushbit_dust_infinite\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 480,
+          "text": "\t\t\t\t\tbone \"att_blood_2\""
+        },
+        {
+          "line": 505,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 506,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_spawner/spawner_mushbit_dust_infinite\"\t\t\t\t\t\t\t\t"
+        },
+        {
+          "line": 507,
+          "text": "\t\t\t\t\tbone \"att_blood_2\""
+        },
+        {
+          "line": 529,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 530,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/damage_generic_energy_metal\"\t"
+        },
+        {
+          "line": 531,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 543,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 544,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/damage_generic_energy_metal\"\t"
+        },
+        {
+          "line": 545,
+          "text": "\t\t\t\t\tscale \"1 1 1\""
+        },
+        {
+          "line": 556,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 557,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/time_damage_fire\""
+        },
+        {
+          "line": 558,
+          "text": "\t\t\t\t\tscale \"3.5 3.5. 3.5\""
+        },
+        {
+          "line": 569,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 570,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/time_damage_acid\""
+        },
+        {
+          "line": 571,
+          "text": "\t\t\t\t\tscale \"3.5 3.5. 3.5\""
+        },
+        {
+          "line": 582,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 583,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/time_damage_cryo\""
+        },
+        {
+          "line": 584,
+          "text": "\t\t\t\t\tscale \"3.5 3.5. 3.5\""
+        },
+        {
+          "line": 595,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 596,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/time_damage_energy\""
+        },
+        {
+          "line": 597,
+          "text": "\t\t\t\t\tscale \"3.5 3.5. 3.5\""
+        },
+        {
+          "line": 608,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 609,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/time_damage_physical_dust\""
+        },
+        {
+          "line": 610,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 622,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 623,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/enemy_healing_big\""
+        },
+        {
+          "line": 624,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 636,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 637,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_healing\""
+        },
+        {
+          "line": 638,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 650,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 651,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_acid\""
+        },
+        {
+          "line": 652,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 664,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 665,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_cryo\""
+        },
+        {
+          "line": 666,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 678,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 679,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_energy\""
+        },
+        {
+          "line": 680,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 692,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 693,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_fire\""
+        },
+        {
+          "line": 694,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 706,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 707,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_shockwave\""
+        },
+        {
+          "line": 708,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 720,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 721,
+          "text": "\t\t\t\t\tblueprint \"effects/enemies_generic/aura_resurrect\""
+        },
+        {
+          "line": 722,
+          "text": "\t\t\t\t\tbone \"att_death\""
+        },
+        {
+          "line": 733,
+          "text": "                {"
+        },
+        {
+          "line": 734,
+          "text": "                    blueprint \"lights/spot/spikybulb_yellow_medium\""
+        },
+        {
+          "line": 735,
+          "text": "                    bone \"att_light\""
+        }
+      ],
+      "qualified_role": "spawner declaration; static UnitsSpawnerDesc projection"
+    },
+    {
+      "id": "units/ground/baxmoth_spawner",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/baxmoth_spawner.ent",
+        "occurrence": 1,
+        "bytes": 871,
+        "sha256": "590b0069365b2c069aac1e10c22aeef369b5ddc61077df374abd231b0f946017",
+        "zip_header_offset": 596017582,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 61
+      },
+      "fields": {
+        "script": {
+          "line_offset": 7,
+          "native_key": "script",
+          "native_token": "\"lua/units/ground/spawner.lua\""
+        },
+        "blueprint": {
+          "line_offset": 12,
+          "native_key": "blueprint",
+          "native_token": "\"units/ground/baxmoth\""
+        },
+        "amount_on_single_spawn": {
+          "line_offset": 13,
+          "native_key": "amount_on_single_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn": {
+          "line_offset": 14,
+          "native_key": "max_spawn",
+          "native_token": "\"4\""
+        },
+        "time_to_spawn": {
+          "line_offset": 15,
+          "native_key": "time_to_spawn",
+          "native_token": "\"40\""
+        },
+        "unit_state_spawn": {
+          "line_offset": 16,
+          "native_key": "unit_state_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn_distance": {
+          "line_offset": 17,
+          "native_key": "max_spawn_distance",
+          "native_token": "\"20\""
+        },
+        "spawn_type": {
+          "line_offset": 18,
+          "native_key": "spawn_type",
+          "native_token": "\"normal\""
+        },
+        "can_spawn_when_visible": {
+          "line_offset": 21,
+          "native_key": "can_spawn_when_visible",
+          "native_token": "\"0\""
+        },
+        "defend_radius": {
+          "line_offset": 22,
+          "native_key": "defend_radius",
+          "native_token": "\"40\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 6,
+          "text": "\t{"
+        },
+        {
+          "line": 7,
+          "text": "\t\tscript \"lua/units/ground/spawner.lua\""
+        },
+        {
+          "line": 8,
+          "text": "\t}"
+        },
+        {
+          "line": 9,
+          "text": ""
+        },
+        {
+          "line": 10,
+          "text": "\tUnitsSpawnerDesc"
+        },
+        {
+          "line": 11,
+          "text": "\t{"
+        },
+        {
+          "line": 12,
+          "text": "\t\tblueprint\t\t\t\t\"units/ground/baxmoth\""
+        },
+        {
+          "line": 13,
+          "text": "\t\tamount_on_single_spawn\t\"1\""
+        },
+        {
+          "line": 14,
+          "text": "\t\tmax_spawn\t\t\t\t\"4\""
+        },
+        {
+          "line": 15,
+          "text": "\t\ttime_to_spawn\t\t\t\"40\""
+        },
+        {
+          "line": 16,
+          "text": "\t\tunit_state_spawn\t\t\"1\"  // do not touch"
+        },
+        {
+          "line": 17,
+          "text": "\t\tmax_spawn_distance\t\t\"20\""
+        },
+        {
+          "line": 18,
+          "text": "\t\tspawn_type\t\t\t\t\"normal\""
+        },
+        {
+          "line": 19,
+          "text": "\t\tspawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\""
+        },
+        {
+          "line": 20,
+          "text": "\t\tspawn_marker_life_time\t\"30\""
+        },
+        {
+          "line": 21,
+          "text": "\t\tcan_spawn_when_visible\t\"0\""
+        },
+        {
+          "line": 22,
+          "text": "\t\tdefend_radius\t\t\t\"40\""
+        },
+        {
+          "line": 23,
+          "text": "\t}"
+        }
+      ],
+      "qualified_role": "spawner declaration; static UnitsSpawnerDesc projection"
+    },
+    {
+      "id": "units/ground/spawner_swamp_plutrodon",
+      "locator": {
+        "archive": "03_win_data.zip",
+        "member": "entities/units/ground/spawner_swamp_plutrodon.ent",
+        "occurrence": 1,
+        "bytes": 578,
+        "sha256": "3f6fb258276899656a76714dc10644e99301393cff8bcc7db85d43ab58df9ced",
+        "zip_header_offset": 34902871,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 30
+      },
+      "fields": {
+        "base_blueprint": {
+          "line_offset": 4,
+          "native_key": "base_blueprint",
+          "native_token": "\"units/ground/spawner_swamp_base\""
+        },
+        "blueprint": {
+          "line_offset": 13,
+          "native_key": "blueprint",
+          "native_token": "\"units/ground/egg_plutrodon\""
+        },
+        "amount_on_single_spawn": {
+          "line_offset": 14,
+          "native_key": "amount_on_single_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn": {
+          "line_offset": 15,
+          "native_key": "max_spawn",
+          "native_token": "\"16\""
+        },
+        "time_to_spawn": {
+          "line_offset": 16,
+          "native_key": "time_to_spawn",
+          "native_token": "\"10\""
+        },
+        "unit_state_spawn": {
+          "line_offset": 17,
+          "native_key": "unit_state_spawn",
+          "native_token": "\"1\""
+        },
+        "max_spawn_distance": {
+          "line_offset": 18,
+          "native_key": "max_spawn_distance",
+          "native_token": "\"30\""
+        },
+        "spawn_type": {
+          "line_offset": 19,
+          "native_key": "spawn_type",
+          "native_token": "\"egg\""
+        },
+        "can_spawn_when_visible": {
+          "line_offset": 22,
+          "native_key": "can_spawn_when_visible",
+          "native_token": "\"1\""
+        },
+        "defend_radius": {
+          "line_offset": 23,
+          "native_key": "defend_radius",
+          "native_token": "\"40\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 3,
+          "text": "\tname \"units/ground/spawner_swamp_plutrodon\""
+        },
+        {
+          "line": 4,
+          "text": "\tbase_blueprint \"units/ground/spawner_swamp_base\""
+        },
+        {
+          "line": 5,
+          "text": ""
+        },
+        {
+          "line": 10,
+          "text": "\t"
+        },
+        {
+          "line": 11,
+          "text": "\tUnitsSpawnerDesc"
+        },
+        {
+          "line": 12,
+          "text": "\t{"
+        },
+        {
+          "line": 13,
+          "text": "\t\tblueprint\t\t\t\t\"units/ground/egg_plutrodon\""
+        },
+        {
+          "line": 14,
+          "text": "\t\tamount_on_single_spawn\t\"1\""
+        },
+        {
+          "line": 15,
+          "text": "\t\tmax_spawn\t\t\t\t\"16\""
+        },
+        {
+          "line": 16,
+          "text": "\t\ttime_to_spawn\t\t\t\"10\""
+        },
+        {
+          "line": 17,
+          "text": "\t\tunit_state_spawn\t\t\"1\"  // do not touch"
+        },
+        {
+          "line": 18,
+          "text": "\t\tmax_spawn_distance\t\t\"30\""
+        },
+        {
+          "line": 19,
+          "text": "\t\tspawn_type\t\t\t\t\"egg\"\t//normal|egg"
+        },
+        {
+          "line": 20,
+          "text": "\t\tspawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\""
+        },
+        {
+          "line": 21,
+          "text": "\t\tspawn_marker_life_time\t\"30\""
+        },
+        {
+          "line": 22,
+          "text": "\t\tcan_spawn_when_visible\t\"1\""
+        },
+        {
+          "line": 23,
+          "text": "\t\tdefend_radius\t\t\t\"40\""
+        },
+        {
+          "line": 24,
+          "text": "\t}\t"
+        }
+      ],
+      "qualified_role": "spawner declaration; static UnitsSpawnerDesc projection"
+    }
+  ],
+  "targets": [
+    {
+      "id": "units/ground/mudroner",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/mudroner.ent",
+        "occurrence": 1,
+        "bytes": 4730,
+        "sha256": "b211cd11511a80add4735e67dae35d9d474526ea96390f7e21496ccc969b8a12",
+        "zip_header_offset": 1549886508,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 194
+      },
+      "fields": {
+        "base_blueprint": {
+          "line_offset": 5,
+          "native_key": "base_blueprint",
+          "native_token": "\"units/ground/hedroner_base\""
+        },
+        "health": {
+          "line_offset": 63,
+          "native_key": "health",
+          "native_token": "\"750\""
+        },
+        "max_health": {
+          "line_offset": 62,
+          "native_key": "max_health",
+          "native_token": "\"750\""
+        },
+        "type": {
+          "line_offset": 126,
+          "native_key": "type",
+          "native_token": "\"simple\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tbase_blueprint \"units/ground/hedroner_base\""
+        },
+        {
+          "line": 6,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "\t\t\tpriority_target_distance\t\t\tfloat:\"40\""
+        },
+        {
+          "line": 19,
+          "text": "\t\t\tignore_move_to_type\t\t\t\t\tstring:\"wall|invisible|not_move_to_target\""
+        },
+        {
+          "line": 20,
+          "text": "\t\t\tmelee_attack_name\t\t\t\t\tstring:\"attack_1|attack_2\""
+        },
+        {
+          "line": 59,
+          "text": ""
+        },
+        {
+          "line": 60,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 61,
+          "text": "\t{"
+        },
+        {
+          "line": 62,
+          "text": "\t\tmax_health \t\t\t\t\t\"750\""
+        },
+        {
+          "line": 63,
+          "text": "\t\thealth \t\t\t\t\t\t\"750\""
+        },
+        {
+          "line": 64,
+          "text": "\t\tregeneration \t\t\t\t\"0\""
+        },
+        {
+          "line": 66,
+          "text": "\t\tis_manual\t\t\t\t\t\"1\""
+        },
+        {
+          "line": 67,
+          "text": "\t\tupdate_health_uniform \t\t\"1\""
+        },
+        {
+          "line": 68,
+          "text": ""
+        },
+        {
+          "line": 72,
+          "text": "\t\t\t{"
+        },
+        {
+          "line": 73,
+          "text": "\t\t\t\thealth \t\t\t\t\t\t\t\t\"0\""
+        },
+        {
+          "line": 74,
+          "text": "\t\t\t\tdestroy_comp_delay \t\t\t\t\t\"0\""
+        },
+        {
+          "line": 125,
+          "text": "\t\t\t\t\t{"
+        },
+        {
+          "line": 126,
+          "text": "\t\t\t\t\t\ttype \t\t\t\t\t\t\"simple\""
+        },
+        {
+          "line": 127,
+          "text": "\t\t\t\t\t\tattack_name \t\t\t\t\"attack_1\""
+        },
+        {
+          "line": 138,
+          "text": "\t\t\t\t\t{"
+        },
+        {
+          "line": 139,
+          "text": "\t\t\t\t\t\ttype \t\t\t\t\t\t\"simple\""
+        },
+        {
+          "line": 140,
+          "text": "\t\t\t\t\t\tattack_name \t\t\t\t\"attack_2\""
+        },
+        {
+          "line": 173,
+          "text": "\t\t\t\t\t\t\t\t\t\tvalue \t\"50\""
+        },
+        {
+          "line": 174,
+          "text": "\t\t\t\t\t\t\t\t\t\ttype \t\"physical\""
+        },
+        {
+          "line": 175,
+          "text": "\t\t\t\t\t\t\t\t\t}"
+        }
+      ],
+      "qualified_role": "exact configured target or egg declaration; not runtime identity"
+    },
+    {
+      "id": "units/ground/wingmite",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/wingmite.ent",
+        "occurrence": 1,
+        "bytes": 10858,
+        "sha256": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+        "zip_header_offset": 3981468626,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 153
+      },
+      "fields": {
+        "base_blueprint": {
+          "line_offset": 5,
+          "native_key": "base_blueprint",
+          "native_token": "\"units/ground/wingmite_base\""
+        },
+        "health": {
+          "line_offset": 25,
+          "native_key": "health",
+          "native_token": "\"15\""
+        },
+        "max_health": {
+          "line_offset": 24,
+          "native_key": "max_health",
+          "native_token": "\"15\""
+        },
+        "type": {
+          "line_offset": 89,
+          "native_key": "type",
+          "native_token": "\"simple\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tbase_blueprint \"units/ground/wingmite_base\""
+        },
+        {
+          "line": 6,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": ""
+        },
+        {
+          "line": 22,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 23,
+          "text": "\t{"
+        },
+        {
+          "line": 24,
+          "text": "\t\tmax_health \t\t\t\t\t\"15\""
+        },
+        {
+          "line": 25,
+          "text": "\t\thealth \t\t\t\t\t\t\"15\""
+        },
+        {
+          "line": 26,
+          "text": "\t\tregeneration \t\t\t\t\"0\""
+        },
+        {
+          "line": 28,
+          "text": "\t\tis_manual\t\t\t\t\t\"1\""
+        },
+        {
+          "line": 29,
+          "text": "\t\tupdate_health_uniform \t\t\"1\""
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 34,
+          "text": "\t\t\t{"
+        },
+        {
+          "line": 35,
+          "text": "\t\t\t\thealth \t\t\t\t\t\t\t\t\"0\""
+        },
+        {
+          "line": 36,
+          "text": "\t\t\t\tdestroy_comp_delay \t\t\t\t\t\"0\""
+        },
+        {
+          "line": 88,
+          "text": "\t\t\t\t\t{"
+        },
+        {
+          "line": 89,
+          "text": "\t\t\t\t\t\ttype \t\t\t\t\t\t\"simple\""
+        },
+        {
+          "line": 90,
+          "text": "\t\t\t\t\t\tattack_name \t\t\t\t\"attack_1\""
+        },
+        {
+          "line": 99,
+          "text": "\t\t\t\t\t{"
+        },
+        {
+          "line": 100,
+          "text": "\t\t\t\t\t\ttype \t\t\t\t\t\t\"simple\""
+        },
+        {
+          "line": 101,
+          "text": "\t\t\t\t\t\tattack_name \t\t\t\t\"attack_2\""
+        },
+        {
+          "line": 132,
+          "text": "\t\t\t\t\t\t\t\t\t\tvalue \t\"7.0\""
+        },
+        {
+          "line": 133,
+          "text": "\t\t\t\t\t\t\t\t\t\ttype \t\"energy\""
+        },
+        {
+          "line": 134,
+          "text": "\t\t\t\t\t\t\t\t\t}"
+        }
+      ],
+      "qualified_role": "exact configured target or egg declaration; not runtime identity"
+    },
+    {
+      "id": "units/ground/baxmoth",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/baxmoth.ent",
+        "occurrence": 1,
+        "bytes": 11221,
+        "sha256": "f6f295b6ea54bfee6b53cab1f37e8bf2d2411d059042e89ef9389ba64f7df68d",
+        "zip_header_offset": 3933833751,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 520,
+        "name_line": 522,
+        "end_line": 678
+      },
+      "fields": {
+        "base_blueprint": {
+          "line_offset": 5,
+          "native_key": "base_blueprint",
+          "native_token": "\"units/ground/baxmoth_base\""
+        },
+        "health": {
+          "line_offset": 25,
+          "native_key": "health",
+          "native_token": "\"1000\""
+        },
+        "max_health": {
+          "line_offset": 24,
+          "native_key": "max_health",
+          "native_token": "\"1000\""
+        },
+        "type": {
+          "line_offset": 102,
+          "native_key": "type",
+          "native_token": "\"simple\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 5,
+          "text": "\tbase_blueprint \"units/ground/baxmoth_base\""
+        },
+        {
+          "line": 6,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": ""
+        },
+        {
+          "line": 22,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 23,
+          "text": "\t{"
+        },
+        {
+          "line": 24,
+          "text": "\t\tmax_health \t\t\t\t\t\"1000\""
+        },
+        {
+          "line": 25,
+          "text": "\t\thealth \t\t\t\t\t\t\"1000\""
+        },
+        {
+          "line": 26,
+          "text": "\t\tregeneration \t\t\t\t\"0\""
+        },
+        {
+          "line": 28,
+          "text": "\t\tis_manual\t\t\t\t\t\"1\""
+        },
+        {
+          "line": 29,
+          "text": "\t\tupdate_health_uniform \t\t\"1\""
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 34,
+          "text": "\t\t\t{"
+        },
+        {
+          "line": 35,
+          "text": "\t\t\t\thealth \t\t\t\t\t\t\t\t\"0\""
+        },
+        {
+          "line": 36,
+          "text": "\t\t\t\tdestroy_comp_delay \t\t\t\t\t\"0\""
+        },
+        {
+          "line": 101,
+          "text": "\t\t\t\t\t{"
+        },
+        {
+          "line": 102,
+          "text": "\t\t\t\t\t\ttype \t\t\t\t\t\t\"simple\""
+        },
+        {
+          "line": 103,
+          "text": "\t\t\t\t\t\tattack_name \t\t\t\t\"attack_1\""
+        },
+        {
+          "line": 135,
+          "text": "\t\t\t\t\t\t\t\t\t\tvalue \t\"45.0\""
+        },
+        {
+          "line": 136,
+          "text": "\t\t\t\t\t\t\t\t\t\ttype \t\"physical\""
+        },
+        {
+          "line": 137,
+          "text": "\t\t\t\t\t\t\t\t\t}"
+        }
+      ],
+      "qualified_role": "exact configured target or egg declaration; not runtime identity"
+    },
+    {
+      "id": "units/ground/egg_plutrodon",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/egg_plutrodon.ent",
+        "occurrence": 1,
+        "bytes": 2416,
+        "sha256": "339420cd1c41a8b8fce46c415b47c7604d11cfa785eedd5323f7edacb540c4e7",
+        "zip_header_offset": 6294972144,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 129
+      },
+      "fields": {
+        "health": {
+          "line_offset": 20,
+          "native_key": "health",
+          "native_token": "\"60\""
+        },
+        "max_health": {
+          "line_offset": 19,
+          "native_key": "max_health",
+          "native_token": "\"60\""
+        },
+        "type": {
+          "line_offset": 31,
+          "native_key": "type",
+          "native_token": "\"ground_unit|ground_unit_small\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 16,
+          "text": ""
+        },
+        {
+          "line": 17,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 18,
+          "text": "\t{"
+        },
+        {
+          "line": 19,
+          "text": "\t\tmax_health \t\t\t\t\t\"60\""
+        },
+        {
+          "line": 20,
+          "text": "\t\thealth \t\t\t\t\t\t\"60\""
+        },
+        {
+          "line": 21,
+          "text": "\t}"
+        },
+        {
+          "line": 28,
+          "text": ""
+        },
+        {
+          "line": 29,
+          "text": "\tTypeDesc"
+        },
+        {
+          "line": 30,
+          "text": "\t{"
+        },
+        {
+          "line": 31,
+          "text": "\t\ttype \"ground_unit|ground_unit_small\""
+        },
+        {
+          "line": 32,
+          "text": "\t}"
+        },
+        {
+          "line": 44,
+          "text": "\t\t\t{"
+        },
+        {
+          "line": 45,
+          "text": "\t\t\t\ttype \t\t\t\t\"static\""
+        },
+        {
+          "line": 46,
+          "text": "\t\t\t\tgroup_id \t\t\t\"ground_unit\""
+        },
+        {
+          "line": 70,
+          "text": "\t{"
+        },
+        {
+          "line": 71,
+          "text": "\t\ttype\t\"quad\""
+        },
+        {
+          "line": 72,
+          "text": "\t\tcolor"
+        },
+        {
+          "line": 106,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 107,
+          "text": "\t\t\t\t\texplosion_type \t\t\t\"centered\""
+        },
+        {
+          "line": 108,
+          "text": "\t\t\t\t\texplosion_max_power \t\"5000\""
+        },
+        {
+          "line": 122,
+          "text": ""
+        },
+        {
+          "line": 123,
+          "text": "\tEggDesc"
+        },
+        {
+          "line": 124,
+          "text": "\t{"
+        },
+        {
+          "line": 125,
+          "text": "\t\tblueprint\t\t\t\t\"units/ground/plutrodon\""
+        },
+        {
+          "line": 126,
+          "text": "\t\ttime_to_hatch\t\t\t\"10\""
+        },
+        {
+          "line": 127,
+          "text": "\t\tunit_state_spawn\t\t\"state_not_aggressive\" // do not touch"
+        }
+      ],
+      "qualified_role": "exact configured target or egg declaration; not runtime identity"
+    }
+  ],
+  "scripts": [
+    {
+      "label": "resource_giver",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "lua/items/misc/resource_giver.lua",
+        "occurrence": 1,
+        "bytes": 2748,
+        "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "zip_header_offset": 4685738005,
+        "qualification": "direct_local_zip_member"
+      },
+      "line_count": 92,
+      "selected_context": [
+        {
+          "line": 11,
+          "text": "function resource_giver:OnInit()"
+        },
+        {
+          "line": 12,
+          "text": "\tself:RegisterHandler( self.entity, \"PickedUpItemRequest\", \t \"OnPickedUpItemRequest\" )\t"
+        },
+        {
+          "line": 13,
+          "text": ""
+        },
+        {
+          "line": 14,
+          "text": "\tself.added = false;"
+        },
+        {
+          "line": 15,
+          "text": "end"
+        },
+        {
+          "line": 30,
+          "text": "function resource_giver:OnDrop()"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "\tlocal resource = EntityService:GetResourceAmount( self.entity )"
+        },
+        {
+          "line": 33,
+          "text": "\tif Assert( resource.second > 0, \"ERROR: resource_giver.lua is only supported on entities with ResourceComponent!\" ) then"
+        },
+        {
+          "line": 34,
+          "text": "\t\tlocal multiplier = self.data:GetFloatOrDefault( \"resource_multiplier\", 1 )"
+        },
+        {
+          "line": 35,
+          "text": "\t\tif multiplier ~= 1.0 then"
+        },
+        {
+          "line": 36,
+          "text": "\t\t\tEntityService:ChangeResourceAmount(self.entity, resource.second * multiplier );"
+        },
+        {
+          "line": 37,
+          "text": "\t\tend"
+        },
+        {
+          "line": 38,
+          "text": "\tend"
+        },
+        {
+          "line": 58,
+          "text": "function resource_giver:OnPickUp( owner )"
+        },
+        {
+          "line": 59,
+          "text": "\tself:AddResources(owner)"
+        },
+        {
+          "line": 60,
+          "text": "\tEntityService:RemoveEntity( self.entity )"
+        },
+        {
+          "line": 61,
+          "text": "end"
+        },
+        {
+          "line": 62,
+          "text": ""
+        },
+        {
+          "line": 63,
+          "text": "function resource_giver:AddResources(owner)"
+        },
+        {
+          "line": 64,
+          "text": "\tif ( self.added ) then"
+        },
+        {
+          "line": 65,
+          "text": "\t\treturn"
+        },
+        {
+          "line": 66,
+          "text": "\tend"
+        },
+        {
+          "line": 67,
+          "text": "\tself.added = true"
+        },
+        {
+          "line": 68,
+          "text": "\tlocal resource = EntityService:GetResourceAmount( self.entity )"
+        },
+        {
+          "line": 69,
+          "text": "\tif resource.second > 0 then"
+        },
+        {
+          "line": 70,
+          "text": ""
+        },
+        {
+          "line": 71,
+          "text": "\t\tlocal playerReferenceComponent = EntityService:GetComponent(owner, \"PlayerReferenceComponent\")"
+        },
+        {
+          "line": 72,
+          "text": "\t\tlocal owner = 0"
+        },
+        {
+          "line": 73,
+          "text": "\t\tif (playerReferenceComponent) then"
+        },
+        {
+          "line": 74,
+          "text": "\t\t\tlocal helper = reflection_helper(playerReferenceComponent)"
+        },
+        {
+          "line": 75,
+          "text": "\t\t\towner = helper.player_id"
+        },
+        {
+          "line": 76,
+          "text": "\t\tend"
+        },
+        {
+          "line": 77,
+          "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+        },
+        {
+          "line": 78,
+          "text": "\tend"
+        },
+        {
+          "line": 79,
+          "text": "end"
+        },
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "function resource_giver:OnPickedUpItemRequest( evt )"
+        },
+        {
+          "line": 82,
+          "text": "\tself:AddResources( evt:GetInventory() )"
+        },
+        {
+          "line": 83,
+          "text": "end"
+        },
+        {
+          "line": 84,
+          "text": ""
+        },
+        {
+          "line": 85,
+          "text": "function resource_giver:IsPickable( owner )"
+        },
+        {
+          "line": 86,
+          "text": "\tif ( self.data:GetIntOrDefault(\"check_fitting\", 1) == 0 ) then"
+        },
+        {
+          "line": 87,
+          "text": "\t\treturn true"
+        },
+        {
+          "line": 88,
+          "text": "\tend"
+        },
+        {
+          "line": 89,
+          "text": "\treturn ItemService:CanFitResourceGiver( owner, self.entity )\t"
+        }
+      ],
+      "qualified_role": "small legal source context; full native member intentionally not published"
+    },
+    {
+      "label": "spawner",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "occurrence": 1,
+        "bytes": 2355,
+        "sha256": "d1c3ba5cebe2b0654b0442b4a3ac5955093c3d8d9b66fcb75f4493fbac8ecadf",
+        "zip_header_offset": 6573333852,
+        "qualification": "direct_local_zip_member"
+      },
+      "line_count": 67,
+      "selected_context": [
+        {
+          "line": 9,
+          "text": "function spawner:init()"
+        },
+        {
+          "line": 10,
+          "text": "\tSetupUnitScale( self.entity, self.data )"
+        },
+        {
+          "line": 11,
+          "text": "\t"
+        },
+        {
+          "line": 12,
+          "text": "\tself:RegisterHandler( self.entity, \"DestroyRequest\",\t  \"OnDestroyRequest\" )"
+        },
+        {
+          "line": 13,
+          "text": "\tself:RegisterHandler( self.entity, \"SpawnerInfoRequest\",  \"OnSpawnerInfoRequest\" )"
+        },
+        {
+          "line": 14,
+          "text": ""
+        },
+        {
+          "line": 15,
+          "text": "\tlocal currentDifficulty = DifficultyService:GetCurrentDifficultyName()"
+        },
+        {
+          "line": 16,
+          "text": ""
+        },
+        {
+          "line": 17,
+          "text": "\tlocal bpName = UnitSpawnerService:GetSpawnBlueprintName( self.entity )"
+        },
+        {
+          "line": 18,
+          "text": "\tlocal bpNameAlpha = bpName .. \"_alpha\""
+        },
+        {
+          "line": 19,
+          "text": "\tlocal bpNameUltra = bpName .. \"_ultra\""
+        },
+        {
+          "line": 20,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": "\tif ( ( currentDifficulty == \"hard\" ) and ( EntityService:IsBlueprintExist( bpNameAlpha ) == true ) ) then"
+        },
+        {
+          "line": 22,
+          "text": "\t\tUnitSpawnerService:ReplaceSpawnBlueprint( self.entity, bpNameAlpha )"
+        },
+        {
+          "line": 23,
+          "text": "\telseif ( (  currentDifficulty == \"brutal\" ) and ( EntityService:IsBlueprintExist( bpNameUltra ) == true ) ) then"
+        },
+        {
+          "line": 24,
+          "text": "\t\tUnitSpawnerService:ReplaceSpawnBlueprint( self.entity, bpNameUltra )"
+        },
+        {
+          "line": 25,
+          "text": "\tend"
+        },
+        {
+          "line": 26,
+          "text": ""
+        },
+        {
+          "line": 27,
+          "text": "\tif self.OnInit then"
+        },
+        {
+          "line": 28,
+          "text": "        self:OnInit( evt )"
+        },
+        {
+          "line": 29,
+          "text": "    end"
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 31,
+          "text": "    SetupComponentFieldOverrides( self.entity, self.data )"
+        },
+        {
+          "line": 32,
+          "text": ""
+        },
+        {
+          "line": 33,
+          "text": "\tself.fsm = self:CreateStateMachine()"
+        },
+        {
+          "line": 34,
+          "text": "    self.fsm:AddState( \"check_skills\", { enter=\"OnCheckSkills\" } )"
+        },
+        {
+          "line": 35,
+          "text": "\tself.fsm:ChangeState( \"check_skills\" )"
+        },
+        {
+          "line": 38,
+          "text": "function spawner:OnCheckSkills( state )"
+        },
+        {
+          "line": 39,
+          "text": "\tif EntityService:HasComponent( self.entity, \"SkillUnitComponent\" ) then"
+        },
+        {
+          "line": 40,
+          "text": "\t\tlocal children = EntityService:GetChildren( self.entity, false )"
+        },
+        {
+          "line": 41,
+          "text": "\t\tEntityService:SetTeam( self.entity, \"wave_enemy\" )"
+        },
+        {
+          "line": 42,
+          "text": "\t\t"
+        },
+        {
+          "line": 43,
+          "text": "\t\tfor child in Iter( children ) do"
+        },
+        {
+          "line": 44,
+          "text": "\t\t\tEntityService:SetTeam( child, \"wave_enemy\" )"
+        },
+        {
+          "line": 45,
+          "text": "\t\t\tQueueEvent( \"UnitAggressiveStateEvent\", child )"
+        },
+        {
+          "line": 46,
+          "text": "\t\tend"
+        },
+        {
+          "line": 47,
+          "text": "\tend"
+        },
+        {
+          "line": 48,
+          "text": "end"
+        },
+        {
+          "line": 50,
+          "text": "function spawner:OnDestroyRequest( evt )"
+        },
+        {
+          "line": 51,
+          "text": "\tAnimationService:StopAnim( self.entity , \"working\" )\t"
+        },
+        {
+          "line": 52,
+          "text": "\tEntityService:ChangeToWreck( self.entity, evt:GetDamageType(), evt:GetDamagePercentage(), \"wreck_big\", 0 )"
+        },
+        {
+          "line": 53,
+          "text": "\tEntityService:RemoveComponent( self.entity, \"UnitsSpawnerComponent\" )"
+        },
+        {
+          "line": 54,
+          "text": ""
+        },
+        {
+          "line": 55,
+          "text": "\tif EntityService:HasComponent( self.entity, \"SkillUnitComponent\" ) then"
+        },
+        {
+          "line": 56,
+          "text": "\t\tlocal children = EntityService:GetChildren( self.entity, false )"
+        },
+        {
+          "line": 57,
+          "text": "\t\tfor child in Iter( children ) do\t\t\t"
+        },
+        {
+          "line": 58,
+          "text": "\t\t\tQueueEvent( \"UnitDeadStateEvent\", child )"
+        },
+        {
+          "line": 59,
+          "text": "\t\tend"
+        },
+        {
+          "line": 60,
+          "text": "\tend"
+        },
+        {
+          "line": 61,
+          "text": "end"
+        },
+        {
+          "line": 62,
+          "text": ""
+        },
+        {
+          "line": 63,
+          "text": "function spawner:OnSpawnerInfoRequest( evt )"
+        },
+        {
+          "line": 64,
+          "text": "\t--SoundService:PlayAnnouncement( \"voice_over/announcement/warning_nest_wave_spawn\", 20 )"
+        },
+        {
+          "line": 65,
+          "text": "end"
+        }
+      ],
+      "qualified_role": "small legal source context; full native member intentionally not published"
+    },
+    {
+      "label": "egg",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "lua/units/ground/egg.lua",
+        "occurrence": 1,
+        "bytes": 1246,
+        "sha256": "e7e311773dd989c3bf976c514ce0589ed1a7dbfbb09a7a84f79c85d3c84ff5cf",
+        "zip_header_offset": 1166604761,
+        "qualification": "direct_local_zip_member"
+      },
+      "line_count": 45,
+      "selected_context": [
+        {
+          "line": 9,
+          "text": "function egg:init()"
+        },
+        {
+          "line": 10,
+          "text": "\t"
+        },
+        {
+          "line": 11,
+          "text": "\tlocal grow = self.data:GetIntOrDefault( \"grow\", 0 )"
+        },
+        {
+          "line": 12,
+          "text": ""
+        },
+        {
+          "line": 13,
+          "text": "\tSetupUnitScale( self.entity, self.data )"
+        },
+        {
+          "line": 14,
+          "text": ""
+        },
+        {
+          "line": 15,
+          "text": "\tEntityService:Rotate( self.entity, 0, 1, 0, RandFloat( 0, 360) )"
+        },
+        {
+          "line": 16,
+          "text": "\tself:RegisterHandler( self.entity, \"HatchedEvent\",  \"OnHatchedEvent\" )"
+        },
+        {
+          "line": 17,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "\tif ( grow == 1 ) then "
+        },
+        {
+          "line": 19,
+          "text": "\t\tEntityService:SetVisible( self.entity, true );"
+        },
+        {
+          "line": 20,
+          "text": "\t\tself.fsm = self:CreateStateMachine()"
+        },
+        {
+          "line": 21,
+          "text": "\t\tself.fsm:AddState( \"grow\", { execute=\"OnExecuteGrowEgg\" } )"
+        },
+        {
+          "line": 22,
+          "text": "\t\tself.fsm:ChangeState( \"grow\" )"
+        },
+        {
+          "line": 23,
+          "text": ""
+        },
+        {
+          "line": 24,
+          "text": "\t\tself.growScale = 0.01"
+        },
+        {
+          "line": 25,
+          "text": "\t\tself.growScaleTo = EntityService:GetScale( self.entity )"
+        },
+        {
+          "line": 26,
+          "text": "\t\tself.growSpeed = self.data:GetFloatOrDefault( \"grow_speed\", 2.0 )"
+        },
+        {
+          "line": 27,
+          "text": ""
+        },
+        {
+          "line": 28,
+          "text": "\t\tEntityService:SetScale( self.entity, self.growScale, self.growScale, self.growScale )"
+        },
+        {
+          "line": 29,
+          "text": "\tend"
+        },
+        {
+          "line": 41,
+          "text": "function egg:OnHatchedEvent( evt )\t"
+        },
+        {
+          "line": 42,
+          "text": "\tEntityService:RequestDestroyPattern( self.entity, \"spawn\" )"
+        },
+        {
+          "line": 43,
+          "text": "end"
+        }
+      ],
+      "qualified_role": "small legal source context; full native member intentionally not published"
+    },
+    {
+      "id": "units/ground/spawner_swamp_base",
+      "locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/spawner_swamp.ent",
+        "occurrence": 1,
+        "bytes": 16533,
+        "sha256": "cf01f647bb2db1420c9126b9845b8099149f301fbe1af956c02ec97cb07994c2",
+        "zip_header_offset": 5040018503,
+        "qualification": "direct_local_zip_member"
+      },
+      "definition": {
+        "start_line": 1,
+        "name_line": 3,
+        "end_line": 799
+      },
+      "fields": {
+        "script": {
+          "line_offset": 116,
+          "native_key": "script",
+          "native_token": "\"lua/units/ground/spawner_swamp.lua\""
+        }
+      },
+      "relevant_context": [
+        {
+          "line": 2,
+          "text": "{"
+        },
+        {
+          "line": 3,
+          "text": "\tname \"units/ground/spawner_swamp_base\""
+        },
+        {
+          "line": 4,
+          "text": ""
+        },
+        {
+          "line": 37,
+          "text": "\t\t\t\t//destroyed_state_effect_group \"75_state\""
+        },
+        {
+          "line": 38,
+          "text": "\t\t\t\tdestrucion_level_name \"87\""
+        },
+        {
+          "line": 39,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 46,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"75_state\""
+        },
+        {
+          "line": 47,
+          "text": "\t\t\t\tdestrucion_level_name \"75\""
+        },
+        {
+          "line": 48,
+          "text": "\t\t\t\tdestroyed_state_material \"units/ground/spawrot\"\t\t\t\t"
+        },
+        {
+          "line": 57,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"50_state\""
+        },
+        {
+          "line": 58,
+          "text": "\t\t\t\tdestrucion_level_name \"62\""
+        },
+        {
+          "line": 59,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 66,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"75_state\""
+        },
+        {
+          "line": 67,
+          "text": "\t\t\t\tdestrucion_level_name \"50\""
+        },
+        {
+          "line": 68,
+          "text": "\t\t\t\tdestroyed_state_material \"units/ground/spawrot\"\t\t\t\t"
+        },
+        {
+          "line": 77,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"50_state\""
+        },
+        {
+          "line": 78,
+          "text": "\t\t\t\tdestrucion_level_name \"37\""
+        },
+        {
+          "line": 79,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 86,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"25_state\""
+        },
+        {
+          "line": 87,
+          "text": "\t\t\t\tdestrucion_level_name \"25\""
+        },
+        {
+          "line": 88,
+          "text": "\t\t\t\tdestroyed_state_material \"units/ground/spawrot\"\t\t\t\t"
+        },
+        {
+          "line": 97,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"0_state\""
+        },
+        {
+          "line": 98,
+          "text": "\t\t\t\tdestrucion_level_name \"12\""
+        },
+        {
+          "line": 99,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 106,
+          "text": "\t\t\t\tdestroyed_state_effect_group \"empty_state\""
+        },
+        {
+          "line": 107,
+          "text": "\t\t\t\tdestrucion_level_name \"0\""
+        },
+        {
+          "line": 108,
+          "text": "\t\t\t\tdestroyed_state_material \"units/ground/spawrot\""
+        },
+        {
+          "line": 113,
+          "text": ""
+        },
+        {
+          "line": 114,
+          "text": "\tLuaDesc"
+        },
+        {
+          "line": 115,
+          "text": "\t{"
+        },
+        {
+          "line": 116,
+          "text": "\t\tscript \"lua/units/ground/spawner_swamp.lua\""
+        },
+        {
+          "line": 117,
+          "text": "\t\tdatabase"
+        },
+        {
+          "line": 125,
+          "text": "\t{"
+        },
+        {
+          "line": 126,
+          "text": "\t\ttemplate_name \"tower_anim\"\t\t"
+        },
+        {
+          "line": 127,
+          "text": "\t}"
+        },
+        {
+          "line": 146,
+          "text": "\t{"
+        },
+        {
+          "line": 147,
+          "text": "\t\tname \"meshes/units/ground/spawrot\""
+        },
+        {
+          "line": 148,
+          "text": "\t}"
+        },
+        {
+          "line": 152,
+          "text": "\t{"
+        },
+        {
+          "line": 153,
+          "text": "\t\tanimation_graph_name \"turret_anim\""
+        },
+        {
+          "line": 154,
+          "text": "\t}"
+        },
+        {
+          "line": 277,
+          "text": "\t{"
+        },
+        {
+          "line": 278,
+          "text": "\t\tname   \"range\""
+        },
+        {
+          "line": 279,
+          "text": "\t\ttarget \"player|ground_unit|building\""
+        }
+      ],
+      "qualified_role": "base_blueprint resolver lead only"
+    }
+  ],
+  "static_joins": [
+    {
+      "spawner": "units/ground/mudroner_spawner",
+      "configured_target": "units/ground/mudroner",
+      "target_observed": true,
+      "target_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/mudroner.ent",
+        "occurrence": 1,
+        "bytes": 4730,
+        "sha256": "b211cd11511a80add4735e67dae35d9d474526ea96390f7e21496ccc969b8a12",
+        "zip_header_offset": 1549886508,
+        "qualification": "direct_local_zip_member"
+      },
+      "join_status": "exact_selected_target",
+      "qualification": "static exact-name join only"
+    },
+    {
+      "spawner": "units/ground/spawner_wingmite",
+      "configured_target": "units/ground/wingmite",
+      "target_observed": true,
+      "target_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/wingmite.ent",
+        "occurrence": 1,
+        "bytes": 10858,
+        "sha256": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+        "zip_header_offset": 3981468626,
+        "qualification": "direct_local_zip_member"
+      },
+      "join_status": "exact_selected_target",
+      "qualification": "static exact-name join only"
+    },
+    {
+      "spawner": "units/ground/baxmoth_spawner",
+      "configured_target": "units/ground/baxmoth",
+      "target_observed": true,
+      "target_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/baxmoth.ent",
+        "occurrence": 1,
+        "bytes": 11221,
+        "sha256": "f6f295b6ea54bfee6b53cab1f37e8bf2d2411d059042e89ef9389ba64f7df68d",
+        "zip_header_offset": 3933833751,
+        "qualification": "direct_local_zip_member"
+      },
+      "join_status": "exact_selected_target",
+      "qualification": "static exact-name join only"
+    },
+    {
+      "spawner": "units/ground/spawner_swamp_plutrodon",
+      "configured_target": "units/ground/egg_plutrodon",
+      "target_observed": true,
+      "target_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/egg_plutrodon.ent",
+        "occurrence": 1,
+        "bytes": 2416,
+        "sha256": "339420cd1c41a8b8fce46c415b47c7604d11cfa785eedd5323f7edacb540c4e7",
+        "zip_header_offset": 6294972144,
+        "qualification": "direct_local_zip_member"
+      },
+      "join_status": "exact_selected_target",
+      "qualification": "static exact-name join only"
+    }
+  ],
+  "limits": [
+    "Initial_amount is a native ResourceComponent field, not proof of runtime credit.",
+    "PlayerService/AddResourceAmount and EntityService removal are visible source calls; event scheduling and engine effects remain unknown.",
+    "UnitsSpawnerDesc values are native declarations consumed by an engine component; time units, trigger, cap policy and actual spawn result remain unknown.",
+    "Difficulty replacement is a static conditional; effective blueprint existence and runtime selection are not executed.",
+    "All target joins are exact configured-name projections; no gameplay, Lua execution or executable launch was performed."
+  ]
+}
+

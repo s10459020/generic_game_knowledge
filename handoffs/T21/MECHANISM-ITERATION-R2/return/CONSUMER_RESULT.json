@@ -1,0 +1,169 @@
+{
+  "schema": "ggk.t21.mechanism-iteration-r2.consumer-query",
+  "status": "consumed_persisted_native_projection",
+  "query": {
+    "resource_question": "For each selected resource item, are identity, native initial amount, item blueprint and shared acquisition script co-located?",
+    "spawner_question": "For each selected spawner, what exact static fields and exact target name are exposed, and does the source or base path expose a runtime trigger?"
+  },
+  "resource_rows": [
+    {
+      "id": "items/loot/resources/biomass_plant_item",
+      "type_produced": "biomass_plant",
+      "initial_amount": "1",
+      "item_bp": "\"items/loot/resources/biomass_plant\"",
+      "script": "\"lua/items/misc/resource_giver.lua\"",
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_plant.ent",
+        "occurrence": 1,
+        "bytes": 1621,
+        "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+        "zip_header_offset": 7232937198,
+        "qualification": "direct_local_zip_member"
+      }
+    },
+    {
+      "id": "items/loot/resources/biomass_animal_item",
+      "type_produced": "biomass_animal",
+      "initial_amount": "1",
+      "item_bp": "\"items/loot/resources/biomass_animal\"",
+      "script": "\"lua/items/misc/resource_giver.lua\"",
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_animal.ent",
+        "occurrence": 1,
+        "bytes": 1631,
+        "sha256": "f2b21e29695b0257e111aff56533fb446c060283190be9206bf1318484515325",
+        "zip_header_offset": 3534165757,
+        "qualification": "direct_local_zip_member"
+      }
+    },
+    {
+      "id": "items/loot/resources/shard_carbonium_item",
+      "type_produced": "carbonium",
+      "initial_amount": "1",
+      "item_bp": "\"items/loot/resources/shard_carbonium\"",
+      "script": "\"lua/items/misc/resource_giver.lua\"",
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/items/loot/resources/shard_carbonium.ent",
+        "occurrence": 1,
+        "bytes": 1615,
+        "sha256": "08b49241e864ac1678a55a22016295fd7d1caee5e842b8d6bc492fc0b2f6d821",
+        "zip_header_offset": 4982626306,
+        "qualification": "direct_local_zip_member"
+      }
+    }
+  ],
+  "spawner_rows": [
+    {
+      "id": "units/ground/mudroner_spawner",
+      "target": "\"units/ground/mudroner\"",
+      "amount_on_single_spawn": "\"1\"",
+      "max_spawn": "\"10\"",
+      "time_to_spawn": "\"20\"",
+      "spawn_type": "\"normal\"",
+      "can_spawn_when_visible": "\"0\"",
+      "base_blueprint": null,
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/mudroner_spawner.ent",
+        "occurrence": 1,
+        "bytes": 875,
+        "sha256": "6343fb0277a85ef337853af98b63af4fed52c84df2e7112b127019b1d2bba2eb",
+        "zip_header_offset": 11814251,
+        "qualification": "direct_local_zip_member"
+      }
+    },
+    {
+      "id": "units/ground/spawner_wingmite",
+      "target": "\"units/ground/wingmite\"",
+      "amount_on_single_spawn": "\"3\"",
+      "max_spawn": "\"75\"",
+      "time_to_spawn": "\"8\"",
+      "spawn_type": "\"normal\"",
+      "can_spawn_when_visible": "\"0\"",
+      "base_blueprint": null,
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/spawner_wingmite.ent",
+        "occurrence": 1,
+        "bytes": 15026,
+        "sha256": "810f801736051bd6eafbdcf9b36680ac367dcf0ac6dac429d17b6bce25d5bb0b",
+        "zip_header_offset": 45431038,
+        "qualification": "direct_local_zip_member"
+      }
+    },
+    {
+      "id": "units/ground/baxmoth_spawner",
+      "target": "\"units/ground/baxmoth\"",
+      "amount_on_single_spawn": "\"1\"",
+      "max_spawn": "\"4\"",
+      "time_to_spawn": "\"40\"",
+      "spawn_type": "\"normal\"",
+      "can_spawn_when_visible": "\"0\"",
+      "base_blueprint": null,
+      "definition_locator": {
+        "archive": "00_win_data.zip",
+        "member": "entities/units/ground/baxmoth_spawner.ent",
+        "occurrence": 1,
+        "bytes": 871,
+        "sha256": "590b0069365b2c069aac1e10c22aeef369b5ddc61077df374abd231b0f946017",
+        "zip_header_offset": 596017582,
+        "qualification": "direct_local_zip_member"
+      }
+    },
+    {
+      "id": "units/ground/spawner_swamp_plutrodon",
+      "target": "\"units/ground/egg_plutrodon\"",
+      "amount_on_single_spawn": "\"1\"",
+      "max_spawn": "\"16\"",
+      "time_to_spawn": "\"10\"",
+      "spawn_type": "\"egg\"",
+      "can_spawn_when_visible": "\"1\"",
+      "base_blueprint": "\"units/ground/spawner_swamp_base\"",
+      "definition_locator": {
+        "archive": "03_win_data.zip",
+        "member": "entities/units/ground/spawner_swamp_plutrodon.ent",
+        "occurrence": 1,
+        "bytes": 578,
+        "sha256": "3f6fb258276899656a76714dc10644e99301393cff8bcc7db85d43ab58df9ced",
+        "zip_header_offset": 34902871,
+        "qualification": "direct_local_zip_member"
+      }
+    }
+  ],
+  "new_condition_checks": {
+    "resource_giver_check_fitting_branch": {
+      "evidence": "resource_giver.lua:85-89",
+      "result": "source exposes check_fitting default 1 and an explicit zero bypass; selected item declarations do not set it",
+      "runtime_status": "unknown"
+    },
+    "spawner_difficulty_replacement": {
+      "evidence": "spawner.lua:15-25",
+      "result": "hard/alpha and brutal/ultra conditional replacement calls are source-visible",
+      "runtime_status": "unknown"
+    },
+    "egg_hatch_boundary": {
+      "evidence": "egg_plutrodon.ent:123-128; egg.lua:41-43",
+      "result": "egg target/time declaration and HatchedEvent destroy request are source-visible",
+      "runtime_status": "event generation and engine hatch effect unknown"
+    }
+  },
+  "guide_result": {
+    "question": "Given an exact source-defined item/spawner declaration and a stated valid input/event condition, what static identity/action path is established?",
+    "positive": [
+      "Resource item -> ResourceComponent identity/amount -> resource_giver.lua AddResources -> PlayerService:AddResourceAmount call is statically connected.",
+      "Spawner -> exact UnitsSpawnerDesc target/count/timing/config fields -> engine UnitsSpawnerComponent boundary is statically connected."
+    ],
+    "negative": [
+      "A different target name is not accepted as an exact configured target.",
+      "A spawner with no selected direct generic script does not prove a generic Lua spawn call."
+    ],
+    "unknown": [
+      "event scheduling, time units, recipient resolution at runtime, cap semantics, spawn success and cumulative state"
+    ]
+  },
+  "consumer_evidence": "This file was produced by reading SOURCE_OBSERVATIONS.json, not by rereading native archives."
+}
+

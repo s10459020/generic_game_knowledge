@@ -1,0 +1,68 @@
+{
+  "schema": "ggk.t21.mechanism-iteration-r2.rule-claims",
+  "status": "static_claims_with_boundaries",
+  "claims": [
+    {
+      "id": "resource-identity-and-credit-call",
+      "claim": "Selected resource item definitions declare ResourceComponent type_produced/initial_amount, point to an item blueprint, and attach resource_giver.lua; the script reads the entity resource pair and calls PlayerService:AddResourceAmount when amount is positive.",
+      "evidence": [
+        "SOURCE_OBSERVATIONS.json:resources",
+        "SOURCE_OBSERVATIONS.json:scripts.resource_giver",
+        "resource_giver.lua:63-78"
+      ],
+      "qualification": "static source path; actual event/engine result unknown"
+    },
+    {
+      "id": "resource-once-latch-and-request-branch",
+      "claim": "resource_giver.lua has a self.added latch; OnPickUp calls AddResources then removes the entity, while OnPickedUpItemRequest calls AddResources without a visible RemoveEntity in the selected context.",
+      "evidence": [
+        "resource_giver.lua:58-83"
+      ],
+      "qualification": "source-visible branch; request ownership/engine lifecycle unknown"
+    },
+    {
+      "id": "resource-fit-condition",
+      "claim": "IsPickable uses check_fitting default 1 and an explicit zero bypass before ItemService:CanFitResourceGiver.",
+      "evidence": [
+        "resource_giver.lua:85-89"
+      ],
+      "qualification": "static condition; actual inventory fit result unknown"
+    },
+    {
+      "id": "spawner-static-config-boundary",
+      "claim": "Selected spawners declare exact blueprint, amount_on_single_spawn, max_spawn, time_to_spawn, spawn_type and related fields; the selected generic script configures the source object and delegates spawn behavior to engine services/components.",
+      "evidence": [
+        "SOURCE_OBSERVATIONS.json:spawners",
+        "spawner.lua:9-35"
+      ],
+      "qualification": "static declaration and delegation only"
+    },
+    {
+      "id": "spawner-difficulty-replacement",
+      "claim": "spawner.lua conditionally calls ReplaceSpawnBlueprint for hard/alpha and brutal/ultra when the candidate blueprint exists.",
+      "evidence": [
+        "spawner.lua:15-25"
+      ],
+      "qualification": "conditional source path; effective selection not executed"
+    },
+    {
+      "id": "egg-hatch-boundary",
+      "claim": "The egg declaration exposes a target and time_to_hatch; egg.lua listens for HatchedEvent and requests the spawn destroy pattern.",
+      "evidence": [
+        "egg_plutrodon.ent:123-128",
+        "egg.lua:9-16,41-43"
+      ],
+      "qualification": "static event boundary; event generation/hatch effect unknown"
+    }
+  ],
+  "explicit_unknowns": [
+    "time units",
+    "spawn trigger",
+    "cap semantics",
+    "runtime recipient",
+    "actual resource amount change",
+    "effective loader/pack precedence",
+    "runtime event effects"
+  ]
+}
+

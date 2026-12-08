@@ -1,0 +1,22 @@
+{
+  "question": "Given an exact source-defined item/spawner declaration and a stated valid input/event condition, what static identity/action path is established?",
+  "positive": [
+    "Resource item -> ResourceComponent identity/amount -> resource_giver.lua AddResources -> PlayerService:AddResourceAmount call is statically connected.",
+    "Spawner -> exact UnitsSpawnerDesc target/count/timing/config fields -> engine UnitsSpawnerComponent boundary is statically connected."
+  ],
+  "negative": [
+    "A different target name is not accepted as an exact configured target.",
+    "A spawner with no selected direct generic script does not prove a generic Lua spawn call."
+  ],
+  "unknown": [
+    "event scheduling, time units, recipient resolution at runtime, cap semantics, spawn success and cumulative state"
+  ],
+  "schema": "ggk.t21.mechanism-iteration-r2.guide-result",
+  "initial_conditions": [
+    "exact selected native item or spawner definition is present",
+    "the stated pickup/request or spawn/event condition is treated as a condition, not as an observed runtime event"
+  ],
+  "end_result": "A bounded static path is established for identity, declared parameters and visible source calls; runtime transition remains unknown.",
+  "not_a_runtime_guide": true
+}
+

@@ -1,0 +1,45 @@
+{
+  "schema": "ggk.t21.mechanism-iteration-r2.execution",
+  "status": "completed",
+  "tool": {
+    "python": "3.10.7",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "commands": [
+    "python -m py_compile t21_mechanism_extract_r2.py t21_mechanism_query_r2.py t21_mechanism_verify_r2.py t21_mechanism_package_r2.py",
+    "python t21_mechanism_extract_r2.py --game-root <authorized-local-game-root> --output-dir <return-dir>",
+    "python t21_mechanism_query_r2.py --observations <return-dir>/SOURCE_OBSERVATIONS.json --output <return-dir>/CONSUMER_RESULT.json",
+    "python t21_mechanism_verify_r2.py --game-root <authorized-local-game-root> --observations <return-dir>/SOURCE_OBSERVATIONS.json --query <return-dir>/CONSUMER_RESULT.json --output <return-dir>/INDEPENDENT_VERIFY.json",
+    "python t21_mechanism_package_r2.py --output-dir <return-dir>"
+  ],
+  "actual_results": {
+    "extract": {
+      "status": "bounded_static_native_projection_ready",
+      "resources": 3,
+      "spawners": 4,
+      "targets": 4,
+      "scripts": 4
+    },
+    "consumer": {
+      "status": "consumed_persisted_native_projection",
+      "resource_rows": 3,
+      "spawner_rows": 4
+    },
+    "independent_verify": {
+      "status": "verified",
+      "checks": 10,
+      "script_checks": 3,
+      "all_pass": true
+    }
+  },
+  "raw_outputs": [
+    "EXTRACT.stdout.json",
+    "QUERY.stdout.json",
+    "VERIFY.stdout.json"
+  ],
+  "failures": [],
+  "not_completed": [
+    "runtime execution, gameplay observation, engine reverse engineering"
+  ]
+}
+

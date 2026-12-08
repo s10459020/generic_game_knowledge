@@ -1,0 +1,198 @@
+{
+  "schema": "ggk.t21.mechanism-iteration-r2.independent-verification",
+  "status": "verified",
+  "method": "separate direct zip reads + line-oriented regex + negative identity/context checks + persisted consumer reload",
+  "checks": [
+    {
+      "check": "resource_direct_regex",
+      "id": "items/loot/resources/biomass_plant_item",
+      "expected": [
+        "biomass_plant",
+        "1",
+        "items/loot/resources/biomass_plant",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "actual": [
+        "biomass_plant",
+        "1",
+        "items/loot/resources/biomass_plant",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "pass": true
+    },
+    {
+      "check": "resource_direct_regex",
+      "id": "items/loot/resources/biomass_animal_item",
+      "expected": [
+        "biomass_animal",
+        "1",
+        "items/loot/resources/biomass_animal",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "actual": [
+        "biomass_animal",
+        "1",
+        "items/loot/resources/biomass_animal",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "pass": true
+    },
+    {
+      "check": "resource_direct_regex",
+      "id": "items/loot/resources/shard_carbonium_item",
+      "expected": [
+        "carbonium",
+        "1",
+        "items/loot/resources/shard_carbonium",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "actual": [
+        "carbonium",
+        "1",
+        "items/loot/resources/shard_carbonium",
+        "lua/items/misc/resource_giver.lua"
+      ],
+      "pass": true
+    },
+    {
+      "check": "spawner_direct_regex",
+      "archive": "00_win_data.zip",
+      "id": "units/ground/mudroner_spawner",
+      "expected": [
+        "units/ground/mudroner",
+        "1",
+        "10",
+        "20",
+        "normal"
+      ],
+      "actual": [
+        "units/ground/mudroner",
+        "1",
+        "10",
+        "20",
+        "normal"
+      ],
+      "pass": true
+    },
+    {
+      "check": "spawner_direct_regex",
+      "archive": "00_win_data.zip",
+      "id": "units/ground/spawner_wingmite",
+      "expected": [
+        "units/ground/wingmite",
+        "3",
+        "75",
+        "8",
+        "normal"
+      ],
+      "actual": [
+        "units/ground/wingmite",
+        "3",
+        "75",
+        "8",
+        "normal"
+      ],
+      "pass": true
+    },
+    {
+      "check": "spawner_direct_regex",
+      "archive": "00_win_data.zip",
+      "id": "units/ground/baxmoth_spawner",
+      "expected": [
+        "units/ground/baxmoth",
+        "1",
+        "4",
+        "40",
+        "normal"
+      ],
+      "actual": [
+        "units/ground/baxmoth",
+        "1",
+        "4",
+        "40",
+        "normal"
+      ],
+      "pass": true
+    },
+    {
+      "check": "wrong_identity_rejected",
+      "configured": "units/ground/wingmite",
+      "wrong_candidate": "units/ground/wingmite_alpha",
+      "pass": true
+    },
+    {
+      "check": "archive_context_guard",
+      "archive": "00_win_data.zip",
+      "member": "entities/units/ground/baxmoth_spawner.ent",
+      "present": true,
+      "pass": true
+    },
+    {
+      "check": "spawner_direct_regex",
+      "archive": "03_win_data.zip",
+      "id": "units/ground/spawner_swamp_plutrodon",
+      "expected": [
+        "units/ground/egg_plutrodon",
+        "1",
+        "16",
+        "10",
+        "egg"
+      ],
+      "actual": [
+        "units/ground/egg_plutrodon",
+        "1",
+        "16",
+        "10",
+        "egg"
+      ],
+      "pass": true
+    },
+    {
+      "check": "archive_occurrence_separation",
+      "member": "entities/units/ground/spawner_wingmite.ent",
+      "03_present": true,
+      "pass": true
+    }
+  ],
+  "script_checks": [
+    {
+      "member": "lua/items/misc/resource_giver.lua",
+      "found": {
+        "self.added": true,
+        "PlayerService:AddResourceAmount": true,
+        "ItemService:CanFitResourceGiver": true
+      },
+      "pass": true,
+      "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c"
+    },
+    {
+      "member": "lua/units/ground/spawner.lua",
+      "found": {
+        "DifficultyService:GetCurrentDifficultyName": true,
+        "ReplaceSpawnBlueprint": true,
+        "RemoveComponent": true
+      },
+      "pass": true,
+      "sha256": "d1c3ba5cebe2b0654b0442b4a3ac5955093c3d8d9b66fcb75f4493fbac8ecadf"
+    },
+    {
+      "member": "lua/units/ground/egg.lua",
+      "found": {
+        "HatchedEvent": true,
+        "RequestDestroyPattern": true
+      },
+      "pass": true,
+      "sha256": "e7e311773dd989c3bf976c514ce0589ed1a7dbfbb09a7a84f79c85d3c84ff5cf"
+    }
+  ],
+  "persisted_input_checks": {
+    "observations_schema": "ggk.t21.mechanism-iteration-r2.native-observations",
+    "query_schema": "ggk.t21.mechanism-iteration-r2.consumer-query",
+    "observations_loaded": true,
+    "query_loaded": true
+  },
+  "limits": [
+    "This verifies static declarations and persisted projections only; it does not execute Lua or the game."
+  ]
+}
+
