@@ -1,0 +1,56 @@
+{
+  "status": "bounded source-language transition; final engine/world effect unknown",
+  "sources": [
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/research/shielding.lua",
+      "bytes": 2508,
+      "sha256": "220d02e25e95293780c38d4b697241d70c694eacb74c5928fa6ddb2aba5f985b",
+      "archive_entry_present": true
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/items/misc/shielding.lua",
+      "bytes": 1940,
+      "sha256": "bef43813cf68818506054044a4f761cb3faf9c2eb2a2be628d1be3c1e2d1fb43",
+      "archive_entry_present": true
+    }
+  ],
+  "research_path": {
+    "before": "research script has not passed Activated() acquisition gate",
+    "trigger": "Activated() observes data is_acquired == 1",
+    "ordered_updates": [
+      "init() reads damage_type, sets resistance_factors[sunburn] = 0.0 and version = 1",
+      "OnResearchAcquired() enumerates building entities and emits SetResistance(entity, 0.0)",
+      "OnResearchAcquired() enumerates player entities and emits SetResistance(entity, resistance_factors[damage_type] or 0.0)",
+      "three event handlers are registered for StartBuildingEvent, PlayerControlledEntityChangeEvent and ShieldEntityCreatedEvent"
+    ],
+    "observable_source_result": "each SetResistance call delegates to EnvironmentService:SetResistance(entity, damage_type, factor, shielding_item_<damage_type>)",
+    "alternate_paths": [
+      "is_acquired != 1 does not call OnResearchAcquired()",
+      "new building receives factor 0.0",
+      "new shield entity and controlled entity receive mapped factor or fallback 0.0; controlled entity path checks IsAlive"
+    ]
+  },
+  "item_path": {
+    "before": "item OnInit() has not read its data",
+    "trigger": "OnInit() reads damage_type and resistance_factor (default 0), then calls OnShieldingAcquired()",
+    "ordered_updates": [
+      "all building entities receive a SetResistance call with 0.0",
+      "all player entities receive a SetResistance call with the item resistance_factor",
+      "the same three event handlers are registered"
+    ],
+    "observable_source_result": "the same EnvironmentService:SetResistance delegation with the item data values",
+    "alternate_paths": [
+      "controlled entity path checks IsAlive",
+      "OnLoad() only handles version/deprecated-handler migration"
+    ]
+  },
+  "external_dependencies": [
+    "EnvironmentService:SetResistance implementation and persistence",
+    "FindService entity enumeration and event delivery",
+    "research activation/acquisition reachability",
+    "engine interpretation of damage_type and resistance factor"
+  ]
+}
+

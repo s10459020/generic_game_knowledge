@@ -1,0 +1,242 @@
+{
+  "delivery": "T21 STATE-TRANSITION-R4",
+  "method": "independent second read of original ZIP entries; regex/block checks; no game or Lua runtime",
+  "check_count": 26,
+  "passed": 26,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "sha256:entities/research/shielding.ent",
+      "ok": true,
+      "detail": {
+        "actual": "24bc5c67f6cec0452ca1c17552208181c09534ca0b6daa4300f98f41d1441c45",
+        "expected": "24bc5c67f6cec0452ca1c17552208181c09534ca0b6daa4300f98f41d1441c45"
+      }
+    },
+    {
+      "check": "sha256:entities/research/building_limit_cap_increase.ent",
+      "ok": true,
+      "detail": {
+        "actual": "ca3f9a95cfa3c8cb204de7fea3064a6567e0fef46af6c9ef8f21f661ac42bc2a",
+        "expected": "ca3f9a95cfa3c8cb204de7fea3064a6567e0fef46af6c9ef8f21f661ac42bc2a"
+      }
+    },
+    {
+      "check": "sha256:entities/research/alien_research.ent",
+      "ok": true,
+      "detail": {
+        "actual": "d4d6c36a36c814e89f803248e6a851ce1ce55e295fc0f962fd18c3cfde69809a",
+        "expected": "d4d6c36a36c814e89f803248e6a851ce1ce55e295fc0f962fd18c3cfde69809a"
+      }
+    },
+    {
+      "check": "sha256:lua/research/shielding.lua",
+      "ok": true,
+      "detail": {
+        "actual": "220d02e25e95293780c38d4b697241d70c694eacb74c5928fa6ddb2aba5f985b",
+        "expected": "220d02e25e95293780c38d4b697241d70c694eacb74c5928fa6ddb2aba5f985b"
+      }
+    },
+    {
+      "check": "sha256:lua/items/misc/shielding.lua",
+      "ok": true,
+      "detail": {
+        "actual": "bef43813cf68818506054044a4f761cb3faf9c2eb2a2be628d1be3c1e2d1fb43",
+        "expected": "bef43813cf68818506054044a4f761cb3faf9c2eb2a2be628d1be3c1e2d1fb43"
+      }
+    },
+    {
+      "check": "sha256:lua/research/add_item.lua",
+      "ok": true,
+      "detail": {
+        "actual": "3a1f5a58e2539b2ff088ec2282c6e605fe5bc9bdf75d8b0e4efbc7cfe8ed841f",
+        "expected": "3a1f5a58e2539b2ff088ec2282c6e605fe5bc9bdf75d8b0e4efbc7cfe8ed841f"
+      }
+    },
+    {
+      "check": "sha256:lua/research/requirements/building_exists.lua",
+      "ok": true,
+      "detail": {
+        "actual": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df",
+        "expected": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+      }
+    },
+    {
+      "check": "sha256:scripts/research/research_tree.rt",
+      "ok": true,
+      "detail": {
+        "actual": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+        "expected": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4"
+      }
+    },
+    {
+      "check": "entity-names:entities/research/shielding.ent",
+      "ok": true,
+      "detail": {
+        "actual": [
+          "research/environment_shielding_acid",
+          "research/environment_shielding_heat",
+          "research/environment_shielding_radiation",
+          "research/environment_shielding_sun"
+        ],
+        "expected": [
+          "research/environment_shielding_acid",
+          "research/environment_shielding_heat",
+          "research/environment_shielding_radiation",
+          "research/environment_shielding_sun"
+        ]
+      }
+    },
+    {
+      "check": "entity-names:entities/research/building_limit_cap_increase.ent",
+      "ok": true,
+      "detail": {
+        "actual": [
+          "research/building_limit_cap_increase_armory",
+          "research/building_limit_cap_increase_comms_hub",
+          "research/building_limit_cap_increase_research_lab",
+          "research/building_limit_cap_increase_ammo_storage",
+          "research/building_limit_cap_increase_traps"
+        ],
+        "expected": [
+          "research/building_limit_cap_increase_armory",
+          "research/building_limit_cap_increase_comms_hub",
+          "research/building_limit_cap_increase_research_lab",
+          "research/building_limit_cap_increase_ammo_storage",
+          "research/building_limit_cap_increase_traps"
+        ]
+      }
+    },
+    {
+      "check": "entity-names:entities/research/alien_research.ent",
+      "ok": true,
+      "detail": {
+        "actual": [
+          "research/alien_research"
+        ],
+        "expected": [
+          "research/alien_research"
+        ]
+      }
+    },
+    {
+      "check": "shielding-entity-script-links",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "check": "shielding-damage-type-data",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "research-shielding-node:heat",
+      "ok": true,
+      "detail": {
+        "line": 25576,
+        "damage_type": "heat"
+      }
+    },
+    {
+      "check": "research-shielding-node:sun",
+      "ok": true,
+      "detail": {
+        "line": 25662,
+        "damage_type": "sunburn"
+      }
+    },
+    {
+      "check": "research-shielding-node:acid",
+      "ok": true,
+      "detail": {
+        "line": 25769,
+        "damage_type": "acid_rain"
+      }
+    },
+    {
+      "check": "research-shielding-node:radiation",
+      "ok": true,
+      "detail": {
+        "line": 25916,
+        "damage_type": "radiation"
+      }
+    },
+    {
+      "check": "research-alien-node-context",
+      "ok": true,
+      "detail": {
+        "line": 6177
+      }
+    },
+    {
+      "check": "building-limit-award-occurrences",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "research/building_limit_cap_increase_comms_hub": 4,
+          "research/building_limit_cap_increase_ammo_storage": 2,
+          "research/building_limit_cap_increase_traps": 2,
+          "research/building_limit_cap_increase_research_lab": 4
+        },
+        "expected": {
+          "research/building_limit_cap_increase_comms_hub": 4,
+          "research/building_limit_cap_increase_ammo_storage": 2,
+          "research/building_limit_cap_increase_traps": 2,
+          "research/building_limit_cap_increase_research_lab": 4
+        }
+      }
+    },
+    {
+      "check": "research-shielding-state-operations",
+      "ok": true,
+      "detail": [
+        "EnvironmentService:SetResistance",
+        "FindService:FindEntitiesByType",
+        "StartBuildingEvent",
+        "PlayerControlledEntityChangeEvent",
+        "ShieldEntityCreatedEvent",
+        "RegisterHandler"
+      ]
+    },
+    {
+      "check": "research-delegation-order",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "item-shielding-state-operations",
+      "ok": true,
+      "detail": [
+        "EnvironmentService:SetResistance",
+        "FindService:FindEntitiesByType",
+        "StartBuildingEvent",
+        "PlayerControlledEntityChangeEvent",
+        "ShieldEntityCreatedEvent",
+        "RegisterHandler"
+      ]
+    },
+    {
+      "check": "item-delegation-order",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "research-acquisition-gate",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "research-fallback-factor",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "item-default-factor",
+      "ok": true,
+      "detail": true
+    }
+  ],
+  "status": "PASS",
+  "world_state_boundary": "EnvironmentService application and event reachability remain external/unknown"
+}
+

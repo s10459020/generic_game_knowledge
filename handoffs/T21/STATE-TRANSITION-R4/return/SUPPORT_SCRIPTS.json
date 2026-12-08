@@ -1,0 +1,147 @@
+{
+  "sources": [
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/research/add_item.lua",
+      "bytes": 1652,
+      "sha256": "3a1f5a58e2539b2ff088ec2282c6e605fe5bc9bdf75d8b0e4efbc7cfe8ed841f",
+      "archive_entry_present": true
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/research/requirements/building_exists.lua",
+      "bytes": 558,
+      "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df",
+      "archive_entry_present": true
+    }
+  ],
+  "add_item": {
+    "source_rows": [
+      {
+        "line": 3,
+        "text": "function add_item:__init()"
+      },
+      {
+        "line": 7,
+        "text": "function add_item:init()"
+      },
+      {
+        "line": 8,
+        "text": "self.item = self.data:GetString(\"blueprint\" )"
+      },
+      {
+        "line": 9,
+        "text": "self.slot = self.data:GetStringOrDefault( \"slot\", \"\" )"
+      },
+      {
+        "line": 12,
+        "text": "function add_item:IsReadyForResearch()"
+      },
+      {
+        "line": 16,
+        "text": "function add_item:CheckPlayer( player )"
+      },
+      {
+        "line": 19,
+        "text": "if ( self.data:HasInt(key)) then"
+      },
+      {
+        "line": 20,
+        "text": "aquired = self.data:GetIntOrDefault(key, 0 )"
+      },
+      {
+        "line": 22,
+        "text": "if ( PlayerService:HasSimilarEquipped( player,self.item )) then"
+      },
+      {
+        "line": 29,
+        "text": "function add_item:AddItemToPlayer( player )"
+      },
+      {
+        "line": 30,
+        "text": "local itemEnt = PlayerService:AddItemToInventory( player, self.item )"
+      },
+      {
+        "line": 31,
+        "text": "PlayerService:EquipItemInSlot( player, itemEnt, self.slot )"
+      },
+      {
+        "line": 32,
+        "text": "self.data:SetInt(\"player_aquired_\" .. player, 1 )"
+      },
+      {
+        "line": 35,
+        "text": "function add_item:OnResearchAcquired( )"
+      },
+      {
+        "line": 36,
+        "text": "local players = PlayerService:GetPlayersFromTeam( self.team_id )"
+      },
+      {
+        "line": 43,
+        "text": "self:RegisterHandler( event_sink, \"PlayerInitializedEvent\",  \"OnPlayerInitializedEvent\" )"
+      },
+      {
+        "line": 46,
+        "text": "function add_item:Activated()"
+      },
+      {
+        "line": 47,
+        "text": "if ( self.data:GetIntOrDefault(\"is_acquired\", 0 ) == 1 ) then"
+      },
+      {
+        "line": 48,
+        "text": "self:OnResearchAcquired( )"
+      },
+      {
+        "line": 52,
+        "text": "function add_item:OnPlayerInitializedEvent( evt)"
+      }
+    ],
+    "bounded_transition": "OnResearchAcquired checks each team player, calls AddItemToPlayer only when CheckPlayer is false, then records player_aquired_<player> = 1; PlayerInitializedEvent repeats the same guard.",
+    "world_state_boundary": "inventory/equip effects are external PlayerService operations; no runtime proof claimed"
+  },
+  "building_exists": {
+    "source_rows": [
+      {
+        "line": 3,
+        "text": "function building_exists:__init()"
+      },
+      {
+        "line": 7,
+        "text": "function building_exists:init()"
+      },
+      {
+        "line": 8,
+        "text": "self.building_blueprint = self.data:GetString( \"building_blueprint\" )"
+      },
+      {
+        "line": 9,
+        "text": "self.buildingBuild = false;"
+      },
+      {
+        "line": 12,
+        "text": "function building_exists:IsReadyForResearch()"
+      },
+      {
+        "line": 13,
+        "text": "if ( self.buildingBuild) then"
+      },
+      {
+        "line": 16,
+        "text": "self.buildingBuild = BuildingService:HasBuildingWithBp(self.building_blueprint)"
+      },
+      {
+        "line": 17,
+        "text": "return self.buildingBuild"
+      },
+      {
+        "line": 20,
+        "text": "function building_exists:OnResearchAcquired()"
+      }
+    ],
+    "bounded_transition": "IsReadyForResearch returns the cached buildingBuild flag or updates it from BuildingService:HasBuildingWithBp(building_blueprint).",
+    "world_state_boundary": "BuildingService result and research scheduler reachability are external/unknown"
+  }
+}
+

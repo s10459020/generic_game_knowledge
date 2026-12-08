@@ -1,0 +1,72 @@
+{
+  "relation_count": 11,
+  "relations": [
+    {
+      "from": "research/environment_shielding_acid|heat|radiation|sun",
+      "to": "lua/items/misc/shielding.lua",
+      "kind": "EntityBlueprint LuaDesc",
+      "evidence": "RESEARCH_ENTITIES.json"
+    },
+    {
+      "from": "environmental_shielding_heat|sun|acid|radiation research nodes",
+      "to": "lua/research/shielding.lua",
+      "kind": "ResearchScript",
+      "evidence": "RESEARCH_TREE_SHIELDING.json"
+    },
+    {
+      "from": "environmental_shielding_* node",
+      "to": "research/environment_shielding_*",
+      "kind": "ResearchAward",
+      "evidence": "RESEARCH_TREE_SHIELDING.json"
+    },
+    {
+      "from": "alien_research node",
+      "to": "lua/research/requirements/building_exists.lua",
+      "kind": "ResearchScript",
+      "evidence": "RESEARCH_TREE_ALIEN.json"
+    },
+    {
+      "from": "alien_research node",
+      "to": "lua/research/add_item.lua",
+      "kind": "ResearchScript",
+      "evidence": "RESEARCH_TREE_ALIEN.json"
+    },
+    {
+      "from": "alien_research node",
+      "to": "buildings/main/laboratory",
+      "kind": "ResearchAward",
+      "evidence": "RESEARCH_TREE_ALIEN.json"
+    },
+    {
+      "from": "alien_research node",
+      "to": "items/interactive/scanner_item",
+      "kind": "ResearchAward and add_item database",
+      "evidence": "RESEARCH_TREE_ALIEN.json"
+    },
+    {
+      "from": "building_limit_cap_increase entity family",
+      "to": "research/building_limit_cap_increase_*",
+      "kind": "name/award correspondence only",
+      "evidence": "RESEARCH_ENTITIES.json + RESEARCH_TREE_LIMIT_CAP.json"
+    },
+    {
+      "from": "building_limit_cap_increase_*",
+      "to": "state-changing script",
+      "kind": "not found in selected source",
+      "evidence": "RESEARCH_ENTITIES.json + RESEARCH_TREE_LIMIT_CAP.json"
+    },
+    {
+      "from": "research_shielding:SetResistance",
+      "to": "EnvironmentService:SetResistance",
+      "kind": "direct delegation",
+      "evidence": "STATE_TRANSITION_SHIELDING.json"
+    },
+    {
+      "from": "shielding:SetResistance",
+      "to": "EnvironmentService:SetResistance",
+      "kind": "direct delegation",
+      "evidence": "STATE_TRANSITION_SHIELDING.json"
+    }
+  ]
+}
+

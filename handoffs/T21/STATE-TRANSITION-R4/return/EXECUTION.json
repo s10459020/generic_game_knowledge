@@ -1,0 +1,21 @@
+{
+  "delivery": "T21 STATE-TRANSITION-R4",
+  "commands": [
+    "python t21_state_transition_extract_r4.py --game-root <GAME_ROOT> --out <RETURN_DIR>",
+    "python t21_state_transition_verify_r4.py --game-root <GAME_ROOT>",
+    "python t21_state_transition_package_r4.py --projection <RETURN_DIR>/EXTRACTED_SOURCE_PROJECTION.json --verify <RETURN_DIR>/RAW_RUN/independent_verify.stdout.json --out <RETURN_DIR>"
+  ],
+  "tooling": "Python 3; zipfile; hashlib; regex/block parser; no Lua runtime and no game execution",
+  "outcomes": {
+    "extract": "success; 3 entities, 17 research nodes, 4 scripts",
+    "independent_verify": "26/26 PASS",
+    "package": "success"
+  },
+  "failure_and_repair": [
+    "First verifier run returned 6 failures: one expected-hash typo, entity name filter included InventoryItemDesc names, research-node primary selection used requirement names, and item function-order check matched an initialization call.",
+    "Repaired verifier logic and reran against the original ZIP entries; second run passed 26/26 with exit code 0."
+  ],
+  "measured_cost": "Not instrumented; no runtime/game execution cost claimed.",
+  "reused_prior": "Prior R3/R2 state studies were not rerun; only their fixed frontier and limitations were carried forward."
+}
+
