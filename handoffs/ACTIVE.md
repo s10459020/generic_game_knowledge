@@ -1,20 +1,15 @@
 # GGK｜現行工程交付入口
 
-## Current — R3-WIKI-ADMISSION-REVIEW-R1
-- Status: ready (user-triggered continuation; not background automation).
-- Delivery ID: `R3-WIKI-ADMISSION-REVIEW-R1`
-- REQUEST: [fixed REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/109c30357793ad54530c76d87f34d67fb652fcd9/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/admission-review/REQUEST.md)
-- Request commit: `109c30357793ad54530c76d87f34d67fb652fcd9`
-- Request path: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/admission-review/REQUEST.md`
-- Work/return branch: `handoff/arc-06`
-- Return directory: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/admission-review/return/`
-- [Current admitted registry manifest](https://github.com/s10459020/generic_game_knowledge/blob/a2fab6606cfb0adbdef7f9664c805a7e528e2da7/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/manifest.json).
-- [Receiving integrated Wiki research and review packet](https://github.com/s10459020/generic_game_knowledge/blob/74e7f4a28c50b33961591078506296894e8b2e51/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-integrated-r1/review-packet.json).
-- Scope: five candidate definitions, exact versioned rebinding and independent semantic review, plus two distinct Wiki consumption cases. No fresh native access required; no unilateral registry admission or formal Task/Check closure.
-- Prior energy cohort source blocker and G-01 Guide demands remain open; do not repeat source gate.
+## Current — no pending Codex delivery
+- Status: idle; independent Wiki review received and bounded literal admission completed by receiver.
+- Latest return: R3-WIKI-ADMISSION-REVIEW-R1 at 2fbc4b823bca7a730d30b2c5a388069751fba0b6; ordinary version reference repair completed; no repeat review.
+- Current manifest: https://github.com/s10459020/generic_game_knowledge/blob/3635ce1337b89a1afbf31c3e3b53dc5080db6c86/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/manifest.json
+- Discovery frontier: https://github.com/s10459020/generic_game_knowledge/blob/672750f5eb83642f37bf505453995b286bb4ad91/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/discovery-frontier.json
+- Eight admitted bounded literal definitions; no actual world-state effects. Source availability blocker retained; resume structural discovery when authorized source is available, without named target list.
+- No new formal Task/Check closure or unattended work.
 
 ## Discovery and completion
-Read current main AGENTS and ACTIVE, then fixed REQUEST and return location. Check for matching completed/blocked return before work. Do not repeat historical work; ordinary corrections only within scope. ChatGPT accepts and publishes next useful delivery. No user copying of task metadata or unattended execution.
+Read main AGENTS and ACTIVE. If idle, do not restart old requests. ChatGPT continues useful research and publishes necessary fixed requests. No user copying of metadata.
 
 ## Previous indexed deliveries (not selected for continuation)
 - R3-ENERGY-COHORT-R1 request 356e052b290661c3747155556ab03e5e21af13a7; return 60085d35a53934e749c93d8b6eab7172b6fcf650; receiving review a6d4862519a931a112ad5ea31840d381762ef9e7. Blocked pending authorized native source.
