@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (OP04B; bounded recovery mode)
+- Delivery: GGK-R3-P1-OP04B; [fixed REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/2ceb27151df412c5176f3d662db7a81105f8b1c9/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/OP04B-REQUEST.md) commit `2ceb27151df412c5176f3d662db7a81105f8b1c9`, blob `72fc6332526b3fce8877ffd1170906a60ca90e05`; branch `handoff/arc-06`; return `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r3-integration/op04b-return/`.
+- Only remaining local full fixed-asset sync and resume verification. Prior connector-backed 15 assets/75 datasets/234 active/231 supported, bounded reference checks and persisted continuation are retained; do not repeat indexing or prior source gate.
+- Recovery mode: minimal operation-level checkpoints, compact outputs, actual error/repair; restore saved results before resuming. OP04A alternate download blocked without bytes; root cause of prior chat interruptions unknown. Use lawful actual Git objects or verified complete fixed bytes; no fake original commits, no manual transfer requirement, no new native game access prerequisite.
+- Library authority: GGK R3, TWINMOD v2.0; config v17, planning v25, record v91; readback verified. P1 incomplete, formal manifest and Task/Check/weights unchanged. User triggers normal "繼續 GGK"; no background execution.
+
+## Previous entry (retired)
 ## Current — idle (limited receiver R2 released; P1 not complete)
 - GGK-R3-FUNCTION-FIRST-EXPLORATION-MVP-R1 returned at `596a3751757e9e64c3edbb2d46f43c2d76d658cd`; partially accepted, original preserved; do not rerun identical delivery.
 - [Limited local workspace R2 — fixed instructions and receiver evidence](https://github.com/s10459020/generic_game_knowledge/blob/cc5aee6235fbe55a05c8c15b83cb6fd72638bd60/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/function-first-exploration-mvp-r1/receiver-r2/README.md). Receiver independently executed six regression tests and separate CLI processes; code and test blobs match the locally tested files. Two supported historical property records, scoped persistence, directory/ZIP fixture operations and candidate storage are usable; full R3 integration and true native/cross-AI exploration not yet accepted.
