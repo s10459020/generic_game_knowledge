@@ -1,0 +1,360 @@
+{
+  "schema": "ggk.research.guide-scenario.v1",
+  "id": "G-01",
+  "revision": "rb-r3-guide-scenario-g01-1",
+  "origin": "receiver-selected hypothetical research scenario; not player save or observed world state",
+  "snapshot": {
+    "scope": "riftbreaker",
+    "id": "riftbreaker:source:snapshot",
+    "revision": "rb-r3-energy-pilot-1"
+  },
+  "goal": {
+    "scope": "riftbreaker",
+    "id": "riftbreaker:goal:bootstrap-operating-pair",
+    "revision": "rb-r3-guide-bootstrap-pilot-1"
+  },
+  "priorQuestion": {
+    "scope": "riftbreaker",
+    "id": "riftbreaker:question:bootstrap-operating-pair",
+    "revision": "rb-r3-guide-bootstrap-pilot-1"
+  },
+  "initialAssumptions": {
+    "research": {
+      "buildings_handling": true,
+      "basic_structures": false,
+      "basic_energy_production": false
+    },
+    "carbonium": 100,
+    "steel": 20,
+    "headquartersExists": true,
+    "carboniumFactoryExists": false,
+    "biomassPowerplantExists": false
+  },
+  "initialUnknowns": [
+    "game mode",
+    "effective loaded definitions",
+    "site and fuel availability",
+    "external energy",
+    "other inventory and income",
+    "actual player save"
+  ],
+  "success": "A verified legal route to one operating factory and one operating plant with actual supply and carbonium production; no synthetic budget step counts as a world transition",
+  "evidence": {
+    "researchCosts": {
+      "source": {
+        "zip": "04_win_data.zip",
+        "entry": "scripts/research/research_tree.rt",
+        "bytes": 621785,
+        "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+        "public_excerpt": "SOURCES/research_tree.rt.excerpt.txt",
+        "ranges": [
+          "2672-2743",
+          "2745-2834"
+        ]
+      },
+      "lines": [
+        2688,
+        2761
+      ],
+      "tokens": [
+        "research_costs",
+        "research_costs"
+      ],
+      "evidence": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/CH1-E01/SOURCES/research_tree.rt.excerpt.txt",
+        "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+        "digest": "289f2297c98635602ff35900fd5d19eaaed01d03"
+      },
+      "index": {
+        "location": "github:s10459020/generic_game_knowledge/handoffs/ARC-06/return/CH1-E01/INDEX.json",
+        "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+        "digest": "351bff4e418df2dd7466c4448dad5830da299320",
+        "selector": "fixed_sources"
+      },
+      "conclusion": "Marker present in the fixed 04 excerpt; next visible line research_scripts. No numeric cost is established; cannot infer zero."
+    },
+    "lineConstruction": [
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 5828,
+          "central_index_0": 6783,
+          "member": "lua/misc/ghost_building_line.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "893297f09a477bb159af298c31a93e04af89c4cf524075db4ed85fb7346273c7",
+          "source_id": "GHOST_LINE"
+        },
+        "line": 68,
+        "observation": "BuildingService:OperateBuildCosts( self.infoChild, self.playerId, self.buildCost)",
+        "evidence": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "observations.consumer_references.GHOST_LINE.hits"
+        },
+        "qualification": "historical static observation only"
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 5828,
+          "central_index_0": 6783,
+          "member": "lua/misc/ghost_building_line.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "893297f09a477bb159af298c31a93e04af89c4cf524075db4ed85fb7346273c7",
+          "source_id": "GHOST_LINE"
+        },
+        "line": 70,
+        "observation": "BuildingService:OperateBuildCosts( self.infoChild , self.playerId,{})",
+        "evidence": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "observations.consumer_references.GHOST_LINE.hits"
+        },
+        "qualification": "historical static observation only"
+      }
+    ],
+    "stateQueries": [
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 7627,
+          "central_index_0": 35219,
+          "member": "lua/buildings/megastructures/mega_rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "5368219f4f9f681454127d8e1296369a7fa274c4eb3a082be5f569c56850327a",
+          "source_id": "MEGA_RIFT"
+        },
+        "line": 133,
+        "observation": "allWorking = allWorking and BuildingService:IsBuildingPowered( self.entity ) and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsPlayerWorking( self.entity )",
+        "evidence": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "observations.consumer_references.MEGA_RIFT.hits"
+        },
+        "qualification": "historical static observation only"
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 15795,
+          "central_index_0": 32562,
+          "member": "lua/buildings/main/rift_station.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "303632d98731bb999ad43857a64fb1f6ba95966812ec675b5717229dff859fbe",
+          "source_id": "RIFT_STATION"
+        },
+        "line": 72,
+        "observation": "if ( BuildingService:IsWorking(child0) == true and BuildingService:IsWorking(child1) == true and BuildingService:IsWorking(child2) == true and BuildingService:IsResourceSupplied( self.entity ) and BuildingService:IsBuildingPowered( self.entity ) )then",
+        "evidence": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "observations.consumer_references.RIFT_STATION.hits"
+        },
+        "qualification": "historical static observation only"
+      },
+      {
+        "locator": {
+          "archive": "00_win_data.zip",
+          "bytes": 4051,
+          "central_index_0": 35840,
+          "member": "lua/buildings/main/headquarters.lua",
+          "occurrence": 1,
+          "qualification": "direct_local_zip_member",
+          "sha256": "d6343296c7bad08093bd4bfc30af48c928f98f99eea46edadc335ff7c2cdfdf2",
+          "source_id": "HEADQUARTERS"
+        },
+        "line": 109,
+        "observation": "local decrease = BuildingService:TryDecreaseResourceByEntity( self.entity, \"energy\", self.energyCost )",
+        "evidence": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+          "revision": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+          "digest": "925e4f9447d78effe6683078ae7d4a82bd67415e",
+          "selector": "observations.consumer_references.HEADQUARTERS.hits"
+        },
+        "qualification": "historical static observation only"
+      }
+    ],
+    "constructionLimits": {
+      "O03": {
+        "limitation": "Prerequisite/unlock references are static candidates; initial state and engine enforcement remain unknown.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O03"
+        }
+      },
+      "O04": {
+        "limitation": "Definition cost is not proof of payment, reservation, refund, or quantity semantics; BuildBuildingRequest engine handling is unavailable.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O04"
+        }
+      },
+      "O05": {
+        "limitation": "The engine's placement predicate, request dispatch and world-state result are not statically exposed.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O05"
+        }
+      },
+      "O06": {
+        "limitation": "No unit interpretation is asserted; token 10 is not treated as seconds and service-side multipliers/semantics are not resolved.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O06"
+        }
+      },
+      "O07": {
+        "limitation": "No payment success/failure mutation, reservation, refund, or quantity semantics can be claimed.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O07"
+        }
+      },
+      "O08": {
+        "limitation": "Event ordering, instance creation truth, activation ordering and completion side effects remain unknown.",
+        "ref": {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+          "revision": "4306618d1cbf8827afd924431af1fc790c1bb366",
+          "digest": "c188879f030e2816d59b6ec649ffd3c02884fbaf",
+          "selector": "obligations.O08"
+        }
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "C1",
+      "target": "effective research access and actual awards",
+      "status": "blocked",
+      "known": "three selected research-node declaration graph; initial completed research only hypothetical",
+      "unknown": "actual selected mode, prerequisites enforcement, research costs/time and effect",
+      "priorDemand": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:bootstrap:1",
+        "revision": "rb-r3-guide-bootstrap-pilot-1"
+      }
+    },
+    {
+      "id": "C2",
+      "target": "funded lawful build request",
+      "status": "blocked",
+      "known": "native construction cost declarations and ghost/line-build API consumers",
+      "unknown": "actual payment/reservation/refund and placement, full applicable cost components and initial supply",
+      "priorDemand": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:bootstrap:2",
+        "revision": "rb-r3-guide-bootstrap-pilot-1"
+      }
+    },
+    {
+      "id": "C3",
+      "target": "created and finished target instances",
+      "status": "blocked",
+      "known": "creator script-local branch and base completion-event consumers",
+      "unknown": "effective variant/operand bindings and event effect, finished instance state",
+      "priorDemand": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:bootstrap:3",
+        "revision": "rb-r3-guide-bootstrap-pilot-1"
+      }
+    },
+    {
+      "id": "C4",
+      "target": "working and supplied factory and plant",
+      "status": "blocked",
+      "known": "converter literal references, resource supply/power/working API consumers in other buildings",
+      "unknown": "actual fuel/vein, network, activation, timing and output blockage",
+      "priorDemand": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:bootstrap:4",
+        "revision": "rb-r3-guide-bootstrap-pilot-1"
+      }
+    },
+    {
+      "id": "C5",
+      "target": "required network connection",
+      "status": "conditional_need",
+      "known": "connector declaration context",
+      "unknown": "whether connector necessary in scenario, cost and effective connection",
+      "priorDemand": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:demand:bootstrap:5",
+        "revision": "rb-r3-guide-bootstrap-pilot-1"
+      }
+    }
+  ],
+  "acquisitionPlan": [
+    {
+      "priority": 1,
+      "targets": [
+        "selected research node cost fields and research completion/award consumer",
+        "actual single-building request/payment context and resource availability mechanism"
+      ],
+      "why": "first blocking transitions; distinguish literal cost from effective debit",
+      "success": "specific original bounded field/consumer evidence with parent, variant, line and independent method; explicit unknown if engine-only",
+      "avoid": "no broad rescan, no duplicate reading of existing projections"
+    },
+    {
+      "priority": 2,
+      "targets": [
+        "selected building script linkage, creator/base completion and activation conditions",
+        "converter input/output supply, network and working predicates applicable to K00/P00"
+      ],
+      "why": "only after access/build boundary sufficiently supported",
+      "success": "specific evidence for applicability, state condition and effect; otherwise keep blocked"
+    },
+    {
+      "priority": 3,
+      "targets": [
+        "connector cost/placement and topology only if actual path requires it"
+      ],
+      "why": "conditional scope; no speculative expansion"
+    }
+  ],
+  "sourceAvailability": {
+    "lastKnownCodex": "recent returns reported no local game source accessible",
+    "current": "not established; no new native access this turn",
+    "stop": "do not infer engine behavior from consumer names; do not dispatch repeated fixed-projection work. Activate targeted acquisition only when actual authorized source is available."
+  },
+  "result": {
+    "actualGuide": "insufficient_evidence",
+    "supportedWorldTransitions": 0,
+    "hypotheticalBudget": "prior 100/20 two-building no-income screen found no complete payment order; not a game impossibility proof",
+    "nextUserFacing": "If studying a real player's route, obtain initial state as user-supplied assumptions and distinguish from independently established game effects."
+  },
+  "historicalReuse": {
+    "budget": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/verification.json",
+      "revision": "74918f323d9b3a700cf07299540be6dc0c496e23",
+      "digest": "8dd2229073713199f4dc72fcc3312d04c3501220"
+    },
+    "legacyGoal": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/GOAL-REASONING-R1/result.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "d239133d7239724c7e5425c8a8d65f34ec5b71da"
+    },
+    "legacyReportedTests": 12
+  },
+  "limits": [
+    "Research scenario and evidence review, not a new Game truth or actual world-state snapshot; no new formal Task/Check closure.",
+    "Research marker and line-build/HQ/other-building calls are static evidence only; no fresh native acquisition or execution."
+  ]
+}
