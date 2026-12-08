@@ -1,0 +1,233 @@
+{
+  "schema": "ggk.t21.local-state-sequence-r1",
+  "source": {
+    "commit": "90790476956b60979f3fbb233f1934cf794de68a",
+    "path": "handoffs/T21/MECHANISM-ITERATION-R2/return/SOURCE_OBSERVATIONS.json",
+    "blob": "c4ec42ac1bf15eaa6736294dacb5f44fb654ab6f",
+    "script": "lua/items/misc/resource_giver.lua",
+    "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+    "lines": [
+      14,
+      64,
+      65,
+      67,
+      69,
+      77,
+      82
+    ]
+  },
+  "sourceChecks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "results": [
+    {
+      "id": "zero_then_positive",
+      "events": [
+        {
+          "kind": "request",
+          "amount": 0,
+          "resource": "carbonium",
+          "player": 2
+        },
+        {
+          "kind": "request",
+          "amount": 3,
+          "resource": "carbonium",
+          "player": 2
+        }
+      ],
+      "expected": [
+        null,
+        null
+      ],
+      "trace": [
+        {
+          "latch": true,
+          "credit": null
+        },
+        {
+          "latch": true,
+          "credit": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "positive_then_zero",
+      "events": [
+        {
+          "kind": "request",
+          "amount": 3,
+          "resource": "carbonium",
+          "player": 2
+        },
+        {
+          "kind": "request",
+          "amount": 0,
+          "resource": "carbonium",
+          "player": 2
+        }
+      ],
+      "expected": [
+        {
+          "resource": "carbonium",
+          "amount": 3,
+          "recipient": 2
+        },
+        null
+      ],
+      "trace": [
+        {
+          "latch": true,
+          "credit": {
+            "resource": "carbonium",
+            "amount": 3,
+            "recipient": 2
+          }
+        },
+        {
+          "latch": true,
+          "credit": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "two_recipients",
+      "events": [
+        {
+          "kind": "request",
+          "amount": 1,
+          "resource": "carbonium",
+          "player": 2
+        },
+        {
+          "kind": "request",
+          "amount": 4,
+          "resource": "carbonium",
+          "player": 3
+        }
+      ],
+      "expected": [
+        {
+          "resource": "carbonium",
+          "amount": 1,
+          "recipient": 2
+        },
+        null
+      ],
+      "trace": [
+        {
+          "latch": true,
+          "credit": {
+            "resource": "carbonium",
+            "amount": 1,
+            "recipient": 2
+          }
+        },
+        {
+          "latch": true,
+          "credit": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "hypothetical_reinitialization",
+      "events": [
+        {
+          "kind": "request",
+          "amount": 1,
+          "resource": "carbonium",
+          "player": 2
+        },
+        {
+          "kind": "init"
+        },
+        {
+          "kind": "request",
+          "amount": 4,
+          "resource": "carbonium",
+          "player": 2
+        }
+      ],
+      "expected": [
+        {
+          "resource": "carbonium",
+          "amount": 1,
+          "recipient": 2
+        },
+        null,
+        {
+          "resource": "carbonium",
+          "amount": 4,
+          "recipient": 2
+        }
+      ],
+      "trace": [
+        {
+          "latch": true,
+          "credit": {
+            "resource": "carbonium",
+            "amount": 1,
+            "recipient": 2
+          }
+        },
+        {
+          "latch": false,
+          "credit": null
+        },
+        {
+          "latch": true,
+          "credit": {
+            "resource": "carbonium",
+            "amount": 4,
+            "recipient": 2
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "unknown_amount_then_positive",
+      "events": [
+        {
+          "kind": "request",
+          "amount": null,
+          "resource": "carbonium",
+          "player": 2
+        },
+        {
+          "kind": "request",
+          "amount": 4,
+          "resource": "carbonium",
+          "player": 2
+        }
+      ],
+      "expected": [
+        "unknown",
+        null
+      ],
+      "trace": [
+        {
+          "latch": true,
+          "credit": "unknown"
+        },
+        {
+          "latch": true,
+          "credit": null
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "limits": [
+    "Conditional static semantics of one script instance, normal completion and serial invocation; hypothetical inputs explicitly supplied. No evidence that particular event sequence is actually reachable, that OnInit is re-invoked, or that credits affect world state. Unknown amount assumes normal return to caller; if engine raises an error subsequent events are not proven. Not native execution, not blind independent verification. Prior single-event model retained."
+  ]
+}
