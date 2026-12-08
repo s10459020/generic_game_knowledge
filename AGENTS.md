@@ -7,3 +7,6 @@ Library /ggk/ 為唯一正式管理權威，採 TWINMOD v1.2 Core + Planning。R
 
 ## 固定入口續接（2026-12-08）
 使用者要求「繼續 GGK／接續 GGK」等一般續接指令時，即授權讀取 main/handoffs/ACTIVE.md 所列現行有效交付並在其範圍內執行，不再要求使用者複製 REQUEST、交付 ID、commit 或路徑。先核對固定 REQUEST、指定分支及回傳位置；已完成的相同交付不得因 ACTIVE 尚未更新而重跑。ChatGPT 在發布新交付時須同步更新 main 的 ACTIVE；沒有有效工作或真正阻礙時回報具體狀態，不自行重啟歷史任務。此為使用者觸發的接續入口，不是背景自動執行；Library 正式權威及現行合法來源政策不變。本節針對一般續接指令補充上文「非自動啟動」的含義。
+
+## 跨分支入口與新鮮度（2026-12-08）
+main/handoffs/ACTIVE.md 為唯一現行交付索引；交付分支的同名文件僅是固定導向入口，不另立任務狀態。開始或續接時，若有 Git 工作區則從實際遠端 fetch main 與指定分支，再讀取遠端 main；若沒有 Git checkout，可用授權 GitHub API 直接讀取遠端 main HEAD、AGENTS.md、ACTIVE.md 及固定 REQUEST，不要求為讀取而建立 checkout。不得僅依賴舊聊天、索引摘要或本地快照。記錄實際取得的 main HEAD、ACTIVE blob 及 REQUEST commit；若讀取仍停留舊版本，改用可用的直接遠端讀法，實際不可讀才回報阻礙。使用 main 的現行規則，不讓舊交付分支規則推翻其權威；研究端在修改通用 AGENTS 時同步現行交付分支，保持其接案規則一致。普通新交付只需更新 main 的 ACTIVE，不必逐次更新分支導向文件。所有歷史交付與使用者授權邊界保持不變。
