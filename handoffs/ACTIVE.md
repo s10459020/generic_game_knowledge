@@ -1,5 +1,15 @@
 # GGK｜現行工程交付入口
 
+## Current — ready for user-triggered Codex execution (conditional native access)
+- Delivery: R3-NATIVE-MECHANISM-EXPLORATION-R1.
+- Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/1b0bfad8eb72ac5f97a35fa9fd47787f50cb36e0/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/REQUEST.md) @ `1b0bfad8eb72ac5f97a35fa9fd47787f50cb36e0`, blob `70e961e7ee004fb169d090ce7a7c9e6cdc98e716`.
+- Branch: `handoff/arc-06`; return: `handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-mechanism-exploration-r1/return/`.
+- Library management authority: config v16, planning v18, record v78; all written and independently read back byte-identical, with original history retained. Existing R3 and TWINMOD v1.5 remain applicable.
+- Source policy: native game files and traceable qualified GGK projections only for game facts; no internet game knowledge or prior model lore. External technical/legal references only when necessary for tooling or authorization.
+- On user continuation, follow main AGENTS and fixed REQUEST. Check genuine authorized native availability within its scope; no repeated workspace-wide scan. If still unavailable, return a concrete scoped blocker and stop native work. If available, consolidate low-cost boundary, cross-format references, shared mechanism/parameter evidence, held-out validation and permitted cross-AI low-level evidence. No unattended execution.
+- Existing [reconciled manifest](https://github.com/s10459020/generic_game_knowledge/blob/3807eda37e1fb39e5203f88a45c597ffd3b1c5f3/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json) unchanged; no new Game admission or Task/Check closure.
+
+## Prior current entry (retired; do not repeat)
 ## Current — idle (no new Codex request)
 - R3-SOURCE-DISCOVERY-R1 return received at `ba5f3b9d78642683fb8ed53fde462a02975d9128`.
 - Receiver adjudication: bounded cross-AI recovery partially accepted; do not repeat this request. Returned contribution not admitted: format eligibility is not building predicate membership; fingerprint matching is not occurrence verification.
