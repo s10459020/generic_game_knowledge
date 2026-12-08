@@ -1,0 +1,303 @@
+{
+  "schema": "ggk.research.verification",
+  "revision": "rb-r3-guide-bootstrap-pilot-1",
+  "model": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-model.json",
+    "revision": "d9b0c6b1073c9a32dc1cd3020c9e4597f07b7e0a",
+    "digest": "54d0185413be92cd7ef4a584a13d2c731ffdbf3a"
+  },
+  "program": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/budget-screen.js",
+    "revision": "6357d2e3360ce52adc3c1255dd1371bd3fb0e8dc",
+    "digest": "8b27272807d6f2e5434ce78cc2001ad0ef4ea144"
+  },
+  "actualTests": [
+    {
+      "id": "zero_seed",
+      "input": {
+        "carbonium": 0,
+        "steel": 20
+      },
+      "expectedCount": 0,
+      "expectedStatus": "no_order_under_assumptions",
+      "actual": {
+        "status": "no_order_under_assumptions",
+        "routes": [],
+        "attempts": [
+          {
+            "after": [],
+            "blockedAction": "K00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "carbonium",
+                "shortfall": 50
+              }
+            ]
+          },
+          {
+            "after": [],
+            "blockedAction": "P00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "carbonium",
+                "shortfall": 100
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "one_building_budget",
+      "input": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "expectedCount": 0,
+      "expectedStatus": "no_order_under_assumptions",
+      "actual": {
+        "status": "no_order_under_assumptions",
+        "routes": [],
+        "attempts": [
+          {
+            "after": [
+              "K00"
+            ],
+            "blockedAction": "P00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "carbonium",
+                "shortfall": 50
+              }
+            ]
+          },
+          {
+            "after": [
+              "P00"
+            ],
+            "blockedAction": "K00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "carbonium",
+                "shortfall": 50
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "both_declared_costs",
+      "input": {
+        "carbonium": 150,
+        "steel": 20
+      },
+      "expectedCount": 2,
+      "expectedStatus": "budget_compatible_under_assumptions",
+      "actual": {
+        "status": "budget_compatible_under_assumptions",
+        "routes": [
+          {
+            "order": [
+              "K00",
+              "P00"
+            ],
+            "steps": [
+              {
+                "action": "K00",
+                "before": {
+                  "carbonium": 150,
+                  "steel": 20
+                },
+                "after": {
+                  "carbonium": 100,
+                  "steel": 20
+                },
+                "effect": "hypothetical budget debit only; actual game effect unknown"
+              },
+              {
+                "action": "P00",
+                "before": {
+                  "carbonium": 100,
+                  "steel": 20
+                },
+                "after": {
+                  "carbonium": 0,
+                  "steel": 0
+                },
+                "effect": "hypothetical budget debit only; actual game effect unknown"
+              }
+            ],
+            "remainingBudget": {
+              "carbonium": 0,
+              "steel": 0
+            }
+          },
+          {
+            "order": [
+              "P00",
+              "K00"
+            ],
+            "steps": [
+              {
+                "action": "P00",
+                "before": {
+                  "carbonium": 150,
+                  "steel": 20
+                },
+                "after": {
+                  "carbonium": 50,
+                  "steel": 0
+                },
+                "effect": "hypothetical budget debit only; actual game effect unknown"
+              },
+              {
+                "action": "K00",
+                "before": {
+                  "carbonium": 50,
+                  "steel": 0
+                },
+                "after": {
+                  "carbonium": 0,
+                  "steel": 0
+                },
+                "effect": "hypothetical budget debit only; actual game effect unknown"
+              }
+            ],
+            "remainingBudget": {
+              "carbonium": 0,
+              "steel": 0
+            }
+          }
+        ],
+        "attempts": []
+      },
+      "pass": true
+    },
+    {
+      "id": "steel_shortage",
+      "input": {
+        "carbonium": 150,
+        "steel": 19
+      },
+      "expectedCount": 0,
+      "expectedStatus": "no_order_under_assumptions",
+      "actual": {
+        "status": "no_order_under_assumptions",
+        "routes": [],
+        "attempts": [
+          {
+            "after": [
+              "K00"
+            ],
+            "blockedAction": "P00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "steel",
+                "shortfall": 1
+              }
+            ]
+          },
+          {
+            "after": [],
+            "blockedAction": "P00",
+            "reason": "hypothetical_budget_shortfall",
+            "missing": [
+              {
+                "resource": "steel",
+                "shortfall": 1
+              }
+            ]
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "unknown_steel",
+      "input": {
+        "carbonium": 150,
+        "steel": null
+      },
+      "expectedCount": 0,
+      "expectedStatus": "unknown_budget",
+      "actual": {
+        "status": "unknown_budget",
+        "routes": [],
+        "attempts": [],
+        "missing": [
+          "steel"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "identityJoinCount": 2,
+  "conditionalSharedCosts": [
+    {
+      "resource": "carbonium",
+      "declaredTokens": [
+        "\"50\"",
+        "\"100\""
+      ],
+      "conditionalTotal": 150
+    }
+  ],
+  "source": {
+    "manifest": [
+      "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/manifest.json",
+      "f3dcb18933fdc5f51ab5ac3994588579f6b2f476"
+    ],
+    "tech": [
+      "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/contribution.json",
+      "b243cfe1fe47d299f99b18347e5bd2d84707bf9b"
+    ],
+    "energy": [
+      "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+      "6df2237716a0bf10db592fc7cd728049e2bfd9f6"
+    ],
+    "registry": [
+      "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/contribution.json",
+      "68ad837ca905328b776df5e93409a3de3dc9c865"
+    ],
+    "r5": [
+      "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+      "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+    ],
+    "g01": [
+      "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "4306618d1cbf8827afd924431af1fc790c1bb366"
+    ],
+    "legacyGuide": [
+      "handoffs/T15/MVP-Guide-Dependency-R2/result.json",
+      "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+    ],
+    "priorCase": [
+      "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json",
+      "88d44ab3725439e5841493783d12871c7a23dbe5"
+    ]
+  },
+  "legacyReuse": {
+    "result": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T15/MVP-Guide-Dependency-R2/result.json",
+      "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "digest": "63dd179a9a62ccbf2889285e5b299db1a21cfa8e"
+    },
+    "reportedPassed": 23,
+    "total": 23
+  },
+  "limits": [
+    "No new native extraction; exact joins via archive/member/SHA-256 and previously fixed claims.",
+    "Legacy T15 already implemented declaration ordering (23/23 reported tests); this work adds conditional shared-budget screening, not first research path solver.",
+    "No real state snapshots or supported app.transition created; no admitted mechanism capable of world transitions. Research sandbox output is separate from game truth.",
+    "No actual player initial state supplied. All examples are synthetic.",
+    "Only two selected buildings and listed costs; connector costs not modeled. No optimization or complete Guide."
+  ]
+}
