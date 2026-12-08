@@ -1,0 +1,102 @@
+{
+  "schema": "ggk.r3-compatible.discovery-index.prototype",
+  "status": "candidate_locator_index_only",
+  "frameworkRevision": "AI-Native-R3",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "baseManifest": {
+    "path": "handoffs/T07/AI-Native-FRAMEWORK-R3/manifest.json",
+    "ref": "5cd322945cc14a95e7d8a26a30ddbea032091751",
+    "blob": "ffcbbf036617ae0ad23d74c4531da4e4c51a91b0"
+  },
+  "entries": [
+    {
+      "key": "hq-definitions",
+      "domains": [
+        "source",
+        "analyze",
+        "game"
+      ],
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r3/hq-upgrade-frontier.json",
+      "ref": "69eb221396277808b7d105a73d464fa18a4b6ef7",
+      "blob": "4e9c5520e70b2cd6c78ae4f4a60e7f0746eaca7e",
+      "selectors": [
+        "sourceRows",
+        "source00UpgradeLinks",
+        "gates"
+      ],
+      "provides": [
+        "hq.definition",
+        "hq.upgrade_declaration"
+      ],
+      "qualification": "bounded historical blueprint projections; no effective loader or upgrade effect",
+      "projectionChars": 23625
+    },
+    {
+      "key": "capacity-review",
+      "domains": [
+        "analyze",
+        "game",
+        "app"
+      ],
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r1/review-and-multigoal.json",
+      "ref": "df0fef98f4e989a678262ae4d2935506aed36ead",
+      "blob": "0ad5c01938b65ec79d2f045c5df5cf2df41b307f",
+      "selectors": [
+        "groups",
+        "scenarios",
+        "input_blobs"
+      ],
+      "provides": [
+        "research.capacity_request",
+        "research.multigoal_closure"
+      ],
+      "qualification": "receiver-reviewed source projections and conditional argument sums; not world effects or payment",
+      "projectionChars": 9784
+    },
+    {
+      "key": "building-gate-join",
+      "domains": [
+        "analyze",
+        "game"
+      ],
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r1/building-gate-join.json",
+      "ref": "1873779e9700ef0f8de0246d6ae90eda67b7f860",
+      "blob": "90ca8296f4d4a71656b05e9192841e9fcb0ecfde",
+      "selectors": [
+        "gates"
+      ],
+      "provides": [
+        "research.building_gate",
+        "research.award_join"
+      ],
+      "qualification": "five exact source predicates and award joins, actual existence/cache unknown",
+      "projectionChars": 3607
+    },
+    {
+      "key": "temporal-app",
+      "domains": [
+        "app"
+      ],
+      "path": "handoffs/T21/BUILDING-UPGRADE-R6/receiver-pre-r1/temporal-gate-analysis.json",
+      "ref": "90fed15f8938fa808ed1223a685518fb85a88965",
+      "blob": "e27e25e8828e516abf488b0a52a36c2e232b5b53",
+      "selectors": [
+        "model",
+        "results",
+        "decision"
+      ],
+      "provides": [
+        "guide.temporal_counterexample"
+      ],
+      "qualification": "hypothetical exact versus inclusive matching, no game path truth",
+      "projectionChars": 10388
+    }
+  ],
+  "limits": [
+    "Not a new canonical manifest, knowledge schema, or game truth. Entries are locators to fixed mixed historical projections and must retain selectors and original qualifications. Do not admit new records under legacy roles.",
+    "Provides tags are discovery hints only; absence is not evidence of no knowledge. Resolve by exact scope/snapshot/commit/blob then inspect evidence and apply R3 qualification. Do not convert App hypotheses to Game facts.",
+    "Bounded four-artifact prototype, not whole GGK coverage or independent AI continuation."
+  ],
+  "next": "R6 return may revise affected entries; preserve old references. Measure actual selection/transfer and verification costs, not assumed time savings."
+}
