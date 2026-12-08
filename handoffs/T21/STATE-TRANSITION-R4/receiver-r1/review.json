@@ -1,0 +1,393 @@
+{
+  "schema": "ggk.t21.state-transition-r4.receiver-review-r1",
+  "fixed_inputs": {
+    "INDEX.json": "7d47196a51eb44b0e830f5f73fd45596b9414f9a",
+    "RESEARCH_ENTITIES.json": "b452f8bb289dcaa103991adad9c42ddf89db6ee9",
+    "RESEARCH_TREE_SHIELDING.json": "1e79772b0bf18ffcf5cb93f77c84cefc52c6005e",
+    "RESEARCH_TREE_ALIEN.json": "a7daa7b20985187a4f9285d3a17c944668dde7e9",
+    "RESEARCH_TREE_LIMIT_CAP.json": "e162f97d9ec8517a648b49a7eb1eb75822d58a1a",
+    "SUPPORT_SCRIPTS.json": "6efb55c33fdc86ae30bab4073644b00ac45832d4",
+    "STATE_TRANSITION_SHIELDING.json": "2df7348cb331f3d06adb345850061e515cabccc1",
+    "INDEPENDENT_VERIFY.json": "2c2497481c263052537af199d0d120a763bfb99f",
+    "EXECUTION.json": "783f274404e32842dbd93af330181ec2411d68c2"
+  },
+  "checks": {
+    "request": true,
+    "identity": true,
+    "entityCount": true,
+    "sourceHashes": true,
+    "nodeCount": true,
+    "verifierCount": true,
+    "awardJoin": true,
+    "limitScript": true
+  },
+  "receiver_scope": "8 checks of returned projection identity and consistency; no independent native ZIP read",
+  "admission": "partial static declarations, source-visible conditional calls and support-script state semantics; not complete world-state Guide",
+  "findings": {
+    "source_files": 3,
+    "definitions": 10,
+    "research_nodes": 17,
+    "award_name_matches": 16,
+    "reported_executor_checks": 26,
+    "reported_verifier_repair": [
+      "First verifier run returned 6 failures: one expected-hash typo, entity name filter included InventoryItemDesc names, research-node primary selection used requirement names, and item function-order check matched an initialization call.",
+      "Repaired verifier logic and reran against the original ZIP entries; second run passed 26/26 with exit code 0."
+    ],
+    "requirements": {
+      "raw_candidates": 43,
+      "self_identity_quarantined": 17,
+      "category_tagged_candidates": 26,
+      "within_selected_nodes": 13,
+      "outside_distinct": [
+        "gui/menu/research/name/cryo_technology",
+        "gui/menu/research/name/alien_research_lvl1",
+        "gui/menu/research/name/resource_handling_liquid_lvl1",
+        "gui/menu/research/name/orbital_scanning",
+        "gui/menu/research/name/tower_ammunition_handling_lvl1",
+        "gui/menu/research/name/basic_structures",
+        "gui/menu/research/name/trap_fire_lvl1",
+        "gui/menu/research/name/defensive_buildings_lvl2",
+        "gui/menu/research/name/defensive_buildings_lvl3",
+        "gui/menu/research/name/headquarters_lvl7"
+      ],
+      "edges": [
+        {
+          "from": "gui/menu/research/name/environmental_shielding_heat",
+          "to": "gui/menu/research/name/cryo_technology",
+          "line": 25585,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_heat",
+          "to": "gui/menu/research/name/environmental_shielding_heat",
+          "line": 25591,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_sun",
+          "to": "gui/menu/research/name/alien_research_lvl1",
+          "line": 25671,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_sun",
+          "to": "gui/menu/research/name/environmental_shielding_sun",
+          "line": 25677,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_acid",
+          "to": "gui/menu/research/name/alien_research_lvl1",
+          "line": 25778,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_acid",
+          "to": "gui/menu/research/name/environmental_shielding_acid",
+          "line": 25784,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_radiation",
+          "to": "gui/menu/research/name/alien_research_lvl1",
+          "line": 25925,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/environmental_shielding_radiation",
+          "to": "gui/menu/research/name/environmental_shielding_radiation",
+          "line": 25931,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research",
+          "to": "gui/menu/research/name/resource_handling_liquid_lvl1",
+          "line": 6186,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research",
+          "to": "gui/menu/research/name/orbital_scanning",
+          "line": 6193,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research",
+          "to": "gui/menu/research/name/alien_research",
+          "line": 6199,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl5",
+          "to": "gui/menu/research/name/headquarters_lvl4",
+          "line": 1888,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl5",
+          "to": "gui/menu/research/name/headquarters_lvl5",
+          "line": 1894,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl6",
+          "to": "gui/menu/research/name/headquarters_lvl5",
+          "line": 2017,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl6",
+          "to": "gui/menu/research/name/headquarters_lvl6",
+          "line": 2023,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl4",
+          "to": "gui/menu/research/name/headquarters_lvl3",
+          "line": 2146,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl4",
+          "to": "gui/menu/research/name/headquarters_lvl4",
+          "line": 2152,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl2",
+          "to": "gui/menu/research/name/tower_ammunition_handling_lvl1",
+          "line": 3478,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl2",
+          "to": "gui/menu/research/name/headquarters_lvl4",
+          "line": 3485,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl2",
+          "to": "gui/menu/research/name/tower_ammunition_handling_lvl2",
+          "line": 3491,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl3",
+          "to": "gui/menu/research/name/basic_structures",
+          "line": 3740,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/headquarters_lvl3",
+          "to": "gui/menu/research/name/headquarters_lvl3",
+          "line": 3746,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl3",
+          "to": "gui/menu/research/name/tower_ammunition_handling_lvl2",
+          "line": 5264,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl3",
+          "to": "gui/menu/research/name/headquarters_lvl6",
+          "line": 5271,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/tower_ammunition_handling_lvl3",
+          "to": "gui/menu/research/name/tower_ammunition_handling_lvl3",
+          "line": 5277,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl2",
+          "to": "gui/menu/research/name/trap_fire_lvl1",
+          "line": 7630,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl2",
+          "to": "gui/menu/research/name/defensive_buildings_lvl2",
+          "line": 7637,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl2",
+          "to": "gui/menu/research/name/trap_fire_lvl2",
+          "line": 7643,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl3",
+          "to": "gui/menu/research/name/trap_fire_lvl2",
+          "line": 7732,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl3",
+          "to": "gui/menu/research/name/defensive_buildings_lvl3",
+          "line": 7739,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/trap_fire_lvl3",
+          "to": "gui/menu/research/name/trap_fire_lvl3",
+          "line": 7745,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl3",
+          "to": "gui/menu/research/name/alien_research_lvl2",
+          "line": 23454,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl3",
+          "to": "gui/menu/research/name/headquarters_lvl5",
+          "line": 23461,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl3",
+          "to": "gui/menu/research/name/alien_research_lvl3",
+          "line": 23467,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl2",
+          "to": "gui/menu/research/name/alien_research_lvl1",
+          "line": 23655,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl2",
+          "to": "gui/menu/research/name/headquarters_lvl4",
+          "line": 23662,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl2",
+          "to": "gui/menu/research/name/alien_research_lvl2",
+          "line": 23668,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl5",
+          "to": "gui/menu/research/name/alien_research_lvl4",
+          "line": 25160,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl5",
+          "to": "gui/menu/research/name/headquarters_lvl7",
+          "line": 25167,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl5",
+          "to": "gui/menu/research/name/alien_research_lvl5",
+          "line": 25173,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl4",
+          "to": "gui/menu/research/name/alien_research_lvl3",
+          "line": 26296,
+          "category": "gui/menu/research/category_alien",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl4",
+          "to": "gui/menu/research/name/headquarters_lvl6",
+          "line": 26303,
+          "category": "gui/menu/research/category_base_buildings",
+          "qualification": "category_tagged_reference_pending_parent_context"
+        },
+        {
+          "from": "gui/menu/research/name/alien_research_lvl4",
+          "to": "gui/menu/research/name/alien_research_lvl4",
+          "line": 26309,
+          "category": null,
+          "qualification": "quarantined_self_identity_candidate"
+        }
+      ]
+    },
+    "capacity": {
+      "script": "lua/research/limit_increase.lua",
+      "references": 12,
+      "script_not_returned": true,
+      "qualification": "script reference is present in all 12 selected nodes; no LuaDesc in award entity does not establish no state-changing consumer; actual behavior unknown"
+    },
+    "new_guide_query": {
+      "question": "What selected research-tree references lead toward alien_research_lvl3, and what remains unresolved?",
+      "goal": "gui/menu/research/name/alien_research_lvl3",
+      "selected_nodes": [
+        "gui/menu/research/name/alien_research_lvl3",
+        "gui/menu/research/name/alien_research_lvl2",
+        "gui/menu/research/name/headquarters_lvl4",
+        "gui/menu/research/name/headquarters_lvl3",
+        "gui/menu/research/name/headquarters_lvl5"
+      ],
+      "unresolved_external_nodes": [
+        "gui/menu/research/name/alien_research_lvl1",
+        "gui/menu/research/name/basic_structures"
+      ],
+      "selected_count_subtotal": {
+        "analysis": 1300,
+        "carbonium": 13000,
+        "steel": 23000,
+        "download": 2300
+      },
+      "qualification": "Graph exploration over category-tagged candidates only. Exact parent context and field semantics unresolved. No effective cost, completeness, legal sequence or world state claimed."
+    }
+  },
+  "limits": [
+    "Shielding factor and engine persistence unknown",
+    "Research tree costs include amount and count; do not conflate or infer missing values zero",
+    "All 17 self-named candidates quarantined; category-tagged references not accepted as proven prerequisite until original block checked",
+    "No new original source acquisition by receiver; no full G-01 or new Task/Check/Target closure",
+    "Executor verification initially failed six checks and repaired verifier; no claim of blind independent expectation or improved efficiency"
+  ]
+}
