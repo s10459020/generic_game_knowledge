@@ -1,0 +1,145 @@
+{
+  "schema": "ggk.r3.construction-consume-r1.review",
+  "deliveryId": "R3-CONSTRUCTION-CONSUME-R1",
+  "status": "pass",
+  "admission": {
+    "definition": "bounded registry candidate only",
+    "mechanism": "candidate script-local expression admissible within its stated two-variant scope",
+    "runtimeApplicability": "unknown",
+    "effectiveGamePromotion": false,
+    "evidence": "two fixed script variants plus fixed G01 projection and independent sandbox consumption"
+  },
+  "bindingAssessment": {
+    "candidateVariants": [
+      "00_creator",
+      "04_creator"
+    ],
+    "buildingEvidence": {
+      "carbonium_factory": "prior static evidence declares a script reference but does not bind an effective creator variant",
+      "plant_biomass_powerplant": "prior static evidence declares a script reference but does not bind an effective creator variant"
+    },
+    "exactBindingToSelectedBuilding": "not established",
+    "reason": [
+      "loader selection unknown",
+      "building_time binding to duration/limit not established",
+      "world completion/operation effect absent"
+    ]
+  },
+  "candidateDefinition": {
+    "id": "riftbreaker:definition:construction-script-local-mechanism",
+    "qualification": "candidate",
+    "scope": "script_local only",
+    "effects": "unknown world effects; local derived progress and branch truth only"
+  },
+  "cases": [
+    {
+      "id": "C1-complete-progress",
+      "inputs": {
+        "duration": 10,
+        "limit": 10,
+        "componentExists": false,
+        "mode": 0
+      },
+      "expected": {
+        "progress": 1.0,
+        "progressAtOrAboveOne": true,
+        "alternativeBranch": false,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "first branch true; no operational claim",
+      "actual": {
+        "progress": 1.0,
+        "progressAtOrAboveOne": true,
+        "alternativeBranch": false,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C2-alternative-branch",
+      "inputs": {
+        "duration": 5,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "alternative branch true while progress is below one",
+      "actual": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C3-unknown-operand",
+      "inputs": {
+        "duration": 5,
+        "limit": null,
+        "componentExists": null,
+        "mode": null
+      },
+      "expected": {
+        "progress": null,
+        "progressAtOrAboveOne": null,
+        "alternativeBranch": null,
+        "localBranch": null,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "unknown limit and component/mode preserve unknown",
+      "actual": {
+        "progress": null,
+        "progressAtOrAboveOne": null,
+        "alternativeBranch": null,
+        "localBranch": null,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C4-true-local-not-operational",
+      "inputs": {
+        "duration": 5,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "counterexample: local branch true cannot establish operational state",
+      "actual": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    }
+  ]
+}
+

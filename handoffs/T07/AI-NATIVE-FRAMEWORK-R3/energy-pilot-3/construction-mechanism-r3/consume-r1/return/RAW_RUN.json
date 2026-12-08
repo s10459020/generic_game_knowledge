@@ -1,0 +1,141 @@
+{
+  "status": "pass",
+  "expectedBeforeExecution": true,
+  "cases": [
+    {
+      "id": "C1-complete-progress",
+      "inputs": {
+        "duration": 10,
+        "limit": 10,
+        "componentExists": false,
+        "mode": 0
+      },
+      "expected": {
+        "progress": 1.0,
+        "progressAtOrAboveOne": true,
+        "alternativeBranch": false,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "first branch true; no operational claim",
+      "actual": {
+        "progress": 1.0,
+        "progressAtOrAboveOne": true,
+        "alternativeBranch": false,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C2-alternative-branch",
+      "inputs": {
+        "duration": 5,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "alternative branch true while progress is below one",
+      "actual": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C3-unknown-operand",
+      "inputs": {
+        "duration": 5,
+        "limit": null,
+        "componentExists": null,
+        "mode": null
+      },
+      "expected": {
+        "progress": null,
+        "progressAtOrAboveOne": null,
+        "alternativeBranch": null,
+        "localBranch": null,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "unknown limit and component/mode preserve unknown",
+      "actual": {
+        "progress": null,
+        "progressAtOrAboveOne": null,
+        "alternativeBranch": null,
+        "localBranch": null,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    },
+    {
+      "id": "C4-true-local-not-operational",
+      "inputs": {
+        "duration": 5,
+        "limit": 10,
+        "componentExists": true,
+        "mode": 2
+      },
+      "expected": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "purpose": "counterexample: local branch true cannot establish operational state",
+      "actual": {
+        "progress": 0.5,
+        "progressAtOrAboveOne": false,
+        "alternativeBranch": true,
+        "localBranch": true,
+        "worldEffect": "unknown",
+        "operationalState": "unknown"
+      },
+      "match": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "fixed_candidate_and_manifest",
+      "pass": true
+    },
+    {
+      "id": "expected_values_fixed_before_execution",
+      "pass": true
+    },
+    {
+      "id": "alternative_branch_consumed",
+      "pass": true
+    },
+    {
+      "id": "unknown_operand_preserved",
+      "pass": true
+    },
+    {
+      "id": "true_local_not_operational_counterexample",
+      "pass": true
+    },
+    {
+      "id": "selected_building_binding_boundary",
+      "pass": true
+    }
+  ]
+}
+

@@ -1,0 +1,75 @@
+{
+  "schema": "ggk.r3.construction-consume-r1.execution",
+  "deliveryId": "R3-CONSTRUCTION-CONSUME-R1",
+  "status": "pass",
+  "command": "python tools/R3_CONSTRUCTION_CONSUME_R1.py --out-dir construction-consume-r1-return",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "events": [
+    {
+      "seq": 1,
+      "time": "unknown",
+      "phase": "input",
+      "operation": "read fixed manifest/candidate/G01 projection",
+      "outcome": "pass",
+      "evidence": [
+        "3954cabab2a75316616932f4b66b182951ed9dd6",
+        "75ef83d0cf678c8dd396234713078cab7d25df11",
+        "4306618d1cbf8827afd924431af1fc790c1bb366"
+      ],
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "time": "unknown",
+      "phase": "expectation",
+      "operation": "freeze four sandbox cases and expected values",
+      "outcome": "pass",
+      "evidence": [
+        "RAW_RUN.json:expectedBeforeExecution"
+      ],
+      "origin": "inference"
+    },
+    {
+      "seq": 3,
+      "time": "unknown",
+      "phase": "execution",
+      "operation": "run local three-valued expression evaluator",
+      "outcome": "pass",
+      "evidence": [
+        "SANDBOX_CASES.json"
+      ],
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "time": "unknown",
+      "phase": "review",
+      "operation": "assess building-to-variant binding",
+      "outcome": "not established",
+      "evidence": [
+        "REVIEW.json"
+      ],
+      "origin": "agent_report"
+    },
+    {
+      "seq": 5,
+      "time": "unknown",
+      "phase": "return",
+      "operation": "write bounded consumption package",
+      "outcome": "pass",
+      "evidence": [
+        "INDEX.json"
+      ],
+      "origin": "direct_observation"
+    }
+  ],
+  "humanIntervention": "none during execution; user initiated continuation only",
+  "failures": [],
+  "limitations": [
+    "gameplay/runtime observation",
+    "effective loader resolution",
+    "fresh native acquisition",
+    "Guide or full solver derivation"
+  ]
+}
+

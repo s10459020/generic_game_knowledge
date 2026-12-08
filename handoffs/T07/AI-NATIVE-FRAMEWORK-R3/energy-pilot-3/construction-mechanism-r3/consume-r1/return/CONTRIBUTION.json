@@ -1,0 +1,159 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:construction-consume-r1",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/manifest.json",
+    "revision": "3954cabab2a75316616932f4b66b182951ed9dd6",
+    "digest": "f399784c84e5ba3a36a943a4064b69cf67df6e3d",
+    "selector": "manifest"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:source:snapshot",
+      "revision": "rb-r3-energy-pilot-1"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:construction-script-local-mechanism",
+      "revision": "rb-r3-construction-mechanism-1"
+    }
+  ],
+  "changes": {
+    "source": {},
+    "analyze": {},
+    "game": {},
+    "app": {
+      "app.result": [
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:result:construction-consume-r1",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:source:snapshot",
+              "revision": "rb-r3-energy-pilot-1"
+            },
+            "knowledgeRevision": "rb-r3-construction-consume-r1",
+            "mode": "research_only_sandbox"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:question:construction-completion",
+              "revision": "rb-r3-construction-mechanism-1"
+            },
+            "usedKnowledgeRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:mechanism:construction-script-local-progress",
+                "revision": "rb-r3-construction-mechanism-1"
+              }
+            ],
+            "assumptions": [
+              "finite numeric duration/limit where supplied; positive limit; compatible units are an explicit sandbox assumption"
+            ],
+            "sandboxCaseRefs": [
+              "C1-complete-progress",
+              "C2-alternative-branch",
+              "C3-unknown-operand",
+              "C4-true-local-not-operational"
+            ],
+            "goalEvaluation": "local expression can be consumed under explicit assumptions; true local branch is insufficient for operational conclusion",
+            "resultKind": "partial",
+            "unresolvedDemandRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:demand:construction-world-transition",
+                "revision": "rb-r3-construction-mechanism-1"
+              }
+            ],
+            "limits": "No effective loader, building binding, world effect or operational state established"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:mechanism:construction-script-local-progress",
+              "revision": "rb-r3-construction-mechanism-1"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/verification.json",
+              "revision": "4cdad752ffc9c9b8a6369c3bd1f5df9e441f49db",
+              "digest": "b19f93a164313e549a51ff0635bbb5f8eaa55cbf",
+              "selector": "definitionReview"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "Sandbox only; no runtime authority"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:demand:construction-world-transition",
+      "revision": "rb-r3-construction-mechanism-1"
+    }
+  ],
+  "verificationRefs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/verification.json",
+      "revision": "4cdad752ffc9c9b8a6369c3bd1f5df9e441f49db",
+      "digest": "b19f93a164313e549a51ff0635bbb5f8eaa55cbf",
+      "selector": "definitionReview"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/execution.json",
+    "revision": "65b909486d093286f692fb7967bc3673957166c8",
+    "digest": "626493dfc4ac90908cb7de8b7a1db84b824e439c"
+  },
+  "extensions": {
+    "admissionRecommendation": {
+      "definition": "bounded registry candidate only",
+      "mechanism": "candidate script-local expression admissible within its stated two-variant scope",
+      "runtimeApplicability": "unknown",
+      "effectiveGamePromotion": false,
+      "evidence": "two fixed script variants plus fixed G01 projection and independent sandbox consumption"
+    },
+    "bindingAssessment": {
+      "candidateVariants": [
+        "00_creator",
+        "04_creator"
+      ],
+      "buildingEvidence": {
+        "carbonium_factory": "prior static evidence declares a script reference but does not bind an effective creator variant",
+        "plant_biomass_powerplant": "prior static evidence declares a script reference but does not bind an effective creator variant"
+      },
+      "exactBindingToSelectedBuilding": "not established",
+      "reason": [
+        "loader selection unknown",
+        "building_time binding to duration/limit not established",
+        "world completion/operation effect absent"
+      ]
+    },
+    "localExecutionArtifact": "return/EXECUTION.json (not self-pinned)",
+    "priorEvidenceRef": {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-evidence/return/CONTRIBUTION.json",
+      "revision": "1c875d234f4146e49b74c0f57b0ccc98d0a41660",
+      "digest": "343c31495526b0683a1d92a6af45edbd4d518cd4"
+    }
+  }
+}
+
