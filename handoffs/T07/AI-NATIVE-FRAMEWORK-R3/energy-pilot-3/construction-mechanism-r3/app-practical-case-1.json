@@ -1,0 +1,191 @@
+{
+  "schema": "ggk.app.research-case.v1",
+  "status": "partial_research_result",
+  "scope": "riftbreaker",
+  "question": "If I want a Carbonium Factory and a Biomass Powerplant, what declared construction requirements and resource inputs/outputs are known, and can the two sustain one another?",
+  "questionOrigin": "receiver-selected practical research question, not user-provided Guide",
+  "initialState": "unknown",
+  "assumptions": [],
+  "method": "Join existing static candidate knowledge and historical construction projections by exact archive/member/SHA-256; resolve literal resource tokens against admitted registry; no fresh original acquisition",
+  "answer": [
+    {
+      "variant": "K00",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "memberSha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "declaredConstruction": [
+        {
+          "role": "construction.duration_token",
+          "value": [
+            "10"
+          ]
+        },
+        {
+          "role": "construction.declared_quantity.carbonium",
+          "value": [
+            "\"50\""
+          ]
+        },
+        {
+          "role": "construction.require_reference",
+          "value": [
+            "\"headquarters\""
+          ]
+        },
+        {
+          "role": "implementation.script_reference",
+          "value": [
+            "\"lua/buildings/resources/carbonium_factory.lua\""
+          ]
+        }
+      ],
+      "declaredConverter": [
+        {
+          "role": "in",
+          "token": "energy",
+          "value": "\"20\"",
+          "resourceRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:resource:energy",
+            "revision": "rb-r3-energy-pilot-3-native-registry"
+          }
+        },
+        {
+          "role": "in",
+          "token": "carbon_vein",
+          "value": "\"1\"",
+          "resourceRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:resource:carbon_vein",
+            "revision": "rb-r3-energy-pilot-3-native-registry"
+          }
+        },
+        {
+          "role": "out",
+          "token": "carbonium",
+          "value": "\"1\"",
+          "resourceRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:resource:carbonium",
+            "revision": "rb-r3-energy-pilot-3-native-registry"
+          }
+        }
+      ],
+      "provenance": [
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-evidence/return/SOURCES.json",
+          "revision": "1c875d234f4146e49b74c0f57b0ccc98d0a41660",
+          "digest": "629e66740b009712a776b537f4d482e962266690",
+          "selector": "buildingClaimEvidence"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+          "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+          "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2",
+          "selector": "records.game"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/contribution.json",
+          "revision": "68ad837ca905328b776df5e93409a3de3dc9c865",
+          "digest": "8c924dabae97727e0aab7dcc7f2ba4bf1986cdca",
+          "selector": "changes.game"
+        }
+      ],
+      "qualification": "candidate historical native declarations; not registered construction/converter semantics"
+    },
+    {
+      "variant": "P00",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "memberSha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "declaredConstruction": [
+        {
+          "role": "construction.duration_token",
+          "value": [
+            "10"
+          ]
+        },
+        {
+          "role": "construction.declared_quantity.carbonium",
+          "value": [
+            "\"100\""
+          ]
+        },
+        {
+          "role": "construction.require_reference",
+          "value": [
+            "\"headquarters\""
+          ]
+        },
+        {
+          "role": "implementation.script_reference",
+          "value": [
+            "\"lua/buildings/resources/carbonium_factory.lua\""
+          ]
+        },
+        {
+          "role": "construction.declared_quantity.steel",
+          "value": [
+            "\"20\""
+          ]
+        }
+      ],
+      "declaredConverter": [
+        {
+          "role": "in",
+          "token": "biomass_plant",
+          "value": "\"1\"",
+          "resourceRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:resource:biomass_plant",
+            "revision": "rb-r3-energy-pilot-3-native-registry"
+          }
+        },
+        {
+          "role": "out",
+          "token": "energy",
+          "value": "\"100\"",
+          "resourceRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:resource:energy",
+            "revision": "rb-r3-energy-pilot-3-native-registry"
+          }
+        }
+      ],
+      "provenance": [
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-evidence/return/SOURCES.json",
+          "revision": "1c875d234f4146e49b74c0f57b0ccc98d0a41660",
+          "digest": "629e66740b009712a776b537f4d482e962266690",
+          "selector": "buildingClaimEvidence"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/riftbreaker-energy-pilot-1.json",
+          "revision": "6df2237716a0bf10db592fc7cd728049e2bfd9f6",
+          "digest": "418c08c2a7ba8db280d4453db089bee22afbcbd2",
+          "selector": "records.game"
+        },
+        {
+          "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/contribution.json",
+          "revision": "68ad837ca905328b776df5e93409a3de3dc9c865",
+          "digest": "8c924dabae97727e0aab7dcc7f2ba4bf1986cdca",
+          "selector": "changes.game"
+        }
+      ],
+      "qualification": "candidate historical native declarations; not registered construction/converter semantics"
+    }
+  ],
+  "conclusion": {
+    "declarationMatch": "P00 energy output and K00 energy input share the admitted literal resource token energy",
+    "operationalSelfSufficiency": "insufficient_evidence",
+    "unresolved": [
+      "effective loaded variants and unit/cycle compatibility",
+      "actual supply of biomass_plant and carbon_vein",
+      "actual placement, payment, prerequisite semantics and initial state",
+      "network transfer, activation/output blocking and effective state transition"
+    ],
+    "comparisonLimits": "Declared time token 10 is not seconds; no sum of resource costs or net energy rate claimed; steel absent from K00 selected evidence is unobserved, not proven zero."
+  },
+  "limits": [
+    "This is an application research case over candidate projections, not effective Game inference or a formal R3 App record",
+    "No complete Guide route or new registry admission"
+  ]
+}
