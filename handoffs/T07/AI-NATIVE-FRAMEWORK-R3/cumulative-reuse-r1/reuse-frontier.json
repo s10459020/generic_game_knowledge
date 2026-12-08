@@ -1,0 +1,279 @@
+{
+  "schema": "ggk.research.cumulative-reuse.v1",
+  "inputs": [
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/goal-directed-effect-demands-r1/result.json",
+      "commit": "719e037108d558f1b8f740d41dfc8378aa8fef56",
+      "blob": "12ae58b62a50572a9e6ee9c72213e5f4f5fad566"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/goal-directed-effect-demands-r1/native-frontier.json",
+      "commit": "6b51e0b4af6a39f238540438fa2f880f3936aae7",
+      "blob": "2dc10a857a6ead420e59040568a94582a7cf8549"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/cumulative-reuse-r1/cost-replay.json",
+      "commit": "a2f4e2cce8a3c64c0b2f5043123dfb918dbee29a",
+      "blob": "a4e2c55a7c6626334c8d14159073dbecc7feb365"
+    }
+  ],
+  "method": "function study(frontier,cost){\n const rows=frontier.byQ.map(q=>({id:q.id,needs:[...new Set(q.options.flatMap(x=>x.obligations))].sort(),sources:[...new Set(q.options.flatMap(x=>x.anchorSources))].sort()}));\n const seen=new Set(),seenSrc=new Set(),progress=rows.map(q=>{const fresh=q.needs.filter(x=>!seen.has(x)),freshSources=q.sources.filter(x=>!seenSrc.has(x));q.needs.forEach(x=>seen.add(x));q.sources.forEach(x=>seenSrc.add(x));return {...q,newObligations:fresh,reusedObligations:q.needs.filter(x=>!fresh.includes(x)),newSources:freshSources,cumulativeDistinct:seen.size,cumulativeSources:seenSrc.size}});\n const obligationTotal=rows.reduce((n,q)=>n+q.needs.length,0),sourceTotal=rows.reduce((n,q)=>n+q.sources.length,0);\n // These are reusable research leads, not solved obligations.\n const identity=(x)=>JSON.stringify([x.scope,x.snapshot,x.revision,x.archive,x.member,x.occurrence,x.digest,x.selector,x.definition,x.qualification]);\n const original=cost.shared[0].results[0].identity,other=cost.shared[3].results[0].identity;\n const make=(i)=>({scope:i[0],snapshot:i[1],revision:\"fixed-declared-projection\",archive:i[2],member:i[3],occurrence:i[4],digest:i[5],selector:\"buildFields\",definition:\"declared-construction\",qualification:\"native_declaration\"});\n const entry=make(original),otherEntry=make(other),cache=new Map([[identity(entry),{value:cost.shared[0].results[0].values,status:\"supported_declaration\"}],[identity(otherEntry),{value:cost.shared[3].results[0].values,status:\"supported_declaration\"}]]);\n const changes={same:entry,otherVariant:otherEntry,changedDigest:{...entry,digest:\"synthetic-changed\"},changedSnapshot:{...entry,snapshot:\"synthetic-other\"},changedDefinition:{...entry,definition:\"effective-cost\"},changedSelector:{...entry,selector:\"converterRows\"},changedQualification:{...entry,qualification:\"effective_mechanism\"},changedOccurrence:{...entry,occurrence:2},changedRevision:{...entry,revision:\"synthetic-other-revision\"}};\n const control=Object.fromEntries(Object.entries(changes).map(([k,v])=>[k,{hit:cache.has(identity(v)),qualification:cache.get(identity(v))?.status??\"unknown\"}]));\n const checks={distinct12:seen.size===12,distinct5:seenSrc.size===5,allNewOnce:progress.flatMap(x=>x.newObligations).length===seen.size,allSourcesOnce:progress.flatMap(x=>x.newSources).length===seenSrc.size,allNine:rows.length===9,originalAndOtherHit:control.same.hit&&control.otherVariant.hit,variantsDistinct:identity(entry)!==identity(otherEntry),invalidations:Object.entries(control).filter(([k])=>![\"same\",\"otherVariant\"].includes(k)).every(([k,v])=>!v.hit),noUnrelatedEviction:cache.has(identity(otherEntry)),unknownNotZero:cache.get(identity(entry)).value.find(x=>x.name===\"steel\").presence===\"unobserved\",noNewEffective:control.same.qualification===\"supported_declaration\"};\n return {progress,totals:{obligationMentions:obligationTotal,distinctObligations:seen.size,duplicateMentions:obligationTotal-seen.size,sourceMentions:sourceTotal,distinctAnchorSources:seenSrc.size,duplicateAnchorMentions:sourceTotal-seenSrc.size},control,checks,limits:[\"Dedup counts on existing nine selected questions and modeled static obligation IDs. These are repeated unresolved knowledge demands and historical source anchors, not acquired or solved knowledge. Branch options union may overstate necessary search; actual minimal acquisition and cost not measured.\",\"Cache keys tested on actual two fixed declaration occurrences with synthetic identity/qualification changes; not a persistent cache implementation, broad revision invalidation engine or runtime game validation. Exact-match policy may be conservative across compatible revisions.\"]};\n}",
+  "result": {
+    "progress": [
+      {
+        "id": "Q1",
+        "needs": [],
+        "sources": [],
+        "newObligations": [],
+        "reusedObligations": [],
+        "newSources": [],
+        "cumulativeDistinct": 0,
+        "cumulativeSources": 0
+      },
+      {
+        "id": "Q2",
+        "needs": [
+          "units"
+        ],
+        "sources": [
+          "00_creator"
+        ],
+        "newObligations": [
+          "units"
+        ],
+        "reusedObligations": [],
+        "newSources": [
+          "00_creator"
+        ],
+        "cumulativeDistinct": 1,
+        "cumulativeSources": 1
+      },
+      {
+        "id": "Q3",
+        "needs": [],
+        "sources": [],
+        "newObligations": [],
+        "reusedObligations": [],
+        "newSources": [],
+        "cumulativeDistinct": 1,
+        "cumulativeSources": 1
+      },
+      {
+        "id": "Q4",
+        "needs": [
+          "bind",
+          "provider",
+          "units"
+        ],
+        "sources": [
+          "00_creator"
+        ],
+        "newObligations": [
+          "bind",
+          "provider"
+        ],
+        "reusedObligations": [
+          "units"
+        ],
+        "newSources": [],
+        "cumulativeDistinct": 3,
+        "cumulativeSources": 1
+      },
+      {
+        "id": "Q5",
+        "needs": [
+          "bind",
+          "finishedSem"
+        ],
+        "sources": [
+          "00_creator",
+          "04_base"
+        ],
+        "newObligations": [
+          "finishedSem"
+        ],
+        "reusedObligations": [
+          "bind"
+        ],
+        "newSources": [
+          "04_base"
+        ],
+        "cumulativeDistinct": 4,
+        "cumulativeSources": 2
+      },
+      {
+        "id": "Q6",
+        "needs": [
+          "bind",
+          "dispatch",
+          "effect",
+          "reach"
+        ],
+        "sources": [
+          "00_base",
+          "00_creator",
+          "ghost"
+        ],
+        "newObligations": [
+          "dispatch",
+          "effect",
+          "reach"
+        ],
+        "reusedObligations": [
+          "bind"
+        ],
+        "newSources": [
+          "00_base",
+          "ghost"
+        ],
+        "cumulativeDistinct": 7,
+        "cumulativeSources": 4
+      },
+      {
+        "id": "Q7",
+        "needs": [
+          "bind",
+          "cost",
+          "dispatch",
+          "effect",
+          "payment",
+          "reach"
+        ],
+        "sources": [
+          "00_base",
+          "00_creator",
+          "ghost"
+        ],
+        "newObligations": [
+          "cost",
+          "payment"
+        ],
+        "reusedObligations": [
+          "bind",
+          "dispatch",
+          "effect",
+          "reach"
+        ],
+        "newSources": [],
+        "cumulativeDistinct": 9,
+        "cumulativeSources": 4
+      },
+      {
+        "id": "Q8",
+        "needs": [
+          "guard",
+          "objectiveEffect",
+          "query"
+        ],
+        "sources": [
+          "construct_objective"
+        ],
+        "newObligations": [
+          "guard",
+          "objectiveEffect",
+          "query"
+        ],
+        "reusedObligations": [],
+        "newSources": [
+          "construct_objective"
+        ],
+        "cumulativeDistinct": 12,
+        "cumulativeSources": 5
+      },
+      {
+        "id": "Q9",
+        "needs": [
+          "bind",
+          "dispatch",
+          "effect",
+          "guard",
+          "objectiveEffect",
+          "query",
+          "reach"
+        ],
+        "sources": [
+          "00_base",
+          "00_creator",
+          "construct_objective",
+          "ghost"
+        ],
+        "newObligations": [],
+        "reusedObligations": [
+          "bind",
+          "dispatch",
+          "effect",
+          "guard",
+          "objectiveEffect",
+          "query",
+          "reach"
+        ],
+        "newSources": [],
+        "cumulativeDistinct": 12,
+        "cumulativeSources": 5
+      }
+    ],
+    "totals": {
+      "obligationMentions": 26,
+      "distinctObligations": 12,
+      "duplicateMentions": 14,
+      "sourceMentions": 15,
+      "distinctAnchorSources": 5,
+      "duplicateAnchorMentions": 10
+    },
+    "control": {
+      "same": {
+        "hit": true,
+        "qualification": "supported_declaration"
+      },
+      "otherVariant": {
+        "hit": true,
+        "qualification": "supported_declaration"
+      },
+      "changedDigest": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedSnapshot": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedDefinition": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedSelector": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedQualification": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedOccurrence": {
+        "hit": false,
+        "qualification": "unknown"
+      },
+      "changedRevision": {
+        "hit": false,
+        "qualification": "unknown"
+      }
+    },
+    "checks": {
+      "distinct12": true,
+      "distinct5": true,
+      "allNewOnce": true,
+      "allSourcesOnce": true,
+      "allNine": true,
+      "originalAndOtherHit": true,
+      "variantsDistinct": true,
+      "invalidations": true,
+      "noUnrelatedEviction": true,
+      "unknownNotZero": true,
+      "noNewEffective": true
+    },
+    "limits": [
+      "Dedup counts on existing nine selected questions and modeled static obligation IDs. These are repeated unresolved knowledge demands and historical source anchors, not acquired or solved knowledge. Branch options union may overstate necessary search; actual minimal acquisition and cost not measured.",
+      "Cache keys tested on actual two fixed declaration occurrences with synthetic identity/qualification changes; not a persistent cache implementation, broad revision invalidation engine or runtime game validation. Exact-match policy may be conservative across compatible revisions."
+    ]
+  }
+}
