@@ -1,0 +1,60 @@
+{
+  "schema": "ggk.op04b.continuation-result.r1",
+  "delivery": "GGK-R3-P1-OP04B",
+  "mode": "bounded_recovery",
+  "fixed_request": {
+    "commit": "2ceb27151df412c5176f3d662db7a81105f8b1c9",
+    "blob": "72fc6332526b3fce8877ffd1170906a60ca90e05"
+  },
+  "workspace": {
+    "isolated": true,
+    "scope": "riftbreaker",
+    "schema": "ggk.workspace.receiver.r2",
+    "manifest_access": {
+      "index_commit": "9cc4183fbeeeb22e1c18b58cdb135c77cc26dbeb",
+      "index_blob": "6ae20e6038f3f70a0d4d4299e83f403580e99598",
+      "assets": 15,
+      "datasets": 75,
+      "active": 234,
+      "supported": 231
+    },
+    "sync": {"inserted": 231, "repeat_inserted": 0},
+    "status_after_sync": {"history": 231, "candidates": 0, "inventory": 0, "searches": 0, "reads": 0, "questions": 0}
+  },
+  "independent_continuation": {
+    "processes": "separate Python CLI processes after sync",
+    "new_question": "Which qualified declaration can be reused for a new power-support investigation, and what evidence is still insufficient for an operational answer?",
+    "selected_existing_record": {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:rule:resource-token-reference",
+      "revision": "rb-r3-energy-pilot-3-native-registry",
+      "status": "supported_declaration",
+      "interpretation_boundary": "retrieved declaration and evidence only; no effective identity, rate, payment, connectivity or Guide answer inferred"
+    },
+    "insufficient_evidence": {
+      "id": "riftbreaker:question:power-support-unknown",
+      "status": "unknown",
+      "answer": null,
+      "demand": "no qualified matching value in loaded subset"
+    },
+    "non_active_exact_reference": {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:source:definition",
+      "revision": "rb-r3-energy-pilot-1",
+      "resolve_status": "located",
+      "dataset_status": "candidate",
+      "active": false,
+      "policy": "resolved for traceability only; non-active does not become adopted truth"
+    },
+    "next": "retain the demand and resume only with a lawful native root or newly authorized evidence"
+  },
+  "error_recovery": {
+    "operation": "sync with deliberately corrupted fixed blob reference",
+    "status": "rejected",
+    "error": "fixed asset blob mismatch",
+    "workspace_unchanged": true
+  },
+  "native_access": "not bound; no new native source acquisition or game runtime operation performed",
+  "formal_status": "engineering verification only; no Task/Check or P1 closure claimed"
+}
+

@@ -1,0 +1,135 @@
+{
+  "answer": {
+    "applicability": {
+      "snapshot": {
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1",
+        "scope": "riftbreaker"
+      },
+      "variants": [
+        "K00",
+        "K02",
+        "K03",
+        "K03L3",
+        "P00",
+        "P02",
+        "P03"
+      ]
+    },
+    "failurePolicy": "unknown or conflict; no object supported",
+    "inputs": [
+      "historical paired native converter row observations"
+    ],
+    "procedure": "For exact matching resource token and member in both projections, build one reference object scoped to snapshot and exact token. Do not equate tokens to effective identity.",
+    "ruleId": "resource-token-reference",
+    "ruleKind": "semantic_mapping",
+    "targetDefinitionRef": {
+      "id": "riftbreaker:definition:resource-native-ref",
+      "revision": "rb-r3-energy-pilot-3-native-registry",
+      "scope": "riftbreaker"
+    },
+    "validation": [
+      "exact token, variant and row agreement",
+      "reject token absent from selected rows"
+    ],
+    "version": "rb-r3-energy-pilot-3-native-registry"
+  },
+  "asset": {
+    "digest": "8c924dabae97727e0aab7dcc7f2ba4bf1986cdca",
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/contribution.json",
+    "revision": "68ad837ca905328b776df5e93409a3de3dc9c865",
+    "selector": "changes.analyze"
+  },
+  "coverage": "imported historical subset only",
+  "evidence": [
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K00"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K00"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K02"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K02"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K03"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K03"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K03L3"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.K03L3"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P00"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P00"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P02"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P02"
+    },
+    {
+      "digest": "69dc597140b4212f18ef40f3b55383e68376c863",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_OBSERVATIONS.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P03"
+    },
+    {
+      "digest": "373fd8543a146bbffbb66197169c88cefb41fb19",
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T04/ENERGY-COLLAB-R1/return/R3/R3_INDEPENDENT.json",
+      "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f",
+      "selector": "converter_projections.P03"
+    }
+  ],
+  "field": null,
+  "id": "riftbreaker:rule:resource-token-reference",
+  "qualification": "historical supported declaration, not effective behavior",
+  "status": "supported_declaration"
+}
+
