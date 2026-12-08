@@ -3,10 +3,11 @@
 ## Current — no pending Codex delivery
 - Status: idle; ChatGPT continues application-oriented research directly.
 - Latest return: R3-CONSTRUCTION-CONSUME-R1 at `cf97a79f0d8b18fca5b7144cbdaa252664811e7d`, bounded review and expression replication accepted; no world-effect admission or formal Task closure.
-- Current manifest: [R3 construction candidate](https://github.com/s10459020/generic_game_knowledge/blob/3954cabab2a75316616932f4b66b182951ed9dd6/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/manifest.json).
+- Current manifest: [R3 research-path candidate](https://github.com/s10459020/generic_game_knowledge/blob/f3dcb18933fdc5f51ab5ac3994588579f6b2f476/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/manifest.json).
+- Latest research: 3 selected technology nodes, 32 native relations verified, candidate Wiki/Guide research results. No effective unlock or complete Guide established.
 - [Stage review and receiving tests](https://github.com/s10459020/generic_game_knowledge/blob/73500c03de231759d2a66068a0d75557cc2fc042/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/stage-review-20261208.json).
 - [Practical application case](https://github.com/s10459020/generic_game_knowledge/blob/88d44ab3725439e5841493783d12871c7a23dbe5/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/app-practical-case-1.json).
-- Next research: actual Wiki/Guide demands, candidate admission when evidence is sufficient, and consolidated native evidence only where genuinely accessible. No new Codex work until published as ready.
+- Next research: independent semantic review where genuinely useful, and concrete cross-system Wiki/Guide demands (research availability, initial state, actual effects). ChatGPT continues directly; no new Codex work until a necessary fixed request is published as ready.
 
 ## Discovery and completion
 When the user says continue GGK, read current main AGENTS and ACTIVE. If idle, report no pending Codex work; do not rerun a completed request or invent a new one. When ready, use fixed REQUEST, branch and return location as usual. User need not copy task metadata. ChatGPT publishes the next useful delivery when necessary. No unattended execution.
