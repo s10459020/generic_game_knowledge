@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (T21 RESEARCH-CAPACITY-R5; adaptive scope)
+- Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/7a13d037ba970d36fd8a8d1a6bb8ffbc1cc81990/handoffs/T21/RESEARCH-CAPACITY-R5/REQUEST.md) @ `7a13d037ba970d36fd8a8d1a6bb8ffbc1cc81990`, blob `8d34d5201e8c1cad1e245848c80092c622cfd590`; branch `handoff/arc-06`; return `handoffs/T21/RESEARCH-CAPACITY-R5/return/`.
+- Prior STATE-TRANSITION-R4 bounded return accepted only for qualified local/static evidence; receiver review @a8e6bc512f6515be93a2b2c0d0f8fb25a095c9f9 and lab paths @2ad0e62eaa991ddfdf15cd814619f905857a1ec4. Repair 17 self-name requirement candidates; investigate 12 actual limit_increase.lua references omitted from return. No full Guide, effective cost/capacity or formal closure.
+- Preserve prior fixed artifacts, use compact projections and actual independent original-context checks. Extend useful direct references, not a full rescan; no forced positive result. User-triggered only.
+- Library GGK R4, AI-Native R3, TWINMOD v2.5 authoritative; G-01 and existing legal read-only scope unchanged. No game execution or restricted original publication.
+
+## Previous entry (retired; bounded return, unresolved gaps)
 ## Current — ready (T21 STATE-TRANSITION-R4; adaptive scope)
 - Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/c446d82491c0246100b39104c74745d48dab2a23/handoffs/T21/STATE-TRANSITION-R4/REQUEST.md) @ `c446d82491c0246100b39104c74745d48dab2a23`, blob `a3b0d6917a01edd060b517f520e5993d3e65f797`; branch `handoff/arc-06`; return `handoffs/T21/STATE-TRANSITION-R4/return/`.
 - Actual source frontier: three research entity candidates, zero joined historical claims; explore actual references and source-defined state transitions, expand adaptively to relevant mechanisms if necessary. GPT's fixed serial script state study @adc0ac8afdbe64cc39a067710020f2fd64dbccb6 (blob b6ace736214cc195eac300ad7bb4661dd00d1fbd) supports only conditional local latch transitions, not event reachability or final world-state credit. Distinguish source-language state, external calls, engine effects.
