@@ -1,0 +1,336 @@
+{
+  "schema": "ggk.t21.r5.version-use-gate-context-r1",
+  "inputs": [
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r1/review-and-multigoal.json",
+      "ref": "df0fef98f4e989a678262ae4d2935506aed36ead",
+      "blob": "0ad5c01938b65ec79d2f045c5df5cf2df41b307f"
+    },
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r1/building-gate-join.json",
+      "ref": "1873779e9700ef0f8de0246d6ae90eda67b7f860",
+      "blob": "90ca8296f4d4a71656b05e9192841e9fcb0ecfde"
+    },
+    {
+      "path": "handoffs/T21/STATE-TRANSITION-R4/return/SUPPORT_SCRIPTS.json",
+      "ref": "handoff/arc-06",
+      "blob": "6efb55c33fdc86ae30bab4073644b00ac45832d4"
+    }
+  ],
+  "goal": "Determine whether the R5 research-capacity knowledge can answer a research readiness question for five explicit building gates under specified input conditions.",
+  "results": [
+    {
+      "context": {
+        "id": "awards_only",
+        "acquired": [
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "headquarters_lvl6"
+        ],
+        "cache": {},
+        "service": {}
+      },
+      "gates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "unknown",
+          "cache": null,
+          "servicePredicate": null
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "unknown",
+          "cache": null,
+          "servicePredicate": null
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "provider": "headquarters_lvl4",
+          "providerAssumedAcquired": true,
+          "readiness": "unknown",
+          "cache": null,
+          "servicePredicate": null
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "provider": "headquarters_lvl5",
+          "providerAssumedAcquired": true,
+          "readiness": "unknown",
+          "cache": null,
+          "servicePredicate": null
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "provider": "headquarters_lvl6",
+          "providerAssumedAcquired": true,
+          "readiness": "unknown",
+          "cache": null,
+          "servicePredicate": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "id": "fresh_predicates_false",
+        "acquired": [
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "headquarters_lvl6"
+        ],
+        "cache": {
+          "alien_research": false,
+          "headquarters_lvl4": false,
+          "headquarters_lvl5": false,
+          "headquarters_lvl6": false,
+          "headquarters_lvl7": false
+        },
+        "service": {
+          "buildings/main/headquarters_lvl_3": false,
+          "buildings/main/headquarters_lvl_4": false,
+          "buildings/main/headquarters_lvl_5": false,
+          "buildings/main/headquarters_lvl_6": false
+        }
+      },
+      "gates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "provider": "headquarters_lvl4",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "provider": "headquarters_lvl5",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "provider": "headquarters_lvl6",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        }
+      ]
+    },
+    {
+      "context": {
+        "id": "cached_hq3_alien_only",
+        "acquired": [
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "headquarters_lvl6"
+        ],
+        "cache": {
+          "alien_research": true,
+          "headquarters_lvl4": false,
+          "headquarters_lvl5": false,
+          "headquarters_lvl6": false,
+          "headquarters_lvl7": false
+        },
+        "service": {
+          "buildings/main/headquarters_lvl_3": false,
+          "buildings/main/headquarters_lvl_4": false,
+          "buildings/main/headquarters_lvl_5": false,
+          "buildings/main/headquarters_lvl_6": false
+        }
+      },
+      "gates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": true,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "provider": "headquarters_lvl4",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "provider": "headquarters_lvl5",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "provider": "headquarters_lvl6",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_false",
+          "cache": false,
+          "servicePredicate": false
+        }
+      ]
+    },
+    {
+      "context": {
+        "id": "all_predicates_true",
+        "acquired": [
+          "headquarters_lvl3",
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "headquarters_lvl6"
+        ],
+        "cache": {
+          "alien_research": false,
+          "headquarters_lvl4": false,
+          "headquarters_lvl5": false,
+          "headquarters_lvl6": false,
+          "headquarters_lvl7": false
+        },
+        "service": {
+          "buildings/main/headquarters_lvl_3": true,
+          "buildings/main/headquarters_lvl_4": true,
+          "buildings/main/headquarters_lvl_5": true,
+          "buildings/main/headquarters_lvl_6": true
+        }
+      },
+      "gates": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": false,
+          "servicePredicate": true
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "provider": "headquarters_lvl3",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": false,
+          "servicePredicate": true
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "provider": "headquarters_lvl4",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": false,
+          "servicePredicate": true
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "provider": "headquarters_lvl5",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": false,
+          "servicePredicate": true
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "provider": "headquarters_lvl6",
+          "providerAssumedAcquired": true,
+          "readiness": "conditional_true",
+          "cache": false,
+          "servicePredicate": true
+        }
+      ]
+    }
+  ],
+  "counts": [
+    {
+      "id": "awards_only",
+      "true": 0,
+      "false": 0,
+      "unknown": 5
+    },
+    {
+      "id": "fresh_predicates_false",
+      "true": 0,
+      "false": 5,
+      "unknown": 0
+    },
+    {
+      "id": "cached_hq3_alien_only",
+      "true": 1,
+      "false": 4,
+      "unknown": 0
+    },
+    {
+      "id": "all_predicates_true",
+      "true": 5,
+      "false": 0,
+      "unknown": 0
+    }
+  ],
+  "checks": {
+    "sourceProjection": true,
+    "fiveGates": true,
+    "awardAloneNotReadiness": true,
+    "positiveAwardNotOverrideFalse": true,
+    "cachePerInstance": true,
+    "allServiceTrue": true,
+    "externalBoundary": true
+  },
+  "decision": "R5 bounded knowledge supports source-conditioned individual gate readiness analysis and parameter queries. Continue research-to-building transition evidence and explicit context consumption before a complete operational Guide release; do not re-open R5 just because world-effect proof is incomplete, do not declare R6 or GGK product release. Version roadmap scope is informed by these actual negative/unknown cases.",
+  "limits": [
+    "Hypothetical acquired/cache/service values; no observed game state or actual BuildingService result. Conditional source rule based on selected projection; no full eligibility or legal path, and no engine effect. Unknown not false.",
+    "Five predicates are specific to the selected lab5 path; no claim of global completeness. Checks evaluate static model behavior, not independent native truth."
+  ]
+}
