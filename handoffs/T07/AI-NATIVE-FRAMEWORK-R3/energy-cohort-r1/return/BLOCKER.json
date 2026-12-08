@@ -1,0 +1,96 @@
+{
+  "schema": "ggk.r3.energy-cohort-r1.blocker",
+  "deliveryId": "R3-ENERGY-COHORT-R1",
+  "status": "blocked_source_unavailable",
+  "scope": "shared workspace only; no permission changes or manual transfer requested",
+  "fixedInputs": {
+    "specCommit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+    "baselineCommit": "6d883c42dfc1c633300a419f1a046d522c4d98e8",
+    "baselineBlob": "128e2278b393c3da4858c03245b0450dee835635"
+  },
+  "requiredNativeWork": [
+    "buildings/energy/carbonium_powerplant",
+    "buildings/energy/solar_panels",
+    "buildings/energy/wind_turbine"
+  ],
+  "sourceCheck": {
+    "workspace": "E:\\Desktop\\riftbreaker-codex",
+    "nativeLikeFiles": [],
+    "zipInventory": [
+      {
+        "path": "GGK_ARC-04_Return.zip",
+        "entryCount": 5,
+        "nativeLikeEntries": []
+      },
+      {
+        "path": "RiftBreaker_Codex_Job_001.zip",
+        "entryCount": 14,
+        "nativeLikeEntries": []
+      },
+      {
+        "path": "RiftBreaker_Codex_Job_002.zip",
+        "entryCount": 8,
+        "nativeLikeEntries": []
+      },
+      {
+        "path": "RiftBreaker_Codex_Return.zip",
+        "entryCount": 6,
+        "nativeLikeEntries": []
+      },
+      {
+        "path": "RiftBreaker_Codex_Return_002.zip",
+        "entryCount": 3,
+        "nativeLikeEntries": []
+      }
+    ]
+  },
+  "baselineState": {
+    "newProfilesRemainUnobserved": true,
+    "partialProfiles": [
+      "buildings/energy/energy_connector",
+      "buildings/energy/energy_storage"
+    ],
+    "coverage": {
+      "nativeMember": {
+        "present": 3,
+        "partial": 0,
+        "unobserved": 3
+      },
+      "constructionTimeToken": {
+        "present": 3,
+        "partial": 0,
+        "unobserved": 3
+      },
+      "constructionCost": {
+        "present": 1,
+        "partial": 0,
+        "unobserved": 5
+      },
+      "constructionRequire": {
+        "present": 1,
+        "partial": 0,
+        "unobserved": 5
+      },
+      "converterGroup": {
+        "present": 1,
+        "partial": 0,
+        "unobserved": 5
+      },
+      "storageGroup": {
+        "present": 0,
+        "partial": 2,
+        "unobserved": 4
+      }
+    }
+  },
+  "reason": "No authorized native game source or pack member is available in the shared workspace; the only local ZIPs are prior engineering archives and contain no .ent/win_data/building script entries.",
+  "notDone": [
+    "native member location",
+    "construction fields",
+    "converter/storage groups",
+    "held-out blueprint extraction",
+    "horizontal generalization test"
+  ],
+  "preserved": "Existing fixed baseline and prior projections remain unchanged; absence is not treated as native absence."
+}
+

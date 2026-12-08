@@ -1,0 +1,40 @@
+{
+  "schema": "ggk.r3.energy-cohort-r1.execution",
+  "deliveryId": "R3-ENERGY-COHORT-R1",
+  "status": "blocked_source_unavailable",
+  "command": "python tools/R3_ENERGY_COHORT_R1.py --workspace E:/Desktop/riftbreaker-codex --out-dir energy-cohort-r1-return",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "operations": [
+    "read fixed spec and baseline",
+    "verify hashes",
+    "enumerate workspace native-like files",
+    "inspect local ZIP member names",
+    "stop at source gate"
+  ],
+  "checks": [
+    {
+      "id": "official_spec_sha256",
+      "pass": true
+    },
+    {
+      "id": "cohort_baseline_git_blob",
+      "pass": true
+    },
+    {
+      "id": "new_profile_denominator",
+      "pass": true
+    },
+    {
+      "id": "no_authorized_native_source_in_workspace",
+      "pass": true
+    },
+    {
+      "id": "no_duplicate_projection_attempt",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "humanIntervention": "none; no manual source transfer requested",
+  "stopReason": "bounded blocker after source accessibility check"
+}
+
