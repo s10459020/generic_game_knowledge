@@ -1,0 +1,22 @@
+{
+  "delivery": "T21 BUILDING-UPGRADE-R6",
+  "commands": [
+    "python t21_building_upgrade_r6.py --game-root <GAME_ROOT> --out <RETURN_DIR>",
+    "python t21_building_upgrade_verify_r6.py --game-root <GAME_ROOT>",
+    "python t21_building_upgrade_package_r6.py --extracted <RETURN_DIR>/R6_EXTRACTED.json --verify <RETURN_DIR>/RAW_RUN/independent_verify.stdout.json --out <RETURN_DIR>",
+    "python t21_building_upgrade_check_r6.py --return-dir <RETURN_DIR>"
+  ],
+  "tooling": "Python 3; zipfile; hashlib; brace-depth and targeted token parsers; no game/Lua runtime",
+  "outcomes": {
+    "extract": "success; 14 HQ definitions, 11 research nodes, 29 targeted hits",
+    "independent_verify": "36/36 PASS after repair",
+    "package_integrity": "recorded in RAW_RUN/package_check.stdout.json"
+  },
+  "failure_and_repair": [
+    "Initial independent verifier had two expectation errors in its synthetic upgrade-chain list, expecting a nonexistent HQ8 after HQ7.",
+    "Saved initial failure, corrected only the verifier expectation to match the six declared edges ending at HQ7, reran original reads, and obtained 36/36 PASS."
+  ],
+  "cost": "No fabricated timing or efficiency claim; command timing not instrumented.",
+  "intervention": "User-triggered; no manual native data or gameplay operation."
+}
+

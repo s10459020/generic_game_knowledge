@@ -1,0 +1,1985 @@
+{
+  "denominator": 14,
+  "archive_variants": [
+    "00_win_data.zip",
+    "02_win_data.zip"
+  ],
+  "definitions": [
+    {
+      "level": 1,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters.ent",
+        "bytes": 12891,
+        "sha256": "c4fefc517d05d21751153d042c087be67001880b6b997726ada09943d47e80e7"
+      },
+      "name": "buildings/main/headquarters",
+      "base_blueprint": "logic/spawn_player",
+      "building_desc": {
+        "buildable": null,
+        "bp": "buildings/main/headquarters",
+        "upgrade": "buildings/main/headquarters_lvl_2",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "10",
+            "carbonium": "200",
+            "steel": "200"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "20",
+            "text": "heal_amount\t\t\tfloat:\"20\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "5000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 10,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 16,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 26,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_2\""
+        },
+        {
+          "line": 35,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 38,
+          "text": "building_time 10"
+        },
+        {
+          "line": 41,
+          "text": "carbonium \t\"200\""
+        },
+        {
+          "line": 42,
+          "text": "steel \t\t\"200\""
+        },
+        {
+          "line": 48,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 56,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 113,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 115,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 134,
+          "text": "max_health \t\t\t\t\t\"5000\""
+        },
+        {
+          "line": 554,
+          "text": "base_blueprint \"logic/spawn_player\""
+        },
+        {
+          "line": 565,
+          "text": "//\t\tmax_health \t\t\t\t\t\"1000\""
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_2.ent",
+        "bytes": 6216,
+        "sha256": "a2a95667545a9d88ca6a1b99ae916baa87dc97e3f6560cb4f17570b5d1b57399"
+      },
+      "name": "buildings/main/headquarters_lvl_2",
+      "base_blueprint": "buildings/main/headquarters",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_2",
+        "upgrade": "buildings/main/headquarters_lvl_3",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "500",
+            "steel": "500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "40"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "25",
+            "text": "heal_amount\t\t\tfloat:\"25\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "6000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_3\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"500\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"500\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"6000\""
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_3.ent",
+        "bytes": 6312,
+        "sha256": "c866207add0c7eeaa09c6fab76c295d2cdf27f2bfd8c2245bac6ca144be89b70"
+      },
+      "name": "buildings/main/headquarters_lvl_3",
+      "base_blueprint": "buildings/main/headquarters_lvl_2",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_3",
+        "upgrade": "buildings/main/headquarters_lvl_4",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "1500",
+            "steel": "1500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "80"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "30",
+            "text": "heal_amount\t\t\tfloat:\"30\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "7000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_2\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_4\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"1500\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"1500\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"7000\""
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_4.ent",
+        "bytes": 6397,
+        "sha256": "feef0305c308665440237c049ec4a5ba9057ed71fcca4c3ee2b0cf59b4011b7f"
+      },
+      "name": "buildings/main/headquarters_lvl_4",
+      "base_blueprint": "buildings/main/headquarters_lvl_3",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_4",
+        "upgrade": "buildings/main/headquarters_lvl_5",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "3500",
+            "steel": "3500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "160"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "35",
+            "text": "heal_amount\t\t\tfloat:\"35\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "8000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_3\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_5\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"3500\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"3500\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"8000\""
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_5.ent",
+        "bytes": 6493,
+        "sha256": "a78ce837377ee7ca4c353b423a37c6b96ddca9d7be424c9e8404a91c94017439"
+      },
+      "name": "buildings/main/headquarters_lvl_5",
+      "base_blueprint": "buildings/main/headquarters_lvl_4",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_5",
+        "upgrade": "buildings/main/headquarters_lvl_6",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "10000",
+            "steel": "10000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "320"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "40",
+            "text": "heal_amount\t\t\tfloat:\"40\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "9000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_4\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_6\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"10000\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"10000\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"9000\""
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_6.ent",
+        "bytes": 6583,
+        "sha256": "caef00ce46050353520127b66c6c582385718f103d22bf3aa0692c295864d02e"
+      },
+      "name": "buildings/main/headquarters_lvl_6",
+      "base_blueprint": "buildings/main/headquarters_lvl_5",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_6",
+        "upgrade": "buildings/main/headquarters_lvl_7",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "15000",
+            "steel": "15000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "640"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "45",
+            "text": "heal_amount\t\t\tfloat:\"45\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "10000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_5\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_7\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"15000\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"15000\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"10000\""
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "source": {
+        "archive": "00_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_7.ent",
+        "bytes": 6675,
+        "sha256": "24eed1ef32c02c0ae5a0cd3db0ef8e4d5be64bf854b20f4c58bded26f98bbcb0"
+      },
+      "name": "buildings/main/headquarters_lvl_7",
+      "base_blueprint": "buildings/main/headquarters_lvl_6",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_7",
+        "upgrade": null,
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 25,
+            "line_end": 34,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "25000",
+            "steel": "25000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "1280"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "50",
+            "text": "heal_amount\t\t\tfloat:\"50\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "11000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_6\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "//upgrade\t\t\t\t\"buildings/main/headquarters_lvl_7\""
+        },
+        {
+          "line": 31,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 34,
+          "text": "building_time 120"
+        },
+        {
+          "line": 37,
+          "text": "carbonium \t\"25000\""
+        },
+        {
+          "line": 38,
+          "text": "steel \t\t\"25000\""
+        },
+        {
+          "line": 44,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 52,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 63,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 65,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 84,
+          "text": "max_health \t\t\t\t\t\"11000\""
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters.ent",
+        "bytes": 12893,
+        "sha256": "c0c3df7044b5b207ad4258f29238d5f8266ede2dd0c44cb9c9149e9d59591714"
+      },
+      "name": "buildings/main/headquarters",
+      "base_blueprint": "logic/spawn_player",
+      "building_desc": {
+        "buildable": null,
+        "bp": "buildings/main/headquarters",
+        "upgrade": "buildings/main/headquarters_lvl_2",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 27,
+            "line_end": 36,
+            "name": "default",
+            "building_time": "10",
+            "carbonium": "200",
+            "steel": "200"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "20",
+            "text": "heal_amount\t\t\tfloat:\"20\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "5000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 10,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 16,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 26,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_2\""
+        },
+        {
+          "line": 36,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 39,
+          "text": "building_time 10"
+        },
+        {
+          "line": 42,
+          "text": "carbonium \t\"200\""
+        },
+        {
+          "line": 43,
+          "text": "steel \t\t\"200\""
+        },
+        {
+          "line": 49,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 57,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 112,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 114,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 133,
+          "text": "max_health \t\t\t\t\t\"5000\""
+        },
+        {
+          "line": 553,
+          "text": "base_blueprint \"logic/spawn_player\""
+        },
+        {
+          "line": 564,
+          "text": "//\t\tmax_health \t\t\t\t\t\"1000\""
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_2.ent",
+        "bytes": 6216,
+        "sha256": "c6619361cc17b33254a9131fa34fdd160bebc87e60accfc8c3831255048b016a"
+      },
+      "name": "buildings/main/headquarters_lvl_2",
+      "base_blueprint": "buildings/main/headquarters",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_2",
+        "upgrade": "buildings/main/headquarters_lvl_3",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "500",
+            "steel": "500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "40"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "25",
+            "text": "heal_amount\t\t\tfloat:\"25\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "6000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_3\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"500\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"500\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"6000\""
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_3.ent",
+        "bytes": 6312,
+        "sha256": "ab5fe3eddf4dfcaebd8ab2c554dec67fea0255d562b939c965a2395b7fb70cab"
+      },
+      "name": "buildings/main/headquarters_lvl_3",
+      "base_blueprint": "buildings/main/headquarters_lvl_2",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_3",
+        "upgrade": "buildings/main/headquarters_lvl_4",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "1500",
+            "steel": "1500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "80"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "30",
+            "text": "heal_amount\t\t\tfloat:\"30\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "7000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_2\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_4\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"1500\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"1500\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"7000\""
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_4.ent",
+        "bytes": 6397,
+        "sha256": "96aa1467d35f10c47261b065a0941be8f3aacc1da176ef4c45283ddec69ea6f2"
+      },
+      "name": "buildings/main/headquarters_lvl_4",
+      "base_blueprint": "buildings/main/headquarters_lvl_3",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_4",
+        "upgrade": "buildings/main/headquarters_lvl_5",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "3500",
+            "steel": "3500"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "160"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "35",
+            "text": "heal_amount\t\t\tfloat:\"35\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "8000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_3\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_5\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"3500\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"3500\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"8000\""
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_5.ent",
+        "bytes": 6493,
+        "sha256": "2eb9c730d472b460e936ae22d2e055a16883f79479071b1d1f05d4a76c561500"
+      },
+      "name": "buildings/main/headquarters_lvl_5",
+      "base_blueprint": "buildings/main/headquarters_lvl_4",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_5",
+        "upgrade": "buildings/main/headquarters_lvl_6",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "10000",
+            "steel": "10000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "320"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "40",
+            "text": "heal_amount\t\t\tfloat:\"40\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "9000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_4\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_6\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"10000\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"10000\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"9000\""
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_6.ent",
+        "bytes": 6583,
+        "sha256": "2aaec9929d0203ffb1d311677f6d223b7fb7083b4f013b9164e0c31ff6eca3bb"
+      },
+      "name": "buildings/main/headquarters_lvl_6",
+      "base_blueprint": "buildings/main/headquarters_lvl_5",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_6",
+        "upgrade": "buildings/main/headquarters_lvl_7",
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "15000",
+            "steel": "15000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "640"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "45",
+            "text": "heal_amount\t\t\tfloat:\"45\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "10000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_5\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "upgrade\t\t\t\t\"buildings/main/headquarters_lvl_7\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"15000\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"15000\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"10000\""
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "source": {
+        "archive": "02_win_data.zip",
+        "entry": "entities/buildings/main/headquarters_lvl_7.ent",
+        "bytes": 6675,
+        "sha256": "f59371e2dab52580af9aea543a3da2c56082c05bffebc6952597bbe5674d633e"
+      },
+      "name": "buildings/main/headquarters_lvl_7",
+      "base_blueprint": "buildings/main/headquarters_lvl_6",
+      "building_desc": {
+        "buildable": "0",
+        "bp": "buildings/main/headquarters_lvl_7",
+        "upgrade": null,
+        "limit": "1",
+        "limit_name": "hq",
+        "mission_mode": "1",
+        "costs": [
+          {
+            "line_start": 26,
+            "line_end": 35,
+            "name": "default",
+            "building_time": "120",
+            "carbonium": "25000",
+            "steel": "25000"
+          }
+        ]
+      },
+      "resource_converter": [
+        {
+          "resource": "energy",
+          "value": "1280"
+        }
+      ],
+      "lua_desc": {
+        "script": "lua/buildings/main/headquarters.lua",
+        "database_values": [
+          {
+            "line_relative": 8,
+            "value": "build_cone_6x7",
+            "text": "cone_effect\t\t\tstring:\"build_cone_6x7\""
+          },
+          {
+            "line_relative": 9,
+            "value": "sell_big",
+            "text": "cone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line_relative": 10,
+            "value": "1",
+            "text": "interval\t\t\tfloat:\"1\""
+          },
+          {
+            "line_relative": 11,
+            "value": "8",
+            "text": "heal_radius\t\t\tfloat:\"8\""
+          },
+          {
+            "line_relative": 12,
+            "value": "50",
+            "text": "heal_amount\t\t\tfloat:\"50\""
+          },
+          {
+            "line_relative": 13,
+            "value": "0",
+            "text": "energy_cost\t\t\tfloat:\"0\""
+          },
+          {
+            "line_relative": 14,
+            "value": "90",
+            "text": "range\t\t\t\tfloat:\"90\""
+          },
+          {
+            "line_relative": 15,
+            "value": "1",
+            "text": "heal_count\t\t\tint:\"1\""
+          }
+        ]
+      },
+      "health": {
+        "max_health": "11000"
+      },
+      "selected_source_rows": [
+        {
+          "line": 5,
+          "text": "base_blueprint \t\t\t\"buildings/main/headquarters_lvl_6\""
+        },
+        {
+          "line": 7,
+          "text": "BuildingDesc"
+        },
+        {
+          "line": 9,
+          "text": "buildable \t\t\t\"0\""
+        },
+        {
+          "line": 14,
+          "text": "description\t\t\t\"gui/hud/building_description/headquarters\""
+        },
+        {
+          "line": 23,
+          "text": "//upgrade\t\t\t\t\"buildings/main/headquarters_lvl_7\""
+        },
+        {
+          "line": 32,
+          "text": "BuildingCostInfo"
+        },
+        {
+          "line": 35,
+          "text": "building_time 120"
+        },
+        {
+          "line": 38,
+          "text": "carbonium \t\"25000\""
+        },
+        {
+          "line": 39,
+          "text": "steel \t\t\"25000\""
+        },
+        {
+          "line": 45,
+          "text": "ResourceConverterDesc"
+        },
+        {
+          "line": 53,
+          "text": "GameplayResource"
+        },
+        {
+          "line": 62,
+          "text": "LuaDesc"
+        },
+        {
+          "line": 64,
+          "text": "script \"lua/buildings/main/headquarters.lua\""
+        },
+        {
+          "line": 83,
+          "text": "max_health \t\t\t\t\t\"11000\""
+        }
+      ]
+    }
+  ],
+  "qualification": "selected native declaration fields; hashes and archive context preserved; no loader precedence or effective inheritance inferred"
+}
+

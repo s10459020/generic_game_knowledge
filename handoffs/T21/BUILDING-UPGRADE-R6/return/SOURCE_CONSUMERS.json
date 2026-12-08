@@ -1,0 +1,947 @@
+{
+  "sources": [
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/main/headquarters.lua",
+      "bytes": 4051,
+      "sha256": "d6343296c7bad08093bd4bfc30af48c928f98f99eea46edadc335ff7c2cdfdf2"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "bytes": 41819,
+      "sha256": "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building.lua",
+      "bytes": 744,
+      "sha256": "149bd19155f3e99ffdb87df413f17c2f21aab9a552ca92c79fc4def71133e041"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "bytes": 29629,
+      "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/utils/building_utils.lua",
+      "bytes": 3792,
+      "sha256": "1565160982f83a53b280db7cef0d14b77eb24bd08b626720289415f7117b6f5c"
+    }
+  ],
+  "hq_completion": {
+    "source_rows": [
+      {
+        "line": 6,
+        "text": "function headquarters:__init()"
+      },
+      {
+        "line": 10,
+        "text": "function headquarters:OnInit()"
+      },
+      {
+        "line": 27,
+        "text": "function headquarters:OnDamage( evt )"
+      },
+      {
+        "line": 31,
+        "text": "function headquarters:OnSellStart()"
+      },
+      {
+        "line": 35,
+        "text": "function headquarters:OnPlaceEnter( state )"
+      },
+      {
+        "line": 39,
+        "text": "function headquarters:OnPlaceExecute( state )"
+      },
+      {
+        "line": 47,
+        "text": "function headquarters:OnPlaceExit( state )"
+      },
+      {
+        "line": 54,
+        "text": "function headquarters:OnRemove()"
+      },
+      {
+        "line": 60,
+        "text": "function headquarters:OnDestroy()"
+      },
+      {
+        "line": 65,
+        "text": "function headquarters:OnBuildingEnd()"
+      },
+      {
+        "line": 67,
+        "text": "self:RegisterHandler( self.entity, \"EnteredTriggerEvent\",  \"OnEnteredTriggerEvent\" )"
+      },
+      {
+        "line": 68,
+        "text": "PlayerService:SetEnergyLvl( 0, BuildingService:GetBuildingLevel( self.entity ) )"
+      },
+      {
+        "line": 70,
+        "text": "BuildingService:CreateRadarComponent( self.entity, range );"
+      },
+      {
+        "line": 73,
+        "text": "function headquarters:OnEnteredTriggerEvent(evt)"
+      },
+      {
+        "line": 76,
+        "text": "function headquarters:OnActivate()"
+      },
+      {
+        "line": 81,
+        "text": "function headquarters:OnWorkInProgress( state )"
+      },
+      {
+        "line": 109,
+        "text": "local decrease = BuildingService:TryDecreaseResourceByEntity( self.entity, \"energy\", self.energyCost )"
+      },
+      {
+        "line": 132,
+        "text": "function headquarters:OnDeactivate()"
+      }
+    ],
+    "sequence": [
+      "OnBuildingEnd spawns/attaches the headquarters portal",
+      "registers EnteredTriggerEvent",
+      "sets player energy level from BuildingService:GetBuildingLevel(self.entity)",
+      "creates a radar component from the HQ range database value"
+    ],
+    "upgrade_branch": "not present in headquarters.lua; no GetUpgrading or upgrade-start call is source-visible there"
+  },
+  "base_lifecycle": {
+    "source_rows": [
+      {
+        "line": 10,
+        "text": "function building_base:__init()"
+      },
+      {
+        "line": 14,
+        "text": "local function CalculateBuildingBuildTime( entity )"
+      },
+      {
+        "line": 16,
+        "text": "return BuildingService:CalculateBuildTime( entity );"
+      },
+      {
+        "line": 19,
+        "text": "return time * BuildingService:GetBuildingSpeedMultiplier() * DifficultyService:GetBuildingSpeedMultiplier()"
+      },
+      {
+        "line": 22,
+        "text": "function building_base:init()"
+      },
+      {
+        "line": 29,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.entity);"
+      },
+      {
+        "line": 32,
+        "text": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"_OnBuildNew\" )"
+      },
+      {
+        "line": 33,
+        "text": "self:RegisterHandler( self.entity, \"StartBuildingEvent\",  \"OnStartBuildingEvent\" )"
+      },
+      {
+        "line": 34,
+        "text": "self:RegisterHandler( self.entity, \"BuildingSellEvent\",  \"_OnSell\" )"
+      },
+      {
+        "line": 35,
+        "text": "self:RegisterHandler( self.entity, \"BuildingOverrideEvent\",  \"_OnOverride\" )"
+      },
+      {
+        "line": 36,
+        "text": "self:RegisterHandler( self.entity, \"ActivateBuildingEvent\",  \"_OnActivate\" )"
+      },
+      {
+        "line": 37,
+        "text": "self:RegisterHandler( self.entity, \"DeactivateBuildingEvent\", \"_OnDeactivate\" )"
+      },
+      {
+        "line": 38,
+        "text": "self:RegisterHandler( self.entity, \"BuildingPoweredEvent\",  \"_OnBuildingPoweredEvent\" )"
+      },
+      {
+        "line": 39,
+        "text": "self:RegisterHandler( self.entity, \"BuildingPowerOffEvent\", \"_OnBuildingPowerOffEvent\" )"
+      },
+      {
+        "line": 40,
+        "text": "self:RegisterHandler( self.entity, \"BuildingResourceGrantedEvent\",  \"_OnBuildingResourceGranted\" )"
+      },
+      {
+        "line": 41,
+        "text": "self:RegisterHandler( self.entity, \"BuildingResourceMissingEvent\", \"_OnBuildingResourceMissing\" )"
+      },
+      {
+        "line": 42,
+        "text": "self:RegisterHandler( self.entity, \"BuildingModifiedEvent\", \"_OnBuildingModifiedEvent\" )"
+      },
+      {
+        "line": 43,
+        "text": "self:RegisterHandler( self.entity, \"BuildingBuildEvent\", \"OnBuild\" )"
+      },
+      {
+        "line": 44,
+        "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+      },
+      {
+        "line": 45,
+        "text": "self:RegisterHandler( self.entity, \"DestroyRequest\", \"OnDestroyRequest\" )"
+      },
+      {
+        "line": 99,
+        "text": "function building_base:CreateBuildingStateMachine()"
+      },
+      {
+        "line": 107,
+        "text": "self.buildingSM:AddState( \"building\", { from=\"*\", enter=\"_OnBuildingEnter\", execute=\"_OnBuildingExecute\", exit=\"_OnBuildingExit\" } )"
+      },
+      {
+        "line": 119,
+        "text": "function building_base:GetMaterials()"
+      },
+      {
+        "line": 137,
+        "text": "function building_base:OnRelease()"
+      },
+      {
+        "line": 142,
+        "text": "function building_base:OnDestroyRequest(evt)"
+      },
+      {
+        "line": 144,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.entity);"
+      },
+      {
+        "line": 148,
+        "text": "function building_base:OnDestroy()"
+      },
+      {
+        "line": 151,
+        "text": "function building_base:CreateBaseCubes()"
+      },
+      {
+        "line": 153,
+        "text": "local cubes =  BuildingService:FlyCubesToBuilding(self.entity, self.data:GetIntOrDefault( \"owner\", 0), not self.isFloor and createCubes , not self.isFloor and createCubes)"
+      },
+      {
+        "line": 158,
+        "text": "function building_base:_OnBuildNew(evt)"
+      },
+      {
+        "line": 170,
+        "text": "function building_base:OnStartBuildingEvent()"
+      },
+      {
+        "line": 171,
+        "text": "self:OnBuildingStart()"
+      },
+      {
+        "line": 174,
+        "text": "function building_base:_OnBuild(evt)"
+      },
+      {
+        "line": 178,
+        "text": "function building_base:_OnSell(evt)"
+      },
+      {
+        "line": 180,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.entity);"
+      },
+      {
+        "line": 196,
+        "text": "cubes =  BuildingService:FlyCubesToBuilding(self.entity, self.playerIdOnSell, false, false )"
+      },
+      {
+        "line": 199,
+        "text": "cubes =  BuildingService:FlyCubesToBuilding(self.entity, self.playerIdOnSell, createCubes , false )"
+      },
+      {
+        "line": 224,
+        "text": "function building_base:_OnOverride(evt)"
+      },
+      {
+        "line": 228,
+        "text": "function building_base:_OnBuildingModifiedEvent(evt)"
+      },
+      {
+        "line": 231,
+        "text": "function building_base:_OnWaitEnter( state )"
+      },
+      {
+        "line": 235,
+        "text": "function building_base:_OnWaitExit( state )"
+      },
+      {
+        "line": 243,
+        "text": "function building_base:_OnCubeFlyEnter( state )"
+      },
+      {
+        "line": 253,
+        "text": "self:RegisterHandler( self.entity, \"BuildingFastForwardEvent\", \"_OnBuildingFastForwardEvent\" )"
+      },
+      {
+        "line": 254,
+        "text": "if (  BuildingService:IsFloor( self.entity ) ) then"
+      },
+      {
+        "line": 257,
+        "text": "self:RegisterHandler( self.cubeEnt, \"MoveEndEvent\", \"OnMoveEndEvent\" )"
+      },
+      {
+        "line": 261,
+        "text": "function building_base:_OnCubeFlyExecute( state )"
+      },
+      {
+        "line": 267,
+        "text": "function building_base:_OnCubeFlyExit( state )"
+      },
+      {
+        "line": 271,
+        "text": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+      },
+      {
+        "line": 274,
+        "text": "BuildingService:EnablePhysics( self.entity )"
+      },
+      {
+        "line": 276,
+        "text": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.entity )  ) then"
+      },
+      {
+        "line": 292,
+        "text": "BuildingService:PauseGuiTimer( self.timerEnt )"
+      },
+      {
+        "line": 299,
+        "text": "function building_base:OnMoveEndEvent( evt )"
+      },
+      {
+        "line": 305,
+        "text": "function building_base:_OnCubeFlySellEnter( state )"
+      },
+      {
+        "line": 311,
+        "text": "if (  BuildingService:IsFloor( self.entity ) ) then"
+      },
+      {
+        "line": 315,
+        "text": "self:RegisterHandler( self.cubeEnt, \"MoveEndEvent\", \"OnMoveEndEvent\" )"
+      },
+      {
+        "line": 320,
+        "text": "function building_base:_OnCubeFlySellExit( state )"
+      },
+      {
+        "line": 331,
+        "text": "function building_base:_OnWaitForSpace( state )"
+      },
+      {
+        "line": 336,
+        "text": "local spaceOccupied = BuildingService:IsBuildingSpaceOccupied( self.entity )"
+      },
+      {
+        "line": 339,
+        "text": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+      },
+      {
+        "line": 341,
+        "text": "BuildingService:EnablePhysics( self.entity )"
+      },
+      {
+        "line": 360,
+        "text": "function building_base:_OnBuildingEnter( state )"
+      },
+      {
+        "line": 361,
+        "text": "self:OnBuildingStart()"
+      },
+      {
+        "line": 388,
+        "text": "if ( self.upgrading and self.hasHealth  ) then"
+      },
+      {
+        "line": 394,
+        "text": "function building_base:_OnBuildingExecute( state )"
+      },
+      {
+        "line": 396,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.entity);"
+      },
+      {
+        "line": 400,
+        "text": "if ( self.hasHealth == true and self.upgrading == false ) then"
+      },
+      {
+        "line": 418,
+        "text": "function building_base:_OnBuildingFastForwardEvent( evt )"
+      },
+      {
+        "line": 422,
+        "text": "function building_base:_OnBuildingExit( state )"
+      },
+      {
+        "line": 424,
+        "text": "self:UnregisterHandler( self.entity, \"BuildingFastForwardEvent\", \"_OnBuildingFastForwardEvent\" )"
+      },
+      {
+        "line": 448,
+        "text": "QueueEvent(\"BuildingBuildEvent\", self.entity, self.upgrading, name, type, tonumber( owner ) )"
+      },
+      {
+        "line": 450,
+        "text": "QueueEvent(\"BuildingBuildEvent\", self.entity, self.upgrading, \"\", \"\", INVALID_PLAYER_ID )"
+      },
+      {
+        "line": 462,
+        "text": "self.upgrading = false;"
+      },
+      {
+        "line": 473,
+        "text": "function building_base:_OnSellEnter( state )"
+      },
+      {
+        "line": 474,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.entity);"
+      },
+      {
+        "line": 501,
+        "text": "function building_base:_OnSellExecute( state )"
+      },
+      {
+        "line": 504,
+        "text": "function building_base:_OnSellExit( state )"
+      },
+      {
+        "line": 514,
+        "text": "function building_base:_CreateLine( ent1, ent2, dir, lengthMultiplier )"
+      },
+      {
+        "line": 553,
+        "text": "function building_base:_OnBigBuildingEnterState1( state )"
+      },
+      {
+        "line": 563,
+        "text": "function building_base:_UpdateLines( progress, lines )"
+      },
+      {
+        "line": 574,
+        "text": "function building_base:_OnBigBuildingExecuteState1( state )"
+      },
+      {
+        "line": 582,
+        "text": "function building_base:_OnBigBuildingExitState1( state )"
+      },
+      {
+        "line": 604,
+        "text": "function building_base:_OnBigBuildingEnterState2( state )"
+      },
+      {
+        "line": 626,
+        "text": "function building_base:_OnBigBuildingExecuteState2( state )"
+      },
+      {
+        "line": 634,
+        "text": "function building_base:_OnBigBuildingExitState2( state )"
+      },
+      {
+        "line": 664,
+        "text": "function building_base:_OnBigBuildingEnterState3( state )"
+      },
+      {
+        "line": 689,
+        "text": "function building_base:_OnBigBuildingExecuteState3( state )"
+      },
+      {
+        "line": 697,
+        "text": "function building_base:_OnBigBuildingExitState3( state )"
+      },
+      {
+        "line": 744,
+        "text": "function building_base:_OnBigBuildingEnterState4( state )"
+      },
+      {
+        "line": 757,
+        "text": "function building_base:_OnBigBuildingExecuteState4( state )"
+      },
+      {
+        "line": 765,
+        "text": "function building_base:_OnBigBuildingExitState4( state )"
+      },
+      {
+        "line": 789,
+        "text": "function building_base:_OnHideScafoldingEnter( state )"
+      },
+      {
+        "line": 797,
+        "text": "function building_base:_OnHideScafoldingExecute( state )"
+      },
+      {
+        "line": 854,
+        "text": "function building_base:_OnHideScafoldingExit( state )"
+      },
+      {
+        "line": 873,
+        "text": "function building_base:_OnActivate()"
+      },
+      {
+        "line": 881,
+        "text": "BuildingService:OperateBuildingStorage(self.entity, true)"
+      },
+      {
+        "line": 884,
+        "text": "function building_base:_OnDeactivate()"
+      },
+      {
+        "line": 895,
+        "text": "BuildingService:OperateBuildingStorage(self.entity, false )"
+      },
+      {
+        "line": 899,
+        "text": "function building_base:OnActivate()"
+      },
+      {
+        "line": 902,
+        "text": "function building_base:OnDeactivate()"
+      },
+      {
+        "line": 905,
+        "text": "function building_base:OnInit()"
+      },
+      {
+        "line": 908,
+        "text": "function building_base:OnBuildingStart()"
+      },
+      {
+        "line": 911,
+        "text": "function building_base:OnBuild()"
+      },
+      {
+        "line": 914,
+        "text": "function building_base:OnCubeFlyStart()"
+      },
+      {
+        "line": 917,
+        "text": "function building_base:OnBuildingEnd()"
+      },
+      {
+        "line": 920,
+        "text": "function building_base:_OnBuildingEnd()"
+      },
+      {
+        "line": 921,
+        "text": "self:OnBuildingEnd()"
+      },
+      {
+        "line": 935,
+        "text": "function building_base:OnSellStart()"
+      },
+      {
+        "line": 938,
+        "text": "function building_base:OnOverride()"
+      },
+      {
+        "line": 941,
+        "text": "function building_base:OnSell()"
+      },
+      {
+        "line": 944,
+        "text": "function building_base:_OnBuildingPoweredEvent()"
+      },
+      {
+        "line": 954,
+        "text": "function building_base:_OnBuildingPowerOffEvent()"
+      },
+      {
+        "line": 963,
+        "text": "function building_base:_OnBuildingResourceGranted()"
+      },
+      {
+        "line": 970,
+        "text": "function building_base:_OnBuildingResourceMissing()"
+      },
+      {
+        "line": 977,
+        "text": "function building_base:RemoveAllBuilidingEntities()"
+      },
+      {
+        "line": 1016,
+        "text": "function building_base:OnRemove()"
+      },
+      {
+        "line": 1020,
+        "text": "function building_base:BuildingModified()"
+      },
+      {
+        "line": 1023,
+        "text": "function building_base:RemoveBuildingStateMachine()"
+      },
+      {
+        "line": 1030,
+        "text": "function building_base:OnLoad()"
+      },
+      {
+        "line": 1034,
+        "text": "self.meshEnt = self.meshEnt or BuildingService:GetMeshEntity(self.entity)"
+      },
+      {
+        "line": 1053,
+        "text": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+      },
+      {
+        "line": 1054,
+        "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+      },
+      {
+        "line": 1066,
+        "text": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+      },
+      {
+        "line": 1071,
+        "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+      },
+      {
+        "line": 1092,
+        "text": "function building_base:DisableTreasuresUnder()"
+      },
+      {
+        "line": 1096,
+        "text": "local size = BuildingService:GetBuildingGridSize( self.entity )"
+      },
+      {
+        "line": 1108,
+        "text": "function building_base:EnableTreasuresUnder()"
+      },
+      {
+        "line": 1118,
+        "text": "function building_base:SetTurretMode( mode )"
+      },
+      {
+        "line": 1125,
+        "text": "function building_base:InitializeDisplayRadiusHandlers()"
+      },
+      {
+        "line": 1128,
+        "text": "self:RegisterHandler( event_sink, \"LuaGlobalEvent\", \"_OnShowHideDisplayRadius\" )"
+      },
+      {
+        "line": 1129,
+        "text": "self:RegisterHandler( self.entity, \"OperateActionMenuEvent\", \"_OnOperateActionMenuEvent\")"
+      },
+      {
+        "line": 1139,
+        "text": "function building_base:_OnShowHideDisplayRadius(evt)"
+      },
+      {
+        "line": 1148,
+        "text": "function building_base:_OnOperateActionMenuEvent(evt)"
+      },
+      {
+        "line": 1164,
+        "text": "function building_base:UpdateDisplayRadiusVisibility( show, entity )"
+      }
+    ],
+    "sequence": [
+      "register BuildingBuildEndEvent to _OnBuildingEnd",
+      "_OnBuildingEnd calls the overridable OnBuildingEnd",
+      "BuildingModifiedEvent uses the base modification hook",
+      "OnLoad migrates the BuildingBuildEndEvent handler and loads missing blueprint database keys"
+    ]
+  },
+  "creator_upgrade_transition": {
+    "source_rows": [
+      {
+        "line": 11,
+        "text": "function building_creator:__init()"
+      },
+      {
+        "line": 15,
+        "text": "function building_creator:CalculateBuildingBuildTime( database )"
+      },
+      {
+        "line": 21,
+        "text": "return BuildingService:CalculateBuildTime( self.parent );"
+      },
+      {
+        "line": 25,
+        "text": "return time * BuildingService:GetBuildingSpeedMultiplier() * DifficultyService:GetBuildingSpeedMultiplier()"
+      },
+      {
+        "line": 28,
+        "text": "function GetOwner( entity )"
+      },
+      {
+        "line": 37,
+        "text": "function building_creator:init()"
+      },
+      {
+        "line": 41,
+        "text": "self:RegisterHandler( self.parent, \"BuildingStartEvent\",  \"_OnBuild\" )"
+      },
+      {
+        "line": 42,
+        "text": "self:RegisterHandler( self.parent, \"BuildingFastForwardEvent\", \"_OnBuildingFastForwardEvent\" )"
+      },
+      {
+        "line": 43,
+        "text": "self:RegisterHandler( self.parent, \"BuildingBuildEvent\", \"OnBuildingBuildEvent\" )"
+      },
+      {
+        "line": 44,
+        "text": "self:RegisterHandler( self.parent, \"BuildingSellEvent\",  \"_OnSell\" )"
+      },
+      {
+        "line": 45,
+        "text": "self:RegisterHandler( self.parent, \"BuildingModifiedEvent\", \"_OnBuildingModifiedEvent\" )"
+      },
+      {
+        "line": 57,
+        "text": "self.meshEnt = BuildingService:GetMeshEntity(self.parent);"
+      },
+      {
+        "line": 89,
+        "text": "function building_creator:CreateBuildingStateMachine()"
+      },
+      {
+        "line": 96,
+        "text": "self.buildingSM:AddState( \"building\", { from=\"*\", enter=\"_OnBuildingEnter\", execute=\"_OnBuildingExecute\", exit=\"_OnBuildingExit\", interval=0.05 } )"
+      },
+      {
+        "line": 112,
+        "text": "QueueEvent(\"BuildingStartEvent\", child, INVALID_ID, self.owner, INVALID_ID, false, true );"
+      },
+      {
+        "line": 117,
+        "text": "function  building_creator:_OnSell()"
+      },
+      {
+        "line": 121,
+        "text": "function building_creator:GetMaterials()"
+      },
+      {
+        "line": 139,
+        "text": "function building_creator:OnRelease()"
+      },
+      {
+        "line": 143,
+        "text": "function building_creator:_OnBuildingModifiedEvent(evt)"
+      },
+      {
+        "line": 150,
+        "text": "function building_creator:CreateBaseCubes()"
+      },
+      {
+        "line": 152,
+        "text": "local cubes =  BuildingService:FlyCubesToBuilding(self.parent, self.owner , not self.isFloor and createCubes , not self.isFloor and createCubes)"
+      },
+      {
+        "line": 157,
+        "text": "function building_creator:_OnBuild(evt)"
+      },
+      {
+        "line": 159,
+        "text": "self.upgrading = evt:GetUpgrading()"
+      },
+      {
+        "line": 167,
+        "text": "if ( self.upgrading ) then"
+      },
+      {
+        "line": 174,
+        "text": "if ( self.upgrading ) then"
+      },
+      {
+        "line": 175,
+        "text": "self.timerEnt = BuildingService:AttachGuiTimerWithMaterial( self.parent, timer, true,  \"gui/hud/bars/upgrade_timer\" )"
+      },
+      {
+        "line": 177,
+        "text": "self.timerEnt = BuildingService:AttachGuiTimer( self.parent, timer, true )"
+      },
+      {
+        "line": 183,
+        "text": "function building_creator:_OnWaitEnter( state )"
+      },
+      {
+        "line": 187,
+        "text": "function building_creator:OnBuildingBuildEvent()"
+      },
+      {
+        "line": 190,
+        "text": "function building_creator:_OnWaitExit( state )"
+      },
+      {
+        "line": 198,
+        "text": "function building_creator:_OnCubeFlyEnter( state )"
+      },
+      {
+        "line": 206,
+        "text": "if (  BuildingService:IsFloor( self.parent ) ) then"
+      },
+      {
+        "line": 209,
+        "text": "self:RegisterHandler( self.cubeEnt, \"MoveEndEvent\", \"OnMoveEndEvent\" )"
+      },
+      {
+        "line": 213,
+        "text": "function building_creator:_OnCubeFlyExecute( state )"
+      },
+      {
+        "line": 219,
+        "text": "function building_creator:_OnCubeFlyExit( state )"
+      },
+      {
+        "line": 232,
+        "text": "if ( EntityService:IsAlive( self.endCubeEnt ) == true and self.forwardTime <= 0 and not BuildingService:IsFloor( self.parent )  ) then"
+      },
+      {
+        "line": 248,
+        "text": "BuildingService:PauseGuiTimer( self.timerEnt )"
+      },
+      {
+        "line": 255,
+        "text": "function building_creator:OnMoveEndEvent( evt )"
+      },
+      {
+        "line": 261,
+        "text": "function building_creator:_OnWaitForSpace( state )"
+      },
+      {
+        "line": 275,
+        "text": "BuildingService:ResumeGuiTimer( self.timerEnt )"
+      },
+      {
+        "line": 295,
+        "text": "function building_creator:_OnBuildingEnter( state )"
+      },
+      {
+        "line": 330,
+        "text": "function building_creator:_OnBuildingExecute( state )"
+      },
+      {
+        "line": 349,
+        "text": "function building_creator:_OnBuildingFastForwardEvent( evt )"
+      },
+      {
+        "line": 353,
+        "text": "function building_creator:_OnBuildingExit( state )"
+      },
+      {
+        "line": 355,
+        "text": "self:UnregisterHandler( self.parent, \"BuildingFastForwardEvent\", \"_OnBuildingFastForwardEvent\" )"
+      },
+      {
+        "line": 362,
+        "text": "BuildingService:ResendBuildingVisuals(self.meshEnt )"
+      },
+      {
+        "line": 364,
+        "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+      },
+      {
+        "line": 387,
+        "text": "self.upgrading = false;"
+      },
+      {
+        "line": 401,
+        "text": "function building_creator:_CreateLine( ent1, ent2, dir, lengthMultiplier )"
+      },
+      {
+        "line": 440,
+        "text": "function building_creator:_OnBigBuildingEnterState1( state )"
+      },
+      {
+        "line": 450,
+        "text": "function building_creator:_UpdateLines( progress, lines )"
+      },
+      {
+        "line": 461,
+        "text": "function building_creator:_OnBigBuildingExecuteState1( state )"
+      },
+      {
+        "line": 469,
+        "text": "function building_creator:_OnBigBuildingExitState1( state )"
+      },
+      {
+        "line": 491,
+        "text": "function building_creator:_OnBigBuildingEnterState2( state )"
+      },
+      {
+        "line": 513,
+        "text": "function building_creator:_OnBigBuildingExecuteState2( state )"
+      },
+      {
+        "line": 521,
+        "text": "function building_creator:_OnBigBuildingExitState2( state )"
+      },
+      {
+        "line": 551,
+        "text": "function building_creator:_OnBigBuildingEnterState3( state )"
+      },
+      {
+        "line": 576,
+        "text": "function building_creator:_OnBigBuildingExecuteState3( state )"
+      },
+      {
+        "line": 584,
+        "text": "function building_creator:_OnBigBuildingExitState3( state )"
+      },
+      {
+        "line": 631,
+        "text": "function building_creator:_OnBigBuildingEnterState4( state )"
+      },
+      {
+        "line": 644,
+        "text": "function building_creator:_OnBigBuildingExecuteState4( state )"
+      },
+      {
+        "line": 652,
+        "text": "function building_creator:_OnBigBuildingExitState4( state )"
+      },
+      {
+        "line": 676,
+        "text": "function building_creator:_OnHideScafoldingEnter( state )"
+      },
+      {
+        "line": 684,
+        "text": "function building_creator:_OnHideScafoldingExecute( state )"
+      },
+      {
+        "line": 743,
+        "text": "function building_creator:_OnHideScafoldingExit( state )"
+      },
+      {
+        "line": 764,
+        "text": "function building_creator:RemoveAllBuilidingEntities()"
+      },
+      {
+        "line": 810,
+        "text": "function building_creator:OnLoad()"
+      }
+    ],
+    "before": "building creator receives BuildingStartEvent",
+    "trigger_input": "_OnBuild reads evt:GetUpgrading()",
+    "ordered_updates": [
+      "sets self.upgrading to the event flag",
+      "if true, attaches building_upgrade effect",
+      "if true and timer threshold applies, attaches upgrade_timer GUI material",
+      "enters the ordinary creator state machine",
+      "_OnBuildingExit resets self.upgrading=false"
+    ],
+    "external": [
+      "event producer and GetUpgrading semantics",
+      "BuildingService timer/visual operations",
+      "actual blueprint replacement and payment"
+    ]
+  },
+  "component_recreation": "building_creator emits RecreateComponentFromBlueprintRequest for mesh/skeleton components at build exit; this is not proof of building blueprint identity replacement."
+}
+

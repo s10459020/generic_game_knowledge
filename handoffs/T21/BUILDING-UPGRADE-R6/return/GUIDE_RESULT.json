@@ -1,0 +1,34 @@
+{
+  "bounded_example": {
+    "initial_state": "Stipulated source-only state: an HQ definition at level 2, with no claim that a live HQ2 instance exists.",
+    "question": "What can be stated about the next HQ upgrade?",
+    "supported": [
+      "HQ2 BuildingDesc names HQ3 as upgrade",
+      "HQ3 has its own declared default BuildingCostInfo",
+      "creator has a source-visible upgrading flag branch when the event supplies true"
+    ],
+    "insufficient": [
+      "actual player action/selection",
+      "payment acceptance",
+      "physical replacement of the HQ entity",
+      "completion timing in a live world",
+      "HasBuildingWithBp history/cache"
+    ],
+    "stop": "Report a conditional source transition and stop at the external event/BuildingService boundary."
+  },
+  "definition_arithmetic": {
+    "hypothesis": "If one only sums declared default definition fields for target levels 3-6 from a stipulated HQ2 start",
+    "declared_subtotal": {
+      "carbonium": 30000,
+      "steel": 30000,
+      "building_time": 480
+    },
+    "qualification": "pure arithmetic over source fields; not actual upgrade payment, affordability, time unit or sufficient condition"
+  },
+  "shared_evidence": [
+    "UPGRADE_CHAIN.json",
+    "SOURCE_CONSUMERS.json",
+    "RESEARCH_CONTEXT.json"
+  ]
+}
+

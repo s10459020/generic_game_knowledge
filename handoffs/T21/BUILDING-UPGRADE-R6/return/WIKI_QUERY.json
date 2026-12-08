@@ -1,0 +1,12 @@
+{
+  "new_question": "Does the alien_research_lvl5 -> headquarters_lvl7 research requirement prove that a physical HQ7 must already exist before the research/laboratory-cap path can proceed?",
+  "answer": "The source supports a research-node requirement on the name headquarters_lvl7 and a separate HQ7 research node whose own building_exists script checks headquarters_lvl6. The alien_research_lvl5 node has no building_exists script for physical HQ7. Therefore the returned evidence separates research-name dependency from physical building-existence predicate; it does not prove HQ7 existence is or is not required elsewhere in the engine.",
+  "evidence": [
+    "RESEARCH_CONTEXT.json",
+    "HQ_DEFINITIONS.json",
+    "SOURCE_CONSUMERS.json",
+    "INDEPENDENT_VERIFY.json"
+  ],
+  "reuse": "This prevents a Guide from treating a research award, a physical HQ definition, and a BuildingService upgrade request as the same transition."
+}
+

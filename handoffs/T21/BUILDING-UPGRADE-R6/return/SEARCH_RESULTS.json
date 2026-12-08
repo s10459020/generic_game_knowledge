@@ -1,0 +1,188 @@
+{
+  "archive": "00_win_data.zip",
+  "tokens": [
+    "GetUpgrading",
+    "BuildingBuildEndEvent",
+    "BuildingModifiedEvent",
+    "RecreateComponentFromBlueprintRequest",
+    "upgrade"
+  ],
+  "hit_count": 29,
+  "hits": [
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/compressor.lua",
+      "line": 10,
+      "text": "self:RegisterHandler( self.entity, \"BuildingModifiedEvent\",  \"OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/compressor.lua",
+      "line": 43,
+      "text": "function compressor:OnBuildingModifiedEvent( evt )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/energy/geothermal_powerplant.lua",
+      "line": 57,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", ent, \"SelectableComponent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/gas_extractor.lua",
+      "line": 35,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", ent, \"GridMarkerComponent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/gas_extractor.lua",
+      "line": 36,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", ent, \"MeshComponent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/gas_extractor.lua",
+      "line": 37,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", ent, \"SelectableComponent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/utils/item_utils.lua",
+      "line": 10,
+      "text": "if ( ItemService:GetItemType( item ) == \"upgrade\") then"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 45,
+      "text": "self:RegisterHandler( self.parent, \"BuildingModifiedEvent\", \"_OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 143,
+      "text": "function building_creator:_OnBuildingModifiedEvent(evt)"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 159,
+      "text": "self.upgrading = evt:GetUpgrading()"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 168,
+      "text": "EffectService:AttachEffect(self.parent,  \"effects/buildings_and_machines/building_upgrade\")"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 175,
+      "text": "self.timerEnt = BuildingService:AttachGuiTimerWithMaterial( self.parent, timer, true,  \"gui/hud/bars/upgrade_timer\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_creator.lua",
+      "line": 364,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.meshEnt, \"MeshComponent,SkeletonComponent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_straight.lua",
+      "line": 11,
+      "text": "self:RegisterHandler( self.entity, \"BuildingModifiedEvent\",  \"OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_straight.lua",
+      "line": 12,
+      "text": "self:RegisterHandler( self.entity, \"RecreateComponentFromBlueprintRequest\",  \"OnRecreateComponentFromBlueprintRequest\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_straight.lua",
+      "line": 46,
+      "text": "function pipe_straight:OnBuildingModifiedEvent( evt )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_straight.lua",
+      "line": 50,
+      "text": "function pipe_straight:OnRecreateComponentFromBlueprintRequest( evt )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 10,
+      "text": "self:RegisterHandler( parent, \"BuildingModifiedEvent\",  \"OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 11,
+      "text": "self:RegisterHandler( parent, \"RecreateComponentFromBlueprintRequest\",  \"OnRecreateComponentFromBlueprintRequest\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 13,
+      "text": "self:RegisterHandler( self.entity, \"BuildingModifiedEvent\",  \"OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 14,
+      "text": "self:RegisterHandler( self.entity, \"RecreateComponentFromBlueprintRequest\",  \"OnRecreateComponentFromBlueprintRequest\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 40,
+      "text": "function pipe_junction_second:OnBuildingModifiedEvent( evt )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/resources/pipe_junction_second.lua",
+      "line": 44,
+      "text": "function pipe_junction_second:OnRecreateComponentFromBlueprintRequest( evt )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 42,
+      "text": "self:RegisterHandler( self.entity, \"BuildingModifiedEvent\", \"_OnBuildingModifiedEvent\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 44,
+      "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 228,
+      "text": "function building_base:_OnBuildingModifiedEvent(evt)"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 1053,
+      "text": "self:UnregisterHandler( self.entity, \"BuildingBuildEndEvent\", \"OnBuildingEnd\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 1054,
+      "text": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+    },
+    {
+      "archive": "00_win_data.zip",
+      "entry": "lua/buildings/building_base.lua",
+      "line": 1071,
+      "text": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+    }
+  ]
+}
+
