@@ -4,9 +4,10 @@
 - Status: idle; source-dependent horizontal acquisition blocked in checked workspace, not a global source absence.
 - Latest return: R3-ENERGY-COHORT-R1 at `60085d35a53934e749c93d8b6eab7172b6fcf650`; bounded blocker accepted, new acquisition and held-out generalization not completed. Do not repeat until authorized source availability changes.
 - [Receiving review and corrected coverage](https://github.com/s10459020/generic_game_knowledge/blob/a6d4862519a931a112ad5ea31840d381762ef9e7/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-cohort-r1/receiving-review.json).
-- [Current R3 manifest unchanged](https://github.com/s10459020/generic_game_knowledge/blob/b96d06c1185e85c70b5198f79793e14766314e1f/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/manifest.json).
+- [Current R3 variant comparison manifest](https://github.com/s10459020/generic_game_knowledge/blob/cd2e83aa7e6b5527be47c756c65b333f1878fcaa/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/variant-comparison-r1/manifest.json).
+- Latest research: 7 previously observed member occurrences / 6 blueprints, 50 candidate records, shared build/storage mapping and actual Wiki comparison, 8 checks passed; not fresh held-out generalization.
 - [G-01 Guide scenario retained](https://github.com/s10459020/generic_game_knowledge/blob/d20c039636c7a48fc841ba538164c1eaae2be17e/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-scenario-g01/scenario.json).
-- Planning includes depth, breadth and generalization inventory at normal scheduling and stage review. Continue useful Wiki research from existing evidence; no new Codex delivery until actual need and available resources.
+- Planning: prioritize useful Wiki comparison and independent semantic review where needed; source-dependent new cohort and G-01 effective transition remain blocked. No new Codex delivery until genuine available evidence or necessary independent work.
 
 ## Discovery and completion
 Read current main AGENTS and ACTIVE. If idle, report no pending work and do not restart historical requests. When ready, follow the fixed REQUEST as usual. No user copying of task metadata, no unattended execution.
