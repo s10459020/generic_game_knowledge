@@ -1,0 +1,79 @@
+{
+  "schema": "ggk.research.verification",
+  "revision": "rb-r3-source-discovery-1",
+  "sourceDataset": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/source-search.json",
+    "revision": "a1df6c9b9fedf477cc2af1229bbaa6e1b2a3ad45",
+    "digest": "6de9c4184cee14a0a7061ab9b0e88462b6aa0761"
+  },
+  "program": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-r1/resume.js",
+    "revision": "1a65d60f63932e8e50a22a740905f3edfdd32552",
+    "digest": "f38e47afa591018c858c8c3b56d2e31ebea2cfcd"
+  },
+  "tests": [
+    {
+      "id": "restore exact historical counts",
+      "pass": true
+    },
+    {
+      "id": "native completeness not fabricated",
+      "pass": true
+    },
+    {
+      "id": "reconstruct all five frontier counts",
+      "pass": true
+    },
+    {
+      "id": "duplicate record",
+      "pass": true
+    },
+    {
+      "id": "stale snapshot",
+      "pass": true
+    },
+    {
+      "id": "missing award row",
+      "pass": true
+    }
+  ],
+  "result": {
+    "fingerprints": 20,
+    "buildingFingerprints": 17,
+    "awardCounts": {
+      "admitted": 2,
+      "locatorOnly": 3,
+      "unresolved": 25
+    },
+    "entrances": [
+      {
+        "type": "unresolved structural fingerprints",
+        "count": 7
+      },
+      {
+        "type": "converter marker without grouped projection",
+        "count": 1
+      },
+      {
+        "type": "path lead without admitted profile",
+        "count": 3
+      },
+      {
+        "type": "unresolved award path",
+        "count": 25
+      },
+      {
+        "type": "native exploration",
+        "count": null,
+        "state": "not established"
+      }
+    ],
+    "nativeComplete": false,
+    "semanticComplete": false
+  },
+  "limits": [
+    "Same receiving agent executed readback and resume program; no independent AI consumption yet.",
+    "Four Source search records: three historical projection searches, one unresolved native search obligation. No fresh native search.",
+    "No full universal R3 validator or production ingestion regression."
+  ]
+}
