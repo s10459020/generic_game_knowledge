@@ -1,0 +1,1642 @@
+{
+  "schema": "ggk.research.effect-chain.v1",
+  "inputs": [
+    {
+      "path": "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/effective-rule-evidence-r1/result.json",
+      "commit": "d84c33fb53a99cc3b0ace76b6cc86ec9418742c3",
+      "blob": "514596f43a0c2ac4d9f31783dee5eae67fb49e7a"
+    }
+  ],
+  "method": "function study(j,prior){\n const mappings={ghost:\"ghost\",creator_00:\"00_creator\",creator_04:\"04_creator\",base_00:\"00_base\",base_04:\"04_base\",objective:\"construct_objective\"};\n const nodes=new Map();for(const o of [\"O05\",\"O06\",\"O08\"]){for(const [k,rows] of Object.entries(j.obligations[o].context)){const source=mappings[k];if(!source||!Array.isArray(rows))continue;for(const [i,r] of rows.entries()){if(!Number.isInteger(r.line)||typeof r.context!==\"string\")continue;const id=source+\":\"+r.line;const ptr=\"/obligations/\"+o+\"/context/\"+k+\"/\"+i;const existing=nodes.get(id);if(existing){if(existing.text!==r.context)throw Error(\"same line projection conflict\");existing.refs.push(ptr);continue}nodes.set(id,{id,source,line:r.line,text:r.context,refs:[ptr]})}}}\n for(const [i,r] of j.obligations.O03.context.consumer.entries())nodes.set(\"building_exists:\"+r.line,{id:\"building_exists:\"+r.line,source:\"building_exists\",line:r.line,text:r.context,refs:[\"/obligations/O03/context/consumer/\"+i]});\n const locators=Object.fromEntries([...new Set([...nodes.values()].map(x=>x.source))].map(k=>[k,j.source_locators[k]]));\n const events=[],apis=[],edges=[];for(const n of nodes.values()){const s=n.text.trim();if(s.startsWith(\"--\"))continue;const q=s.match(/QueueEvent\\(\"([^\"]+)\"/);if(q)events.push({id:n.id,event:q[1],role:\"queue_request\"});const h=s.match(/:(RegisterHandler|UnregisterHandler)\\(\\s*[^,]+,\\s*\"([^\"]+)\"\\s*,\\s*\"([^\"]+)\"/);if(h)events.push({id:n.id,event:h[2],handler:h[3],role:h[1]===\"RegisterHandler\"?\"register\":\"unregister\"});for(const m of s.matchAll(/\\b([A-Za-z]+Service):([A-Za-z0-9_]+)\\s*\\(/g))apis.push({id:n.id,service:m[1],method:m[2]})}\n const names=[...new Set(events.map(e=>e.event))];const eventGroups=names.map(event=>({event,queued:events.filter(e=>e.event===event&&e.role===\"queue_request\").map(e=>e.id),registered:events.filter(e=>e.event===event&&e.role===\"register\").map(e=>e.id),unregistered:events.filter(e=>e.event===event&&e.role===\"unregister\").map(e=>e.id)}));for(const g of eventGroups)for(const a of g.queued)for(const b of g.registered)edges.push({from:a,to:b,kind:\"same_event_token_candidate\",effect:\"unknown\"});\n const local=[];for(const s of [\"00_creator\",\"04_creator\"]){for(const [from,to,kind] of [[333,335,\"progress_operand\"],[333,336,\"progress_operand\"],[336,337,\"progress2_operand\"],[333,344,\"progress_predicate\"]]){if(!nodes.has(s+\":\"+from)||!nodes.has(s+\":\"+to))throw Error(\"missing local rule line\");local.push({from:s+\":\"+from,to:s+\":\"+to,kind,qualification:\"local expression dependency; actual execution/binding not proven\"})}}\n const joins=[{from:\"ghost:88\",to:\"00_creator:41\",missing:[\"event dispatch/translation\",\"instance and active variant binding\"],why:\"request vs registered start event\"},{from:\"ghost:88\",to:\"04_creator:41\",missing:[\"event dispatch/translation\",\"instance and active variant binding\"],why:\"request vs registered start event\"},{from:\"00_creator:344\",to:\"00_base:44\",missing:[\"branch-body effect and emission\",\"event/instance binding\"],why:\"predicate vs completion-event registration\"},{from:\"04_creator:344\",to:\"04_base:36\",missing:[\"branch-body effect and emission\",\"event/instance binding\"],why:\"predicate vs completion-event registration\"},{from:\"04_base:1062\",to:\"construct_objective:57\",missing:[\"effective predicate/query semantic correspondence\",\"same entity and query scope\"],why:\"finished predicate vs finished collection query\"},{from:\"construct_objective:57\",to:\"construct_objective:91\",missing:[\"count-to-progress assignment and actual success guard\"],why:\"count query vs objective completion call\"}];\n const queries=[{goal:\"local progress-derived offsets\",supported:[\"00_creator:333\",\"00_creator:335\",\"00_creator:336\",\"00_creator:337\",\"04_creator:333\",\"04_creator:335\",\"04_creator:336\",\"04_creator:337\"],need:[\"qualified duration/limit/width\",\"same variant and scope\",\"finite numeric domain\"],effect:\"local numerical values only\"},{goal:\"construction requested\",supported:[\"ghost:88\"],need:[\"reachability of request statement\",\"actual scoped operands\",\"queue semantics if claiming dispatched event\"],effect:\"unknown\"},{goal:\"construction completed\",supported:[\"00_creator:344\",\"04_creator:344\",\"00_base:44\",\"04_base:36\",\"04_base:1062\"],need:[\"active instance/variant\",\"dispatch/handler path\",\"branch effect or independent effective completion predicate\"],effect:\"unknown\"},{goal:\"objective success\",supported:[\"construct_objective:57\",\"construct_objective:71\",\"construct_objective:91\"],need:[\"query branch and scope\",\"returned matching set/count\",\"progress-to-success guard\",\"objective identity and service semantics\"],effect:\"unknown\"}];\n const nodeList=[...nodes.values()].map(({text,...n})=>n);\n const test=[];for(const [d,l,w] of [[0,10,2],[5,10,2],[10,10,2],[12,10,2],[5,10,4]]){const prog=d/l,p2=prog*45*w/100,off1=Math.sin(prog*45*w/20),off2=2*Math.asin(Math.sin(2*3.14*p2))/3.14;const v=(d*45*w)/(l*100);test.push({assumed:{duration:d,limit:l,width:w},progress:prog,progress2:p2,offset1:off1,offset2:off2,check:Math.abs(p2-v)<1e-12&&Number.isFinite(off1)&&Number.isFinite(off2),effect:\"unknown\"})}\n const checks={allNodesLocated:nodeList.every(n=>locators[n.source]?.sha256),allJoinsLocated:joins.every(e=>nodes.has(e.from)&&nodes.has(e.to)),eightLocalDeps:local.length===8,localExpressionLinesAgree:[333,335,336,337,344].every(l=>nodes.get(\"00_creator:\"+l).text===nodes.get(\"04_creator:\"+l).text),distinctVariantDigests:locators[\"00_creator\"].sha256!==locators[\"04_creator\"].sha256,requestNotStart:events.some(e=>e.event===\"BuildBuildingRequest\"&&e.role===\"queue_request\")&&!events.some(e=>e.event===\"BuildBuildingRequest\"&&e.role===\"register\"),completionNotEmitted:!events.some(e=>e.event===\"BuildingBuildEndEvent\"&&e.role===\"queue_request\"),noEventJoinPromoted:edges.every(e=>e.effect===\"unknown\"),commentNotApi:!apis.some(a=>a.id===\"ghost:107\"),sameNameNotIdentity:joins.every(e=>e.missing.length>0),allQueryRefs:queries.every(q=>q.supported.every(id=>nodes.has(id))),arithmetic:test.every(t=>t.check),priorFourCertificates:prior.result.minimal.length===4,consumerScoped:[...nodes.values()].filter(n=>n.source===\"building_exists\").every(n=>n.refs.every(p=>p.startsWith(\"/obligations/O03/context/consumer/\")))};\n return {locators,nodes:nodeList,events,eventGroups,apis,eventTokenEdges:edges,localExpressionEdges:local,openBridges:joins,queries,conditionalArithmetic:test,checks,limits:[\"Selected historical line projections only; no original body, full AST/control-flow graph, active loader, event dispatch or service implementation newly observed.\",\"Only syntactic calls/registrations in selected projection; absent producer means unobserved in this projection, not absent in game. Source order is not execution order. No same-name edge implies effect.\",\"Conditional numeric calculations use hypothetical input and host math, not actual Lua execution. Width semantic/units and floating-point equivalence unknown. No animation, completion, payment or objective state effect proven.\",\"Open bridges are research obligations for these named questions, not proven globally minimal raw file set. No new Game knowledge admission.\"]};\n}",
+  "repair": "Initial validation failed on objective alias and overbroad generic consumer mapping. Scoped to O05/O06/O08 and explicit O03 consumer; corrected construct_objective locator; discarded first result.",
+  "result": {
+    "locators": {
+      "ghost": {
+        "archive": "00_win_data.zip",
+        "member": "lua/misc/ghost.lua",
+        "occurrence": 1,
+        "central_index_0": 17661,
+        "bytes": 7456,
+        "sha256": "1ebdbb35a33b280951f0ade3dc541870df8d5c8795f7db3a14ce3663e88b137e"
+      },
+      "00_creator": {
+        "archive": "00_win_data.zip",
+        "member": "lua/buildings/building_creator.lua",
+        "occurrence": 1,
+        "central_index_0": 49722,
+        "bytes": 29629,
+        "sha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2"
+      },
+      "04_creator": {
+        "archive": "04_win_data.zip",
+        "member": "lua/buildings/building_creator.lua",
+        "occurrence": 1,
+        "central_index_0": 25,
+        "bytes": 29646,
+        "sha256": "0c5666c178fcde803eacdd0db8960329b977713416c01d76c9b7d12fba660512"
+      },
+      "00_base": {
+        "archive": "00_win_data.zip",
+        "member": "lua/buildings/building_base.lua",
+        "occurrence": 1,
+        "central_index_0": 59127,
+        "bytes": 41819,
+        "sha256": "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e"
+      },
+      "04_base": {
+        "archive": "04_win_data.zip",
+        "member": "lua/buildings/building_base.lua",
+        "occurrence": 1,
+        "central_index_0": 21,
+        "bytes": 41765,
+        "sha256": "041adb6f18ef43fc1b08c4385dde88258b086a16b9f80fbec666d533a222585b"
+      },
+      "construct_objective": {
+        "archive": "00_win_data.zip",
+        "member": "lua/objectives/construct_building.lua",
+        "occurrence": 1,
+        "central_index_0": 12175,
+        "bytes": 4336,
+        "sha256": "4b4a0a19c175aab44ae3fad6781bc93cced2e69d2c88ed860cb3e9345fc441b1"
+      },
+      "building_exists": {
+        "archive": "00_win_data.zip",
+        "member": "lua/research/requirements/building_exists.lua",
+        "occurrence": 1,
+        "central_index_0": 18494,
+        "bytes": 558,
+        "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+      }
+    },
+    "nodes": [
+      {
+        "id": "ghost:88",
+        "source": "ghost",
+        "line": 88,
+        "refs": [
+          "/obligations/O05/context/ghost/0"
+        ]
+      },
+      {
+        "id": "ghost:96",
+        "source": "ghost",
+        "line": 96,
+        "refs": [
+          "/obligations/O05/context/ghost/1"
+        ]
+      },
+      {
+        "id": "ghost:98",
+        "source": "ghost",
+        "line": 98,
+        "refs": [
+          "/obligations/O05/context/ghost/2"
+        ]
+      },
+      {
+        "id": "ghost:107",
+        "source": "ghost",
+        "line": 107,
+        "refs": [
+          "/obligations/O05/context/ghost/3"
+        ]
+      },
+      {
+        "id": "ghost:112",
+        "source": "ghost",
+        "line": 112,
+        "refs": [
+          "/obligations/O05/context/ghost/4"
+        ]
+      },
+      {
+        "id": "ghost:118",
+        "source": "ghost",
+        "line": 118,
+        "refs": [
+          "/obligations/O05/context/ghost/5"
+        ]
+      },
+      {
+        "id": "ghost:139",
+        "source": "ghost",
+        "line": 139,
+        "refs": [
+          "/obligations/O05/context/ghost/6"
+        ]
+      },
+      {
+        "id": "ghost:140",
+        "source": "ghost",
+        "line": 140,
+        "refs": [
+          "/obligations/O05/context/ghost/7"
+        ]
+      },
+      {
+        "id": "ghost:144",
+        "source": "ghost",
+        "line": 144,
+        "refs": [
+          "/obligations/O05/context/ghost/8"
+        ]
+      },
+      {
+        "id": "ghost:147",
+        "source": "ghost",
+        "line": 147,
+        "refs": [
+          "/obligations/O05/context/ghost/9"
+        ]
+      },
+      {
+        "id": "00_creator:16",
+        "source": "00_creator",
+        "line": 16,
+        "refs": [
+          "/obligations/O05/context/creator_00/0",
+          "/obligations/O06/context/creator_00/0",
+          "/obligations/O08/context/creator_00/0"
+        ]
+      },
+      {
+        "id": "00_creator:17",
+        "source": "00_creator",
+        "line": 17,
+        "refs": [
+          "/obligations/O05/context/creator_00/1",
+          "/obligations/O06/context/creator_00/1",
+          "/obligations/O08/context/creator_00/1"
+        ]
+      },
+      {
+        "id": "00_creator:20",
+        "source": "00_creator",
+        "line": 20,
+        "refs": [
+          "/obligations/O05/context/creator_00/2",
+          "/obligations/O06/context/creator_00/2",
+          "/obligations/O08/context/creator_00/2"
+        ]
+      },
+      {
+        "id": "00_creator:21",
+        "source": "00_creator",
+        "line": 21,
+        "refs": [
+          "/obligations/O05/context/creator_00/3",
+          "/obligations/O06/context/creator_00/3",
+          "/obligations/O08/context/creator_00/3"
+        ]
+      },
+      {
+        "id": "00_creator:24",
+        "source": "00_creator",
+        "line": 24,
+        "refs": [
+          "/obligations/O05/context/creator_00/4",
+          "/obligations/O06/context/creator_00/4",
+          "/obligations/O08/context/creator_00/4"
+        ]
+      },
+      {
+        "id": "00_creator:41",
+        "source": "00_creator",
+        "line": 41,
+        "refs": [
+          "/obligations/O05/context/creator_00/5",
+          "/obligations/O06/context/creator_00/5",
+          "/obligations/O08/context/creator_00/5"
+        ]
+      },
+      {
+        "id": "00_creator:43",
+        "source": "00_creator",
+        "line": 43,
+        "refs": [
+          "/obligations/O05/context/creator_00/6",
+          "/obligations/O06/context/creator_00/6",
+          "/obligations/O08/context/creator_00/6"
+        ]
+      },
+      {
+        "id": "00_creator:75",
+        "source": "00_creator",
+        "line": 75,
+        "refs": [
+          "/obligations/O05/context/creator_00/7",
+          "/obligations/O06/context/creator_00/7",
+          "/obligations/O08/context/creator_00/7"
+        ]
+      },
+      {
+        "id": "00_creator:76",
+        "source": "00_creator",
+        "line": 76,
+        "refs": [
+          "/obligations/O05/context/creator_00/8",
+          "/obligations/O06/context/creator_00/8",
+          "/obligations/O08/context/creator_00/8"
+        ]
+      },
+      {
+        "id": "00_creator:103",
+        "source": "00_creator",
+        "line": 103,
+        "refs": [
+          "/obligations/O05/context/creator_00/9",
+          "/obligations/O06/context/creator_00/9",
+          "/obligations/O08/context/creator_00/9"
+        ]
+      },
+      {
+        "id": "00_creator:227",
+        "source": "00_creator",
+        "line": 227,
+        "refs": [
+          "/obligations/O05/context/creator_00/10",
+          "/obligations/O06/context/creator_00/10",
+          "/obligations/O08/context/creator_00/10"
+        ]
+      },
+      {
+        "id": "00_creator:232",
+        "source": "00_creator",
+        "line": 232,
+        "refs": [
+          "/obligations/O05/context/creator_00/11",
+          "/obligations/O06/context/creator_00/11",
+          "/obligations/O08/context/creator_00/11"
+        ]
+      },
+      {
+        "id": "00_creator:250",
+        "source": "00_creator",
+        "line": 250,
+        "refs": [
+          "/obligations/O05/context/creator_00/12",
+          "/obligations/O06/context/creator_00/12",
+          "/obligations/O08/context/creator_00/12"
+        ]
+      },
+      {
+        "id": "00_creator:269",
+        "source": "00_creator",
+        "line": 269,
+        "refs": [
+          "/obligations/O05/context/creator_00/13",
+          "/obligations/O06/context/creator_00/13",
+          "/obligations/O08/context/creator_00/13"
+        ]
+      },
+      {
+        "id": "00_creator:333",
+        "source": "00_creator",
+        "line": 333,
+        "refs": [
+          "/obligations/O05/context/creator_00/14",
+          "/obligations/O06/context/creator_00/14",
+          "/obligations/O08/context/creator_00/14"
+        ]
+      },
+      {
+        "id": "00_creator:335",
+        "source": "00_creator",
+        "line": 335,
+        "refs": [
+          "/obligations/O05/context/creator_00/15",
+          "/obligations/O06/context/creator_00/15",
+          "/obligations/O08/context/creator_00/15"
+        ]
+      },
+      {
+        "id": "00_creator:336",
+        "source": "00_creator",
+        "line": 336,
+        "refs": [
+          "/obligations/O05/context/creator_00/16",
+          "/obligations/O06/context/creator_00/16",
+          "/obligations/O08/context/creator_00/16"
+        ]
+      },
+      {
+        "id": "00_creator:337",
+        "source": "00_creator",
+        "line": 337,
+        "refs": [
+          "/obligations/O05/context/creator_00/17",
+          "/obligations/O06/context/creator_00/17",
+          "/obligations/O08/context/creator_00/17"
+        ]
+      },
+      {
+        "id": "00_creator:344",
+        "source": "00_creator",
+        "line": 344,
+        "refs": [
+          "/obligations/O05/context/creator_00/18",
+          "/obligations/O06/context/creator_00/18",
+          "/obligations/O08/context/creator_00/18"
+        ]
+      },
+      {
+        "id": "00_creator:364",
+        "source": "00_creator",
+        "line": 364,
+        "refs": [
+          "/obligations/O05/context/creator_00/19",
+          "/obligations/O06/context/creator_00/19",
+          "/obligations/O08/context/creator_00/19"
+        ]
+      },
+      {
+        "id": "04_creator:16",
+        "source": "04_creator",
+        "line": 16,
+        "refs": [
+          "/obligations/O05/context/creator_04/0",
+          "/obligations/O06/context/creator_04/0",
+          "/obligations/O08/context/creator_04/0"
+        ]
+      },
+      {
+        "id": "04_creator:17",
+        "source": "04_creator",
+        "line": 17,
+        "refs": [
+          "/obligations/O05/context/creator_04/1",
+          "/obligations/O06/context/creator_04/1",
+          "/obligations/O08/context/creator_04/1"
+        ]
+      },
+      {
+        "id": "04_creator:20",
+        "source": "04_creator",
+        "line": 20,
+        "refs": [
+          "/obligations/O05/context/creator_04/2",
+          "/obligations/O06/context/creator_04/2",
+          "/obligations/O08/context/creator_04/2"
+        ]
+      },
+      {
+        "id": "04_creator:21",
+        "source": "04_creator",
+        "line": 21,
+        "refs": [
+          "/obligations/O05/context/creator_04/3",
+          "/obligations/O06/context/creator_04/3",
+          "/obligations/O08/context/creator_04/3"
+        ]
+      },
+      {
+        "id": "04_creator:24",
+        "source": "04_creator",
+        "line": 24,
+        "refs": [
+          "/obligations/O05/context/creator_04/4",
+          "/obligations/O06/context/creator_04/4",
+          "/obligations/O08/context/creator_04/4"
+        ]
+      },
+      {
+        "id": "04_creator:41",
+        "source": "04_creator",
+        "line": 41,
+        "refs": [
+          "/obligations/O05/context/creator_04/5",
+          "/obligations/O06/context/creator_04/5",
+          "/obligations/O08/context/creator_04/5"
+        ]
+      },
+      {
+        "id": "04_creator:43",
+        "source": "04_creator",
+        "line": 43,
+        "refs": [
+          "/obligations/O05/context/creator_04/6",
+          "/obligations/O06/context/creator_04/6",
+          "/obligations/O08/context/creator_04/6"
+        ]
+      },
+      {
+        "id": "04_creator:76",
+        "source": "04_creator",
+        "line": 76,
+        "refs": [
+          "/obligations/O05/context/creator_04/7",
+          "/obligations/O06/context/creator_04/7",
+          "/obligations/O08/context/creator_04/7"
+        ]
+      },
+      {
+        "id": "04_creator:77",
+        "source": "04_creator",
+        "line": 77,
+        "refs": [
+          "/obligations/O05/context/creator_04/8",
+          "/obligations/O06/context/creator_04/8",
+          "/obligations/O08/context/creator_04/8"
+        ]
+      },
+      {
+        "id": "04_creator:103",
+        "source": "04_creator",
+        "line": 103,
+        "refs": [
+          "/obligations/O05/context/creator_04/9",
+          "/obligations/O06/context/creator_04/9",
+          "/obligations/O08/context/creator_04/9"
+        ]
+      },
+      {
+        "id": "04_creator:227",
+        "source": "04_creator",
+        "line": 227,
+        "refs": [
+          "/obligations/O05/context/creator_04/10",
+          "/obligations/O06/context/creator_04/10",
+          "/obligations/O08/context/creator_04/10"
+        ]
+      },
+      {
+        "id": "04_creator:232",
+        "source": "04_creator",
+        "line": 232,
+        "refs": [
+          "/obligations/O05/context/creator_04/11",
+          "/obligations/O06/context/creator_04/11",
+          "/obligations/O08/context/creator_04/11"
+        ]
+      },
+      {
+        "id": "04_creator:250",
+        "source": "04_creator",
+        "line": 250,
+        "refs": [
+          "/obligations/O05/context/creator_04/12",
+          "/obligations/O06/context/creator_04/12",
+          "/obligations/O08/context/creator_04/12"
+        ]
+      },
+      {
+        "id": "04_creator:269",
+        "source": "04_creator",
+        "line": 269,
+        "refs": [
+          "/obligations/O05/context/creator_04/13",
+          "/obligations/O06/context/creator_04/13",
+          "/obligations/O08/context/creator_04/13"
+        ]
+      },
+      {
+        "id": "04_creator:333",
+        "source": "04_creator",
+        "line": 333,
+        "refs": [
+          "/obligations/O05/context/creator_04/14",
+          "/obligations/O06/context/creator_04/14",
+          "/obligations/O08/context/creator_04/14"
+        ]
+      },
+      {
+        "id": "04_creator:335",
+        "source": "04_creator",
+        "line": 335,
+        "refs": [
+          "/obligations/O05/context/creator_04/15",
+          "/obligations/O06/context/creator_04/15",
+          "/obligations/O08/context/creator_04/15"
+        ]
+      },
+      {
+        "id": "04_creator:336",
+        "source": "04_creator",
+        "line": 336,
+        "refs": [
+          "/obligations/O05/context/creator_04/16",
+          "/obligations/O06/context/creator_04/16",
+          "/obligations/O08/context/creator_04/16"
+        ]
+      },
+      {
+        "id": "04_creator:337",
+        "source": "04_creator",
+        "line": 337,
+        "refs": [
+          "/obligations/O05/context/creator_04/17",
+          "/obligations/O06/context/creator_04/17",
+          "/obligations/O08/context/creator_04/17"
+        ]
+      },
+      {
+        "id": "04_creator:344",
+        "source": "04_creator",
+        "line": 344,
+        "refs": [
+          "/obligations/O05/context/creator_04/18",
+          "/obligations/O06/context/creator_04/18",
+          "/obligations/O08/context/creator_04/18"
+        ]
+      },
+      {
+        "id": "04_creator:364",
+        "source": "04_creator",
+        "line": 364,
+        "refs": [
+          "/obligations/O05/context/creator_04/19",
+          "/obligations/O06/context/creator_04/19",
+          "/obligations/O08/context/creator_04/19"
+        ]
+      },
+      {
+        "id": "00_base:15",
+        "source": "00_base",
+        "line": 15,
+        "refs": [
+          "/obligations/O05/context/base_00/0",
+          "/obligations/O06/context/base_00/0",
+          "/obligations/O08/context/base_00/0"
+        ]
+      },
+      {
+        "id": "00_base:16",
+        "source": "00_base",
+        "line": 16,
+        "refs": [
+          "/obligations/O05/context/base_00/1",
+          "/obligations/O06/context/base_00/1",
+          "/obligations/O08/context/base_00/1"
+        ]
+      },
+      {
+        "id": "00_base:32",
+        "source": "00_base",
+        "line": 32,
+        "refs": [
+          "/obligations/O05/context/base_00/2",
+          "/obligations/O06/context/base_00/2",
+          "/obligations/O08/context/base_00/2"
+        ]
+      },
+      {
+        "id": "00_base:33",
+        "source": "00_base",
+        "line": 33,
+        "refs": [
+          "/obligations/O05/context/base_00/3",
+          "/obligations/O06/context/base_00/3",
+          "/obligations/O08/context/base_00/3"
+        ]
+      },
+      {
+        "id": "00_base:35",
+        "source": "00_base",
+        "line": 35,
+        "refs": [
+          "/obligations/O05/context/base_00/4",
+          "/obligations/O06/context/base_00/4",
+          "/obligations/O08/context/base_00/4"
+        ]
+      },
+      {
+        "id": "00_base:43",
+        "source": "00_base",
+        "line": 43,
+        "refs": [
+          "/obligations/O05/context/base_00/5",
+          "/obligations/O06/context/base_00/5",
+          "/obligations/O08/context/base_00/5"
+        ]
+      },
+      {
+        "id": "00_base:44",
+        "source": "00_base",
+        "line": 44,
+        "refs": [
+          "/obligations/O05/context/base_00/6",
+          "/obligations/O06/context/base_00/6",
+          "/obligations/O08/context/base_00/6"
+        ]
+      },
+      {
+        "id": "00_base:271",
+        "source": "00_base",
+        "line": 271,
+        "refs": [
+          "/obligations/O05/context/base_00/7",
+          "/obligations/O06/context/base_00/7",
+          "/obligations/O08/context/base_00/7"
+        ]
+      },
+      {
+        "id": "00_base:274",
+        "source": "00_base",
+        "line": 274,
+        "refs": [
+          "/obligations/O05/context/base_00/8",
+          "/obligations/O06/context/base_00/8",
+          "/obligations/O08/context/base_00/8"
+        ]
+      },
+      {
+        "id": "00_base:292",
+        "source": "00_base",
+        "line": 292,
+        "refs": [
+          "/obligations/O05/context/base_00/9",
+          "/obligations/O06/context/base_00/9",
+          "/obligations/O08/context/base_00/9"
+        ]
+      },
+      {
+        "id": "00_base:336",
+        "source": "00_base",
+        "line": 336,
+        "refs": [
+          "/obligations/O05/context/base_00/10",
+          "/obligations/O06/context/base_00/10",
+          "/obligations/O08/context/base_00/10"
+        ]
+      },
+      {
+        "id": "00_base:339",
+        "source": "00_base",
+        "line": 339,
+        "refs": [
+          "/obligations/O05/context/base_00/11",
+          "/obligations/O06/context/base_00/11",
+          "/obligations/O08/context/base_00/11"
+        ]
+      },
+      {
+        "id": "00_base:341",
+        "source": "00_base",
+        "line": 341,
+        "refs": [
+          "/obligations/O05/context/base_00/12",
+          "/obligations/O06/context/base_00/12",
+          "/obligations/O08/context/base_00/12"
+        ]
+      },
+      {
+        "id": "00_base:1053",
+        "source": "00_base",
+        "line": 1053,
+        "refs": [
+          "/obligations/O05/context/base_00/13",
+          "/obligations/O06/context/base_00/13",
+          "/obligations/O08/context/base_00/13"
+        ]
+      },
+      {
+        "id": "00_base:1054",
+        "source": "00_base",
+        "line": 1054,
+        "refs": [
+          "/obligations/O05/context/base_00/14",
+          "/obligations/O06/context/base_00/14",
+          "/obligations/O08/context/base_00/14"
+        ]
+      },
+      {
+        "id": "00_base:1066",
+        "source": "00_base",
+        "line": 1066,
+        "refs": [
+          "/obligations/O05/context/base_00/15",
+          "/obligations/O06/context/base_00/15",
+          "/obligations/O08/context/base_00/15"
+        ]
+      },
+      {
+        "id": "04_base:24",
+        "source": "04_base",
+        "line": 24,
+        "refs": [
+          "/obligations/O05/context/base_04/0",
+          "/obligations/O06/context/base_04/0",
+          "/obligations/O08/context/base_04/0"
+        ]
+      },
+      {
+        "id": "04_base:25",
+        "source": "04_base",
+        "line": 25,
+        "refs": [
+          "/obligations/O05/context/base_04/1",
+          "/obligations/O06/context/base_04/1",
+          "/obligations/O08/context/base_04/1"
+        ]
+      },
+      {
+        "id": "04_base:27",
+        "source": "04_base",
+        "line": 27,
+        "refs": [
+          "/obligations/O05/context/base_04/2",
+          "/obligations/O06/context/base_04/2",
+          "/obligations/O08/context/base_04/2"
+        ]
+      },
+      {
+        "id": "04_base:35",
+        "source": "04_base",
+        "line": 35,
+        "refs": [
+          "/obligations/O05/context/base_04/3",
+          "/obligations/O06/context/base_04/3",
+          "/obligations/O08/context/base_04/3"
+        ]
+      },
+      {
+        "id": "04_base:36",
+        "source": "04_base",
+        "line": 36,
+        "refs": [
+          "/obligations/O05/context/base_04/4",
+          "/obligations/O06/context/base_04/4",
+          "/obligations/O08/context/base_04/4"
+        ]
+      },
+      {
+        "id": "04_base:53",
+        "source": "04_base",
+        "line": 53,
+        "refs": [
+          "/obligations/O05/context/base_04/5",
+          "/obligations/O06/context/base_04/5",
+          "/obligations/O08/context/base_04/5"
+        ]
+      },
+      {
+        "id": "04_base:267",
+        "source": "04_base",
+        "line": 267,
+        "refs": [
+          "/obligations/O05/context/base_04/6",
+          "/obligations/O06/context/base_04/6",
+          "/obligations/O08/context/base_04/6"
+        ]
+      },
+      {
+        "id": "04_base:270",
+        "source": "04_base",
+        "line": 270,
+        "refs": [
+          "/obligations/O05/context/base_04/7",
+          "/obligations/O06/context/base_04/7",
+          "/obligations/O08/context/base_04/7"
+        ]
+      },
+      {
+        "id": "04_base:288",
+        "source": "04_base",
+        "line": 288,
+        "refs": [
+          "/obligations/O05/context/base_04/8",
+          "/obligations/O06/context/base_04/8",
+          "/obligations/O08/context/base_04/8"
+        ]
+      },
+      {
+        "id": "04_base:332",
+        "source": "04_base",
+        "line": 332,
+        "refs": [
+          "/obligations/O05/context/base_04/9",
+          "/obligations/O06/context/base_04/9",
+          "/obligations/O08/context/base_04/9"
+        ]
+      },
+      {
+        "id": "04_base:335",
+        "source": "04_base",
+        "line": 335,
+        "refs": [
+          "/obligations/O05/context/base_04/10",
+          "/obligations/O06/context/base_04/10",
+          "/obligations/O08/context/base_04/10"
+        ]
+      },
+      {
+        "id": "04_base:337",
+        "source": "04_base",
+        "line": 337,
+        "refs": [
+          "/obligations/O05/context/base_04/11",
+          "/obligations/O06/context/base_04/11",
+          "/obligations/O08/context/base_04/11"
+        ]
+      },
+      {
+        "id": "04_base:1049",
+        "source": "04_base",
+        "line": 1049,
+        "refs": [
+          "/obligations/O05/context/base_04/12",
+          "/obligations/O06/context/base_04/12",
+          "/obligations/O08/context/base_04/12"
+        ]
+      },
+      {
+        "id": "04_base:1050",
+        "source": "04_base",
+        "line": 1050,
+        "refs": [
+          "/obligations/O05/context/base_04/13",
+          "/obligations/O06/context/base_04/13",
+          "/obligations/O08/context/base_04/13"
+        ]
+      },
+      {
+        "id": "04_base:1062",
+        "source": "04_base",
+        "line": 1062,
+        "refs": [
+          "/obligations/O05/context/base_04/14",
+          "/obligations/O06/context/base_04/14",
+          "/obligations/O08/context/base_04/14"
+        ]
+      },
+      {
+        "id": "04_base:1067",
+        "source": "04_base",
+        "line": 1067,
+        "refs": [
+          "/obligations/O05/context/base_04/15",
+          "/obligations/O06/context/base_04/15",
+          "/obligations/O08/context/base_04/15"
+        ]
+      },
+      {
+        "id": "construct_objective:16",
+        "source": "construct_objective",
+        "line": 16,
+        "refs": [
+          "/obligations/O08/context/objective/0"
+        ]
+      },
+      {
+        "id": "construct_objective:26",
+        "source": "construct_objective",
+        "line": 26,
+        "refs": [
+          "/obligations/O08/context/objective/1"
+        ]
+      },
+      {
+        "id": "construct_objective:38",
+        "source": "construct_objective",
+        "line": 38,
+        "refs": [
+          "/obligations/O08/context/objective/2"
+        ]
+      },
+      {
+        "id": "construct_objective:56",
+        "source": "construct_objective",
+        "line": 56,
+        "refs": [
+          "/obligations/O08/context/objective/3"
+        ]
+      },
+      {
+        "id": "construct_objective:57",
+        "source": "construct_objective",
+        "line": 57,
+        "refs": [
+          "/obligations/O08/context/objective/4"
+        ]
+      },
+      {
+        "id": "construct_objective:58",
+        "source": "construct_objective",
+        "line": 58,
+        "refs": [
+          "/obligations/O08/context/objective/5"
+        ]
+      },
+      {
+        "id": "construct_objective:61",
+        "source": "construct_objective",
+        "line": 61,
+        "refs": [
+          "/obligations/O08/context/objective/6"
+        ]
+      },
+      {
+        "id": "construct_objective:62",
+        "source": "construct_objective",
+        "line": 62,
+        "refs": [
+          "/obligations/O08/context/objective/7"
+        ]
+      },
+      {
+        "id": "construct_objective:70",
+        "source": "construct_objective",
+        "line": 70,
+        "refs": [
+          "/obligations/O08/context/objective/8"
+        ]
+      },
+      {
+        "id": "construct_objective:71",
+        "source": "construct_objective",
+        "line": 71,
+        "refs": [
+          "/obligations/O08/context/objective/9"
+        ]
+      },
+      {
+        "id": "construct_objective:72",
+        "source": "construct_objective",
+        "line": 72,
+        "refs": [
+          "/obligations/O08/context/objective/10"
+        ]
+      },
+      {
+        "id": "construct_objective:75",
+        "source": "construct_objective",
+        "line": 75,
+        "refs": [
+          "/obligations/O08/context/objective/11"
+        ]
+      },
+      {
+        "id": "construct_objective:91",
+        "source": "construct_objective",
+        "line": 91,
+        "refs": [
+          "/obligations/O08/context/objective/12"
+        ]
+      },
+      {
+        "id": "construct_objective:96",
+        "source": "construct_objective",
+        "line": 96,
+        "refs": [
+          "/obligations/O08/context/objective/13"
+        ]
+      },
+      {
+        "id": "building_exists:8",
+        "source": "building_exists",
+        "line": 8,
+        "refs": [
+          "/obligations/O03/context/consumer/0"
+        ]
+      },
+      {
+        "id": "building_exists:16",
+        "source": "building_exists",
+        "line": 16,
+        "refs": [
+          "/obligations/O03/context/consumer/1"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ghost:88",
+        "event": "BuildBuildingRequest",
+        "role": "queue_request"
+      },
+      {
+        "id": "00_creator:41",
+        "event": "BuildingStartEvent",
+        "handler": "_OnBuild",
+        "role": "register"
+      },
+      {
+        "id": "00_creator:43",
+        "event": "BuildingBuildEvent",
+        "handler": "OnBuildingBuildEvent",
+        "role": "register"
+      },
+      {
+        "id": "00_creator:364",
+        "event": "RecreateComponentFromBlueprintRequest",
+        "role": "queue_request"
+      },
+      {
+        "id": "04_creator:41",
+        "event": "BuildingStartEvent",
+        "handler": "_OnBuild",
+        "role": "register"
+      },
+      {
+        "id": "04_creator:43",
+        "event": "BuildingBuildEvent",
+        "handler": "OnBuildingBuildEvent",
+        "role": "register"
+      },
+      {
+        "id": "04_creator:364",
+        "event": "RecreateComponentFromBlueprintRequest",
+        "role": "queue_request"
+      },
+      {
+        "id": "00_base:32",
+        "event": "StartBuildingEvent",
+        "handler": "_OnBuildNew",
+        "role": "register"
+      },
+      {
+        "id": "00_base:33",
+        "event": "StartBuildingEvent",
+        "handler": "OnStartBuildingEvent",
+        "role": "register"
+      },
+      {
+        "id": "00_base:35",
+        "event": "BuildingOverrideEvent",
+        "handler": "_OnOverride",
+        "role": "register"
+      },
+      {
+        "id": "00_base:43",
+        "event": "BuildingBuildEvent",
+        "handler": "OnBuild",
+        "role": "register"
+      },
+      {
+        "id": "00_base:44",
+        "event": "BuildingBuildEndEvent",
+        "handler": "_OnBuildingEnd",
+        "role": "register"
+      },
+      {
+        "id": "00_base:1053",
+        "event": "BuildingBuildEndEvent",
+        "handler": "OnBuildingEnd",
+        "role": "unregister"
+      },
+      {
+        "id": "00_base:1054",
+        "event": "BuildingBuildEndEvent",
+        "handler": "_OnBuildingEnd",
+        "role": "register"
+      },
+      {
+        "id": "04_base:24",
+        "event": "StartBuildingEvent",
+        "handler": "_OnBuildNew",
+        "role": "register"
+      },
+      {
+        "id": "04_base:25",
+        "event": "StartBuildingEvent",
+        "handler": "OnStartBuildingEvent",
+        "role": "register"
+      },
+      {
+        "id": "04_base:27",
+        "event": "BuildingOverrideEvent",
+        "handler": "_OnOverride",
+        "role": "register"
+      },
+      {
+        "id": "04_base:35",
+        "event": "BuildingBuildEvent",
+        "handler": "OnBuild",
+        "role": "register"
+      },
+      {
+        "id": "04_base:36",
+        "event": "BuildingBuildEndEvent",
+        "handler": "_OnBuildingEnd",
+        "role": "register"
+      },
+      {
+        "id": "04_base:1049",
+        "event": "BuildingBuildEndEvent",
+        "handler": "OnBuildingEnd",
+        "role": "unregister"
+      },
+      {
+        "id": "04_base:1050",
+        "event": "BuildingBuildEndEvent",
+        "handler": "_OnBuildingEnd",
+        "role": "register"
+      },
+      {
+        "id": "04_base:1067",
+        "event": "RecreateComponentFromBlueprintRequest",
+        "role": "queue_request"
+      }
+    ],
+    "eventGroups": [
+      {
+        "event": "BuildBuildingRequest",
+        "queued": [
+          "ghost:88"
+        ],
+        "registered": [],
+        "unregistered": []
+      },
+      {
+        "event": "BuildingStartEvent",
+        "queued": [],
+        "registered": [
+          "00_creator:41",
+          "04_creator:41"
+        ],
+        "unregistered": []
+      },
+      {
+        "event": "BuildingBuildEvent",
+        "queued": [],
+        "registered": [
+          "00_creator:43",
+          "04_creator:43",
+          "00_base:43",
+          "04_base:35"
+        ],
+        "unregistered": []
+      },
+      {
+        "event": "RecreateComponentFromBlueprintRequest",
+        "queued": [
+          "00_creator:364",
+          "04_creator:364",
+          "04_base:1067"
+        ],
+        "registered": [],
+        "unregistered": []
+      },
+      {
+        "event": "StartBuildingEvent",
+        "queued": [],
+        "registered": [
+          "00_base:32",
+          "00_base:33",
+          "04_base:24",
+          "04_base:25"
+        ],
+        "unregistered": []
+      },
+      {
+        "event": "BuildingOverrideEvent",
+        "queued": [],
+        "registered": [
+          "00_base:35",
+          "04_base:27"
+        ],
+        "unregistered": []
+      },
+      {
+        "event": "BuildingBuildEndEvent",
+        "queued": [],
+        "registered": [
+          "00_base:44",
+          "00_base:1054",
+          "04_base:36",
+          "04_base:1050"
+        ],
+        "unregistered": [
+          "00_base:1053",
+          "04_base:1049"
+        ]
+      }
+    ],
+    "apis": [
+      {
+        "id": "ghost:96",
+        "service": "BuildingService",
+        "method": "CheckGhostFloorStatus"
+      },
+      {
+        "id": "ghost:98",
+        "service": "BuildingService",
+        "method": "CheckGhostBuildingStatus"
+      },
+      {
+        "id": "ghost:139",
+        "service": "BuildingService",
+        "method": "BlinkBuildingSelector"
+      },
+      {
+        "id": "00_creator:21",
+        "service": "BuildingService",
+        "method": "CalculateBuildTime"
+      },
+      {
+        "id": "00_creator:232",
+        "service": "EntityService",
+        "method": "IsAlive"
+      },
+      {
+        "id": "00_creator:232",
+        "service": "BuildingService",
+        "method": "IsFloor"
+      },
+      {
+        "id": "04_creator:21",
+        "service": "BuildingService",
+        "method": "CalculateBuildTime"
+      },
+      {
+        "id": "04_creator:232",
+        "service": "EntityService",
+        "method": "IsAlive"
+      },
+      {
+        "id": "04_creator:232",
+        "service": "BuildingService",
+        "method": "IsFloor"
+      },
+      {
+        "id": "00_base:16",
+        "service": "BuildingService",
+        "method": "CalculateBuildTime"
+      },
+      {
+        "id": "00_base:271",
+        "service": "BuildingService",
+        "method": "IsBuildingSpaceOccupied"
+      },
+      {
+        "id": "00_base:274",
+        "service": "BuildingService",
+        "method": "EnablePhysics"
+      },
+      {
+        "id": "00_base:292",
+        "service": "BuildingService",
+        "method": "PauseGuiTimer"
+      },
+      {
+        "id": "00_base:336",
+        "service": "BuildingService",
+        "method": "IsBuildingSpaceOccupied"
+      },
+      {
+        "id": "00_base:339",
+        "service": "BuildingService",
+        "method": "ResumeGuiTimer"
+      },
+      {
+        "id": "00_base:341",
+        "service": "BuildingService",
+        "method": "EnablePhysics"
+      },
+      {
+        "id": "00_base:1066",
+        "service": "BuildingService",
+        "method": "IsBuildingFinished"
+      },
+      {
+        "id": "00_base:1066",
+        "service": "EntityService",
+        "method": "GetComponent"
+      },
+      {
+        "id": "04_base:53",
+        "service": "BuildingService",
+        "method": "CalculateBuildTime"
+      },
+      {
+        "id": "04_base:267",
+        "service": "BuildingService",
+        "method": "IsBuildingSpaceOccupied"
+      },
+      {
+        "id": "04_base:270",
+        "service": "BuildingService",
+        "method": "EnablePhysics"
+      },
+      {
+        "id": "04_base:288",
+        "service": "BuildingService",
+        "method": "PauseGuiTimer"
+      },
+      {
+        "id": "04_base:332",
+        "service": "BuildingService",
+        "method": "IsBuildingSpaceOccupied"
+      },
+      {
+        "id": "04_base:335",
+        "service": "BuildingService",
+        "method": "ResumeGuiTimer"
+      },
+      {
+        "id": "04_base:337",
+        "service": "BuildingService",
+        "method": "EnablePhysics"
+      },
+      {
+        "id": "04_base:1062",
+        "service": "BuildingService",
+        "method": "IsBuildingFinished"
+      },
+      {
+        "id": "04_base:1062",
+        "service": "EntityService",
+        "method": "GetComponent"
+      },
+      {
+        "id": "construct_objective:26",
+        "service": "LogService",
+        "method": "Log"
+      },
+      {
+        "id": "construct_objective:57",
+        "service": "BuildingService",
+        "method": "GetFinishedBuildingByBp"
+      },
+      {
+        "id": "construct_objective:61",
+        "service": "BuildingService",
+        "method": "GetFinishedBuildingByName"
+      },
+      {
+        "id": "construct_objective:71",
+        "service": "BuildingService",
+        "method": "GetFinishedBuildingByBp"
+      },
+      {
+        "id": "construct_objective:75",
+        "service": "BuildingService",
+        "method": "GetFinishedBuildingByName"
+      },
+      {
+        "id": "construct_objective:91",
+        "service": "ObjectiveService",
+        "method": "FinishObjectiveByObjectiveId"
+      },
+      {
+        "id": "building_exists:16",
+        "service": "BuildingService",
+        "method": "HasBuildingWithBp"
+      }
+    ],
+    "eventTokenEdges": [],
+    "localExpressionEdges": [
+      {
+        "from": "00_creator:333",
+        "to": "00_creator:335",
+        "kind": "progress_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "00_creator:333",
+        "to": "00_creator:336",
+        "kind": "progress_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "00_creator:336",
+        "to": "00_creator:337",
+        "kind": "progress2_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "00_creator:333",
+        "to": "00_creator:344",
+        "kind": "progress_predicate",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "04_creator:333",
+        "to": "04_creator:335",
+        "kind": "progress_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "04_creator:333",
+        "to": "04_creator:336",
+        "kind": "progress_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "04_creator:336",
+        "to": "04_creator:337",
+        "kind": "progress2_operand",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      },
+      {
+        "from": "04_creator:333",
+        "to": "04_creator:344",
+        "kind": "progress_predicate",
+        "qualification": "local expression dependency; actual execution/binding not proven"
+      }
+    ],
+    "openBridges": [
+      {
+        "from": "ghost:88",
+        "to": "00_creator:41",
+        "missing": [
+          "event dispatch/translation",
+          "instance and active variant binding"
+        ],
+        "why": "request vs registered start event"
+      },
+      {
+        "from": "ghost:88",
+        "to": "04_creator:41",
+        "missing": [
+          "event dispatch/translation",
+          "instance and active variant binding"
+        ],
+        "why": "request vs registered start event"
+      },
+      {
+        "from": "00_creator:344",
+        "to": "00_base:44",
+        "missing": [
+          "branch-body effect and emission",
+          "event/instance binding"
+        ],
+        "why": "predicate vs completion-event registration"
+      },
+      {
+        "from": "04_creator:344",
+        "to": "04_base:36",
+        "missing": [
+          "branch-body effect and emission",
+          "event/instance binding"
+        ],
+        "why": "predicate vs completion-event registration"
+      },
+      {
+        "from": "04_base:1062",
+        "to": "construct_objective:57",
+        "missing": [
+          "effective predicate/query semantic correspondence",
+          "same entity and query scope"
+        ],
+        "why": "finished predicate vs finished collection query"
+      },
+      {
+        "from": "construct_objective:57",
+        "to": "construct_objective:91",
+        "missing": [
+          "count-to-progress assignment and actual success guard"
+        ],
+        "why": "count query vs objective completion call"
+      }
+    ],
+    "queries": [
+      {
+        "goal": "local progress-derived offsets",
+        "supported": [
+          "00_creator:333",
+          "00_creator:335",
+          "00_creator:336",
+          "00_creator:337",
+          "04_creator:333",
+          "04_creator:335",
+          "04_creator:336",
+          "04_creator:337"
+        ],
+        "need": [
+          "qualified duration/limit/width",
+          "same variant and scope",
+          "finite numeric domain"
+        ],
+        "effect": "local numerical values only"
+      },
+      {
+        "goal": "construction requested",
+        "supported": [
+          "ghost:88"
+        ],
+        "need": [
+          "reachability of request statement",
+          "actual scoped operands",
+          "queue semantics if claiming dispatched event"
+        ],
+        "effect": "unknown"
+      },
+      {
+        "goal": "construction completed",
+        "supported": [
+          "00_creator:344",
+          "04_creator:344",
+          "00_base:44",
+          "04_base:36",
+          "04_base:1062"
+        ],
+        "need": [
+          "active instance/variant",
+          "dispatch/handler path",
+          "branch effect or independent effective completion predicate"
+        ],
+        "effect": "unknown"
+      },
+      {
+        "goal": "objective success",
+        "supported": [
+          "construct_objective:57",
+          "construct_objective:71",
+          "construct_objective:91"
+        ],
+        "need": [
+          "query branch and scope",
+          "returned matching set/count",
+          "progress-to-success guard",
+          "objective identity and service semantics"
+        ],
+        "effect": "unknown"
+      }
+    ],
+    "conditionalArithmetic": [
+      {
+        "assumed": {
+          "duration": 0,
+          "limit": 10,
+          "width": 2
+        },
+        "progress": 0,
+        "progress2": 0,
+        "offset1": 0,
+        "offset2": 0,
+        "check": true,
+        "effect": "unknown"
+      },
+      {
+        "assumed": {
+          "duration": 5,
+          "limit": 10,
+          "width": 2
+        },
+        "progress": 0.5,
+        "progress2": 0.45,
+        "offset1": 0.7780731968879212,
+        "offset2": 0.2010144290380848,
+        "check": true,
+        "effect": "unknown"
+      },
+      {
+        "assumed": {
+          "duration": 10,
+          "limit": 10,
+          "width": 2
+        },
+        "progress": 1,
+        "progress2": 0.9,
+        "offset1": -0.977530117665097,
+        "offset2": -0.4020288580761696,
+        "check": true,
+        "effect": "unknown"
+      },
+      {
+        "assumed": {
+          "duration": 12,
+          "limit": 10,
+          "width": 2
+        },
+        "progress": 1.2,
+        "progress2": 1.08,
+        "offset1": -0.7727644875559871,
+        "offset2": 0.3179711419238308,
+        "check": true,
+        "effect": "unknown"
+      },
+      {
+        "assumed": {
+          "duration": 5,
+          "limit": 10,
+          "width": 4
+        },
+        "progress": 0.5,
+        "progress2": 0.9,
+        "offset1": -0.977530117665097,
+        "offset2": -0.4020288580761696,
+        "check": true,
+        "effect": "unknown"
+      }
+    ],
+    "checks": {
+      "allNodesLocated": true,
+      "allJoinsLocated": true,
+      "eightLocalDeps": true,
+      "localExpressionLinesAgree": true,
+      "distinctVariantDigests": true,
+      "requestNotStart": true,
+      "completionNotEmitted": true,
+      "noEventJoinPromoted": true,
+      "commentNotApi": true,
+      "sameNameNotIdentity": true,
+      "allQueryRefs": true,
+      "arithmetic": true,
+      "priorFourCertificates": true,
+      "consumerScoped": true
+    },
+    "limits": [
+      "Selected historical line projections only; no original body, full AST/control-flow graph, active loader, event dispatch or service implementation newly observed.",
+      "Only syntactic calls/registrations in selected projection; absent producer means unobserved in this projection, not absent in game. Source order is not execution order. No same-name edge implies effect.",
+      "Conditional numeric calculations use hypothetical input and host math, not actual Lua execution. Width semantic/units and floating-point equivalence unknown. No animation, completion, payment or objective state effect proven.",
+      "Open bridges are research obligations for these named questions, not proven globally minimal raw file set. No new Game knowledge admission."
+    ]
+  }
+}
