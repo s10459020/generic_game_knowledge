@@ -1,0 +1,70 @@
+{
+  "schema": "ggk.r3.construction-evidence.literal-comparison",
+  "status": "derived_literal_only",
+  "comparisons": [
+    {
+      "left": "buildings/resources/carbonium_factory",
+      "right": "buildings/energy/plant_biomass_powerplant",
+      "field": "construction.duration_token",
+      "leftValue": [
+        "10"
+      ],
+      "rightValue": [
+        "10"
+      ],
+      "result": "same literal [10]"
+    },
+    {
+      "left": "buildings/resources/carbonium_factory",
+      "right": "buildings/energy/plant_biomass_powerplant",
+      "field": "construction.require_reference",
+      "leftValue": [
+        "\"headquarters\""
+      ],
+      "rightValue": [
+        "\"headquarters\""
+      ],
+      "result": "same literal [headquarters]"
+    },
+    {
+      "left": "buildings/resources/carbonium_factory",
+      "right": "buildings/energy/plant_biomass_powerplant",
+      "field": "construction.declared_quantity.carbonium",
+      "leftValue": [
+        "\"50\""
+      ],
+      "rightValue": [
+        "\"100\""
+      ],
+      "result": "different literals [50] vs [100]"
+    },
+    {
+      "left": "buildings/resources/carbonium_factory",
+      "right": "buildings/energy/plant_biomass_powerplant",
+      "field": "implementation.script_reference",
+      "leftValue": [
+        "\"lua/buildings/resources/carbonium_factory.lua\""
+      ],
+      "rightValue": [
+        "\"lua/buildings/resources/carbonium_factory.lua\""
+      ],
+      "result": "same declared reference literal"
+    }
+  ],
+  "contrast": {
+    "subject": "buildings/energy/plant_biomass_powerplant",
+    "additionalDeclaredField": "steel",
+    "value": [
+      "\"20\""
+    ],
+    "note": "literal presence only; payment semantics unknown"
+  },
+  "notInferred": [
+    "seconds",
+    "rate",
+    "completion threshold",
+    "resource payment",
+    "operational transition"
+  ]
+}
+

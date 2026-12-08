@@ -1,0 +1,270 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:construction-evidence-r1",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/manifest.json",
+    "revision": "497263c230270aebc40ef6f1d061b926230affd4",
+    "digest": "640283c4cb01176a5444cbb2eb51e9cfa6f56778",
+    "selector": "manifest"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:building-native-ref",
+      "revision": "rb-r3-energy-pilot-1"
+    }
+  ],
+  "changes": {
+    "source": [],
+    "analyze": [
+      {
+        "schema": "ggk.record.r3",
+        "id": "riftbreaker:observation:construction:M.action",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "steam:780310:22623738",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          },
+          "knowledgeRevision": "rb-r3-construction-evidence-r1",
+          "mode": "fixed_legacy_static_projection"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "mechanismRef": {
+            "scope": "riftbreaker",
+            "id": "mechanism:construction_candidate",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+          },
+          "role": "construction.request_and_checks",
+          "nativeContext": "bounded_script_variant:ghost",
+          "observations": [
+            {
+              "line": 88,
+              "observation": "QueueEvent(\"BuildBuildingRequest\", INVALID_ID, self.playerId, self.blueprint, transform, true , {})"
+            },
+            {
+              "line": 96,
+              "observation": "test = BuildingService:CheckGhostFloorStatus( self.playerId, entity, transform, self.blueprint )"
+            },
+            {
+              "line": 98,
+              "observation": "test = BuildingService:CheckGhostBuildingStatus( self.playerId, entity, transform, self.blueprint, id)"
+            },
+            {
+              "line": 112,
+              "observation": "local canBuild = testReflection.flag == CBF_CAN_BUILD or testReflection.flag == CBF_ONE_GRID_FLOOR or testReflection.flag == CBF_OVERRIDES"
+            },
+            {
+              "line": 147,
+              "observation": "local missingResources = testReflection.missing_resources"
+            }
+          ],
+          "applicability": "building-specific runtime applicability unresolved",
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state"
+          ]
+        },
+        "inputs": [],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+            "selector": "snapshot.view.claims.M.action"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state"
+          ]
+        }
+      },
+      {
+        "schema": "ggk.record.r3",
+        "id": "riftbreaker:observation:construction:M.time",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "steam:780310:22623738",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          },
+          "knowledgeRevision": "rb-r3-construction-evidence-r1",
+          "mode": "fixed_legacy_static_projection"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "mechanismRef": {
+            "scope": "riftbreaker",
+            "id": "mechanism:construction_candidate",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+          },
+          "role": "construction.time_processing",
+          "nativeContext": "bounded_script_variant:00_creator",
+          "observations": [
+            {
+              "line": 21,
+              "observation": "return BuildingService:CalculateBuildTime( self.parent );"
+            },
+            {
+              "line": 24,
+              "observation": "local time = self.data:GetFloatOrDefault( \"building_time\", 1 )"
+            },
+            {
+              "line": 333,
+              "observation": "local progress = currentDuration / state:GetDurationLimit()"
+            }
+          ],
+          "applicability": "building-specific runtime applicability unresolved",
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state",
+            "compatible numeric units and positive duration limit remain unverified"
+          ]
+        },
+        "inputs": [],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+            "selector": "snapshot.view.claims.M.time"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state",
+            "compatible numeric units and positive duration limit remain unverified"
+          ]
+        }
+      },
+      {
+        "schema": "ggk.record.r3",
+        "id": "riftbreaker:observation:construction:M.complete",
+        "kind": "analyze.observation",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "steam:780310:22623738",
+            "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+          },
+          "knowledgeRevision": "rb-r3-construction-evidence-r1",
+          "mode": "fixed_legacy_static_projection"
+        },
+        "status": "ok",
+        "qualification": "observed",
+        "content": {
+          "mechanismRef": {
+            "scope": "riftbreaker",
+            "id": "mechanism:construction_candidate",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+          },
+          "role": "construction.completion_observation",
+          "nativeContext": "bounded_script_variant:04_base",
+          "observations": [
+            {
+              "line": 36,
+              "observation": "self:RegisterHandler( self.entity, \"BuildingBuildEndEvent\", \"_OnBuildingEnd\" )"
+            },
+            {
+              "line": 1062,
+              "observation": "if ( BuildingService:IsBuildingFinished( self.entity ) and not EntityService:GetComponent( self.entity, \"InteractiveComponent\" ) ) then"
+            },
+            {
+              "line": 1067,
+              "observation": "QueueEvent(\"RecreateComponentFromBlueprintRequest\", self.entity, \"InteractiveComponent\" )"
+            }
+          ],
+          "applicability": "building-specific runtime applicability unresolved",
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state",
+            "event handler and conditional component recreation do not prove event occurrence"
+          ]
+        },
+        "inputs": [],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+            "revision": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+            "digest": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3",
+            "selector": "snapshot.view.claims.M.complete"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "static consumer observation only",
+            "building-specific variant applicability unresolved",
+            "no proof of accepted placement, resource debit, elapsed real time or operational state",
+            "event handler and conditional component recreation do not prove event occurrence"
+          ]
+        }
+      }
+    ],
+    "game": [],
+    "app": []
+  },
+  "unresolvedRefs": [],
+  "verificationRefs": [
+    {
+      "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/verification.json",
+      "revision": "12ff5c0a97f6ab7ad15b7220115fdb492fa7a15d",
+      "digest": "2ba6ea0870bfe5cd0b81dfc8cd88b4f36fb03e9b"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/execution.json",
+    "revision": "2cc74bc5d27f791fecab6839cb110a512bdf1d08",
+    "digest": "6dfd1a048ab0aba36b229c2aa7a7f6871b8358a0"
+  },
+  "extensions": {
+    "evidenceOnly": true,
+    "semanticAdjudication": "receiver ChatGPT; not performed here",
+    "nativeEvidenceScope": "fixed R5 projection of ghost/creator/base script contexts and selected building declarations",
+    "supportedPremises": [
+      "M.action contains a build request and ghost checks in the fixed ghost.lua projection",
+      "M.time contains CalculateBuildTime, building_time default lookup and currentDuration/durationLimit expression",
+      "M.complete registers BuildingBuildEndEvent and conditionally requests InteractiveComponent recreation",
+      "selected building literals and source locators are preserved for carbonium_factory and plant_biomass_powerplant"
+    ],
+    "unsupportedPremises": [
+      "which creator/base variant is effective for each building",
+      "binding and unit of building_time or duration limit",
+      "actual resource payment/debit and accepted placement",
+      "actual event occurrence, completion state or operational effect",
+      "causal connection from a building declaration to the consumer script"
+    ],
+    "freshAcquisition": "not performed; no local game source was available in the shared workspace and fixed legal evidence was sufficient for this bounded return"
+  }
+}
+

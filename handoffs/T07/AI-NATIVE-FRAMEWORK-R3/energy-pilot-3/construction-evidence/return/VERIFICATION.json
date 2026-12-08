@@ -1,0 +1,36 @@
+{
+  "schema": "ggk.r3.construction-evidence.verification",
+  "deliveryId": "R3-CONSTRUCTION-EVIDENCE-R1",
+  "status": "pass",
+  "checks": [
+    {
+      "id": "official_spec_sha256",
+      "pass": true
+    },
+    {
+      "id": "fixed_r5_blob_and_raw_hash",
+      "pass": true
+    },
+    {
+      "id": "mechanism_triplet_present",
+      "pass": true
+    },
+    {
+      "id": "building_literal_crosscheck",
+      "pass": true
+    },
+    {
+      "id": "negative_runtime_boundary",
+      "pass": true
+    }
+  ],
+  "evidenceType": "fixed historical static projection plus independent literal extraction",
+  "independentMethod": "Python JSON parsing, exact role/value selection, source locator/hash checks and literal comparison",
+  "notRun": [
+    "fresh local native acquisition",
+    "gameplay/runtime observation",
+    "engine reverse engineering",
+    "semantic completion or Guide derivation"
+  ]
+}
+

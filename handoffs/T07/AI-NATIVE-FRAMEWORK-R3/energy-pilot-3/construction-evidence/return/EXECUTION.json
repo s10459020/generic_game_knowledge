@@ -1,0 +1,28 @@
+{
+  "schema": "ggk.r3.construction-evidence.execution",
+  "deliveryId": "R3-CONSTRUCTION-EVIDENCE-R1",
+  "status": "pass",
+  "command": "python tools/R3_CONSTRUCTION_EVIDENCE_R1.py --out-dir construction-evidence-r1-return",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "operations": [
+    "read fixed R3 spec",
+    "read fixed energy-pilot-3 manifest",
+    "read fixed R5 workspace-state",
+    "select exact construction claims",
+    "cross-check literals and hashes",
+    "write bounded return artifacts"
+  ],
+  "inputs": {
+    "specCommit": "c1cd060eb93df82ece8c44fdf17bb955f6ca5f19",
+    "manifestCommit": "497263c230270aebc40ef6f1d061b926230affd4",
+    "r5Commit": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6"
+  },
+  "failures": [],
+  "humanIntervention": "none during execution; user initiated continuation",
+  "limitations": [
+    "no local game source available",
+    "fixed R5 build identity is historical and not revalidated as current build",
+    "no runtime behavior evidence"
+  ]
+}
+
