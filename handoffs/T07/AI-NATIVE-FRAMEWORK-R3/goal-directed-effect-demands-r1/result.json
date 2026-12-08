@@ -1,0 +1,777 @@
+{
+  "schema": "ggk.research.goal-directed-effect-demands.v1",
+  "inputs": [
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/effect-chain-r1/result.json",
+      "commit": "d0c8d4901773629bd86d3cf5e1ecf4d9235caec3",
+      "blob": "4601d4a1fab196a3146fcb355c6c9b7469f643d2"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/effective-rule-evidence-r1/result.json",
+      "commit": "d84c33fb53a99cc3b0ace76b6cc86ec9418742c3",
+      "blob": "514596f43a0c2ac4d9f31783dee5eae67fb49e7a"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/resource-demand-composition-r1/result.json",
+      "commit": "ffb6fe223aee4a5355fac4493a13a00a1e282c8b",
+      "blob": "3e1305ba0a55c5d4b106be8d6a9b26bbb7dafce2"
+    }
+  ],
+  "method": "function study(chain,rule,resource){\n const revision=\"rb-r3-energy-pilot-1\",subject=resource.profiles.find(p=>p.identity[2]===\"00_win_data.zip\"&&p.identity[3].endsWith(\"/carbonium_factory.ent\")).identity;\n const nodes=new Set(chain.nodes.map(n=>n.id)),defs={};\n const d=(id,scope,need,anchors,kind=\"static_rule\")=>{defs[id]={id,scope,need,anchors,kind};return id};\n const obj=\"K00:\"+subject[5],ctx=\"00_creator:construction.script_local\",state=\"scenario-A:K00:t0\",goal=\"scenario-A:K00:t1\";\n d(\"literal\",obj,\"declared building_time\",[],\"literal\");\n d(\"bind\",obj,\"effective loader/blueprint/script occurrence mapping\",[\"00_creator:21\"]);\n d(\"provider\",ctx,\"time-provider branch and effective service or fallback semantics\",[\"00_creator:16\",\"00_creator:17\",\"00_creator:20\",\"00_creator:21\",\"00_creator:24\"]);\n d(\"units\",ctx,\"compatible units and duration-limit binding\",[\"00_creator:333\"]);\n d(\"operands\",state,\"qualified local duration and limit in same invocation\",[\"00_creator:333\"],\"state_input\");\n d(\"width\",state,\"qualified width in same invocation\",[\"00_creator:335\"],\"state_input\");\n d(\"p\",state,\"qualified P=true\",[\"00_creator:344\"],\"state_input\");\n d(\"c\",state,\"qualified C=true\",[\"00_creator:344\"],\"state_input\");\n d(\"m\",state,\"qualified M=true\",[\"00_creator:344\"],\"state_input\");\n d(\"reach\",state,\"statement reachability and operand binding\",[\"ghost:88\"]);\n d(\"dispatch\",obj,\"request acceptance/dispatch and entity/event identity\",[\"ghost:88\",\"00_creator:41\"]);\n d(\"effect\",obj,\"actual completion effect and state-machine path\",[\"00_creator:344\",\"00_base:44\"]);\n d(\"finishedSem\",obj,\"effective finished predicate meaning and applicability\",[\"04_base:1062\"]);\n d(\"finishedValue\",state,\"qualified finished value for named entity/time\",[\"04_base:1062\"],\"state_input\");\n d(\"cost\",obj,\"effective full cost and resource identity/units\",[]);\n d(\"payment\",obj,\"payment/reservation/refund effect and scope\",[\"ghost:147\"]);\n d(\"stock\",state,\"initial stock and action preconditions\",[],\"state_input\");\n d(\"query\",goal,\"finished-count query semantics, identity and search scope\",[\"construct_objective:57\",\"construct_objective:71\"]);\n d(\"count\",goal,\"qualified matching count for objective scope\",[\"construct_objective:57\"],\"state_input\");\n d(\"guard\",goal,\"count-to-progress and success guard\",[\"construct_objective:57\",\"construct_objective:91\"]);\n d(\"objectiveEffect\",goal,\"objective service effect for named objective\",[\"construct_objective:91\"]);\n const A=(...args)=>({and:args}),O=(...args)=>({or:args});\n // routes are research candidates, not admitted mechanisms\n const complete=A(\"bind\",\"reach\",\"dispatch\",\"effect\",\"stock\"),localBranch=O(\"p\",A(\"c\",\"m\"));\n const questions=[\n {id:\"Q1\",kind:\"wiki\",q:\"K00 declared building_time?\",expr:\"literal\"},\n {id:\"Q2\",kind:\"wiki\",q:\"numeric local progress-derived offsets?\",expr:A(\"operands\",\"units\",\"width\")},\n {id:\"Q3\",kind:\"wiki\",q:\"local branch true?\",expr:localBranch},\n {id:\"Q4\",kind:\"wiki\",q:\"effective construction duration?\",expr:A(\"bind\",\"provider\",\"units\")},\n {id:\"Q5\",kind:\"wiki\",q:\"is named entity already finished at t0?\",expr:A(\"bind\",\"finishedSem\",\"finishedValue\")},\n {id:\"Q6\",kind:\"guide\",q:\"achieve finished building from given unbuilt t0?\",expr:complete},\n {id:\"Q7\",kind:\"guide\",q:\"achieve finished building and account for payment?\",expr:A(complete,\"cost\",\"payment\")},\n {id:\"Q8\",kind:\"wiki\",q:\"can scoped objective success be inferred from count?\",expr:A(\"query\",\"count\",\"guard\",\"objectiveEffect\")},\n {id:\"Q9\",kind:\"guide\",q:\"achieve objective success by building this entity?\",expr:A(complete,\"query\",\"guard\",\"objectiveEffect\", \"count\")}\n ];\n const uniq=a=>[...new Set(a)].sort(),min=sets=>{const u=[...new Map(sets.map(x=>[JSON.stringify(uniq(x)),uniq(x)])).values()];return u.filter(x=>!u.some(y=>y.length<x.length&&y.every(k=>x.includes(k))))};\n const expand=e=>typeof e===\"string\"?[[e]]:e.or?min(e.or.flatMap(expand)):min(e.and.reduce((a,b)=>a.flatMap(x=>expand(b).map(y=>uniq([...x,...y]))),[[]]));\n const known=[{id:\"literal\",scope:defs.literal.scope,revision,qualification:\"native_declaration\",value:resource.profiles.find(p=>JSON.stringify(p.identity)===JSON.stringify(subject)).buildFields.find(x=>x.name===\"building_time\").entries[0].numeric}];\n const resolve=(q,evidence=known)=>{const usable=id=>evidence.some(x=>x.id===id&&x.scope===defs[id].scope&&x.revision===revision&&[\"native_declaration\",\"synthetic_qualified\"].includes(x.qualification));const routes=expand(q.expr),frontier=min(routes.map(s=>s.filter(x=>!usable(x))));return {id:q.id,kind:q.kind,question:q.q,proofRoutes:routes,missingAlternatives:frontier,used:uniq(routes.flat().filter(usable)),resultKind:frontier.some(x=>!x.length)?q.kind===\"guide\"?\"conditional\": \"supported\":q.kind===\"guide\"?\"insufficient_evidence\":\"partial\",synthetic:evidence.some(x=>x.qualification===\"synthetic_qualified\"),worldTransitionVerified:false}};\n const results=questions.map(q=>resolve(q)),get=id=>questions.find(x=>x.id===id),synth=(id,override={})=>({id,scope:defs[id].scope,revision,qualification:\"synthetic_qualified\",...override}),run=(id,ids)=>resolve(get(id),[...known,...ids.map(x=>typeof x===\"string\"?synth(x):x)]);\n const test={pAlone:run(\"Q3\",[\"p\"]).missingAlternatives.some(x=>x.length===0),cmTogether:run(\"Q3\",[\"c\",\"m\"]).missingAlternatives.some(x=>x.length===0),wrongScope:!run(\"Q3\",[synth(\"p\",{scope:\"other entity/time\"})]).missingAlternatives.some(x=>x.length===0),wrongRevision:!run(\"Q3\",[synth(\"p\",{revision:\"stale\"})]).missingAlternatives.some(x=>x.length===0),literalNotDuration:results.find(x=>x.id===\"Q4\").missingAlternatives[0].includes(\"provider\"),observationNotAction:run(\"Q6\",[\"bind\",\"finishedSem\",\"finishedValue\"]).missingAlternatives[0].includes(\"effect\"),completionNotPayment:run(\"Q7\",[\"bind\",\"reach\",\"dispatch\",\"effect\",\"stock\"]).missingAlternatives[0].join(\",\")===\"cost,payment\",noProofFromEventName:results.find(x=>x.id===\"Q6\").missingAlternatives[0].includes(\"dispatch\"),objectiveNotBuilding:run(\"Q9\",[\"query\",\"count\",\"guard\",\"objectiveEffect\"]).missingAlternatives[0].includes(\"effect\"),syntheticNeverFeasible:run(\"Q6\",[\"bind\",\"reach\",\"dispatch\",\"effect\",\"stock\"]).resultKind===\"conditional\",allRefs: Object.values(defs).every(x=>x.anchors.every(a=>nodes.has(a))),noActualGuide:results.filter(x=>x.kind===\"guide\").every(x=>x.resultKind===\"insufficient_evidence\"),allPriorTrueRoutes:rule.minimal.filter(x=>x.result===true).length===2,allNoWorld:results.every(x=>!x.worldTransitionVerified)};\n const union=uniq(results.flatMap(x=>x.missingAlternatives.flat())),perQuestion=results.map(x=>({id:x.id,alternatives:x.missingAlternatives,counts:x.missingAlternatives.map(a=>a.length)}));\n return {revision,subject,definitions:defs,questions,known,results,frontier:{union,perQuestion,distinctObligationCount:union.length,scope:\"selected modeled questions, not source file count or measured cost\"},tests:test,limits:[\"Q1 is a traceable accepted declaration; others are hypothetical research questions, not user live states.\",\"Obligation design and candidate causal routes are analyst-generated from fixed evidence; not independently discovered complete causal graph or proven necessary/sufficient for engine behavior.\",\"Only Q3 local truth certificates inherit logical minimality; remaining sets are minimal relative to modeled routes, not globally minimal native evidence.\",\"No actual runtime state or effect, no new native acquisition, no new admitted Game record. Synthetic evidence used only for control tests. No measured retrieval savings.\"]};\n}",
+  "result": {
+    "revision": "rb-r3-energy-pilot-1",
+    "subject": [
+      "riftbreaker:source:snapshot",
+      "rb-r3-energy-pilot-1",
+      "00_win_data.zip",
+      "entities/buildings/resources/carbonium_factory.ent",
+      1,
+      "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b"
+    ],
+    "definitions": {
+      "literal": {
+        "id": "literal",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "declared building_time",
+        "anchors": [],
+        "kind": "literal"
+      },
+      "bind": {
+        "id": "bind",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "effective loader/blueprint/script occurrence mapping",
+        "anchors": [
+          "00_creator:21"
+        ],
+        "kind": "static_rule"
+      },
+      "provider": {
+        "id": "provider",
+        "scope": "00_creator:construction.script_local",
+        "need": "time-provider branch and effective service or fallback semantics",
+        "anchors": [
+          "00_creator:16",
+          "00_creator:17",
+          "00_creator:20",
+          "00_creator:21",
+          "00_creator:24"
+        ],
+        "kind": "static_rule"
+      },
+      "units": {
+        "id": "units",
+        "scope": "00_creator:construction.script_local",
+        "need": "compatible units and duration-limit binding",
+        "anchors": [
+          "00_creator:333"
+        ],
+        "kind": "static_rule"
+      },
+      "operands": {
+        "id": "operands",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified local duration and limit in same invocation",
+        "anchors": [
+          "00_creator:333"
+        ],
+        "kind": "state_input"
+      },
+      "width": {
+        "id": "width",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified width in same invocation",
+        "anchors": [
+          "00_creator:335"
+        ],
+        "kind": "state_input"
+      },
+      "p": {
+        "id": "p",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified P=true",
+        "anchors": [
+          "00_creator:344"
+        ],
+        "kind": "state_input"
+      },
+      "c": {
+        "id": "c",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified C=true",
+        "anchors": [
+          "00_creator:344"
+        ],
+        "kind": "state_input"
+      },
+      "m": {
+        "id": "m",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified M=true",
+        "anchors": [
+          "00_creator:344"
+        ],
+        "kind": "state_input"
+      },
+      "reach": {
+        "id": "reach",
+        "scope": "scenario-A:K00:t0",
+        "need": "statement reachability and operand binding",
+        "anchors": [
+          "ghost:88"
+        ],
+        "kind": "static_rule"
+      },
+      "dispatch": {
+        "id": "dispatch",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "request acceptance/dispatch and entity/event identity",
+        "anchors": [
+          "ghost:88",
+          "00_creator:41"
+        ],
+        "kind": "static_rule"
+      },
+      "effect": {
+        "id": "effect",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "actual completion effect and state-machine path",
+        "anchors": [
+          "00_creator:344",
+          "00_base:44"
+        ],
+        "kind": "static_rule"
+      },
+      "finishedSem": {
+        "id": "finishedSem",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "effective finished predicate meaning and applicability",
+        "anchors": [
+          "04_base:1062"
+        ],
+        "kind": "static_rule"
+      },
+      "finishedValue": {
+        "id": "finishedValue",
+        "scope": "scenario-A:K00:t0",
+        "need": "qualified finished value for named entity/time",
+        "anchors": [
+          "04_base:1062"
+        ],
+        "kind": "state_input"
+      },
+      "cost": {
+        "id": "cost",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "effective full cost and resource identity/units",
+        "anchors": [],
+        "kind": "static_rule"
+      },
+      "payment": {
+        "id": "payment",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "need": "payment/reservation/refund effect and scope",
+        "anchors": [
+          "ghost:147"
+        ],
+        "kind": "static_rule"
+      },
+      "stock": {
+        "id": "stock",
+        "scope": "scenario-A:K00:t0",
+        "need": "initial stock and action preconditions",
+        "anchors": [],
+        "kind": "state_input"
+      },
+      "query": {
+        "id": "query",
+        "scope": "scenario-A:K00:t1",
+        "need": "finished-count query semantics, identity and search scope",
+        "anchors": [
+          "construct_objective:57",
+          "construct_objective:71"
+        ],
+        "kind": "static_rule"
+      },
+      "count": {
+        "id": "count",
+        "scope": "scenario-A:K00:t1",
+        "need": "qualified matching count for objective scope",
+        "anchors": [
+          "construct_objective:57"
+        ],
+        "kind": "state_input"
+      },
+      "guard": {
+        "id": "guard",
+        "scope": "scenario-A:K00:t1",
+        "need": "count-to-progress and success guard",
+        "anchors": [
+          "construct_objective:57",
+          "construct_objective:91"
+        ],
+        "kind": "static_rule"
+      },
+      "objectiveEffect": {
+        "id": "objectiveEffect",
+        "scope": "scenario-A:K00:t1",
+        "need": "objective service effect for named objective",
+        "anchors": [
+          "construct_objective:91"
+        ],
+        "kind": "static_rule"
+      }
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "kind": "wiki",
+        "q": "K00 declared building_time?",
+        "expr": "literal"
+      },
+      {
+        "id": "Q2",
+        "kind": "wiki",
+        "q": "numeric local progress-derived offsets?",
+        "expr": {
+          "and": [
+            "operands",
+            "units",
+            "width"
+          ]
+        }
+      },
+      {
+        "id": "Q3",
+        "kind": "wiki",
+        "q": "local branch true?",
+        "expr": {
+          "or": [
+            "p",
+            {
+              "and": [
+                "c",
+                "m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q4",
+        "kind": "wiki",
+        "q": "effective construction duration?",
+        "expr": {
+          "and": [
+            "bind",
+            "provider",
+            "units"
+          ]
+        }
+      },
+      {
+        "id": "Q5",
+        "kind": "wiki",
+        "q": "is named entity already finished at t0?",
+        "expr": {
+          "and": [
+            "bind",
+            "finishedSem",
+            "finishedValue"
+          ]
+        }
+      },
+      {
+        "id": "Q6",
+        "kind": "guide",
+        "q": "achieve finished building from given unbuilt t0?",
+        "expr": {
+          "and": [
+            "bind",
+            "reach",
+            "dispatch",
+            "effect",
+            "stock"
+          ]
+        }
+      },
+      {
+        "id": "Q7",
+        "kind": "guide",
+        "q": "achieve finished building and account for payment?",
+        "expr": {
+          "and": [
+            {
+              "and": [
+                "bind",
+                "reach",
+                "dispatch",
+                "effect",
+                "stock"
+              ]
+            },
+            "cost",
+            "payment"
+          ]
+        }
+      },
+      {
+        "id": "Q8",
+        "kind": "wiki",
+        "q": "can scoped objective success be inferred from count?",
+        "expr": {
+          "and": [
+            "query",
+            "count",
+            "guard",
+            "objectiveEffect"
+          ]
+        }
+      },
+      {
+        "id": "Q9",
+        "kind": "guide",
+        "q": "achieve objective success by building this entity?",
+        "expr": {
+          "and": [
+            {
+              "and": [
+                "bind",
+                "reach",
+                "dispatch",
+                "effect",
+                "stock"
+              ]
+            },
+            "query",
+            "guard",
+            "objectiveEffect",
+            "count"
+          ]
+        }
+      }
+    ],
+    "known": [
+      {
+        "id": "literal",
+        "scope": "K00:d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "revision": "rb-r3-energy-pilot-1",
+        "qualification": "native_declaration",
+        "value": "10"
+      }
+    ],
+    "results": [
+      {
+        "id": "Q1",
+        "kind": "wiki",
+        "question": "K00 declared building_time?",
+        "proofRoutes": [
+          [
+            "literal"
+          ]
+        ],
+        "missingAlternatives": [
+          []
+        ],
+        "used": [
+          "literal"
+        ],
+        "resultKind": "supported",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q2",
+        "kind": "wiki",
+        "question": "numeric local progress-derived offsets?",
+        "proofRoutes": [
+          [
+            "operands",
+            "units",
+            "width"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "operands",
+            "units",
+            "width"
+          ]
+        ],
+        "used": [],
+        "resultKind": "partial",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q3",
+        "kind": "wiki",
+        "question": "local branch true?",
+        "proofRoutes": [
+          [
+            "p"
+          ],
+          [
+            "c",
+            "m"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "p"
+          ],
+          [
+            "c",
+            "m"
+          ]
+        ],
+        "used": [],
+        "resultKind": "partial",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q4",
+        "kind": "wiki",
+        "question": "effective construction duration?",
+        "proofRoutes": [
+          [
+            "bind",
+            "provider",
+            "units"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "bind",
+            "provider",
+            "units"
+          ]
+        ],
+        "used": [],
+        "resultKind": "partial",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q5",
+        "kind": "wiki",
+        "question": "is named entity already finished at t0?",
+        "proofRoutes": [
+          [
+            "bind",
+            "finishedSem",
+            "finishedValue"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "bind",
+            "finishedSem",
+            "finishedValue"
+          ]
+        ],
+        "used": [],
+        "resultKind": "partial",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q6",
+        "kind": "guide",
+        "question": "achieve finished building from given unbuilt t0?",
+        "proofRoutes": [
+          [
+            "bind",
+            "dispatch",
+            "effect",
+            "reach",
+            "stock"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "bind",
+            "dispatch",
+            "effect",
+            "reach",
+            "stock"
+          ]
+        ],
+        "used": [],
+        "resultKind": "insufficient_evidence",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q7",
+        "kind": "guide",
+        "question": "achieve finished building and account for payment?",
+        "proofRoutes": [
+          [
+            "bind",
+            "cost",
+            "dispatch",
+            "effect",
+            "payment",
+            "reach",
+            "stock"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "bind",
+            "cost",
+            "dispatch",
+            "effect",
+            "payment",
+            "reach",
+            "stock"
+          ]
+        ],
+        "used": [],
+        "resultKind": "insufficient_evidence",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q8",
+        "kind": "wiki",
+        "question": "can scoped objective success be inferred from count?",
+        "proofRoutes": [
+          [
+            "count",
+            "guard",
+            "objectiveEffect",
+            "query"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "count",
+            "guard",
+            "objectiveEffect",
+            "query"
+          ]
+        ],
+        "used": [],
+        "resultKind": "partial",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      },
+      {
+        "id": "Q9",
+        "kind": "guide",
+        "question": "achieve objective success by building this entity?",
+        "proofRoutes": [
+          [
+            "bind",
+            "count",
+            "dispatch",
+            "effect",
+            "guard",
+            "objectiveEffect",
+            "query",
+            "reach",
+            "stock"
+          ]
+        ],
+        "missingAlternatives": [
+          [
+            "bind",
+            "count",
+            "dispatch",
+            "effect",
+            "guard",
+            "objectiveEffect",
+            "query",
+            "reach",
+            "stock"
+          ]
+        ],
+        "used": [],
+        "resultKind": "insufficient_evidence",
+        "synthetic": false,
+        "worldTransitionVerified": false
+      }
+    ],
+    "frontier": {
+      "union": [
+        "bind",
+        "c",
+        "cost",
+        "count",
+        "dispatch",
+        "effect",
+        "finishedSem",
+        "finishedValue",
+        "guard",
+        "m",
+        "objectiveEffect",
+        "operands",
+        "p",
+        "payment",
+        "provider",
+        "query",
+        "reach",
+        "stock",
+        "units",
+        "width"
+      ],
+      "perQuestion": [
+        {
+          "id": "Q1",
+          "alternatives": [
+            []
+          ],
+          "counts": [
+            0
+          ]
+        },
+        {
+          "id": "Q2",
+          "alternatives": [
+            [
+              "operands",
+              "units",
+              "width"
+            ]
+          ],
+          "counts": [
+            3
+          ]
+        },
+        {
+          "id": "Q3",
+          "alternatives": [
+            [
+              "p"
+            ],
+            [
+              "c",
+              "m"
+            ]
+          ],
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Q4",
+          "alternatives": [
+            [
+              "bind",
+              "provider",
+              "units"
+            ]
+          ],
+          "counts": [
+            3
+          ]
+        },
+        {
+          "id": "Q5",
+          "alternatives": [
+            [
+              "bind",
+              "finishedSem",
+              "finishedValue"
+            ]
+          ],
+          "counts": [
+            3
+          ]
+        },
+        {
+          "id": "Q6",
+          "alternatives": [
+            [
+              "bind",
+              "dispatch",
+              "effect",
+              "reach",
+              "stock"
+            ]
+          ],
+          "counts": [
+            5
+          ]
+        },
+        {
+          "id": "Q7",
+          "alternatives": [
+            [
+              "bind",
+              "cost",
+              "dispatch",
+              "effect",
+              "payment",
+              "reach",
+              "stock"
+            ]
+          ],
+          "counts": [
+            7
+          ]
+        },
+        {
+          "id": "Q8",
+          "alternatives": [
+            [
+              "count",
+              "guard",
+              "objectiveEffect",
+              "query"
+            ]
+          ],
+          "counts": [
+            4
+          ]
+        },
+        {
+          "id": "Q9",
+          "alternatives": [
+            [
+              "bind",
+              "count",
+              "dispatch",
+              "effect",
+              "guard",
+              "objectiveEffect",
+              "query",
+              "reach",
+              "stock"
+            ]
+          ],
+          "counts": [
+            9
+          ]
+        }
+      ],
+      "distinctObligationCount": 20,
+      "scope": "selected modeled questions, not source file count or measured cost"
+    },
+    "tests": {
+      "pAlone": true,
+      "cmTogether": true,
+      "wrongScope": true,
+      "wrongRevision": true,
+      "literalNotDuration": true,
+      "observationNotAction": true,
+      "completionNotPayment": true,
+      "noProofFromEventName": true,
+      "objectiveNotBuilding": true,
+      "syntheticNeverFeasible": true,
+      "allRefs": true,
+      "noActualGuide": true,
+      "allPriorTrueRoutes": true,
+      "allNoWorld": true
+    },
+    "limits": [
+      "Q1 is a traceable accepted declaration; others are hypothetical research questions, not user live states.",
+      "Obligation design and candidate causal routes are analyst-generated from fixed evidence; not independently discovered complete causal graph or proven necessary/sufficient for engine behavior.",
+      "Only Q3 local truth certificates inherit logical minimality; remaining sets are minimal relative to modeled routes, not globally minimal native evidence.",
+      "No actual runtime state or effect, no new native acquisition, no new admitted Game record. Synthetic evidence used only for control tests. No measured retrieval savings."
+    ]
+  }
+}
