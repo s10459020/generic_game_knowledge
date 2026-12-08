@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — ready (T21 STATE-TRANSITION-R4; adaptive scope)
+- Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/c446d82491c0246100b39104c74745d48dab2a23/handoffs/T21/STATE-TRANSITION-R4/REQUEST.md) @ `c446d82491c0246100b39104c74745d48dab2a23`, blob `a3b0d6917a01edd060b517f520e5993d3e65f797`; branch `handoff/arc-06`; return `handoffs/T21/STATE-TRANSITION-R4/return/`.
+- Actual source frontier: three research entity candidates, zero joined historical claims; explore actual references and source-defined state transitions, expand adaptively to relevant mechanisms if necessary. GPT's fixed serial script state study @adc0ac8afdbe64cc39a067710020f2fd64dbccb6 (blob b6ace736214cc195eac300ad7bb4661dd00d1fbd) supports only conditional local latch transitions, not event reachability or final world-state credit. Distinguish source-language state, external calls, engine effects.
+- Deliver real bounded source evidence, independently checked sequences, Wiki/Guide consumption and explicit gaps; shard consumer-facing data to avoid prior truncation. No repetitive source gates or equivalent prior models, no formal Check/Task/Target admission. G-01 retained.
+- Library GGK R4, AI-Native R3, TWINMOD v2.0 and existing authorization authoritative; same local read-only scope, no runtime game execution or restricted original publication. User-triggered continuation only.
+
+## Previous entry (retired)
 ## Current — idle (T21 CROSS-MECHANISM-R3 bounded return accepted)
 - Return INDEX blob `9b5ced3346e05865721e451e6ac00a735bad4754`; [fixed receiver review](https://github.com/s10459020/generic_game_knowledge/blob/8be0ab3b99dd0fb018b7105d7faa6eb9c22c287b/handoffs/T21/CROSS-MECHANISM-R3/receiver-r1/review.json) @ `8be0ab3b99dd0fb018b7105d7faa6eb9c22c287b`, blob `a880a48e819c587531ad5a2dc302d92ed7699661`. 9/9 bounded receiver checks; 31 declaration and 7 script checks reported by executor, not independently rerun native originals here. Full native observations JSON could not be consumed due to connector truncation; do not claim full evidence verification.
 - Same 12 target identities/base hashes: complete variant name matches from 5/12 to 10/12; 20/24 suffix slots match, 4 not found, correcting contradictory INDEX 18/24. Five egg groups newly matched; two remaining targets mudroner and kermon_ultra unknown beyond bounded source. Four egg generators share declared 5/100/8 tuple; Krocoon 1/5/50; five hatch-time declarations 10, units/effective rules unknown.
