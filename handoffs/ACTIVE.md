@@ -1,5 +1,12 @@
 # GGK｜現行工程交付入口
 
+## Current — idle (R5 bounded return received)
+- T21 RESEARCH-CAPACITY-R5 returned; receiver review @`df0fef98f4e989a678262ae4d2935506aed36ead` (blob `0ad5c01938b65ec79d2f045c5df5cf2df41b307f`); building-gate join @`1873779e9700ef0f8de0246d6ae90eda67b7f860` (blob `90ca8296f4d4a71656b05e9192841e9fcb0ecfde`).
+- Accept bounded original-context roles and capacity-call parameters. No verified world-state capacity change, effective payment, complete Guide or formal Task/Check/Target closure. Preserve original return and remaining frontier.
+- GPT continues cross-domain research on research awards versus actual building-exists predicates, using fixed legal evidence before any new source acquisition. No new Codex delivery or authorization. User-triggered continuation only.
+- Library GGK R4, AI-Native R3, TWINMOD v2.5 and prior legal read-only scope authoritative.
+
+## Previous entry (retired; bounded return reviewed)
 ## Current — ready (T21 RESEARCH-CAPACITY-R5; adaptive scope)
 - Fixed [REQUEST](https://github.com/s10459020/generic_game_knowledge/blob/7a13d037ba970d36fd8a8d1a6bb8ffbc1cc81990/handoffs/T21/RESEARCH-CAPACITY-R5/REQUEST.md) @ `7a13d037ba970d36fd8a8d1a6bb8ffbc1cc81990`, blob `8d34d5201e8c1cad1e245848c80092c622cfd590`; branch `handoff/arc-06`; return `handoffs/T21/RESEARCH-CAPACITY-R5/return/`.
 - Prior STATE-TRANSITION-R4 bounded return accepted only for qualified local/static evidence; receiver review @a8e6bc512f6515be93a2b2c0d0f8fb25a095c9f9 and lab paths @2ad0e62eaa991ddfdf15cd814619f905857a1ec4. Repair 17 self-name requirement candidates; investigate 12 actual limit_increase.lua references omitted from return. No full Guide, effective cost/capacity or formal closure.
