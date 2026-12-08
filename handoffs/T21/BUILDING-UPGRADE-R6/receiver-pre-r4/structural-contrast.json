@@ -1,0 +1,251 @@
+{
+  "schema": "ggk.research.structural-contrast.prototype.r1",
+  "inputs": [
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/return/LAB_PATH.json",
+      "ref": "handoff/arc-06",
+      "blob": "06ab299ffa0efd14a0997d8bbd2621f4da9a0086"
+    },
+    {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r3/hq-upgrade-frontier.json",
+      "ref": "69eb221396277808b7d105a73d464fa18a4b6ef7",
+      "blob": "4e9c5520e70b2cd6c78ae4f4a60e7f0746eaca7e"
+    }
+  ],
+  "scope": "Selected R5 lab path, existing HQ frontier; exploratory comparison of recorded structures, not exhaustive coverage or a new truth authority.",
+  "method": "Group by source-supported progression family and comparable role; derive feature partitions from observed rows; surface exceptions, compare context/coverage, form discriminating questions. Repeated pattern is a hypothesis, not a required field or error. Preserve intentional differences, unobserved vs proven absent, and independent evidence obligations.",
+  "hqDiff": [
+    {
+      "feature": "scriptKinds",
+      "partitions": [
+        {
+          "value": [
+            "lua/research/limit_increase.lua"
+          ],
+          "members": [
+            "headquarters_lvl3"
+          ]
+        },
+        {
+          "value": [
+            "lua/research/limit_increase.lua",
+            "lua/research/requirements/building_exists.lua"
+          ],
+          "members": [
+            "headquarters_lvl4",
+            "headquarters_lvl5",
+            "headquarters_lvl6"
+          ]
+        },
+        {
+          "value": [
+            "lua/research/requirements/building_exists.lua"
+          ],
+          "members": [
+            "headquarters_lvl7"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "awardCount",
+      "partitions": [
+        {
+          "value": 1,
+          "members": [
+            "headquarters_lvl7"
+          ]
+        },
+        {
+          "value": 3,
+          "members": [
+            "headquarters_lvl3",
+            "headquarters_lvl4",
+            "headquarters_lvl5",
+            "headquarters_lvl6"
+          ]
+        }
+      ]
+    }
+  ],
+  "alienDiff": [
+    {
+      "feature": "scriptKinds",
+      "partitions": [
+        {
+          "value": [],
+          "members": [
+            "alien_research_lvl1"
+          ]
+        },
+        {
+          "value": [
+            "lua/research/limit_increase.lua"
+          ],
+          "members": [
+            "alien_research_lvl2",
+            "alien_research_lvl3",
+            "alien_research_lvl4",
+            "alien_research_lvl5"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "awardCount",
+      "partitions": [
+        {
+          "value": 0,
+          "members": [
+            "alien_research_lvl1"
+          ]
+        },
+        {
+          "value": 2,
+          "members": [
+            "alien_research_lvl2",
+            "alien_research_lvl3",
+            "alien_research_lvl4",
+            "alien_research_lvl5"
+          ]
+        }
+      ]
+    },
+    {
+      "feature": "countRows",
+      "partitions": [
+        {
+          "value": 0,
+          "members": [
+            "alien_research_lvl1"
+          ]
+        },
+        {
+          "value": 3,
+          "members": [
+            "alien_research_lvl2",
+            "alien_research_lvl3",
+            "alien_research_lvl4",
+            "alien_research_lvl5"
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "C1",
+      "observation": "HQ research level 7 differs from levels 4–6: retains explicit building gate but no capacity script in projection.",
+      "peers": [
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6"
+      ],
+      "contrast": {
+        "id": "headquarters_lvl7",
+        "refs": [
+          "headquarters_lvl6"
+        ],
+        "scriptKinds": [
+          "lua/research/requirements/building_exists.lua"
+        ],
+        "awardCount": 1,
+        "countRows": 3,
+        "awards": [
+          "buildings/main/headquarters_lvl_7"
+        ]
+      },
+      "corroboration": {
+        "terminalBlueprintProjections": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "sha256": "24eed1ef32c02c0ae5a0cd3db0ef8e4d5be64bf854b20f4c58bded26f98bbcb0",
+            "upgrade": null
+          },
+          {
+            "archive": "packs/02_win_data.zip",
+            "sha256": "f59371e2dab52580af9aea543a3da2c56082c05bffebc6952597bbe5674d633e",
+            "upgrade": null
+          }
+        ],
+        "scope": "Selected HQ definition rows have no successor reference at level7; not proof of intended design or actual effective limit."
+      },
+      "question": "Is the omitted capacity request an intended terminal-level exception, a scope/representation gap, or a different consumer?",
+      "decision": "Keep difference, do not fill missing effect or dispatch duplicate acquisition. R6 can add direct relevant evidence; otherwise unresolved."
+    },
+    {
+      "id": "C2",
+      "observation": "Alien level1 differs from levels2–5 in all three projected categories: count rows, awards, scripts.",
+      "peers": [
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "alien_research_lvl4",
+        "alien_research_lvl5"
+      ],
+      "contrast": {
+        "id": "alien_research_lvl1",
+        "refs": [
+          "alien_research"
+        ],
+        "scriptKinds": [],
+        "awardCount": 0,
+        "countRows": 0,
+        "awards": []
+      },
+      "corroboration": {
+        "base": {
+          "id": "alien_research",
+          "refs": [
+            "resource_handling_liquid_lvl1",
+            "orbital_scanning"
+          ],
+          "scriptKinds": [
+            "lua/research/add_item.lua",
+            "lua/research/requirements/building_exists.lua"
+          ],
+          "awardCount": 2,
+          "countRows": 3,
+          "awards": [
+            "buildings/main/laboratory",
+            "items/interactive/scanner_item"
+          ]
+        },
+        "scope": "Distinct base research has lab and scanner awards and building gate."
+      },
+      "question": "Is level1 a progression marker, a structural exception, or incomplete projection? Do not alias base and level1 or infer zero effective cost.",
+      "decision": "Preserve role difference; only targeted original context if consequential to a real Guide."
+    },
+    {
+      "id": "C3",
+      "observation": "Two progression families have different explicit prerequisite mechanisms. HQ4–7 contain a building gate; alien2–5 contain research references but no building_exists script in selected projection.",
+      "peers": [
+        "alien_research_lvl2",
+        "alien_research_lvl3",
+        "alien_research_lvl4",
+        "alien_research_lvl5"
+      ],
+      "contrast": [
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "headquarters_lvl6",
+        "headquarters_lvl7"
+      ],
+      "question": "Is an HQ technology reference sufficient in the alien chain because physical HQ conditions are handled by the preceding HQ chain, or are extra conditions outside this view?",
+      "decision": "Distinguish direct predicates, inherited/indirect obligations and actual eligibility. R6 already studies interface; no unconditional equivalence."
+    }
+  ],
+  "checks": {
+    "fixedInputs": true,
+    "groups": true,
+    "hqContrast": true,
+    "alienContrast": true,
+    "familyContrast": true,
+    "terminal": true
+  },
+  "limitations": [
+    "Groups selected by researcher, not autonomously discovered across whole corpus.",
+    "Feature bins omit richer parent context and script effects, so contrast is only a lead; no proof of error, necessity, or completeness.",
+    "No original reread, no actual correction, no new game fact, no measured reduction of manual burden.",
+    "Do not convert frequency or structural analogy into world truth. No new formal rule, schema, task, or changed fixed R6 dispatch."
+  ]
+}
