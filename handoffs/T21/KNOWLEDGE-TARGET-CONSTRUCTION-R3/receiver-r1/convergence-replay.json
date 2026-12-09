@@ -1,0 +1,450 @@
+{
+  "schema": "ggk.research.ktc.r3.convergence-replay",
+  "authority": "candidate, no formal knowledge adoption",
+  "pins": [
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R3/receiver-r1/semantic-constraint-replay.json",
+      "ref": "bb77c9b8e4e6e5ebb08798593be3b44e2baa9aa0",
+      "blob": "2b827a901f6771ca3ff6ccc27dda15db30c03505"
+    },
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R2/receiver-r1/shared-demand-replay.json",
+      "ref": "0413f14a99912c14afb1fe9f235d1a7bc4ec4f3c",
+      "blob": "65dbd98d9655870a587f4a902dfcacfeb71a2132"
+    },
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0"
+    }
+  ],
+  "proofUnits": [
+    {
+      "id": "U1",
+      "scope": "packs/00_win_data.zip",
+      "claim": "resource collector source declares exact script reference and explicit harvest_vegetation token 0",
+      "status": "projection_supported",
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_resource_collector.ent",
+        "sha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+        "lines": [
+          {
+            "line": 3,
+            "text": "\tname  \"units/drones/drone_resource_collector\""
+          },
+          {
+            "line": 22,
+            "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+          },
+          {
+            "line": 29,
+            "text": "\t\t\tharvest_time\t\t\tfloat:\"5.0\""
+          },
+          {
+            "line": 30,
+            "text": "\t\t\tharvest_storage\t\t\tfloat:\"5.0\""
+          },
+          {
+            "line": 31,
+            "text": "\t\t\tharvest_vegetation  \tint:\"0\""
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "U2",
+      "scope": "packs/00_win_data.zip",
+      "claim": "flora collector source declares same script and different harvest_time/storage tokens; no effective default assigned",
+      "status": "projection_supported",
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "lines": [
+          {
+            "line": 22,
+            "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+          },
+          {
+            "line": 29,
+            "text": "\t\t\tharvest_time\t\tfloat:\"3.0\""
+          },
+          {
+            "line": 30,
+            "text": "\t\t\tharvest_storage\t\tfloat:\"15\""
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "U3",
+      "scope": "packs/00_win_data.zip",
+      "claim": "script window reads parameters, checks resource unlock, declares harvest FSM interval, invokes resource credit and storage update",
+      "status": "projection_supported",
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "lines": [
+          {
+            "line": 136,
+            "text": "            if not PlayerService:IsResourceUnlocked(self.player, result.first) then"
+          },
+          {
+            "line": 172,
+            "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+          },
+          {
+            "line": 173,
+            "text": "    self.harvest_storage = self.data:GetFloat(\"harvest_storage\");"
+          },
+          {
+            "line": 174,
+            "text": "    self.harvest_duration = self.data:GetFloat(\"harvest_time\");"
+          },
+          {
+            "line": 187,
+            "text": "    local tick_interval = math.max(0.5, self.harvest_duration / 3.0 - RandFloat(-0.2, 0.2))"
+          },
+          {
+            "line": 189,
+            "text": "    self.fsm:AddState(\"harvest\", { enter=\"OnHarvestEnter\", execute=\"OnHarvestExecute\", exit=\"OnHarvestExit\", interval=tick_interval} );"
+          },
+          {
+            "line": 330,
+            "text": "    PlayerService:AddResourceAmount(player, resource, amount, true);"
+          },
+          {
+            "line": 332,
+            "text": "    self:UpdateResourceStorage(resource, -amount);"
+          },
+          {
+            "line": 362,
+            "text": "    for resource, amount in pairs( self.storage ) do"
+          },
+          {
+            "line": 363,
+            "text": "        self:UnloadResource(resource, amount )"
+          },
+          {
+            "line": 445,
+            "text": "        local resourceAmount = GetGatherableResourceAmount(target, resource, self.harvest_vegetation);"
+          },
+          {
+            "line": 450,
+            "text": "            self.current_storage[ resource ] = currentAmount + harvestAmount"
+          },
+          {
+            "line": 451,
+            "text": "            --ChangeGatherableResourceAmount( target, resource, resourceAmount - harvestAmount, self.harvest_vegetation )"
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "U4",
+      "scope": "packs/00_win_data.zip",
+      "claim": "crystal collector dispatches resource collector drone",
+      "status": "unresolved",
+      "reason": "building script member absent from selected source shards; not negative proof"
+    },
+    {
+      "id": "U5",
+      "scope": "packs/00_win_data.zip",
+      "claim": "Tanzanite acquisition via crystal collector effective",
+      "status": "unresolved",
+      "reason": "no proven binding, eligible resource, effective conditions or engine accounting"
+    }
+  ],
+  "queries": [
+    {
+      "id": "projection-spawn",
+      "goal": "native spawn target projection",
+      "logic": "S1",
+      "result": "projection_supported"
+    },
+    {
+      "id": "effective-spawn",
+      "goal": "effective spawn",
+      "logic": "S2",
+      "result": "unresolved"
+    },
+    {
+      "id": "crystal-candidate-route",
+      "goal": "find a static candidate route for collection (not effective supply)",
+      "logic": {
+        "op": "any",
+        "closed": false,
+        "children": [
+          "C1",
+          {
+            "op": "all",
+            "children": [
+              "U1",
+              "U3",
+              "U4"
+            ]
+          }
+        ]
+      },
+      "result": "unresolved"
+    },
+    {
+      "id": "effective-crystal",
+      "goal": "effective collection",
+      "logic": {
+        "op": "all",
+        "children": [
+          "U4",
+          "U5"
+        ]
+      },
+      "result": "unresolved"
+    },
+    {
+      "id": "Q1",
+      "goal": "Determine whether a player can obtain items/consumables/barricade_advanced_item via manufacturing under applicable conditions",
+      "logic": {
+        "op": "all",
+        "children": [
+          "KTC2-SHARED-1",
+          "KTC2-SHARED-3",
+          "KTC2-SHARED-4",
+          "KTC2-SHARED-6",
+          "KTC2-SHARED-7"
+        ]
+      },
+      "result": "unresolved"
+    },
+    {
+      "id": "Q2",
+      "goal": "Determine whether a player can obtain items/consumables/barricade_standard_item via manufacturing under applicable conditions",
+      "logic": {
+        "op": "all",
+        "children": [
+          "KTC2-SHARED-2",
+          "KTC2-SHARED-3",
+          "KTC2-SHARED-5",
+          "KTC2-SHARED-6",
+          "KTC2-SHARED-7"
+        ]
+      },
+      "result": "unresolved"
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-1",
+      "targets": [
+        "H1"
+      ],
+      "request": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/drexolian.ent",
+        "occurrence": 1,
+        "neededContext": "complete exact definition parent, inherited reference if declared, health group and coverage",
+        "stop": "complete parent and qualified scope, or documented access limit"
+      }
+    },
+    {
+      "id": "REQ-2",
+      "targets": [
+        "S2"
+      ],
+      "request": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "requested": "consumer control flow, registration, parameter reads, timing/counter meaning and spawn API; include native parent and context",
+        "coverage": "unsearched_in_selected_shards",
+        "evidence": [],
+        "status": "unresolved",
+        "next": "search authorized local archive for exact member and occurrences; return bounded windows, context, hash and search limits",
+        "stop": "qualified control flow or named engine boundary"
+      }
+    },
+    {
+      "id": "REQ-3",
+      "targets": [
+        "C2",
+        "U4"
+      ],
+      "request": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/buildings/drone_spawner_building.lua",
+        "requested": "collector dispatch, spawned blueprint, resource selection and accounting consumer",
+        "coverage": "unsearched_in_selected_shards",
+        "evidence": [],
+        "status": "unresolved",
+        "next": "search authorized local archive for exact member and occurrences; return bounded windows, context, hash and search limits",
+        "stop": "named evidence sufficient or boundary"
+      }
+    },
+    {
+      "id": "REQ-4",
+      "targets": [
+        "U3",
+        "U5"
+      ],
+      "request": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "neededContext": "missing parent/function context around observed lines; only after binding is supported",
+        "existingEvidence": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/units/air/resource_harvester_drone.lua",
+          "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+          "lines": [
+            {
+              "line": 136,
+              "text": "            if not PlayerService:IsResourceUnlocked(self.player, result.first) then"
+            },
+            {
+              "line": 172,
+              "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+            },
+            {
+              "line": 173,
+              "text": "    self.harvest_storage = self.data:GetFloat(\"harvest_storage\");"
+            },
+            {
+              "line": 174,
+              "text": "    self.harvest_duration = self.data:GetFloat(\"harvest_time\");"
+            },
+            {
+              "line": 187,
+              "text": "    local tick_interval = math.max(0.5, self.harvest_duration / 3.0 - RandFloat(-0.2, 0.2))"
+            },
+            {
+              "line": 189,
+              "text": "    self.fsm:AddState(\"harvest\", { enter=\"OnHarvestEnter\", execute=\"OnHarvestExecute\", exit=\"OnHarvestExit\", interval=tick_interval} );"
+            },
+            {
+              "line": 330,
+              "text": "    PlayerService:AddResourceAmount(player, resource, amount, true);"
+            },
+            {
+              "line": 332,
+              "text": "    self:UpdateResourceStorage(resource, -amount);"
+            },
+            {
+              "line": 362,
+              "text": "    for resource, amount in pairs( self.storage ) do"
+            },
+            {
+              "line": 363,
+              "text": "        self:UnloadResource(resource, amount )"
+            },
+            {
+              "line": 445,
+              "text": "        local resourceAmount = GetGatherableResourceAmount(target, resource, self.harvest_vegetation);"
+            },
+            {
+              "line": 450,
+              "text": "            self.current_storage[ resource ] = currentAmount + harvestAmount"
+            },
+            {
+              "line": 451,
+              "text": "            --ChangeGatherableResourceAmount( target, resource, resourceAmount - harvestAmount, self.harvest_vegetation )"
+            }
+          ],
+          "missing": []
+        },
+        "stop": "control flow qualified, or engine boundary documented"
+      },
+      "blockedBy": [
+        "U4"
+      ]
+    }
+  ],
+  "checks": {
+    "actualReferenceMatch": true,
+    "exactSourceLines": true,
+    "explicitZeroToken": true,
+    "sourceConsumerRead": true,
+    "resourceCreditCall": true,
+    "notEffectiveCredit": true,
+    "closedLocalNegative": true,
+    "alternativeRemains": true,
+    "noGuideOverclaim": true,
+    "sameNeedMerged": true,
+    "priorShared": true,
+    "withdrawal": true,
+    "openAllFalse": true,
+    "closedAllFalse": true,
+    "branchNotProvenByLeaf": true
+  },
+  "evaluator": "function evaluate(expr,states){if(typeof expr===\"string\")return states[expr]??\"unresolved\";const v=expr.children.map(x=>evaluate(x,states));const good=v.filter(x=>x===\"projection_supported\"||x===\"supported\").length;const bad=v.filter(x=>x===\"refuted_in_named_projection\").length;if(expr.op===\"all\")return bad?\"refuted_in_named_projection\":good===v.length?\"supported\":\"unresolved\";if(expr.op===\"any\")return good?\"supported\":bad===v.length&&expr.closed?\"refuted_in_named_projection\":\"unresolved\";throw Error(\"bad expression\")}",
+  "rules": [
+    "Resolve application demand using explicit obligation logic; AND/OR are research sufficiency policies, not game semantics.",
+    "Only use static projection support for questions explicitly about static projection; effective obligations require separate qualified evidence; no qualification promotion.",
+    "Close scoped negative results without closing open alternatives. Block downstream speculative expansion until a new binding or a distinct demand justifies it.",
+    "Group equivalent source requests by snapshot, archive, member, context, operation, required coverage; preserve target origins. Reuse prior windows; ask only for missing context. Stop on supported/refuted/not applicable scoped criteria, or record named blocked evidence/access limits; unknown not false.",
+    "Do not reinterpret source script reference as Game relationship. Candidate definition admission remains R3."
+  ],
+  "limits": [
+    "The queries and routing rules are researcher-selected, not a blind autonomous agent or a general-purpose validated evaluator.",
+    "All evidence comes from already saved static projections, not a new local acquisition. Requests not dispatched. No formal Game, effective mechanism or guide adoption. No second game or independent AI."
+  ],
+  "summary": {
+    "checks": 15,
+    "total": 15,
+    "queries": [
+      [
+        "projection-spawn",
+        "projection_supported"
+      ],
+      [
+        "effective-spawn",
+        "unresolved"
+      ],
+      [
+        "crystal-candidate-route",
+        "unresolved"
+      ],
+      [
+        "effective-crystal",
+        "unresolved"
+      ],
+      [
+        "Q1",
+        "unresolved"
+      ],
+      [
+        "Q2",
+        "unresolved"
+      ]
+    ],
+    "requests": 4,
+    "dispatchable": 3,
+    "blocked": 1
+  }
+}
