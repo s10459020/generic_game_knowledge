@@ -1,0 +1,90 @@
+{
+  "answer": {
+    "bounded_path": [
+      "existing/reused biomass item credit path -> resource identity biomass_plant",
+      "basic_energy_production after buildings_handling -> plant_biomass_powerplant and energy_storage awards",
+      "build base plant with HQ, carbonium 100, steel 20, time 10",
+      "plant declaration consumes biomass_plant value 1 and exposes energy value 100 with energy storage max 100",
+      "optional base energy_storage with HQ, carbonium 50, time 30, energy max 10000"
+    ],
+    "guide_result": "A static Guide can describe a conditional biomass-to-energy route and its declared prerequisites, but cannot call it a complete playable route or infer rates, timing units, inventory capacity, reachability, research execution, or engine effects.",
+    "upgrade_branch": "biomass_energy_lvl2 after biomass_energy_lvl1 and energy_storage_lvl2 -> plant level 2 award; level 2 declaration is biomass_plant 1 -> energy 150 and storage max 150."
+  },
+  "claims": [
+    {
+      "claim": "The base plant_biomass_powerplant declares biomass_plant input value 1 and energy output value 100 in ResourceConverterDesc; reset_interval is 0.5 and energy storage max is 100.",
+      "id": "R12-C01",
+      "refs": [
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent:34-68"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The base biomass powerplant BuildingDesc declares headquarters requirement, building_time 10, carbonium 100 and steel 20.",
+      "id": "R12-C02",
+      "refs": [
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent:5-32"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "basic_energy_production requires buildings_handling and visibly awards plant_biomass_powerplant and energy_storage; this is a research declaration, not proof of runtime unlock behavior.",
+      "id": "R12-C03",
+      "refs": [
+        "04_win_data.zip::scripts/research/research_tree.rt:2672-2732"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The base energy_storage declares headquarters requirement, building_time 30, carbonium 50 and energy max 10000.",
+      "id": "R12-C04",
+      "refs": [
+        "03_win_data.zip::entities/buildings/energy/energy_storage.ent:5-43"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "biomass_energy_lvl2 requires biomass_energy_lvl1 and energy_storage_lvl2, and visibly awards plant_biomass_powerplant_lvl_2; the level-2 plant declares biomass_plant 1 -> energy 150 and energy max 150.",
+      "id": "R12-C05",
+      "refs": [
+        "04_win_data.zip::scripts/research/research_tree.rt:5019-5088",
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent:1-71"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "biomass_energy_lvl3 requires biomass_energy_lvl2 and energy_storage_lvl3, and visibly awards plant_biomass_powerplant_lvl_3; the level-3 plant source declaration was identified but not needed to claim its effective output here.",
+      "id": "R12-C06",
+      "refs": [
+        "04_win_data.zip::scripts/research/research_tree.rt:4650-4721"
+      ],
+      "status": "supported_source_projection"
+    }
+  ],
+  "initial_conditions": [
+    "R10 bounded source-visible item-credit path is reused; item availability and PlayerService effective behavior remain engine/runtime boundaries.",
+    "Snapshot steam:780310:22623738; native archive variants remain separate.",
+    "A headquarters exists is an explicit conditional prerequisite, not an asserted world state."
+  ],
+  "not_claimed": [
+    "runtime/gameplay",
+    "complete Guide",
+    "probability/rate inference",
+    "engine implementation",
+    "formal R3 acceptance",
+    "canonical admission"
+  ],
+  "question": "Can a source-defined biomass item be connected to a qualified biomass-powerplant energy path with explicit research, construction and storage prerequisites, without claiming complete gameplay feasibility?",
+  "schema": "ggk.t20.local_research_r12.knowledge_result",
+  "unknowns": [
+    "effective resource credit, item inventory/capacity and eligibility",
+    "whether value/reset_interval correspond to a runtime rate and what units apply",
+    "research UI/state execution and actual unlock semantics",
+    "network/engine transfer, energy consumption, storage interaction and world-state reachability",
+    "complete initial-resource and terrain feasibility"
+  ],
+  "wiki_result": {
+    "important_boundary": "Literal converter values and research/building declarations are not runtime production rate, successful unlock, inventory availability or world reachability.",
+    "reusable_summary": "The biomass powerplant is source-connected to biomass_plant input and energy output; basic_energy_production exposes the base plant/storage awards, while biomass_energy_lvl2 gates the plant level-2 award behind biomass_energy_lvl1 and energy_storage_lvl2."
+  }
+}

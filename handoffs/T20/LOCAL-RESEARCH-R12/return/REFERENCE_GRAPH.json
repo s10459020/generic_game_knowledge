@@ -1,0 +1,62 @@
+{
+  "edges": [
+    {
+      "from": "reused:biomass_credit",
+      "kind": "conditional_input_identity",
+      "qualification": "source projection plus native literal input; effective transfer unknown",
+      "to": "building:plant_biomass_powerplant"
+    },
+    {
+      "from": "research:basic_energy_production",
+      "kind": "visible_award",
+      "qualification": "native declaration",
+      "to": "building:plant_biomass_powerplant"
+    },
+    {
+      "from": "research:basic_energy_production",
+      "kind": "visible_award",
+      "qualification": "native declaration",
+      "to": "building:energy_storage"
+    },
+    {
+      "from": "research:biomass_energy_lvl2",
+      "kind": "visible_award",
+      "qualification": "native declaration",
+      "to": "building:plant_biomass_powerplant_lvl2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reused:biomass_credit",
+      "kind": "prior_source_projection",
+      "ref": "T20/T21 R10 return @0533c6d51031b8182ed5e24d92106ceb8c4cba88"
+    },
+    {
+      "id": "research:basic_energy_production",
+      "kind": "native_research_node",
+      "ref": "04_win_data.zip::scripts/research/research_tree.rt:2672-2732"
+    },
+    {
+      "id": "building:plant_biomass_powerplant",
+      "kind": "native_definition",
+      "ref": "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent:3-68"
+    },
+    {
+      "id": "building:energy_storage",
+      "kind": "native_definition",
+      "ref": "03_win_data.zip::entities/buildings/energy/energy_storage.ent:3-43"
+    },
+    {
+      "id": "research:biomass_energy_lvl2",
+      "kind": "native_research_node",
+      "ref": "04_win_data.zip::scripts/research/research_tree.rt:5019-5088"
+    },
+    {
+      "id": "building:plant_biomass_powerplant_lvl2",
+      "kind": "native_definition",
+      "ref": "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent:3-71"
+    }
+  ],
+  "schema": "ggk.t20.local_research_r12.reference_graph",
+  "separation": "Source declarations, reused prior projection, conditional App path and unknown engine effects remain separate."
+}

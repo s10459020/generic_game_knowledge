@@ -1,0 +1,2091 @@
+{
+  "locator_notes": {
+    "base_powerplant": "BuildingDesc 3-32; ResourceConverterDesc 34-55; ResourceStorageDesc 57-68; LuaDesc 70-79",
+    "energy_storage": "BuildingDesc 3-31; ResourceStorageDesc 33-43; LuaDesc 45-48",
+    "powerplant_upgrade": "base_blueprint and bounded BuildingDesc/ResourceConverterDesc/ResourceStorageDesc 1-71",
+    "research_basic": "basic_energy_production node 2672-2732; requirement and awards preserved",
+    "research_upgrade": "biomass_energy_lvl2 node 5019-5088 and biomass_energy_lvl3 node 4650-4721"
+  },
+  "members": [
+    {
+      "archive": "00_win_data.zip",
+      "bytes": 8169,
+      "line_count": 382,
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "window": {
+        "end_line": 79,
+        "lines": [
+          {
+            "line": 1,
+            "text": "EntityBlueprint"
+          },
+          {
+            "line": 2,
+            "text": "{"
+          },
+          {
+            "line": 3,
+            "text": "\tname  \"buildings/energy/plant_biomass_powerplant\""
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "\tBuildingDesc"
+          },
+          {
+            "line": 6,
+            "text": "\t{"
+          },
+          {
+            "line": 7,
+            "text": "\t\tname \t\t\t\t\"plant_biomass_powerplant\""
+          },
+          {
+            "line": 8,
+            "text": "\t\tbp   \t\t\t\t\"buildings/energy/plant_biomass_powerplant\""
+          },
+          {
+            "line": 9,
+            "text": "\t\tcategory \t\t\t\"energy\""
+          },
+          {
+            "line": 10,
+            "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/plant_biomass_powerplant\""
+          },
+          {
+            "line": 11,
+            "text": "\t\tdescription\t\t\t\"gui/hud/building_description/plant_biomass_powerplant\""
+          },
+          {
+            "line": 12,
+            "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/plant_biomass_powerplant\""
+          },
+          {
+            "line": 13,
+            "text": "\t\torder\t\t\t\t\"6\""
+          },
+          {
+            "line": 14,
+            "text": "\t\tupgrade\t\t\t\t\"buildings/energy/plant_biomass_powerplant_lvl_2\"\t\t"
+          },
+          {
+            "line": 15,
+            "text": "\t\trequire \t\t\t\"headquarters\""
+          },
+          {
+            "line": 16,
+            "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+          },
+          {
+            "line": 17,
+            "text": "\t\tgoing_green_state\t\"2\""
+          },
+          {
+            "line": 18,
+            "text": ""
+          },
+          {
+            "line": 19,
+            "text": "\t\tcosts"
+          },
+          {
+            "line": 20,
+            "text": "\t\t{"
+          },
+          {
+            "line": 21,
+            "text": "\t\t\tBuildingCostInfo"
+          },
+          {
+            "line": 22,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 23,
+            "text": "\t\t\t\tname \"default\""
+          },
+          {
+            "line": 24,
+            "text": "\t\t\t\tbuilding_time 10"
+          },
+          {
+            "line": 25,
+            "text": "\t\t\t\tbuilding_cost"
+          },
+          {
+            "line": 26,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 27,
+            "text": "\t\t\t\t\tcarbonium \t\"100\""
+          },
+          {
+            "line": 28,
+            "text": "\t\t\t\t\tsteel \t\t\"20\"\t"
+          },
+          {
+            "line": 29,
+            "text": "\t\t\t\t}"
+          },
+          {
+            "line": 30,
+            "text": "\t\t\t}\t\t"
+          },
+          {
+            "line": 31,
+            "text": "\t\t}"
+          },
+          {
+            "line": 32,
+            "text": "\t}"
+          },
+          {
+            "line": 33,
+            "text": ""
+          },
+          {
+            "line": 34,
+            "text": "\tResourceConverterDesc"
+          },
+          {
+            "line": 35,
+            "text": "\t{"
+          },
+          {
+            "line": 36,
+            "text": "\t\tin"
+          },
+          {
+            "line": 37,
+            "text": "\t\t{\t"
+          },
+          {
+            "line": 38,
+            "text": "\t\t\tGameplayResource"
+          },
+          {
+            "line": 39,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 40,
+            "text": "\t\t\t\tresource \t\t\t\"biomass_plant\""
+          },
+          {
+            "line": 41,
+            "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+          },
+          {
+            "line": 42,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 43,
+            "text": "\t\t}"
+          },
+          {
+            "line": 44,
+            "text": "\t\t"
+          },
+          {
+            "line": 45,
+            "text": "\t\tout"
+          },
+          {
+            "line": 46,
+            "text": "\t\t{"
+          },
+          {
+            "line": 47,
+            "text": "\t\t\tGameplayResource"
+          },
+          {
+            "line": 48,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 49,
+            "text": "\t\t\t\tresource \t\t\t\"energy\""
+          },
+          {
+            "line": 50,
+            "text": "\t\t\t\tvalue\t\t\t \t\"100\""
+          },
+          {
+            "line": 51,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 52,
+            "text": "\t\t}"
+          },
+          {
+            "line": 53,
+            "text": "\t\tpriority 9"
+          },
+          {
+            "line": 54,
+            "text": "\t\treset_interval 0.5"
+          },
+          {
+            "line": 55,
+            "text": "\t}"
+          },
+          {
+            "line": 56,
+            "text": ""
+          },
+          {
+            "line": 57,
+            "text": "\tResourceStorageDesc"
+          },
+          {
+            "line": 58,
+            "text": "\t{"
+          },
+          {
+            "line": 59,
+            "text": "\t\tStorages"
+          },
+          {
+            "line": 60,
+            "text": "\t\t{"
+          },
+          {
+            "line": 61,
+            "text": "\t\t\tStorage"
+          },
+          {
+            "line": 62,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 63,
+            "text": "\t\t\t\tresource \"energy\""
+          },
+          {
+            "line": 64,
+            "text": "\t\t\t\tmax \t \"100\""
+          },
+          {
+            "line": 65,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 66,
+            "text": "\t\t\t"
+          },
+          {
+            "line": 67,
+            "text": "\t\t}"
+          },
+          {
+            "line": 68,
+            "text": "\t}"
+          },
+          {
+            "line": 69,
+            "text": ""
+          },
+          {
+            "line": 70,
+            "text": "\tLuaDesc"
+          },
+          {
+            "line": 71,
+            "text": "\t{"
+          },
+          {
+            "line": 72,
+            "text": "\t\tscript \"lua/buildings/resources/carbonium_factory.lua\""
+          },
+          {
+            "line": 73,
+            "text": "\t\t"
+          },
+          {
+            "line": 74,
+            "text": "\t\tdatabase"
+          },
+          {
+            "line": 75,
+            "text": "\t\t{"
+          },
+          {
+            "line": 76,
+            "text": "\t\t\tcone_effect\t\t\tstring:\"build_cone_3x3\""
+          },
+          {
+            "line": 77,
+            "text": "\t\t\tcone_effect_sell\tstring:\"sell_big\""
+          },
+          {
+            "line": 78,
+            "text": "\t\t}\t\t"
+          },
+          {
+            "line": 79,
+            "text": "\t}"
+          }
+        ],
+        "start_line": 1
+      }
+    },
+    {
+      "archive": "00_win_data.zip",
+      "bytes": 3687,
+      "line_count": 179,
+      "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+      "window": {
+        "end_line": 71,
+        "lines": [
+          {
+            "line": 1,
+            "text": "EntityBlueprint"
+          },
+          {
+            "line": 2,
+            "text": "{"
+          },
+          {
+            "line": 3,
+            "text": "\tname  \"buildings/energy/plant_biomass_powerplant_lvl_2\""
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "\tbase_blueprint buildings/energy/plant_biomass_powerplant\t\t\t\t"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "\tBuildingDesc"
+          },
+          {
+            "line": 8,
+            "text": "\t{"
+          },
+          {
+            "line": 9,
+            "text": "\t\tbuildable\t\t\t\"0\"\t\t"
+          },
+          {
+            "line": 10,
+            "text": "\t\tname \t\t\t\t\"plant_biomass_powerplant_lvl_2\""
+          },
+          {
+            "line": 11,
+            "text": "\t\tbp   \t\t\t\t\"buildings/energy/plant_biomass_powerplant_lvl_2\""
+          },
+          {
+            "line": 12,
+            "text": "\t\tcategory \t\t\t\"energy\""
+          },
+          {
+            "line": 13,
+            "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/plant_biomass_powerplant\""
+          },
+          {
+            "line": 14,
+            "text": "\t\tdescription\t\t\t\"gui/hud/building_description/plant_biomass_powerplant\""
+          },
+          {
+            "line": 15,
+            "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/plant_biomass_powerplant_lvl2\""
+          },
+          {
+            "line": 16,
+            "text": "\t\torder\t\t\t\t\"3\""
+          },
+          {
+            "line": 17,
+            "text": "\t\tupgrade\t\t\t\t\"buildings/energy/plant_biomass_powerplant_lvl_3\"\t\t"
+          },
+          {
+            "line": 18,
+            "text": "\t\trequire \t\t\t\"headquarters\""
+          },
+          {
+            "line": 19,
+            "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+          },
+          {
+            "line": 20,
+            "text": "\t\tgoing_green_state\t\"2\""
+          },
+          {
+            "line": 21,
+            "text": "\t\t"
+          },
+          {
+            "line": 22,
+            "text": "\t\tcosts"
+          },
+          {
+            "line": 23,
+            "text": "\t\t{"
+          },
+          {
+            "line": 24,
+            "text": "\t\t\tBuildingCostInfo"
+          },
+          {
+            "line": 25,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 26,
+            "text": "\t\t\t\tname \"default\""
+          },
+          {
+            "line": 27,
+            "text": "\t\t\t\tbuilding_time 10"
+          },
+          {
+            "line": 28,
+            "text": "\t\t\t\tbuilding_cost"
+          },
+          {
+            "line": 29,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 30,
+            "text": "\t\t\t\t\tcarbonium \t\"200\""
+          },
+          {
+            "line": 31,
+            "text": "\t\t\t\t\tsteel \t\t\"40\"\t"
+          },
+          {
+            "line": 32,
+            "text": "\t\t\t\t}"
+          },
+          {
+            "line": 33,
+            "text": "\t\t\t}\t\t"
+          },
+          {
+            "line": 34,
+            "text": "\t\t}"
+          },
+          {
+            "line": 35,
+            "text": "\t}"
+          },
+          {
+            "line": 36,
+            "text": ""
+          },
+          {
+            "line": 37,
+            "text": "\tResourceConverterDesc"
+          },
+          {
+            "line": 38,
+            "text": "\t{"
+          },
+          {
+            "line": 39,
+            "text": "\t\tin"
+          },
+          {
+            "line": 40,
+            "text": "\t\t{\t"
+          },
+          {
+            "line": 41,
+            "text": "\t\t\tGameplayResource"
+          },
+          {
+            "line": 42,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 43,
+            "text": "\t\t\t\tresource \t\t\t\"biomass_plant\""
+          },
+          {
+            "line": 44,
+            "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+          },
+          {
+            "line": 45,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 46,
+            "text": "\t\t}"
+          },
+          {
+            "line": 47,
+            "text": "\t\t"
+          },
+          {
+            "line": 48,
+            "text": "\t\tout"
+          },
+          {
+            "line": 49,
+            "text": "\t\t{"
+          },
+          {
+            "line": 50,
+            "text": "\t\t\tGameplayResource"
+          },
+          {
+            "line": 51,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 52,
+            "text": "\t\t\t\tresource \t\t\t\"energy\""
+          },
+          {
+            "line": 53,
+            "text": "\t\t\t\tvalue\t\t\t \t\"150\""
+          },
+          {
+            "line": 54,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 55,
+            "text": "\t\t}"
+          },
+          {
+            "line": 56,
+            "text": "\t\tpriority 9"
+          },
+          {
+            "line": 57,
+            "text": "\t\treset_interval 0.5"
+          },
+          {
+            "line": 58,
+            "text": "\t}"
+          },
+          {
+            "line": 59,
+            "text": ""
+          },
+          {
+            "line": 60,
+            "text": "\tResourceStorageDesc"
+          },
+          {
+            "line": 61,
+            "text": "\t{"
+          },
+          {
+            "line": 62,
+            "text": "\t\tStorages"
+          },
+          {
+            "line": 63,
+            "text": "\t\t{"
+          },
+          {
+            "line": 64,
+            "text": "\t\t\tStorage"
+          },
+          {
+            "line": 65,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 66,
+            "text": "\t\t\t\tresource \"energy\""
+          },
+          {
+            "line": 67,
+            "text": "\t\t\t\tmax \t \"150\""
+          },
+          {
+            "line": 68,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 69,
+            "text": "\t\t\t"
+          },
+          {
+            "line": 70,
+            "text": "\t\t}"
+          },
+          {
+            "line": 71,
+            "text": "\t}"
+          }
+        ],
+        "start_line": 1
+      }
+    },
+    {
+      "archive": "03_win_data.zip",
+      "bytes": 5596,
+      "line_count": 307,
+      "member": "entities/buildings/energy/energy_storage.ent",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+      "window": {
+        "end_line": 47,
+        "lines": [
+          {
+            "line": 1,
+            "text": "EntityBlueprint"
+          },
+          {
+            "line": 2,
+            "text": "{"
+          },
+          {
+            "line": 3,
+            "text": "\tname  \"buildings/energy/energy_storage\""
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "\tBuildingDesc"
+          },
+          {
+            "line": 6,
+            "text": "\t{"
+          },
+          {
+            "line": 7,
+            "text": "\t\tname \t\t\t\t\"energy_storage\""
+          },
+          {
+            "line": 8,
+            "text": "\t\tbp   \t\t\t\t\"buildings/energy/energy_storage\""
+          },
+          {
+            "line": 9,
+            "text": "\t\tcategory \t\t\t\"energy\""
+          },
+          {
+            "line": 10,
+            "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/energy_storage\""
+          },
+          {
+            "line": 11,
+            "text": "\t\tdescription\t\t\t\"gui/hud/building_description/energy_storage\""
+          },
+          {
+            "line": 12,
+            "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/energy_storage\""
+          },
+          {
+            "line": 13,
+            "text": "\t\trequire \t\t\t\"headquarters\""
+          },
+          {
+            "line": 14,
+            "text": "\t\ttype\t\t\t\t\"energy_storage\""
+          },
+          {
+            "line": 15,
+            "text": "\t\tupgrade\t\t\t\t\"buildings/energy/energy_storage_lvl_2\""
+          },
+          {
+            "line": 16,
+            "text": "\t\torder\t\t\t\t\"2\""
+          },
+          {
+            "line": 17,
+            "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+          },
+          {
+            "line": 18,
+            "text": ""
+          },
+          {
+            "line": 19,
+            "text": "\t\tcosts"
+          },
+          {
+            "line": 20,
+            "text": "\t\t{"
+          },
+          {
+            "line": 21,
+            "text": "\t\t\tBuildingCostInfo"
+          },
+          {
+            "line": 22,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 23,
+            "text": "\t\t\t\tname \"default\""
+          },
+          {
+            "line": 24,
+            "text": "\t\t\t\tbuilding_time 30"
+          },
+          {
+            "line": 25,
+            "text": "\t\t\t\tbuilding_cost"
+          },
+          {
+            "line": 26,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 27,
+            "text": "\t\t\t\t\tcarbonium \t\"50\""
+          },
+          {
+            "line": 28,
+            "text": "\t\t\t\t}"
+          },
+          {
+            "line": 29,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 30,
+            "text": "\t\t}"
+          },
+          {
+            "line": 31,
+            "text": "\t}"
+          },
+          {
+            "line": 32,
+            "text": ""
+          },
+          {
+            "line": 33,
+            "text": "\tResourceStorageDesc"
+          },
+          {
+            "line": 34,
+            "text": "\t{"
+          },
+          {
+            "line": 35,
+            "text": "\t\tStorages"
+          },
+          {
+            "line": 36,
+            "text": "\t\t{"
+          },
+          {
+            "line": 37,
+            "text": "\t\t\tStorage"
+          },
+          {
+            "line": 38,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 39,
+            "text": "\t\t\t\tresource \"energy\""
+          },
+          {
+            "line": 40,
+            "text": "\t\t\t\tmax \t \"10000\""
+          },
+          {
+            "line": 41,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 42,
+            "text": "\t\t}"
+          },
+          {
+            "line": 43,
+            "text": "\t}"
+          },
+          {
+            "line": 44,
+            "text": ""
+          },
+          {
+            "line": 45,
+            "text": "\tLuaDesc"
+          },
+          {
+            "line": 46,
+            "text": "\t{"
+          },
+          {
+            "line": 47,
+            "text": "\t\tscript \"lua/buildings/building.lua\""
+          }
+        ],
+        "start_line": 1
+      }
+    },
+    {
+      "archive": "03_win_data.zip",
+      "bytes": 2500,
+      "line_count": 138,
+      "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+      "window": {
+        "end_line": 45,
+        "lines": [
+          {
+            "line": 1,
+            "text": "EntityBlueprint"
+          },
+          {
+            "line": 2,
+            "text": "{"
+          },
+          {
+            "line": 3,
+            "text": "\tname  \"buildings/energy/energy_storage_lvl_2\""
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "\tbase_blueprint buildings/energy/energy_storage"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "\tBuildingDesc"
+          },
+          {
+            "line": 8,
+            "text": "\t{"
+          },
+          {
+            "line": 9,
+            "text": "\t\tbuildable\t\t\t\"0\""
+          },
+          {
+            "line": 10,
+            "text": "\t\tname \t\t\t\t\"energy_storage_lvl_2\""
+          },
+          {
+            "line": 11,
+            "text": "\t\tbp   \t\t\t\t\"buildings/energy/energy_storage_lvl_2\""
+          },
+          {
+            "line": 12,
+            "text": "\t\tcategory \t\t\t\"energy\""
+          },
+          {
+            "line": 13,
+            "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/energy_storage\""
+          },
+          {
+            "line": 14,
+            "text": "\t\tdescription\t\t\t\"gui/hud/building_description/energy_storage\""
+          },
+          {
+            "line": 15,
+            "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/energy_storage_lvl2\""
+          },
+          {
+            "line": 16,
+            "text": "\t\ttype\t\t\t\t\"energy_storage\""
+          },
+          {
+            "line": 17,
+            "text": "\t\trequire \t\t\t\"headquarters\""
+          },
+          {
+            "line": 18,
+            "text": "\t\tupgrade\t\t\t\t\"buildings/energy/energy_storage_lvl_3\""
+          },
+          {
+            "line": 19,
+            "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+          },
+          {
+            "line": 20,
+            "text": ""
+          },
+          {
+            "line": 21,
+            "text": "\t\tcosts"
+          },
+          {
+            "line": 22,
+            "text": "\t\t{"
+          },
+          {
+            "line": 23,
+            "text": "\t\t\tBuildingCostInfo"
+          },
+          {
+            "line": 24,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 25,
+            "text": "\t\t\t\tname \"default\""
+          },
+          {
+            "line": 26,
+            "text": "\t\t\t\tbuilding_time 30"
+          },
+          {
+            "line": 27,
+            "text": "\t\t\t\tbuilding_cost"
+          },
+          {
+            "line": 28,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 29,
+            "text": "\t\t\t\t\tcarbonium \t\"100\""
+          },
+          {
+            "line": 30,
+            "text": "\t\t\t\t\tcobalt\t\t\"10\""
+          },
+          {
+            "line": 31,
+            "text": "\t\t\t\t}"
+          },
+          {
+            "line": 32,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 33,
+            "text": "\t\t}"
+          },
+          {
+            "line": 34,
+            "text": "\t}"
+          },
+          {
+            "line": 35,
+            "text": ""
+          },
+          {
+            "line": 36,
+            "text": "\tResourceStorageDesc"
+          },
+          {
+            "line": 37,
+            "text": "\t{"
+          },
+          {
+            "line": 38,
+            "text": "\t\tStorages"
+          },
+          {
+            "line": 39,
+            "text": "\t\t{"
+          },
+          {
+            "line": 40,
+            "text": "\t\t\tStorage"
+          },
+          {
+            "line": 41,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 42,
+            "text": "\t\t\t\tresource \"energy\""
+          },
+          {
+            "line": 43,
+            "text": "\t\t\t\tmax \t \"20000\""
+          },
+          {
+            "line": 44,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 45,
+            "text": "\t\t}"
+          }
+        ],
+        "start_line": 1
+      }
+    },
+    {
+      "archive": "03_win_data.zip",
+      "bytes": 2508,
+      "line_count": 138,
+      "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "66966ad6076eaf93585a7bff4b6a9cd0ebd51383e2d2f3fc103586e820f57d97",
+      "window": {
+        "end_line": 45,
+        "lines": [
+          {
+            "line": 1,
+            "text": "EntityBlueprint"
+          },
+          {
+            "line": 2,
+            "text": "{"
+          },
+          {
+            "line": 3,
+            "text": "\tname  \"buildings/energy/energy_storage_lvl_3\""
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "\tbase_blueprint buildings/energy/energy_storage_lvl_2"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "\tBuildingDesc"
+          },
+          {
+            "line": 8,
+            "text": "\t{"
+          },
+          {
+            "line": 9,
+            "text": "\t\tbuildable\t\t\t\"0\""
+          },
+          {
+            "line": 10,
+            "text": "\t\tname \t\t\t\t\"energy_storage_lvl_3\""
+          },
+          {
+            "line": 11,
+            "text": "\t\tbp   \t\t\t\t\"buildings/energy/energy_storage_lvl_3\""
+          },
+          {
+            "line": 12,
+            "text": "\t\tcategory \t\t\t\"energy\""
+          },
+          {
+            "line": 13,
+            "text": "\t\tlocalization_id\t\t\"gui/hud/building_name/energy_storage\""
+          },
+          {
+            "line": 14,
+            "text": "\t\tdescription\t\t\t\"gui/hud/building_description/energy_storage\""
+          },
+          {
+            "line": 15,
+            "text": "\t\tmenu_icon\t\t\t\"gui/hud/building_icons/energy_storage_lvl3\""
+          },
+          {
+            "line": 16,
+            "text": "\t\ttype\t\t\t\t\"energy_storage\""
+          },
+          {
+            "line": 17,
+            "text": "\t\trequire \t\t\t\"headquarters\""
+          },
+          {
+            "line": 18,
+            "text": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\""
+          },
+          {
+            "line": 19,
+            "text": "\t\t//upgrade\t\t\t\t\"buildings/energy/energy_storage_lvl_4\""
+          },
+          {
+            "line": 20,
+            "text": ""
+          },
+          {
+            "line": 21,
+            "text": "\t\tcosts"
+          },
+          {
+            "line": 22,
+            "text": "\t\t{"
+          },
+          {
+            "line": 23,
+            "text": "\t\t\tBuildingCostInfo"
+          },
+          {
+            "line": 24,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 25,
+            "text": "\t\t\t\tname \"default\""
+          },
+          {
+            "line": 26,
+            "text": "\t\t\t\tbuilding_time 30"
+          },
+          {
+            "line": 27,
+            "text": "\t\t\t\tbuilding_cost"
+          },
+          {
+            "line": 28,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 29,
+            "text": "\t\t\t\t\tcarbonium \t\"400\""
+          },
+          {
+            "line": 30,
+            "text": "\t\t\t\t\tcobalt\t\t\"50\""
+          },
+          {
+            "line": 31,
+            "text": "\t\t\t\t}"
+          },
+          {
+            "line": 32,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 33,
+            "text": "\t\t}"
+          },
+          {
+            "line": 34,
+            "text": "\t}"
+          },
+          {
+            "line": 35,
+            "text": ""
+          },
+          {
+            "line": 36,
+            "text": "\tResourceStorageDesc"
+          },
+          {
+            "line": 37,
+            "text": "\t{"
+          },
+          {
+            "line": 38,
+            "text": "\t\tStorages"
+          },
+          {
+            "line": 39,
+            "text": "\t\t{"
+          },
+          {
+            "line": 40,
+            "text": "\t\t\tStorage"
+          },
+          {
+            "line": 41,
+            "text": "\t\t\t{"
+          },
+          {
+            "line": 42,
+            "text": "\t\t\t\tresource \"energy\""
+          },
+          {
+            "line": 43,
+            "text": "\t\t\t\tmax \t \"40000\""
+          },
+          {
+            "line": 44,
+            "text": "\t\t\t}"
+          },
+          {
+            "line": 45,
+            "text": "\t\t}"
+          }
+        ],
+        "start_line": 1
+      }
+    },
+    {
+      "archive": "04_win_data.zip",
+      "bytes": 621785,
+      "line_count": 35473,
+      "member": "scripts/research/research_tree.rt",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "window": {
+        "end_line": 2732,
+        "lines": [
+          {
+            "line": 2672,
+            "text": "\t\t\t\tResearchNode"
+          },
+          {
+            "line": 2673,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 2674,
+            "text": "\t\t\t\t\tresearch_flags"
+          },
+          {
+            "line": 2675,
+            "text": "\t\t\t\t\trequirement_tooltip"
+          },
+          {
+            "line": 2676,
+            "text": "\t\t\t\t\trequirements"
+          },
+          {
+            "line": 2677,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 2678,
+            "text": "\t\t\t\t\t\tResearchNodeRequirement"
+          },
+          {
+            "line": 2679,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2680,
+            "text": "\t\t\t\t\t\t\trender_line \"1\""
+          },
+          {
+            "line": 2681,
+            "text": "\t\t\t\t\t\t\tresearch_name \"gui/menu/research/name/buildings_handling\""
+          },
+          {
+            "line": 2682,
+            "text": "\t\t\t\t\t\t\tresearch_category \"gui/menu/research/category_base_buildings\""
+          },
+          {
+            "line": 2683,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2684,
+            "text": ""
+          },
+          {
+            "line": 2685,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 2686,
+            "text": ""
+          },
+          {
+            "line": 2687,
+            "text": "\t\t\t\t\tresearch_name \"gui/menu/research/name/basic_energy_production\""
+          },
+          {
+            "line": 2688,
+            "text": "\t\t\t\t\tresearch_costs"
+          },
+          {
+            "line": 2689,
+            "text": "\t\t\t\t\tresearch_scripts"
+          },
+          {
+            "line": 2690,
+            "text": "\t\t\t\t\tposition"
+          },
+          {
+            "line": 2691,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 2692,
+            "text": "\t\t\t\t\t\tx \"-918\""
+          },
+          {
+            "line": 2693,
+            "text": "\t\t\t\t\t\ty \"-324\""
+          },
+          {
+            "line": 2694,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 2695,
+            "text": ""
+          },
+          {
+            "line": 2696,
+            "text": "\t\t\t\t\tresearch_awards"
+          },
+          {
+            "line": 2697,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 2698,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2699,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2700,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/carbonium_powerplant\""
+          },
+          {
+            "line": 2701,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2702,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2703,
+            "text": ""
+          },
+          {
+            "line": 2704,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2705,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2706,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/energy_connector\""
+          },
+          {
+            "line": 2707,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2708,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2709,
+            "text": ""
+          },
+          {
+            "line": 2710,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2711,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2712,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/energy_storage\""
+          },
+          {
+            "line": 2713,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2714,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2715,
+            "text": ""
+          },
+          {
+            "line": 2716,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2717,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2718,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/plant_biomass_powerplant\""
+          },
+          {
+            "line": 2719,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2720,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2721,
+            "text": ""
+          },
+          {
+            "line": 2722,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2723,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2724,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/solar_panels\""
+          },
+          {
+            "line": 2725,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2726,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 2727,
+            "text": ""
+          },
+          {
+            "line": 2728,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 2729,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 2730,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/wind_turbine\""
+          },
+          {
+            "line": 2731,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 2732,
+            "text": "\t\t\t\t\t\t}"
+          }
+        ],
+        "start_line": 2672
+      }
+    },
+    {
+      "archive": "04_win_data.zip",
+      "bytes": 621785,
+      "line_count": 35473,
+      "member": "scripts/research/research_tree.rt",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "window": {
+        "end_line": 5088,
+        "lines": [
+          {
+            "line": 5019,
+            "text": "\t\t\t\tResearchNode"
+          },
+          {
+            "line": 5020,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 5021,
+            "text": "\t\t\t\t\tresearch_flags"
+          },
+          {
+            "line": 5022,
+            "text": "\t\t\t\t\trequirement_tooltip"
+          },
+          {
+            "line": 5023,
+            "text": "\t\t\t\t\trequirements"
+          },
+          {
+            "line": 5024,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 5025,
+            "text": "\t\t\t\t\t\tResearchNodeRequirement"
+          },
+          {
+            "line": 5026,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5027,
+            "text": "\t\t\t\t\t\t\trender_line \"1\""
+          },
+          {
+            "line": 5028,
+            "text": "\t\t\t\t\t\t\tresearch_name \"gui/menu/research/name/biomass_energy_lvl1\""
+          },
+          {
+            "line": 5029,
+            "text": "\t\t\t\t\t\t\tresearch_category \"gui/menu/research/category_base_buildings\""
+          },
+          {
+            "line": 5030,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5031,
+            "text": ""
+          },
+          {
+            "line": 5032,
+            "text": "\t\t\t\t\t\tResearchNodeRequirement"
+          },
+          {
+            "line": 5033,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5034,
+            "text": "\t\t\t\t\t\t\trender_line \"1\""
+          },
+          {
+            "line": 5035,
+            "text": "\t\t\t\t\t\t\tresearch_name \"gui/menu/research/name/energy_storage_lvl2\""
+          },
+          {
+            "line": 5036,
+            "text": "\t\t\t\t\t\t\tresearch_category \"gui/menu/research/category_base_buildings\""
+          },
+          {
+            "line": 5037,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5038,
+            "text": ""
+          },
+          {
+            "line": 5039,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 5040,
+            "text": ""
+          },
+          {
+            "line": 5041,
+            "text": "\t\t\t\t\tresearch_name \"gui/menu/research/name/biomass_energy_lvl2\""
+          },
+          {
+            "line": 5042,
+            "text": "\t\t\t\t\tresearch_costs"
+          },
+          {
+            "line": 5043,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 5044,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 5045,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5046,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 5047,
+            "text": "\t\t\t\t\t\t\tresource \"carbonium\""
+          },
+          {
+            "line": 5048,
+            "text": "\t\t\t\t\t\t\tcount \"3500\""
+          },
+          {
+            "line": 5049,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5050,
+            "text": ""
+          },
+          {
+            "line": 5051,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 5052,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5053,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 5054,
+            "text": "\t\t\t\t\t\t\tresource \"download\""
+          },
+          {
+            "line": 5055,
+            "text": "\t\t\t\t\t\t\tcount \"1500\""
+          },
+          {
+            "line": 5056,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5057,
+            "text": ""
+          },
+          {
+            "line": 5058,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 5059,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5060,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 5061,
+            "text": "\t\t\t\t\t\t\tresource \"steel\""
+          },
+          {
+            "line": 5062,
+            "text": "\t\t\t\t\t\t\tcount \"1500\""
+          },
+          {
+            "line": 5063,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5064,
+            "text": ""
+          },
+          {
+            "line": 5065,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 5066,
+            "text": ""
+          },
+          {
+            "line": 5067,
+            "text": "\t\t\t\t\tresearch_scripts"
+          },
+          {
+            "line": 5068,
+            "text": "\t\t\t\t\tposition"
+          },
+          {
+            "line": 5069,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 5070,
+            "text": "\t\t\t\t\t\tx \"-873\""
+          },
+          {
+            "line": 5071,
+            "text": "\t\t\t\t\t\ty \"45\""
+          },
+          {
+            "line": 5072,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 5073,
+            "text": ""
+          },
+          {
+            "line": 5074,
+            "text": "\t\t\t\t\tresearch_awards"
+          },
+          {
+            "line": 5075,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 5076,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 5077,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5078,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/animal_biomass_powerplant_lvl_2\""
+          },
+          {
+            "line": 5079,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 5080,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5081,
+            "text": ""
+          },
+          {
+            "line": 5082,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 5083,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 5084,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/plant_biomass_powerplant_lvl_2\""
+          },
+          {
+            "line": 5085,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 5086,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 5087,
+            "text": ""
+          },
+          {
+            "line": 5088,
+            "text": "\t\t\t\t\t}"
+          }
+        ],
+        "start_line": 5019
+      }
+    },
+    {
+      "archive": "04_win_data.zip",
+      "bytes": 621785,
+      "line_count": 35473,
+      "member": "scripts/research/research_tree.rt",
+      "qualification": "direct_local_zip_member_bounded_projection",
+      "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+      "window": {
+        "end_line": 4721,
+        "lines": [
+          {
+            "line": 4650,
+            "text": "\t\t\t\tResearchNode"
+          },
+          {
+            "line": 4651,
+            "text": "\t\t\t\t{"
+          },
+          {
+            "line": 4652,
+            "text": "\t\t\t\t\tresearch_flags"
+          },
+          {
+            "line": 4653,
+            "text": "\t\t\t\t\trequirement_tooltip"
+          },
+          {
+            "line": 4654,
+            "text": "\t\t\t\t\trequirements"
+          },
+          {
+            "line": 4655,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 4656,
+            "text": "\t\t\t\t\t\tResearchNodeRequirement"
+          },
+          {
+            "line": 4657,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4658,
+            "text": "\t\t\t\t\t\t\trender_line \"1\""
+          },
+          {
+            "line": 4659,
+            "text": "\t\t\t\t\t\t\tresearch_name \"gui/menu/research/name/biomass_energy_lvl2\""
+          },
+          {
+            "line": 4660,
+            "text": "\t\t\t\t\t\t\tresearch_category \"gui/menu/research/category_base_buildings\""
+          },
+          {
+            "line": 4661,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4662,
+            "text": ""
+          },
+          {
+            "line": 4663,
+            "text": "\t\t\t\t\t\tResearchNodeRequirement"
+          },
+          {
+            "line": 4664,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4665,
+            "text": "\t\t\t\t\t\t\trender_line \"1\""
+          },
+          {
+            "line": 4666,
+            "text": "\t\t\t\t\t\t\tresearch_name \"gui/menu/research/name/energy_storage_lvl3\""
+          },
+          {
+            "line": 4667,
+            "text": "\t\t\t\t\t\t\tresearch_category \"gui/menu/research/category_base_buildings\""
+          },
+          {
+            "line": 4668,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4669,
+            "text": ""
+          },
+          {
+            "line": 4670,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 4671,
+            "text": ""
+          },
+          {
+            "line": 4672,
+            "text": "\t\t\t\t\tresearch_name \"gui/menu/research/name/biomass_energy_lvl3\""
+          },
+          {
+            "line": 4673,
+            "text": "\t\t\t\t\tresearch_costs"
+          },
+          {
+            "line": 4674,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 4675,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 4676,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4677,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 4678,
+            "text": "\t\t\t\t\t\t\tresource \"carbonium\""
+          },
+          {
+            "line": 4679,
+            "text": "\t\t\t\t\t\t\tcount \"7500\""
+          },
+          {
+            "line": 4680,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4681,
+            "text": ""
+          },
+          {
+            "line": 4682,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 4683,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4684,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 4685,
+            "text": "\t\t\t\t\t\t\tresource \"download\""
+          },
+          {
+            "line": 4686,
+            "text": "\t\t\t\t\t\t\tcount \"3500\""
+          },
+          {
+            "line": 4687,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4688,
+            "text": ""
+          },
+          {
+            "line": 4689,
+            "text": "\t\t\t\t\t\tResearchCost"
+          },
+          {
+            "line": 4690,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4691,
+            "text": "\t\t\t\t\t\t\tamount \"0\""
+          },
+          {
+            "line": 4692,
+            "text": "\t\t\t\t\t\t\tresource \"steel\""
+          },
+          {
+            "line": 4693,
+            "text": "\t\t\t\t\t\t\tcount \"2500\""
+          },
+          {
+            "line": 4694,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4695,
+            "text": ""
+          },
+          {
+            "line": 4696,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 4697,
+            "text": ""
+          },
+          {
+            "line": 4698,
+            "text": "\t\t\t\t\tresearch_scripts"
+          },
+          {
+            "line": 4699,
+            "text": "\t\t\t\t\tposition"
+          },
+          {
+            "line": 4700,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 4701,
+            "text": "\t\t\t\t\t\tx \"-873\""
+          },
+          {
+            "line": 4702,
+            "text": "\t\t\t\t\t\ty \"342\""
+          },
+          {
+            "line": 4703,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 4704,
+            "text": ""
+          },
+          {
+            "line": 4705,
+            "text": "\t\t\t\t\tresearch_awards"
+          },
+          {
+            "line": 4706,
+            "text": "\t\t\t\t\t{"
+          },
+          {
+            "line": 4707,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 4708,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4709,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/animal_biomass_powerplant_lvl_3\""
+          },
+          {
+            "line": 4710,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 4711,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4712,
+            "text": ""
+          },
+          {
+            "line": 4713,
+            "text": "\t\t\t\t\t\tResearchAward"
+          },
+          {
+            "line": 4714,
+            "text": "\t\t\t\t\t\t{"
+          },
+          {
+            "line": 4715,
+            "text": "\t\t\t\t\t\t\tblueprint \"buildings/energy/plant_biomass_powerplant_lvl_3\""
+          },
+          {
+            "line": 4716,
+            "text": "\t\t\t\t\t\t\tis_visible \"1\""
+          },
+          {
+            "line": 4717,
+            "text": "\t\t\t\t\t\t}"
+          },
+          {
+            "line": 4718,
+            "text": ""
+          },
+          {
+            "line": 4719,
+            "text": "\t\t\t\t\t}"
+          },
+          {
+            "line": 4720,
+            "text": ""
+          },
+          {
+            "line": 4721,
+            "text": "\t\t\t\t\ticon \"gui/menu/research/icons/biomass_energy\""
+          }
+        ],
+        "start_line": 4650
+      }
+    }
+  ],
+  "reused_prior": {
+    "claim": "R10 already established bounded biomass item declaration and source-visible PlayerService credit path; R12 does not reread those completed item/loot blocks.",
+    "qualification": "reused_prior_public_projection_not_new_native_read",
+    "return_commit": "0533c6d51031b8182ed5e24d92106ceb8c4cba88"
+  },
+  "schema": "ggk.t20.local_research_r12.source_evidence",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738"
+}
