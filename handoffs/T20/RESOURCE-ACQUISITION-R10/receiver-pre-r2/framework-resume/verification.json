@@ -1,0 +1,137 @@
+{
+  "schema": "ggk.experimental.resume-verification.r1",
+  "entry": {
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/ENTRY.json",
+    "ref": "783059219478fab9d1ed471c6bb23cb8510d2d16",
+    "blob": "d006decf4ef65699514b26ba1307bc3fd9fe98da"
+  },
+  "queryTool": {
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/resume-query.js",
+    "ref": "d037121a7193d42223cd327f61174f03df99478a",
+    "blob": "5a1649a3cbc3a62345d54830397e53208148bead"
+  },
+  "initialTest": {
+    "checks": {
+      "fixedEntry": true,
+      "loadedSeparate": true,
+      "novelGoal": true,
+      "discriminating": true,
+      "traceResolved": true,
+      "rolePreserved": true,
+      "gateNewContext": true,
+      "gateUnknown": true,
+      "unindexed": true,
+      "wrongScope": true,
+      "wrongSnapshot": true,
+      "brokenEvidence": true
+    },
+    "questionSelection": "From rare-mine hypothetical outputs traverse consumer index, exclude five prior resource goals, select downstream target with differing model results. Fresh selected uranium, seed energy and uranium_ore_vein.",
+    "gate": {
+      "id": "headquarters_lvl7",
+      "hypotheticalCache": false,
+      "hypotheticalService": true,
+      "value": true,
+      "missingContextValue": null
+    },
+    "unindexed": {
+      "status": "unindexed",
+      "value": null
+    }
+  },
+  "replay": {
+    "seed": [
+      "res:energy",
+      "res:uranium_ore_vein"
+    ],
+    "goal": "res:uranium",
+    "answers": [
+      {
+        "model": "all_inputs",
+        "value": null,
+        "steps": []
+      },
+      {
+        "model": "per_vein_hypothesis",
+        "value": true,
+        "steps": [
+          {
+            "id": "buildings/resources/rare_element_mine#uranium_ore_vein",
+            "inputs": [
+              "res:energy",
+              "res:uranium_ore_vein"
+            ],
+            "added": [
+              "res:uranium_ore"
+            ],
+            "evidenceRef": "e070"
+          },
+          {
+            "id": "buildings/resources/uranium_centrifuge",
+            "inputs": [
+              "res:energy",
+              "res:uranium_ore"
+            ],
+            "added": [
+              "res:uranium"
+            ],
+            "evidenceRef": "e082"
+          }
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "id": "buildings/resources/rare_element_mine#uranium_ore_vein",
+        "inputs": [
+          "res:energy",
+          "res:uranium_ore_vein"
+        ],
+        "added": [
+          "res:uranium_ore"
+        ],
+        "evidenceRef": "e070",
+        "member": "entities/buildings/resources/rare_element_mine.ent",
+        "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+        "roleEvidence": {
+          "asset": "roles",
+          "selector": {
+            "collection": "rare_element_mine_levels",
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/buildings/resources/rare_element_mine.ent"
+          }
+        }
+      },
+      {
+        "id": "buildings/resources/uranium_centrifuge",
+        "inputs": [
+          "res:energy",
+          "res:uranium_ore"
+        ],
+        "added": [
+          "res:uranium"
+        ],
+        "evidenceRef": "e082",
+        "member": "entities/buildings/resources/uranium_centrifuge.ent",
+        "sha256": "df40163fc3e176cd7bab8b1f2f8daf6a1826aa05c43fcf857de1db6dc641bbd6",
+        "roleEvidence": null
+      }
+    ],
+    "checks": {
+      "queryFixedReadback": true,
+      "sameModelResult": true,
+      "trace": true,
+      "role": true
+    }
+  },
+  "load": {
+    "initialArtifacts": 2,
+    "initialChars": 81922,
+    "comparisonFixtureChars": 113280,
+    "qualification": "initial load only; audit reads additional historical assets; not total cost or equivalent canonical coverage"
+  },
+  "repair": "Initial query artifact write succeeded, but create response digest field used for readback did not match. Read main file, resolved actual file-specific commit via GitHub commits API, then verified fixed commit/blob and replayed independent sweep. No original data changed.",
+  "limits": [
+    "Same GPT/context, separate tool invocations, not independent AI or CK078 closure. Fixed artifact code readback and separately implemented sweep; not executing reloaded stored JS. No native reread, actual game effect, complete Guide, or formal R3 migration.",
+    "Proof uses selected model assumptions; R9 role fields do not prove OR or pair mapping. No quantitative/temporal/placement legality. New query selection designed by GPT, not independent agent. Initial 12 checks and replay 4 checks are distinct."
+  ]
+}
