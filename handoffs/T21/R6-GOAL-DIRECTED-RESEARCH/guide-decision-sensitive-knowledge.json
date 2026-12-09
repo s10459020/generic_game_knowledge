@@ -1,0 +1,958 @@
+{
+  "schema": "ggk.research.guide-decision-sensitive-knowledge",
+  "authority": "conditional models, not empirical probabilities",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/guide-alternative-frontiers.json",
+    "ref": "bfc4c92d0392c636b5573b79514e84b89e56fe05"
+  },
+  "method": "Across all 128 subsets of seven modeled environment tokens, classify each goal as reachable in all, some or none of 16 hypothesis combinations. Decision-sensitive count means at least one pair of models differing only on named axis changes reachability. DeterminesAnswer counts ambiguous seed subsets for which every group conditioned on that axis alone has uniform reachability. PairDisagreements unweighted count, not probability, not a cost score. Mixed cases use broader abstract externally available resources. All prior monotonicity, source and effect limitations retained.",
+  "stats": {
+    "r:water": {
+      "count": {
+        "all": 32,
+        "some": 64,
+        "none": 32
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        },
+        "water": {
+          "decisionSensitive": 64,
+          "determinesAnswer": 64,
+          "pairDisagreements": 512
+        },
+        "ionizer": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        }
+      }
+    },
+    "r:supercoolant": {
+      "count": {
+        "all": 8,
+        "some": 112,
+        "none": 8
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 112,
+          "determinesAnswer": 112,
+          "pairDisagreements": 1600
+        },
+        "water": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        },
+        "ionizer": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        }
+      }
+    },
+    "r:plasma": {
+      "count": {
+        "all": 2,
+        "some": 118,
+        "none": 8
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 112,
+          "determinesAnswer": 6,
+          "pairDisagreements": 1136
+        },
+        "water": {
+          "decisionSensitive": 60,
+          "determinesAnswer": 0,
+          "pairDisagreements": 72
+        },
+        "ionizer": {
+          "decisionSensitive": 112,
+          "determinesAnswer": 2,
+          "pairDisagreements": 368
+        }
+      }
+    },
+    "r:plasma_charged": {
+      "count": {
+        "all": 1,
+        "some": 59,
+        "none": 68
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 56,
+          "determinesAnswer": 3,
+          "pairDisagreements": 568
+        },
+        "water": {
+          "decisionSensitive": 30,
+          "determinesAnswer": 0,
+          "pairDisagreements": 36
+        },
+        "ionizer": {
+          "decisionSensitive": 56,
+          "determinesAnswer": 1,
+          "pairDisagreements": 184
+        }
+      }
+    },
+    "a:rift_station": {
+      "count": {
+        "all": 1,
+        "some": 44,
+        "none": 83
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 42,
+          "determinesAnswer": 11,
+          "pairDisagreements": 336
+        },
+        "water": {
+          "decisionSensitive": 30,
+          "determinesAnswer": 2,
+          "pairDisagreements": 84
+        },
+        "ionizer": {
+          "decisionSensitive": 9,
+          "determinesAnswer": 0,
+          "pairDisagreements": 24
+        }
+      }
+    },
+    "r:analysis": {
+      "count": {
+        "all": 32,
+        "some": 64,
+        "none": 32
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        },
+        "water": {
+          "decisionSensitive": 64,
+          "determinesAnswer": 64,
+          "pairDisagreements": 512
+        },
+        "ionizer": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        }
+      }
+    },
+    "r:download": {
+      "count": {
+        "all": 128,
+        "some": 0,
+        "none": 0
+      },
+      "queries": {
+        "rare": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        },
+        "water": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        },
+        "ionizer": {
+          "decisionSensitive": 0,
+          "determinesAnswer": 0,
+          "pairDisagreements": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "label": "two water sites, titanium and palladium, resin",
+      "seeds": [
+        "geothermal_vent",
+        "mud_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "resin"
+      ],
+      "reached": 8,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "label": "only geothermal site, titanium and palladium, resin",
+      "seeds": [
+        "geothermal_vent",
+        "titanium_vein",
+        "palladium_vein",
+        "resin"
+      ],
+      "reached": 4,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "label": "two water sites, all four rare sites, no resin",
+      "seeds": [
+        "geothermal_vent",
+        "mud_vein",
+        "uranium_ore_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "cobalt_vein"
+      ],
+      "reached": 0,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        }
+      ]
+    },
+    {
+      "label": "external water, coolant, charged plasma",
+      "seeds": [
+        "water",
+        "supercoolant",
+        "plasma_charged"
+      ],
+      "mixed": true,
+      "reached": 16,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "label": "external water, titanium, palladium, resin",
+      "seeds": [
+        "water",
+        "titanium",
+        "palladium",
+        "resin"
+      ],
+      "mixed": true,
+      "reached": 8,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": false
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": false
+        }
+      ]
+    },
+    {
+      "label": "external water, coolant, plasma, palladium, resin",
+      "seeds": [
+        "water",
+        "supercoolant",
+        "plasma",
+        "palladium",
+        "resin"
+      ],
+      "mixed": true,
+      "reached": 16,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        }
+      ]
+    },
+    {
+      "label": "all environment seeds",
+      "seeds": [
+        "geothermal_vent",
+        "mud_vein",
+        "uranium_ore_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "cobalt_vein",
+        "resin"
+      ],
+      "reached": 16,
+      "total": 16,
+      "conditional": [
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "name",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "order",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "both",
+          "ion": false,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": true,
+          "reached": true
+        },
+        {
+          "rare": "any-all",
+          "water": "either",
+          "ion": false,
+          "reached": true
+        }
+      ]
+    }
+  ],
+  "implications": [
+    "Demand value is context-dependent: answer-sensitive axes differ between goals and available resources. Do not treat number of alternatives or hypotheses as probabilities.",
+    "Resin is necessary for station when only environment seeds allowed under the selected model, but not universal if charged plasma externally supplied. Absence of resin-producing declaration in 304 rules is bounded, not global game absence.",
+    "An OR path can be sufficient after all its required conditions are established; alternative path exclusion does not prove global unreachability. Unresolved shared effects (account identity, cost payment, effective permission, delivery, activation) are outside the hypothesis space and remain necessary for actual Guide."
+  ]
+}
