@@ -1,9 +1,10 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T09 INDEPENDENT-RESUME-R11; framework validation)
-- Fixed REQUEST `handoffs/T09/INDEPENDENT-RESUME-R11/REQUEST.md` @ `d38ff6a32b49c24e04c8e5c0787f433cb6d007ae`, blob `1b93c407814504a8d2d1cc345470ca4dbe66ce45`; branch `handoff/arc-06`; return `handoffs/T09/INDEPENDENT-RESUME-R11/return/INDEX.json`.
-- R10 bounded return reviewed @ `59d1416759ab06b45901719c8421457e6fd8a86f`; use released Codex capacity for genuinely independent knowledge use from a fresh context if possible, exact evidence-version validation and bounded native loot-context repair after freezing initial independent result.
-- Independent continuation not yet verified. Candidate resume entry and version-maintenance prototype are not canonical; do not read previous answer before fixing a new question/result. State actual context and specification access limits. No runtime/gameplay, modification, new access, restricted original publication, product release or formal closure. User-triggered only.
+## Current — idle (T09 INDEPENDENT-RESUME-R11 bounded return)
+- Return commit [6310766273bf1cc4560ca6597093921122fc2ccf](https://github.com/s10459020/generic_game_knowledge/commit/6310766273bf1cc4560ca6597093921122fc2ccf), parent fixed REQUEST [d38ff6a32b49c24e04c8e5c0787f433cb6d007ae](https://github.com/s10459020/generic_game_knowledge/commit/d38ff6a32b49c24e04c8e5c0787f433cb6d007ae); branch `handoff/arc-06`; return `handoffs/T09/INDEPENDENT-RESUME-R11/return/INDEX.json`.
+- Saved a genuinely new question/result before historical verification; candidate `res:biomass_plant` empty `producerIds` remains `unknown_not_absent`, with bounded native item and 00/03 loot parent evidence. Controlled version tests preserve old r1 history, qualify only the supported r2 dependency swap, preserve unrelated/variant selections, and reject wrong scope/snapshot, withdrawn selection and missing evidence.
+- Independent PowerShell native/input check 17/17 PASS; package check 20/20 PASS; raw initial failure/repair and final outputs preserved. No runtime/gameplay, manual handling, modification, restricted original publication, canonical migration, product release or formal closure.
+- Same Codex conversation/context as prior R10: context separation was not established, so no independent-AI acceptance is claimed. Main framework path `ggk/GGK-AI-Native-Framework-R3.md` returned 404; full R3 compliance is not claimed. Await a new ACTIVE entry.
 
 ## Previous ACTIVE history (R10 bounded return reviewed)
 # GGK｜ACTIVE handoff update
