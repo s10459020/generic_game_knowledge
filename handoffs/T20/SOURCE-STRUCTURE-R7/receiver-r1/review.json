@@ -1,0 +1,153 @@
+{
+  "schema": "ggk.r5.r7-receiver-review.r1",
+  "returnCommit": "6a6ecefcde1eead7806079de1591715ba0a34a55",
+  "inputBlobs": {
+    "INDEX.json": "8971be83c6bd6922e1bc690822d70594d740a8d6",
+    "SEARCH_RESULTS.json": "91cb378696da3aa6bb97d38ec9a5c9c4cf4d4f76",
+    "SOURCE_SHARDS.json": "b135b82ebec45783d0278b58d2cd97790fab3783",
+    "INDEPENDENT_VERIFY.json": "5efeb53d928746c7bee44c0f4a91a60c2018c203",
+    "PACKAGE_CHECK.json": "3a05dc90bf9bae4fbe85e2a496bc153d43b35a46",
+    "EXECUTION.json": "e997a95f6d22d975ef5da157d6c145eba341259e"
+  },
+  "checks": {
+    "request": true,
+    "source": true,
+    "memberCount": true,
+    "hashCrosscheck": true,
+    "metadataAggregate": true,
+    "metadataPartial": true,
+    "returnedLocators": true,
+    "independent": true,
+    "package": true,
+    "sixSaplings": true,
+    "sourceVariantChain": true,
+    "noGameRun": true
+  },
+  "qualification": "receiver consistency/limited cross-file derivation, no original reread. Reported 575 selected metadata hits, 17 extensions, only first 220 rows all 00 archive returned; 355 locators not available here. No broad full-source coverage or independent metadata verification. 18/18 native verification reported, 7 hash rows match 7 of 11 members; 22/22 package checks distinct. Core 4.533s, not end-to-end elapsed. Raw verifier delimiter parsing and content check failures saved; final check passes. Query cases in core query_contract partly static descriptions, not independent generalized query test. Prior initial metadata receiver checks wrongly expected 575 raw rows; corrected to aggregate/partial split.",
+  "newAnalysis": {
+    "saplingPathCandidates": [
+      {
+        "biome_requirement": "<none>",
+        "entity_name": "items/loot/saplings/biomas_sapling_item",
+        "plant_prefab": "biomas_sapling",
+        "exactPathSegmentCandidates": [],
+        "exactPrefabMember": [],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      },
+      {
+        "biome_requirement": "jungle",
+        "entity_name": "items/loot/saplings/biomas_sapling_jungle_item",
+        "plant_prefab": "biomas_sapling_jungle",
+        "exactPathSegmentCandidates": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "biomes/cultivator_saplings/prefabs/biomas_sapling_jungle/biomas_sapling_jungle.prefab",
+            "central_index": 25565,
+            "extension": ".prefab"
+          }
+        ],
+        "exactPrefabMember": [
+          "biomes/cultivator_saplings/prefabs/biomas_sapling_jungle/biomas_sapling_jungle.prefab"
+        ],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      },
+      {
+        "biome_requirement": "acid",
+        "entity_name": "items/loot/saplings/biomas_sapling_acid_item",
+        "plant_prefab": "biomas_sapling_acid",
+        "exactPathSegmentCandidates": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "biomes/cultivator_saplings/prefabs/biomas_sapling_acid/biomas_sapling_acid_01.terrain",
+            "central_index": 23594,
+            "extension": ".terrain"
+          }
+        ],
+        "exactPrefabMember": [],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      },
+      {
+        "biome_requirement": "desert",
+        "entity_name": "items/loot/saplings/biomas_sapling_desert_item",
+        "plant_prefab": "biomas_sapling_desert",
+        "exactPathSegmentCandidates": [],
+        "exactPrefabMember": [],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      },
+      {
+        "biome_requirement": "magma",
+        "entity_name": "items/loot/saplings/biomas_sapling_magma_item",
+        "plant_prefab": "biomas_sapling_magma",
+        "exactPathSegmentCandidates": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "biomes/cultivator_saplings/prefabs/biomas_sapling_magma/biomas_sapling_magma_01.variant",
+            "central_index": 4318,
+            "extension": ".variant"
+          }
+        ],
+        "exactPrefabMember": [],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      },
+      {
+        "biome_requirement": "metallic",
+        "entity_name": "items/loot/saplings/biomas_sapling_metallic_item",
+        "plant_prefab": "biomas_sapling_metallic",
+        "exactPathSegmentCandidates": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "biomes/cultivator_saplings/prefabs/biomas_sapling_metallic/biomas_sapling_metallic_01.variant",
+            "central_index": 3397,
+            "extension": ".variant"
+          },
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "biomes/cultivator_saplings/prefabs/biomas_sapling_metallic/biomas_sapling_metallic.prefab",
+            "central_index": 25101,
+            "extension": ".prefab"
+          }
+        ],
+        "exactPrefabMember": [
+          "biomes/cultivator_saplings/prefabs/biomas_sapling_metallic/biomas_sapling_metallic.prefab"
+        ],
+        "qualification": "path-segment match only; truncated metadata, no prefab body, no consumer/production semantics"
+      }
+    ],
+    "exactSegmentMatches": 4,
+    "exactPrefabMemberMatches": 2,
+    "selectedCandidateMetadata": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "bytes": 292,
+        "central_index": 20387,
+        "extension": ".lua",
+        "member": "lua/units/ground/poogret_wreck.lua"
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "bytes": 3589,
+        "central_index": 23361,
+        "extension": ".lua",
+        "member": "lua/units/ground/poogret.lua"
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "bytes": 1438,
+        "central_index": 26381,
+        "extension": ".lua",
+        "member": "lua/graph/objective/objective_cultivate_sapling.lua"
+      }
+    ],
+    "obligation": "plant_prefab uses exact native biomas_sapling spelling; literal search for biomass alone is inadequate. No spelling alias promoted. No explicit bridge from planting to biomass production; objective and unit scripts are candidates, not read. Two inspected vegetation bodies reported no sapling/biomass substrings; not proof no relationship; don't infer from naming."
+  },
+  "remaining": [
+    "Need wider structure inventory and representative format handling; R7 bounded result not full request coverage.",
+    "Selected windows omit key function lines for event forwarding; executor token checks not full conditional semantics. No runtime, causal event delivery, effective loader, actual production or Guide.",
+    "No formal Check/Task/Target closure. New targeted source research can be selected after broader comparison."
+  ],
+  "failureRefs": {
+    "delimiter": "d78ffbf0134b492cd986afe8af79ef4edc01e5f2",
+    "contentCheck": "fd42720e0ede95057373969bf708b2cf3562dc0f",
+    "core": "a9b5507f363ce63a713ba5537078ec0c0f5e2b86"
+  }
+}
