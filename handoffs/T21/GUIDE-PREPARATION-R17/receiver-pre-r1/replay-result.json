@@ -1,0 +1,303 @@
+{
+  "runtime": "v22.16.0",
+  "inputBlob": "9f77bc7860b155658c4a1808c8100c20bdd0ed66",
+  "programBlob": "0aa325114efb681dc45c050c43a1738ef86a427f",
+  "freshProcess": true,
+  "readsOnly": [
+    "consumer-input.json",
+    "guide.js"
+  ],
+  "cases": [
+    {
+      "id": "new_target",
+      "scenario": {
+        "id": "new_target",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 350,
+          "steel": 350
+        }
+      },
+      "result": "conditional",
+      "plans": [
+        {
+          "steps": [
+            "bio_condenser",
+            "gas_filtering_plant"
+          ],
+          "total": {
+            "carbonium": 350,
+            "steel": 350
+          }
+        }
+      ],
+      "oracle": [
+        "350,350"
+      ],
+      "agree": true
+    },
+    {
+      "id": "missing_site",
+      "scenario": {
+        "id": "missing_site",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 350,
+          "steel": 350
+        }
+      },
+      "result": "not_found",
+      "plans": [],
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "already_sludge",
+      "scenario": {
+        "id": "already_sludge",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [],
+        "seed": [
+          "energy",
+          "sludge"
+        ],
+        "budget": {
+          "carbonium": 200,
+          "steel": 200
+        }
+      },
+      "result": "conditional",
+      "plans": [
+        {
+          "steps": [
+            "gas_filtering_plant"
+          ],
+          "total": {
+            "carbonium": 200,
+            "steel": 200
+          }
+        }
+      ],
+      "oracle": [
+        "200,200"
+      ],
+      "agree": true
+    },
+    {
+      "id": "biomass_boot",
+      "scenario": {
+        "id": "biomass_boot",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [
+          "mud_vein"
+        ],
+        "seed": [
+          "biomass_plant",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 450,
+          "steel": 370
+        }
+      },
+      "result": "conditional",
+      "plans": [
+        {
+          "steps": [
+            "bio_condenser",
+            "plant_biomass_powerplant",
+            "gas_filtering_plant"
+          ],
+          "total": {
+            "carbonium": 450,
+            "steel": 370
+          }
+        }
+      ],
+      "oracle": [
+        "450,370"
+      ],
+      "agree": true
+    },
+    {
+      "id": "one_unit_short",
+      "scenario": {
+        "id": "one_unit_short",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [
+          "mud_vein"
+        ],
+        "seed": [
+          "biomass_plant",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 450,
+          "steel": 369
+        }
+      },
+      "result": "not_found",
+      "plans": [],
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "missing_permission",
+      "scenario": {
+        "id": "missing_permission",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "target": "gas_filtering_plant",
+        "sites": [
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 350,
+          "steel": 350
+        }
+      },
+      "result": "not_found",
+      "plans": [],
+      "oracle": [],
+      "agree": true
+    }
+  ],
+  "reject": {
+    "wrong_snapshot": "scope/snapshot mismatch",
+    "missing_budget": "explicit assumptions required",
+    "unknown_target": "unknown target"
+  }
+}
