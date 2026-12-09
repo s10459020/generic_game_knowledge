@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 LOCAL-INTEGRATION-R14)
+- Fixed REQUEST `handoffs/T20/LOCAL-INTEGRATION-R14/REQUEST.md` @ `e5548639cafbe301f37684002939da54a968b868`, blob `6c397a517b2acc5197bb737ba9fdd6a6a345a3d4`; branch `handoff/arc-06`; return `handoffs/T20/LOCAL-INTEGRATION-R14/return/INDEX.json`.
+- R13 bounded review @55c6f7d0b59b10fa0455ccfb6cb95932440fc8f0. Trial autonomous research plus reuse, candidate integration, subsequent consumption and maintenance using existing R3 entry and coverage helper; no prescribed game answer. Distinguish repeated evidence from new knowledge and necessary verification.
+- Existing authorized static read-only scope; no canonical adoption, runtime, new access, formal closure or release. User-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 AUTONOMOUS-SELECTION-R13 bounded return)
 - Return commit [85f98c56e7f65fca2b14170b2a729378d1afa426](https://github.com/s10459020/generic_game_knowledge/commit/85f98c56e7f65fca2b14170b2a729378d1afa426), parent fixed REQUEST [468e95b3a9942439848780ae7cd58e8e6572b0ad](https://github.com/s10459020/generic_game_knowledge/commit/468e95b3a9942439848780ae7cd58e8e6572b0ad); branch `handoff/arc-06`; return `handoffs/T20/AUTONOMOUS-SELECTION-R13/return/INDEX.json`.
 - Autonomous choice was recorded before new derivation: terrain/buildability was selected over research-upgrade completeness, storage topology and script-semantics alternatives because it materially changed the R12 Guide and was locally distinguishable. Eight new native identities were read; the result repairs the Guide with magma terrain exclusions, conditional build-time/space boundaries, storage-operation boundary and the non-converter role of the referenced carbonium_factory script.
