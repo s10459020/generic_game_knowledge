@@ -1,0 +1,68 @@
+{
+  "schema": "ggk.experimental.authority-resume.r1",
+  "status": "canonical_read_entry_recovered_legacy_adapter_candidate",
+  "scope": "riftbreaker",
+  "knowledgeRevision": "rb-r3-source-discovery-reconciled-1",
+  "manifest": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "audit": {
+    "path": "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-r1/authority-reference-audit.json",
+    "ref": "9638b531490797b25ce7932898923e55938982fb",
+    "blob": "59d98f7d6acd6c66599e41bb546d46748a71339b"
+  },
+  "legacy": {
+    "path": "handoffs/T15/WORKING-ENV-R5/workspace-state.json",
+    "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+    "blob": "f5cac6a269c5d4df9dc31dc64fcebf47e64216f3"
+  },
+  "legacySelectors": [
+    {
+      "index": 0,
+      "original": "catalog.source/searches",
+      "parts": [
+        {
+          "pointer": "/catalog/source",
+          "count": 30
+        },
+        {
+          "pointer": "/catalog/searches",
+          "count": 25
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "original": "catalog.app/snapshot.pending",
+      "parts": [
+        {
+          "pointer": "/catalog/app",
+          "count": 1
+        },
+        {
+          "pointer": "/snapshot/pending",
+          "count": 11
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "allAssets": true,
+    "allDeclaredCounts": true,
+    "allDefinitions": true,
+    "onlyTwoLegacy": true,
+    "exactMapping": true,
+    "separateCollections": true,
+    "rejectUnrecognized": true,
+    "rejectWrongPin": true
+  },
+  "canonicalDatasets": {
+    "direct": 73,
+    "legacyCompositeCandidate": 2,
+    "total": 75
+  },
+  "usage": "Use exact path/ref/blob from manifest. Read legacy pairs as distinct collections only for this pinned historical asset, not merged truth or count. No canonical manifest mutation. Original selector author intent not independently confirmed; compatibility interpretation is bounded and read-only.",
+  "limits": "All direct dataset references read and hashed by receiver; this adapter does not prove every nested evidence ref, semantic validity, or Codex access. Do not normalize case, change commit, or bypass authorization. On 404 compare exact original pointer before diagnosing missing asset."
+}
