@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 ACQUISITION-CONTEXT-R17)
+- Fixed REQUEST `handoffs/T20/ACQUISITION-CONTEXT-R17/REQUEST.md` @ `50f9322c801c075714ca3be605a92a80a3243c21`, blob `7b1937867ed7cf0ac5ad0645330e7000e0be6ca9`; branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTEXT-R17/return/INDEX.json`.
+- R16 receiver review @d58532e899129535f8f00d6860aba6ec27a42ff4: accept bounded native corroboration and new token-reference leads, retain unresolved parent/source producer and raw-vs-structured cost denominators. Actual source-guided repair, incremental R3 knowledge and distinct application; receiver Guide candidate ENTRY @58d9b8de8ce81fa034c0185a74580faeb4bee26e supports reusable conditional application, not effective game truth.
+- Existing authorized static read-only source scope; no runtime, new access, canonical mutation, formal closure or release. Prefer independent context if truly available; user-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 ACQUISITION-CONTINUATION-R16 bounded return)
 - Final return commit [8ca7b1c9a953c5b89e3f83bf100597e0073b99c4](https://github.com/s10459020/generic_game_knowledge/commit/8ca7b1c9a953c5b89e3f83bf100597e0073b99c4), payload commit [5e1a44f769a627341952b879c22565782c54a655](https://github.com/s10459020/generic_game_knowledge/commit/5e1a44f769a627341952b879c22565782c54a655); parent fixed REQUEST [9218c177e27cda5c88a9016efb61131d381a287a](https://github.com/s10459020/generic_game_knowledge/commit/9218c177e27cda5c88a9016efb61131d381a287a); branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTINUATION-R16/return/INDEX.json`.
 - Completed source-grounded acquisition for ferdonite, hazenite, rhodonite and tanzanite across authorized 00/02/03 data packs: shard item declarations, crafting-table token counts, exact token hit groups and resource-giver linkage. The result adds four resource-specific source entry points to the prior crafting frontier without claiming producer, availability, drop chance, collection or runtime semantics.
