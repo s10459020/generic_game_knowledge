@@ -1,0 +1,99 @@
+{
+  "schema": "ggk.t20.acquisition_continuation_r16.result",
+  "status": "candidate_gap_reduction_not_canonical",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "question": "Can the four crafting shard resources be followed from native shard item declarations into crafting demand and source-visible loot/resource-giver links?",
+  "row_counts": {
+    "ferdonite": {
+      "packs/00_win_data.zip": {
+        "raw_resource_occurrences": 54,
+        "distinct_crafting_items": 54
+      },
+      "packs/02_win_data.zip": {
+        "raw_resource_occurrences": 54,
+        "distinct_crafting_items": 54
+      },
+      "packs/03_win_data.zip": {
+        "raw_resource_occurrences": 56,
+        "distinct_crafting_items": 56
+      }
+    },
+    "hazenite": {
+      "packs/00_win_data.zip": {
+        "raw_resource_occurrences": 52,
+        "distinct_crafting_items": 52
+      },
+      "packs/02_win_data.zip": {
+        "raw_resource_occurrences": 54,
+        "distinct_crafting_items": 54
+      },
+      "packs/03_win_data.zip": {
+        "raw_resource_occurrences": 53,
+        "distinct_crafting_items": 53
+      }
+    },
+    "rhodonite": {
+      "packs/00_win_data.zip": {
+        "raw_resource_occurrences": 49,
+        "distinct_crafting_items": 49
+      },
+      "packs/02_win_data.zip": {
+        "raw_resource_occurrences": 49,
+        "distinct_crafting_items": 49
+      },
+      "packs/03_win_data.zip": {
+        "raw_resource_occurrences": 47,
+        "distinct_crafting_items": 47
+      }
+    },
+    "tanzanite": {
+      "packs/00_win_data.zip": {
+        "raw_resource_occurrences": 32,
+        "distinct_crafting_items": 32
+      },
+      "packs/02_win_data.zip": {
+        "raw_resource_occurrences": 32,
+        "distinct_crafting_items": 32
+      },
+      "packs/03_win_data.zip": {
+        "raw_resource_occurrences": 32,
+        "distinct_crafting_items": 32
+      }
+    }
+  },
+  "native_identity_count": 5,
+  "new_increment": {
+    "resource_set": [
+      "ferdonite",
+      "hazenite",
+      "rhodonite",
+      "tanzanite"
+    ],
+    "three_archive_comparison": true,
+    "source_chain": "shard item -> crafting_table row -> token-reference search -> resource_giver linkage",
+    "qualified_result": "The requested chain is source-visible through item declarations and crafting/resource-giver references, but no effective producer or acquisition route is proven."
+  },
+  "downstream_consumption": {
+    "prior_frontier": "93 of 264 historical recipe rows were previously marked as needing one of four resource types not supplied by the 87-rule converter abstraction",
+    "new_use": "Guide can now name four resource-specific source entry points and exact variant-aware crafting demand coverage, while retaining acquisition/producer unknowns",
+    "not_claimed": [
+      "resource availability",
+      "world producer",
+      "drop chance",
+      "effective collection",
+      "runtime crafting semantics"
+    ]
+  },
+  "provenance": {
+    "frontier": "handoffs/T20/AUTHORITY-RESUME-R15/receiver-r1/crafting-resource-frontier.json@1e5e289ec060ce6645742e9b4bc6e922147a2c1c",
+    "gap_leads": "handoffs/T20/AUTHORITY-RESUME-R15/receiver-r1/crafting-gap-source-leads.json@d64111a648e3aaf29c686c35b2aa4a8396d46f57",
+    "local_source": "authorized read-only AppID 780310 BuildID 22623738"
+  },
+  "limits": [
+    "actual producer/world placement and eligibility",
+    "effective loot chance, amount and collection",
+    "variant/loader selection across 00/02/03",
+    "whether crafting_table rows are unlock/research cost or effective runtime material under engine semantics"
+  ]
+}

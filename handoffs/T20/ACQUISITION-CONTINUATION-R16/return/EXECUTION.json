@@ -1,0 +1,14 @@
+{
+  "schema":"ggk.t20.acquisition_continuation_r16.execution",
+  "delivery":"T20 ACQUISITION-CONTINUATION-R16",
+  "commands":["python t20_acquisition_continuation_r16.py --game-root <authorized-local-root> --out core_out","powershell -NoProfile -ExecutionPolicy Bypass -File t20_acquisition_continuation_r16_independent.ps1","python t20_acquisition_continuation_r16_package.py"],
+  "tools":{"python":"3.10.7","powershell":"PowerShell host","zip_reader":"Python zipfile and .NET System.IO.Compression.ZipFile"},
+  "read_set":{"archives":["packs/00_win_data.zip","packs/02_win_data.zip","packs/03_win_data.zip"],"members":"four shard item definitions, crafting_table.dat, loot-table token search, resource_giver.lua"},
+  "native_read":true,
+  "runtime_or_gameplay":false,
+  "manual_intervention":false,
+  "failures":[{"stage":"independent_verifier_attempt_1","result":"PowerShell parser error in regex quoting; no assertions ran","repair":"single-quoted concatenated regex"},{"stage":"independent_verifier_attempt_2","result":"21/22; verifier read not_claimed at wrong JSON level","repair":"read downstream_consumption.not_claimed; no source assertion failed"}],
+  "raw_failures":["RAW_RUN/initial_failure.txt","RAW_RUN/second_failure.txt"],
+  "raw_success":["RAW_RUN/core.stdout.txt","RAW_RUN/independent.stdout.txt","RAW_RUN/package.stdout.txt"],
+  "status":"completed_after_local_repairs"
+}
