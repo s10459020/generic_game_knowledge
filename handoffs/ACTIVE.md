@@ -1,3 +1,11 @@
+# GGK｜現行工程交付入口
+
+## Current — ready (T20/T21 CROSS-FORMAT-DISCOVERY-R8)
+- Fixed REQUEST `handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/REQUEST.md` @ `bf412508003de68131087431711965f8cb95c767`, blob `ff490d02d4d7001b3962b70d4e4d5305f754807e`, branch `handoff/arc-06`; return `handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/return/INDEX.json`.
+- R7 received and reviewed @14995e59d93a50d7416ad7e4ff04fced76c48934. Broader source metadata coverage and actual cross-format references, exact-token discovery, sapling/Poogret/objective leads and further autonomous source-led choices; not an exhaustive body scan. Preserve explicit coverage, original evidence, variant identity and actual query behavior.
+- GGK planning R5 / AI-Native R3 / TWINMOD v2.6. Existing legal local static read-only source, no gameplay, runtime, modification or restricted original publication. User-triggered only. No formal closure or product release.
+
+## Previous ACTIVE history (R7 bounded return accepted)
 # GGK｜ACTIVE handoff update
 
 ## Current — idle (T20/T21 SOURCE-STRUCTURE-R7 bounded return)
