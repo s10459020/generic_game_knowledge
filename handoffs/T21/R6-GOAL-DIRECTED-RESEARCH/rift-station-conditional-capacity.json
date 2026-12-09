@@ -1,0 +1,614 @@
+{
+  "schema": "ggk.research.rift-station-conditional-capacity",
+  "authority": "illustrative same-basis full-duty arithmetic, not engine semantics or actual rates",
+  "source": {
+    "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+    "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "rows": {
+      "geothermal_powerplant": {
+        "member": "entities/buildings/energy/geothermal_powerplant.ent",
+        "sha256": "62fef9cafbd3a1d4d6926fcd7e65fcf7c661a0b60a91d1deae0841e882cac89b",
+        "occurrence": 1,
+        "inputs": {
+          "geothermal_vent": 1
+        },
+        "outputs": {
+          "energy": 200,
+          "mud": 100
+        },
+        "cost": {
+          "carbonium": 600,
+          "steel": 400
+        }
+      },
+      "wind_turbine": {
+        "member": "entities/buildings/energy/wind_turbine.ent",
+        "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+        "occurrence": 1,
+        "inputs": {},
+        "outputs": {
+          "energy": 12
+        },
+        "cost": {
+          "carbonium": 40
+        }
+      },
+      "fusion_powerplant": {
+        "member": "entities/buildings/energy/fusion_powerplant.ent",
+        "sha256": "3f43c7ae524f7e845b62b39819531ac099d574052e02743c7e84a1d9cc72373d",
+        "occurrence": 1,
+        "inputs": {
+          "water": 100,
+          "supercoolant": 50
+        },
+        "outputs": {
+          "energy": 3500,
+          "plasma": 100
+        },
+        "cost": {
+          "carbonium": 10000,
+          "cobalt": 2000,
+          "palladium": 2000,
+          "steel": 20000,
+          "titanium": 2000,
+          "uranium": 2000
+        }
+      },
+      "solar_panels": {
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "occurrence": 1,
+        "inputs": {},
+        "outputs": {
+          "energy": 20
+        },
+        "cost": {
+          "carbonium": 30
+        }
+      },
+      "plant_biomass_powerplant": {
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "occurrence": 1,
+        "inputs": {
+          "biomass_plant": 1
+        },
+        "outputs": {
+          "energy": 100
+        },
+        "cost": {
+          "carbonium": 100,
+          "steel": 20
+        }
+      },
+      "bio_condenser": {
+        "member": "entities/buildings/resources/bio_condenser.ent",
+        "sha256": "c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+        "occurrence": 1,
+        "inputs": {
+          "mud_vein": 1
+        },
+        "outputs": {
+          "sludge": 50
+        },
+        "cost": {
+          "carbonium": 150,
+          "steel": 150
+        }
+      },
+      "rare_element_mine": {
+        "member": "entities/buildings/resources/rare_element_mine.ent",
+        "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+        "occurrence": 1,
+        "inputs": {
+          "energy": 50,
+          "uranium_ore_vein": 1,
+          "titanium_vein": 1,
+          "palladium_vein": 1,
+          "cobalt_vein": 1
+        },
+        "outputs": {
+          "uranium_ore": 1,
+          "palladium": 1,
+          "titanium": 1,
+          "cobalt": 1
+        },
+        "cost": {
+          "carbonium": 500
+        }
+      },
+      "plasma_converter": {
+        "member": "entities/buildings/resources/plasma_converter.ent",
+        "sha256": "028e7ab117a24f1266348e72872c0f57385e73fc1fcb0417a9963a5bf7cc7aa6",
+        "occurrence": 1,
+        "inputs": {
+          "plasma": 100,
+          "resin": 12,
+          "energy": 50
+        },
+        "outputs": {
+          "plasma_charged": 25
+        },
+        "cost": {
+          "carbonium": 1000,
+          "palladium": 500,
+          "steel": 2000
+        }
+      },
+      "supercoolant_refinery": {
+        "member": "entities/buildings/resources/supercoolant_refinery.ent",
+        "sha256": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+        "occurrence": 1,
+        "inputs": {
+          "energy": 250,
+          "titanium": 1
+        },
+        "outputs": {
+          "supercoolant": 25
+        },
+        "cost": {
+          "carbonium": 500,
+          "steel": 2000,
+          "titanium": 1000
+        }
+      },
+      "water_filtering_plant": {
+        "member": "entities/buildings/resources/water_filtering_plant.ent",
+        "sha256": "13b6e9f60802455bfe530c8d19a04e3042779542ed190a5d7e92d6c6c73e4d3f",
+        "occurrence": 1,
+        "inputs": {
+          "energy": 50,
+          "mud": 100,
+          "sludge": 200
+        },
+        "outputs": {
+          "water": 50
+        },
+        "cost": {
+          "carbonium": 300,
+          "steel": 200
+        }
+      },
+      "ionizer": {
+        "member": "entities/buildings/resources/ionizer.ent",
+        "sha256": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+        "occurrence": 1,
+        "inputs": {
+          "energy": 250,
+          "palladium": 1
+        },
+        "outputs": {
+          "plasma": 25
+        },
+        "cost": {
+          "carbonium": 500,
+          "palladium": 1000,
+          "steel": 2000
+        }
+      },
+      "headquarters_lvl_2": {
+        "member": "entities/buildings/main/headquarters_lvl_2.ent",
+        "sha256": "a2a95667545a9d88ca6a1b99ae916baa87dc97e3f6560cb4f17570b5d1b57399",
+        "occurrence": 1,
+        "inputs": {},
+        "outputs": {
+          "energy": 40
+        },
+        "cost": {
+          "carbonium": 500,
+          "steel": 500
+        }
+      },
+      "rift_station": {
+        "member": "entities/buildings/main/rift_station.ent",
+        "sha256": "7fd3581047a6f88401693f0a514052644373a43dddbea25cd6a5d93ff3047f18",
+        "occurrence": 1,
+        "inputs": {
+          "energy": 10000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma_charged": 50
+        },
+        "outputs": {},
+        "cost": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      }
+    }
+  },
+  "assumptions": [
+    "All selected converter input/output value tokens hypothetically share a common operating interval, numerical units compatible for same resource, fixed full-duty and additive rates; both mud and sludge required. No unit/rate proof; a countermodel illustrating why quantity semantics matter.",
+    "One station; headquarters lvl2 assumed constructed from pre-existing HQ, its declared output counts once. Named rare mine pairing, one independent mine per resource, output 1 each; sufficient site instances and underlying resources, no resource competition. Rare input counts assigned only to selected vein, not all four. Basic stock, build cost quantities, activation, research permissions, material delivery, network and space assumed sufficient; construction cost sum includes selected production structures but excludes upstream construction-material production including uranium for fusion construction, resource storage, network, other infrastructure and prior HQ. No build cost payment, order or total-game optimization claimed.",
+    "No surplus resource credit from construction, no operation of off-chain facilities; full-duty counts derived by ceiling each demand divided by literal output. Compare three selected supplements and zero/one/two fusion plants. These are representative fixed model configurations, not optimal across all upgrades, producer mixtures or resource sourcing."
+  ],
+  "results": [
+    {
+      "fusion": 0,
+      "ionizers": 8,
+      "power": "solar_panels",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 0,
+        "ionizer": 8,
+        "water_filtering_plant": 2,
+        "supercoolant_refinery": 2,
+        "geothermal_powerplant": 2,
+        "bio_condenser": 8,
+        "rare_element_mine": 10,
+        "solar_panels": 638
+      },
+      "energyBeforeSupplement": {
+        "input": 13200,
+        "output": 440,
+        "deficit": 12760
+      },
+      "energyAfter": {
+        "input": 13200,
+        "output": 13200
+      },
+      "cost": {
+        "carbonium": 35640,
+        "steel": 27900,
+        "palladium": 9000,
+        "cobalt": 0,
+        "titanium": 2000,
+        "uranium": 0
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 2,
+        "mud_vein": 8,
+        "palladium_vein": 8,
+        "titanium_vein": 2
+      },
+      "totalBuildings": 674
+    },
+    {
+      "fusion": 0,
+      "ionizers": 8,
+      "power": "wind_turbine",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 0,
+        "ionizer": 8,
+        "water_filtering_plant": 2,
+        "supercoolant_refinery": 2,
+        "geothermal_powerplant": 2,
+        "bio_condenser": 8,
+        "rare_element_mine": 10,
+        "wind_turbine": 1064
+      },
+      "energyBeforeSupplement": {
+        "input": 13200,
+        "output": 440,
+        "deficit": 12760
+      },
+      "energyAfter": {
+        "input": 13200,
+        "output": 13208
+      },
+      "cost": {
+        "carbonium": 59060,
+        "steel": 27900,
+        "palladium": 9000,
+        "cobalt": 0,
+        "titanium": 2000,
+        "uranium": 0
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 2,
+        "mud_vein": 8,
+        "palladium_vein": 8,
+        "titanium_vein": 2
+      },
+      "totalBuildings": 1100
+    },
+    {
+      "fusion": 0,
+      "ionizers": 8,
+      "power": "plant_biomass_powerplant",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 0,
+        "ionizer": 8,
+        "water_filtering_plant": 2,
+        "supercoolant_refinery": 2,
+        "geothermal_powerplant": 2,
+        "bio_condenser": 8,
+        "rare_element_mine": 10,
+        "plant_biomass_powerplant": 128
+      },
+      "energyBeforeSupplement": {
+        "input": 13200,
+        "output": 440,
+        "deficit": 12760
+      },
+      "energyAfter": {
+        "input": 13200,
+        "output": 13240
+      },
+      "cost": {
+        "carbonium": 29300,
+        "steel": 30460,
+        "palladium": 9000,
+        "cobalt": 0,
+        "titanium": 2000,
+        "uranium": 0
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 2,
+        "mud_vein": 8,
+        "biomass_plant": 128,
+        "palladium_vein": 8,
+        "titanium_vein": 2
+      },
+      "totalBuildings": 164
+    },
+    {
+      "fusion": 1,
+      "ionizers": 4,
+      "power": "solar_panels",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 1,
+        "ionizer": 4,
+        "water_filtering_plant": 4,
+        "supercoolant_refinery": 4,
+        "geothermal_powerplant": 4,
+        "bio_condenser": 16,
+        "rare_element_mine": 8,
+        "solar_panels": 418
+      },
+      "energyBeforeSupplement": {
+        "input": 12700,
+        "output": 4340,
+        "deficit": 8360
+      },
+      "energyAfter": {
+        "input": 12700,
+        "output": 12700
+      },
+      "cost": {
+        "carbonium": 40040,
+        "steel": 46300,
+        "palladium": 7000,
+        "cobalt": 2000,
+        "titanium": 6000,
+        "uranium": 2000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 4,
+        "mud_vein": 16,
+        "palladium_vein": 4,
+        "titanium_vein": 4
+      },
+      "totalBuildings": 463
+    },
+    {
+      "fusion": 1,
+      "ionizers": 4,
+      "power": "wind_turbine",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 1,
+        "ionizer": 4,
+        "water_filtering_plant": 4,
+        "supercoolant_refinery": 4,
+        "geothermal_powerplant": 4,
+        "bio_condenser": 16,
+        "rare_element_mine": 8,
+        "wind_turbine": 697
+      },
+      "energyBeforeSupplement": {
+        "input": 12700,
+        "output": 4340,
+        "deficit": 8360
+      },
+      "energyAfter": {
+        "input": 12700,
+        "output": 12704
+      },
+      "cost": {
+        "carbonium": 55380,
+        "steel": 46300,
+        "palladium": 7000,
+        "cobalt": 2000,
+        "titanium": 6000,
+        "uranium": 2000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 4,
+        "mud_vein": 16,
+        "palladium_vein": 4,
+        "titanium_vein": 4
+      },
+      "totalBuildings": 742
+    },
+    {
+      "fusion": 1,
+      "ionizers": 4,
+      "power": "plant_biomass_powerplant",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 1,
+        "ionizer": 4,
+        "water_filtering_plant": 4,
+        "supercoolant_refinery": 4,
+        "geothermal_powerplant": 4,
+        "bio_condenser": 16,
+        "rare_element_mine": 8,
+        "plant_biomass_powerplant": 84
+      },
+      "energyBeforeSupplement": {
+        "input": 12700,
+        "output": 4340,
+        "deficit": 8360
+      },
+      "energyAfter": {
+        "input": 12700,
+        "output": 12740
+      },
+      "cost": {
+        "carbonium": 35900,
+        "steel": 47980,
+        "palladium": 7000,
+        "cobalt": 2000,
+        "titanium": 6000,
+        "uranium": 2000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 4,
+        "mud_vein": 16,
+        "biomass_plant": 84,
+        "palladium_vein": 4,
+        "titanium_vein": 4
+      },
+      "totalBuildings": 129
+    },
+    {
+      "fusion": 2,
+      "ionizers": 0,
+      "power": "solar_panels",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 2,
+        "ionizer": 0,
+        "water_filtering_plant": 6,
+        "supercoolant_refinery": 6,
+        "geothermal_powerplant": 6,
+        "bio_condenser": 24,
+        "rare_element_mine": 6,
+        "solar_panels": 198
+      },
+      "energyBeforeSupplement": {
+        "input": 12200,
+        "output": 8240,
+        "deficit": 3960
+      },
+      "energyAfter": {
+        "input": 12200,
+        "output": 12200
+      },
+      "cost": {
+        "carbonium": 44440,
+        "steel": 64700,
+        "palladium": 5000,
+        "cobalt": 4000,
+        "titanium": 10000,
+        "uranium": 4000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 6,
+        "mud_vein": 24,
+        "titanium_vein": 6
+      },
+      "totalBuildings": 252
+    },
+    {
+      "fusion": 2,
+      "ionizers": 0,
+      "power": "wind_turbine",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 2,
+        "ionizer": 0,
+        "water_filtering_plant": 6,
+        "supercoolant_refinery": 6,
+        "geothermal_powerplant": 6,
+        "bio_condenser": 24,
+        "rare_element_mine": 6,
+        "wind_turbine": 330
+      },
+      "energyBeforeSupplement": {
+        "input": 12200,
+        "output": 8240,
+        "deficit": 3960
+      },
+      "energyAfter": {
+        "input": 12200,
+        "output": 12200
+      },
+      "cost": {
+        "carbonium": 51700,
+        "steel": 64700,
+        "palladium": 5000,
+        "cobalt": 4000,
+        "titanium": 10000,
+        "uranium": 4000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 6,
+        "mud_vein": 24,
+        "titanium_vein": 6
+      },
+      "totalBuildings": 384
+    },
+    {
+      "fusion": 2,
+      "ionizers": 0,
+      "power": "plant_biomass_powerplant",
+      "counts": {
+        "rift_station": 1,
+        "headquarters_lvl_2": 1,
+        "plasma_converter": 2,
+        "fusion_powerplant": 2,
+        "ionizer": 0,
+        "water_filtering_plant": 6,
+        "supercoolant_refinery": 6,
+        "geothermal_powerplant": 6,
+        "bio_condenser": 24,
+        "rare_element_mine": 6,
+        "plant_biomass_powerplant": 40
+      },
+      "energyBeforeSupplement": {
+        "input": 12200,
+        "output": 8240,
+        "deficit": 3960
+      },
+      "energyAfter": {
+        "input": 12200,
+        "output": 12240
+      },
+      "cost": {
+        "carbonium": 42500,
+        "steel": 65500,
+        "palladium": 5000,
+        "cobalt": 4000,
+        "titanium": 10000,
+        "uranium": 4000
+      },
+      "externalInputs": {
+        "resin": 24,
+        "geothermal_vent": 6,
+        "mud_vein": 24,
+        "biomass_plant": 40,
+        "titanium_vein": 6
+      },
+      "totalBuildings": 94
+    }
+  ]
+}
