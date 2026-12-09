@@ -1,0 +1,109 @@
+{
+  "schema": "ggk.experimental.guide-proof-frontier.r1",
+  "status": "research_not_canonical",
+  "pins": {
+    "r32": "f4d97a317647b4422749b862039e5a9ac390c08f",
+    "manifest": "d66a4ffc64d52ffb2c74879f64042dec8cdea530",
+    "r20Semantic": "7ba2a5fce82f86dfabb7cea9e901cfc3c709dc8f"
+  },
+  "scope": "packs/00_win_data.zip",
+  "initial": [
+    "basic_energy_production",
+    "basic_structures"
+  ],
+  "targets": [
+    "gas_energy_lvl3",
+    "gas_extractor_lvl3"
+  ],
+  "base": {
+    "unresolved": [
+      "headquarters_lvl4",
+      "headquarters_lvl5",
+      "resource_handling_liquid_lvl1"
+    ],
+    "knownOrder": [
+      "gas_energy_lvl1",
+      "resource_handling_liquid_lvl2",
+      "gas_energy_lvl2",
+      "resource_handling_liquid_lvl3",
+      "gas_energy_lvl3",
+      "gas_extractor_lvl1",
+      "gas_extractor_lvl2",
+      "gas_extractor_lvl3"
+    ],
+    "cycle": false,
+    "structuralClosed": false,
+    "effectiveGuide": "insufficient_evidence"
+  },
+  "filled": {
+    "unresolved": [],
+    "knownOrder": [
+      "gas_energy_lvl1",
+      "resource_handling_liquid_lvl2",
+      "gas_energy_lvl2",
+      "resource_handling_liquid_lvl3",
+      "gas_energy_lvl3",
+      "gas_extractor_lvl1",
+      "gas_extractor_lvl2",
+      "gas_extractor_lvl3"
+    ],
+    "cycle": false,
+    "structuralClosed": true,
+    "effectiveGuide": "insufficient_evidence"
+  },
+  "removed": {
+    "unresolved": [
+      "gas_energy_lvl1"
+    ],
+    "knownOrder": [
+      "resource_handling_liquid_lvl2",
+      "gas_energy_lvl2",
+      "resource_handling_liquid_lvl3",
+      "gas_energy_lvl3",
+      "gas_extractor_lvl1",
+      "gas_extractor_lvl2",
+      "gas_extractor_lvl3"
+    ],
+    "cycle": false,
+    "structuralClosed": false,
+    "effectiveGuide": "insufficient_evidence"
+  },
+  "acceptedMechanismDatasets": 0,
+  "checks": {
+    "sameFrontier": true,
+    "allEight": true,
+    "externalAssumptionsClose": true,
+    "withdrawalReopens": true,
+    "noFalseFeasible": true,
+    "noAcceptedMechanismDataset": true
+  },
+  "obligations": [
+    {
+      "id": "tech_frontier",
+      "evidence": [
+        "headquarters_lvl4",
+        "headquarters_lvl5",
+        "resource_handling_liquid_lvl1"
+      ],
+      "qualification": "missing definitions"
+    },
+    {
+      "id": "tech_completion",
+      "qualification": "effective prerequisite, payment, duration and award unknown"
+    },
+    {
+      "id": "construction",
+      "qualification": "effective eligibility, payment, completion and activation unknown"
+    },
+    {
+      "id": "resource_flow",
+      "qualification": "unit, basis, accumulation, network, depletion and cadence unknown"
+    },
+    {
+      "id": "terminal_goal",
+      "qualification": "effective facility operation cannot be inferred from declarations"
+    }
+  ],
+  "admission": "R3 A/B/C separate; use existing registered definitions for supported literal claims with exact evidence; new definitions require independent review; effective mechanisms require actual conditions and effects; candidate claims never count as accepted",
+  "limits": "Closure examines R32 candidate prerequisite graph only, with all listed requirements assumed conjunctive. External assumptions are not proven initial state. Effective result is conservatively fixed to insufficient_evidence, not an implemented general solver. No new native data or independent AI."
+}
