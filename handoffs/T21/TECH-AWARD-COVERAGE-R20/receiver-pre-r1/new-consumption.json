@@ -1,0 +1,123 @@
+{
+  "schema": "ggk.experimental.tech-award-consumption.r1",
+  "status": "candidate_not_canonical",
+  "pin": {
+    "path": "handoffs/T21/TECH-AWARD-COVERAGE-R20/receiver-pre-r1/tech-award-coverage.json",
+    "ref": "2bc64a5b3d02cd3f403d83453d0157fea590a44c",
+    "blob": "57ca04fe1a4ada1aee6ab69f0ce9a1a41aafa538"
+  },
+  "results": [
+    {
+      "id": "early_base",
+      "goals": [
+        "buildings/energy/plant_biomass_powerplant",
+        "buildings/energy/energy_storage",
+        "buildings/resources/carbonium_factory",
+        "buildings/resources/steel_factory"
+      ],
+      "completed": [
+        "gui/menu/research/name/buildings_handling"
+      ],
+      "providers": [
+        {
+          "goal": "buildings/energy/plant_biomass_powerplant",
+          "provider": "gui/menu/research/name/basic_energy_production"
+        },
+        {
+          "goal": "buildings/energy/energy_storage",
+          "provider": "gui/menu/research/name/basic_energy_production"
+        },
+        {
+          "goal": "buildings/resources/carbonium_factory",
+          "provider": "gui/menu/research/name/basic_structures"
+        },
+        {
+          "goal": "buildings/resources/steel_factory",
+          "provider": "gui/menu/research/name/basic_structures"
+        }
+      ],
+      "remainingSelectedResearch": [
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/basic_structures"
+      ],
+      "unprojectedProviders": [],
+      "status": "selected_declarations_only"
+    },
+    {
+      "id": "already_energy",
+      "goals": [
+        "buildings/energy/plant_biomass_powerplant",
+        "buildings/energy/energy_storage",
+        "buildings/resources/carbonium_factory",
+        "buildings/resources/steel_factory"
+      ],
+      "completed": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production"
+      ],
+      "providers": [
+        {
+          "goal": "buildings/energy/plant_biomass_powerplant",
+          "provider": "gui/menu/research/name/basic_energy_production"
+        },
+        {
+          "goal": "buildings/energy/energy_storage",
+          "provider": "gui/menu/research/name/basic_energy_production"
+        },
+        {
+          "goal": "buildings/resources/carbonium_factory",
+          "provider": "gui/menu/research/name/basic_structures"
+        },
+        {
+          "goal": "buildings/resources/steel_factory",
+          "provider": "gui/menu/research/name/basic_structures"
+        }
+      ],
+      "remainingSelectedResearch": [
+        "gui/menu/research/name/basic_structures"
+      ],
+      "unprojectedProviders": [],
+      "status": "selected_declarations_only"
+    },
+    {
+      "id": "gas_bootstrap",
+      "goals": [
+        "buildings/resources/bio_composter",
+        "buildings/resources/bio_condenser",
+        "buildings/resources/gas_extractor",
+        "buildings/resources/gas_filtering_plant",
+        "buildings/energy/gas_powerplant",
+        "buildings/energy/plant_biomass_powerplant"
+      ],
+      "completed": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production"
+      ],
+      "providers": [
+        {
+          "goal": "buildings/energy/plant_biomass_powerplant",
+          "provider": "gui/menu/research/name/basic_energy_production"
+        }
+      ],
+      "remainingSelectedResearch": [],
+      "unprojectedProviders": [
+        "buildings/resources/bio_composter",
+        "buildings/resources/bio_condenser",
+        "buildings/resources/gas_extractor",
+        "buildings/resources/gas_filtering_plant",
+        "buildings/energy/gas_powerplant"
+      ],
+      "status": "partial"
+    }
+  ],
+  "checks": {
+    "shared": true,
+    "remaining": true,
+    "gas": true,
+    "exactTarget": true
+  },
+  "limits": [
+    "New questions loaded from saved research projection, separate set traversal. Completion lists are assumed states; outstanding declarations are not proven mandatory effective unlocks, and no cost/time inference.",
+    "Five missing providers in selected gas model not actual absence. No native reread or independent AI."
+  ]
+}
