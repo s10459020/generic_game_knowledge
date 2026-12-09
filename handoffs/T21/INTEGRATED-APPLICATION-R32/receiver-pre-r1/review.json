@@ -1,0 +1,2249 @@
+{
+  "schema": "ggk.experimental.integrated-application.r1",
+  "status": "bounded_partial_not_canonical",
+  "pins": {
+    "r20": "05ccbac03410ba80c57d6abed726604383e19188",
+    "r25": "a50a0efe7a4f4ff6a95d52299dcb4fb2d583814c",
+    "r29": "5a9f2e8db7f112b4a2155796b4b41e99e518bde8",
+    "r30": "4c3631679a682572510f38d45bfb55c2769b4851",
+    "r31": "533187d78344af83db6d845b300636c46004cbfe",
+    "weapons": "2a62aabe912347716e07b71f96fbe9745525340e"
+  },
+  "query": {
+    "path": "handoffs/T21/INTEGRATED-APPLICATION-R32/receiver-pre-r1/query.js",
+    "commit": "f958e8e40254f86a60251d90120d178538ca7f89",
+    "blob": "a6dde3fc58d247ac8c05a2dc6055a4f0dee8a9e7",
+    "readbackExact": true
+  },
+  "request": {
+    "archive": "packs/00_win_data.zip",
+    "completed": [
+      "basic_energy_production",
+      "basic_structures"
+    ],
+    "tech": [
+      "gas_energy_lvl3",
+      "gas_extractor_lvl3"
+    ],
+    "facilities": [
+      "buildings/energy/gas_powerplant_lvl_3",
+      "buildings/resources/gas_extractor_lvl_3",
+      "buildings/main/communications_hub"
+    ],
+    "weapon": "items/weapons/flamer_item",
+    "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+    "enemy": "units/ground/phirian_boss_cryo",
+    "spawner": "units/ground/spawner_wingmite"
+  },
+  "results": {
+    "base": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl2",
+            "requires": [
+              "headquarters_lvl4",
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl3",
+            "requires": [
+              "headquarters_lvl5",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "resource_handling_liquid_lvl1"
+        ],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 72000,
+          "download": 8900,
+          "steel": 25000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/flamer_item",
+        "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+        "stat": "AMMO_COST",
+        "statRows": [
+          {
+            "default_value": "75",
+            "max_value": "54.75",
+            "min_value": "62.25",
+            "source_line": 18347,
+            "stat_features": "BASE_DEFAULT|INITIAL_RANDOMIZABLE",
+            "stat_type": "AMMO_COST"
+          }
+        ],
+        "explicitModableToken": false,
+        "modifier": {
+          "function_type": "SUB",
+          "max_value": "22.000",
+          "min_value": "19.000",
+          "rarity": "ADVANCED",
+          "stat_type": "AMMO_COST",
+          "value_type": "PERCENTAGE"
+        },
+        "compatibility": "unknown",
+        "lootCalls": [
+          {
+            "line": 16,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          },
+          {
+            "line": 30,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          }
+        ],
+        "lootEvidence": [
+          "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua"
+        ],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": "fire",
+        "resistanceToken": "4.0",
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    },
+    "advanced": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1",
+          "headquarters_lvl4",
+          "headquarters_lvl5"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl2",
+            "requires": [
+              "headquarters_lvl4",
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl3",
+            "requires": [
+              "headquarters_lvl5",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 72000,
+          "download": 8900,
+          "steel": 25000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/flamer_item",
+        "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+        "stat": "AMMO_COST",
+        "statRows": [
+          {
+            "default_value": "75",
+            "max_value": "54.75",
+            "min_value": "62.25",
+            "source_line": 18347,
+            "stat_features": "BASE_DEFAULT|INITIAL_RANDOMIZABLE",
+            "stat_type": "AMMO_COST"
+          }
+        ],
+        "explicitModableToken": false,
+        "modifier": {
+          "function_type": "SUB",
+          "max_value": "22.000",
+          "min_value": "19.000",
+          "rarity": "ADVANCED",
+          "stat_type": "AMMO_COST",
+          "value_type": "PERCENTAGE"
+        },
+        "compatibility": "unknown",
+        "lootCalls": [
+          {
+            "line": 16,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          },
+          {
+            "line": 30,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          }
+        ],
+        "lootEvidence": [
+          "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua"
+        ],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": "fire",
+        "resistanceToken": "4.0",
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    },
+    "withoutScript": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl2",
+            "requires": [
+              "headquarters_lvl4",
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl3",
+            "requires": [
+              "headquarters_lvl5",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "resource_handling_liquid_lvl1"
+        ],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 72000,
+          "download": 8900,
+          "steel": 25000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/flamer_item",
+        "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+        "stat": "AMMO_COST",
+        "statRows": [
+          {
+            "default_value": "75",
+            "max_value": "54.75",
+            "min_value": "62.25",
+            "source_line": 18347,
+            "stat_features": "BASE_DEFAULT|INITIAL_RANDOMIZABLE",
+            "stat_type": "AMMO_COST"
+          }
+        ],
+        "explicitModableToken": false,
+        "modifier": {
+          "function_type": "SUB",
+          "max_value": "22.000",
+          "min_value": "19.000",
+          "rarity": "ADVANCED",
+          "stat_type": "AMMO_COST",
+          "value_type": "PERCENTAGE"
+        },
+        "compatibility": "unknown",
+        "lootCalls": [],
+        "lootEvidence": [],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": "fire",
+        "resistanceToken": "4.0",
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    },
+    "withoutTree": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "resource_handling_liquid_lvl1",
+          "resource_handling_liquid_lvl2",
+          "resource_handling_liquid_lvl3"
+        ],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 54000,
+          "download": 6400,
+          "steel": 17000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/flamer_item",
+        "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+        "stat": "AMMO_COST",
+        "statRows": [
+          {
+            "default_value": "75",
+            "max_value": "54.75",
+            "min_value": "62.25",
+            "source_line": 18347,
+            "stat_features": "BASE_DEFAULT|INITIAL_RANDOMIZABLE",
+            "stat_type": "AMMO_COST"
+          }
+        ],
+        "explicitModableToken": false,
+        "modifier": {
+          "function_type": "SUB",
+          "max_value": "22.000",
+          "min_value": "19.000",
+          "rarity": "ADVANCED",
+          "stat_type": "AMMO_COST",
+          "value_type": "PERCENTAGE"
+        },
+        "compatibility": "unknown",
+        "lootCalls": [
+          {
+            "line": 16,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          },
+          {
+            "line": 30,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          }
+        ],
+        "lootEvidence": [
+          "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua"
+        ],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": "fire",
+        "resistanceToken": "4.0",
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    },
+    "wrong": {
+      "status": "scope_unavailable",
+      "effective": "unknown"
+    },
+    "debug": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl2",
+            "requires": [
+              "headquarters_lvl4",
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl3",
+            "requires": [
+              "headquarters_lvl5",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "resource_handling_liquid_lvl1"
+        ],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 72000,
+          "download": 8900,
+          "steel": 25000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/debug_smg_item",
+        "mod": "items/loot/weapon_mods/mod_ammo_cost_advanced_item",
+        "stat": "AMMO_COST",
+        "statRows": [
+          {
+            "default_value": "1.5",
+            "max_value": "1.4",
+            "min_value": "1.1",
+            "source_line": 16854,
+            "stat_features": "BASE_DEFAULT|MODABLE|INITIAL_RANDOMIZABLE",
+            "stat_type": "AMMO_COST"
+          }
+        ],
+        "explicitModableToken": true,
+        "modifier": {
+          "function_type": "SUB",
+          "max_value": "22.000",
+          "min_value": "19.000",
+          "rarity": "ADVANCED",
+          "stat_type": "AMMO_COST",
+          "value_type": "PERCENTAGE"
+        },
+        "compatibility": "unknown",
+        "lootCalls": [
+          {
+            "line": 16,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          },
+          {
+            "line": 30,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          }
+        ],
+        "lootEvidence": [
+          "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua"
+        ],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": null,
+        "resistanceToken": null,
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    },
+    "noStat": {
+      "status": "bounded_partial",
+      "research": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "knownOrder": [
+          {
+            "id": "gas_energy_lvl1",
+            "requires": [
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl2",
+            "requires": [
+              "headquarters_lvl4",
+              "resource_handling_liquid_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl2",
+            "requires": [
+              "gas_energy_lvl1",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "resource_handling_liquid_lvl3",
+            "requires": [
+              "headquarters_lvl5",
+              "resource_handling_liquid_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_energy_lvl3",
+            "requires": [
+              "gas_energy_lvl2",
+              "resource_handling_liquid_lvl3"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+              "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+              "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+              "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl1",
+            "requires": [
+              "gas_energy_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl2",
+            "requires": [
+              "gas_energy_lvl2",
+              "gas_extractor_lvl1"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+            ]
+          },
+          {
+            "id": "gas_extractor_lvl3",
+            "requires": [
+              "gas_energy_lvl3",
+              "gas_extractor_lvl2"
+            ],
+            "refs": [
+              "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "headquarters_lvl4",
+          "headquarters_lvl5",
+          "resource_handling_liquid_lvl1"
+        ],
+        "cycles": [],
+        "conflicts": [],
+        "declaredCountSubtotal": {
+          "carbonium": 72000,
+          "download": 8900,
+          "steel": 25000,
+          "palladium": 11000
+        },
+        "qualification": "selected known nodes, not payment or complete route"
+      },
+      "facilities": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "50",
+                  "attachment": "att_in_1"
+                }
+              ],
+              "out": [
+                {
+                  "resource": "energy",
+                  "value": "1000",
+                  "attachment": null
+                }
+              ],
+              "priority": "9",
+              "reset_interval": "0.5",
+              "scope": {
+                "in": {
+                  "start": 41,
+                  "end": 49,
+                  "sha256": "74d1793617456c85b0d855498031c58aff5e9d7a4e55f8ee43ac5e3011e6c170"
+                },
+                "out": {
+                  "start": 51,
+                  "end": 58,
+                  "sha256": "686190dcd5152a74337c71f915633cf239f30957699742c95124bd83b23536ce"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "energy",
+                "max": "1000",
+                "attachment": null,
+                "lineScope": {
+                  "start": 65,
+                  "end": 69,
+                  "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+                }
+              }
+            ],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "20",
+                  "attachment": null
+                },
+                {
+                  "resource": "flammable_gas_vent",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "flammable_gas",
+                  "value": "125",
+                  "attachment": "att_out_1"
+                }
+              ],
+              "priority": "4",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 43,
+                  "end": 56,
+                  "sha256": "3da1676d017f0486179109350d96c2f848495988617004361a8172463065a8c9"
+                },
+                "out": {
+                  "start": 58,
+                  "end": 66,
+                  "sha256": "ec2dc356cf6946bc114896ef5b11f8b9260247ea901bde88ccf3a7213d99694c"
+                }
+              }
+            },
+            "storage": [
+              {
+                "group": null,
+                "resource": "flammable_gas",
+                "max": "300",
+                "attachment": "att_out_1",
+                "lineScope": {
+                  "start": 72,
+                  "end": 77,
+                  "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+                }
+              }
+            ],
+            "siteRequirement": [
+              "flammable_gas_vent"
+            ],
+            "requires": [
+              "headquarters"
+            ],
+            "scripts": []
+          }
+        },
+        {
+          "bp": "buildings/main/communications_hub",
+          "status": "declared",
+          "record": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "token": {
+            "converter": {
+              "in": [
+                {
+                  "resource": "energy",
+                  "value": "50",
+                  "attachment": null
+                }
+              ],
+              "out": [
+                {
+                  "resource": "download",
+                  "value": "1",
+                  "attachment": null
+                }
+              ],
+              "priority": "2",
+              "reset_interval": null,
+              "scope": {
+                "in": {
+                  "start": 39,
+                  "end": 46,
+                  "sha256": "ac3754cfa0dfb41368cc66e429df66e2572e4145d8d44eab03353e07978d2b3f"
+                },
+                "out": {
+                  "start": 48,
+                  "end": 55,
+                  "sha256": "2337b4283118ca69f6a6004ef72d1fc51862a5e10be84fd3651acb5e860c3c40"
+                }
+              }
+            },
+            "storage": [],
+            "siteRequirement": [],
+            "requires": [
+              "headquarters_lvl_2"
+            ],
+            "scripts": [
+              "lua/buildings/main/communications_hub.lua"
+            ]
+          }
+        }
+      ],
+      "combat": {
+        "weapon": "items/weapons/flamer_item",
+        "mod": null,
+        "stat": null,
+        "statRows": [],
+        "explicitModableToken": false,
+        "modifier": null,
+        "compatibility": "unknown",
+        "lootCalls": [
+          {
+            "line": 16,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          },
+          {
+            "line": 30,
+            "text": "PlayerService:UnlockLoot( playerId,\"weapon_mod\")"
+          }
+        ],
+        "lootEvidence": [
+          "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+          "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua"
+        ],
+        "actualLoot": "unknown",
+        "enemy": "units/ground/phirian_boss_cryo",
+        "damageType": "fire",
+        "resistanceToken": "4.0",
+        "damageOutcome": "unknown"
+      },
+      "specimen": {
+        "chain": "one_reference_step",
+        "terminal": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/wingmite.ent",
+            "hash": "95cd395a737e4076a4b12e240ded8d0702d90d8ba58f8357cb42615c043d49a3",
+            "occurrence": 1,
+            "name": "units/ground/wingmite",
+            "line": 1
+          }
+        ],
+        "resource": [
+          {
+            "source": {
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/loot/resources/specimens.ent",
+              "hash": "43137bcd3d567f1f9326db577d59668fdfede0eef1730b70b280178c4ed391a9",
+              "occurrence": 1,
+              "name": "items/loot/resources/specimen_wingmite_item",
+              "line": 1644
+            },
+            "resource": {
+              "initial_amount": "1",
+              "type_produced": "specimen_wingmite"
+            }
+          }
+        ],
+        "acquisition": "unknown"
+      },
+      "missing": [
+        "effective research completion/award",
+        "actual costs and inventory",
+        "facility activation and temporal units",
+        "loot eligibility and acquisition",
+        "mod application and combat formula",
+        "specimen acquisition and growth"
+      ],
+      "effective": "unknown"
+    }
+  },
+  "flagCoverage": [
+    {
+      "stat": "AMMO_COST",
+      "field": 37,
+      "flag": 1
+    },
+    {
+      "stat": "AMMO_SPREAD",
+      "field": 21,
+      "flag": 2
+    },
+    {
+      "stat": "AMMO_AUTOAIM",
+      "field": 20,
+      "flag": 1
+    },
+    {
+      "stat": "AMMO_CLUSTER",
+      "field": 19,
+      "flag": 1
+    },
+    {
+      "stat": "DAMAGE_CRITICAL_CHANCE",
+      "field": 44,
+      "flag": 1
+    },
+    {
+      "stat": "DAMAGE_VALUE",
+      "field": 46,
+      "flag": 2
+    },
+    {
+      "stat": "DAMAGE_OVER_TIME",
+      "field": 49,
+      "flag": 2
+    },
+    {
+      "stat": "DAMAGE_PENETRATION",
+      "field": 23,
+      "flag": 2
+    },
+    {
+      "stat": "FIRE_PER_BURST",
+      "field": 34,
+      "flag": 1
+    },
+    {
+      "stat": "FIRE_PER_SHOT",
+      "field": 36,
+      "flag": 2
+    },
+    {
+      "stat": "FIRE_RATE",
+      "field": 45,
+      "flag": 1
+    },
+    {
+      "stat": "AMMO_ANGLE_SPEED",
+      "field": 18,
+      "flag": 1
+    },
+    {
+      "stat": "DAMAGE_LIFESTEAL",
+      "field": 44,
+      "flag": 2
+    },
+    {
+      "stat": "BEAM_RANGE",
+      "field": 8,
+      "flag": 1
+    },
+    {
+      "stat": "DAMAGE_SPLASH",
+      "field": 39,
+      "flag": 1
+    },
+    {
+      "stat": "AMMO_STUN",
+      "field": 47,
+      "flag": 0
+    }
+  ],
+  "checks": {
+    "researchBase": true,
+    "completedExternal": true,
+    "knownSubtotalStable": true,
+    "withdrawTree": true,
+    "withdrawScript": true,
+    "scoped": true,
+    "flagDifference": true,
+    "fieldMismatch": true,
+    "unknownEffective": true,
+    "specimen": true,
+    "boss": true,
+    "facilities": true,
+    "noConflict": true
+  },
+  "limits": [
+    "Query consumes saved candidate and source projections, not fully admitted Game knowledge. No actual play, runtime or new native read.",
+    "Fixed archive 00; tech conjunction is model hypothesis; declared count subtotals are not payments. Completed input facts assumed, not actual state. The query handles selected evidence and cases only.",
+    "Modable is a literal flag, absence not incompatibility; no inference of effective combat, equipment or acquisition.",
+    "Test expectations from known evidence and analyst-designed counterexamples, not independently blinded AI or complete end-to-end Guide."
+  ]
+}
