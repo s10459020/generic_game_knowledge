@@ -1,0 +1,12 @@
+function consume(d,s){
+ const key=x=>JSON.stringify([x.scope,x.id,x.revision]),ref=x=>({scope:x.scope,id:x.id,revision:x.context.knowledgeRevision});
+ const map=new Map(d.rows.map(x=>[key(ref(x.record)),x])),admitted=new Set(d.admitted),defs=new Set(d.acceptedDefinitionIndex.map(key)),snap=new Set(d.snapshots.map(key));
+ if(s.scope!==d.scope||s.knowledgeRevision!==d.knowledgeRevision||!Array.isArray(s.buildingRefs)||!Array.isArray(s.withdrawn)||s.withdrawn.some(r=>!map.has(key(r))))throw Error("invalid exact scope, revision or reference");
+ const withdrawn=new Set(s.withdrawn.map(key));
+ function support(r){const seen=new Set(),missing=[],invalid=[];function visit(x){const k=key(x);if(seen.has(k))return;seen.add(k);if(withdrawn.has(k)){invalid.push(x);return}if(snap.has(k))return;const a=map.get(k);if(!a){missing.push(x);return}for(const i of a.record.inputs??[])visit(i)}visit(r);return{valid:!missing.length&&!invalid.length,missing,withdrawn:invalid,dependencyCount:seen.size}}
+ function read(x){const r=ref(x),a=support(r),def=x.content.definitionRef??r;return{ref:r,status:admitted.has(key(r))&&defs.has(key(def))&&x.qualification==="supported"&&a.valid?"supported_native_declaration":"insufficient_evidence",support:a,content:admitted.has(key(r))&&defs.has(key(def))&&x.qualification==="supported"&&a.valid?x.content:null}}
+ const game=d.rows.map(x=>x.record).filter(r=>r.kind.startsWith("game.")&&admitted.has(key(ref(r))));
+ const answers=s.buildingRefs.map(b=>{const x=map.get(key(b))?.record;if(!x||x.kind!=="game.object"||!admitted.has(key(b)))return{building:b,status:"not_in_selected_admitted_records"};const object=read(x);const parts=game.filter(r=>r.kind==="game.property"&&key(r.content.subjectRef)===key(b)||r.kind==="game.relationship"&&r.content.participants?.some(p=>p.role==="building"&&key(p.ref)===key(b))).map(read);const name=x.content.name;const token=name?.startsWith("entities/")?name.slice(9).replace(/\.ent$/,""):null;const award=game.filter(r=>r.kind==="game.relationship"&&r.content.definitionRef.id.endsWith(":research-award-declaration")&&r.content.attributes.targetToken===token).map(read);return{building:b,object,parts,award,awardStatus:award.length?"exact_blueprint_token_match_only":"not_in_selected_admitted_records",effective:{constructionTime:"unknown",payment:"unknown",productionRate:"unknown",storageCapacity:"unknown",unlock:"unknown",reason:"No admitted effective mechanism or unit binding in selected authority."}}});
+ return answers;
+}
+module.exports={consume};
