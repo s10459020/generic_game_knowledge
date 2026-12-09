@@ -1,0 +1,242 @@
+{
+  "schema": "ggk.experimental.local-integration-r14.result",
+  "status": "candidate_not_canonical",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "choice_ref": "t20_r14_work/CHOICE.json",
+  "authority": {
+    "entry": {
+      "path": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-pre-r1/integration/ENTRY.json",
+      "ref": "34255056d0773154a34838452e849495eba26cb4"
+    },
+    "manifest": {
+      "path": "handoffs/T07/AI-Native-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "read_result": "404_not_found"
+    },
+    "candidate_contribution": {
+      "path": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-pre-r1/integration/CONTRIBUTION-reconciled.json",
+      "ref": "82b0ee623cb7f15a3002eda492956a101491bc66"
+    },
+    "review": {
+      "path": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-r1/local-integration/review.json",
+      "ref": "55c6f7d0b59b10fa0455ccfb6cb95932440fc8f0"
+    }
+  },
+  "counts": {
+    "r12_members": 8,
+    "r13_members": 8,
+    "r13_lines": 312,
+    "repeated_lines": 174,
+    "added_lines": 138,
+    "new_identities": 3
+  },
+  "repeat_application": {
+    "first": {
+      "added_lines": 138,
+      "new_identities": 3,
+      "repeated_lines": 174,
+      "status": "candidate_overlay"
+    },
+    "second": {
+      "added_lines": 0,
+      "new_identities": 0,
+      "repeated_lines": 312,
+      "status": "no_op"
+    }
+  },
+  "checks": [
+    {
+      "label": "first_apply",
+      "ok": true,
+      "detail": {
+        "added_lines": 138,
+        "new_identities": 3,
+        "repeated_lines": 174,
+        "status": "candidate_overlay"
+      }
+    },
+    {
+      "label": "repeat_no_op",
+      "ok": true,
+      "detail": {
+        "added_lines": 0,
+        "new_identities": 0,
+        "repeated_lines": 312,
+        "status": "no_op"
+      }
+    },
+    {
+      "label": "conflicting_same_revision_rejected",
+      "ok": true,
+      "detail": {
+        "key": [
+          "03_win_data.zip",
+          "entities/buildings/energy/energy_storage.ent",
+          "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          7
+        ],
+        "reason": "same fingerprint and line with changed text is not overwritten"
+      }
+    },
+    {
+      "label": "archive_variant_separation",
+      "ok": true,
+      "detail": {
+        "shared_member_names": [],
+        "identity_key_includes_archive": true
+      }
+    },
+    {
+      "label": "missing_range_preserved",
+      "ok": true,
+      "detail": {
+        "member": "lua/buildings/building_base.lua",
+        "requested": [
+          400,
+          410
+        ],
+        "available_windows": [
+          [
+            14,
+            20
+          ],
+          [
+            261,
+            297
+          ],
+          [
+            360,
+            377
+          ],
+          [
+            873,
+            896
+          ]
+        ],
+        "state": "incomplete"
+      }
+    },
+    {
+      "label": "candidate_not_canonical",
+      "ok": true,
+      "detail": {
+        "canonical_mutation": false,
+        "candidate_status": "candidate_not_canonical"
+      }
+    },
+    {
+      "label": "source_reuse",
+      "ok": true,
+      "detail": {
+        "r12_members": 8,
+        "r13_members": 8,
+        "r13_new_identities_vs_r12": 3,
+        "r13_repeated_lines_vs_r12": 174
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "id": "R14-FIX-01",
+      "target": "R13-C03",
+      "repair": "downgrade executable fallback claim; R13 review notes line 18 lacks an assignment token, retain lexical observation only",
+      "status": "applied"
+    },
+    {
+      "id": "R14-FIX-02",
+      "target": "R13-C04",
+      "repair": "retain only returned building_base 261-297 and explicitly mark 331-357 absent from supplied windows",
+      "status": "applied"
+    },
+    {
+      "id": "R14-FIX-03",
+      "target": "canonical boundary",
+      "repair": "keep candidate overlay separate because fixed manifest read returned 404",
+      "status": "applied"
+    }
+  ],
+  "candidate_knowledge": [
+    {
+      "id": "R14-C01",
+      "claim": "The three plant levels and three energy-storage levels have source projections containing explicit magma terrain exclusion tokens.",
+      "qualification": "supported_source_projection; not effective placement proof",
+      "refs": [
+        "R13-C01",
+        "R13-C02"
+      ]
+    },
+    {
+      "id": "R14-C02",
+      "claim": "The returned building_base windows show a space-occupied check and storage operation calls, while effective engine behavior is unresolved.",
+      "qualification": "source boundary only; supplied windows do not include the previously overclaimed 331-357 range",
+      "refs": [
+        "R13-C04",
+        "R13-C06"
+      ]
+    },
+    {
+      "id": "R14-C03",
+      "claim": "The build-time source window contains a lexical CalculateBuildTime/fallback-looking fragment, but the returned projection lacks an assignment token at line 18; no executable fallback is asserted.",
+      "qualification": "repaired source observation",
+      "refs": [
+        "R13-C03",
+        "R13 receiver review"
+      ]
+    },
+    {
+      "id": "R14-C04",
+      "claim": "The carbonium_factory.lua reference and bounded script evidence do not establish converter rate, energy network behavior or runtime semantics.",
+      "qualification": "engine-boundary unknown",
+      "refs": [
+        "R13-C05"
+      ]
+    }
+  ],
+  "follow_up": {
+    "question": "Using R12's conditional biomass-to-energy path plus R13/R14's candidate overlay, which advice is reusable now and which remains blocked?",
+    "answer": {
+      "reusable": [
+        "preserve the declared magma exclusion as an explicit source constraint",
+        "preserve HQ/cost/research references conditionally",
+        "report construction/storage calls as source-visible boundaries"
+      ],
+      "blocked": [
+        "actual placement acceptance",
+        "wall-clock construction duration",
+        "converter rate",
+        "energy network/effective capacity",
+        "canonical Game truth"
+      ],
+      "reason": "The new increment adds qualified source literals and integration behavior, not engine execution evidence."
+    },
+    "consumes": [
+      "t20_r12_return/KNOWLEDGE_RESULT.json",
+      "t20_r13_return/KNOWLEDGE_RESULT.json",
+      "t20_r13_return/SOURCE_EVIDENCE.json"
+    ]
+  },
+  "unresolved_or_reopen": [
+    {
+      "question": "effective terrain validation and placement success",
+      "reopen_if": "new lawful source-visible service/engine evidence"
+    },
+    {
+      "question": "effective build duration",
+      "reopen_if": "a complete, attributable build-time implementation projection"
+    },
+    {
+      "question": "converter rate and energy network",
+      "reopen_if": "bounded source or runtime authority becomes authorized"
+    }
+  ],
+  "not_done": [
+    "native reread",
+    "runtime/gameplay",
+    "modification",
+    "new access",
+    "canonical adoption",
+    "formal closure",
+    "release"
+  ]
+}

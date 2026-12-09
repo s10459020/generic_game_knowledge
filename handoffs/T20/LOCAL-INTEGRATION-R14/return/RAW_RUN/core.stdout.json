@@ -1,0 +1,102 @@
+{
+  "result_file": "INTEGRATION_RESULT.json",
+  "counts": {
+    "r12_members": 8,
+    "r13_members": 8,
+    "r13_lines": 312,
+    "repeated_lines": 174,
+    "added_lines": 138,
+    "new_identities": 3
+  },
+  "checks": [
+    {
+      "label": "first_apply",
+      "ok": true,
+      "detail": {
+        "added_lines": 138,
+        "new_identities": 3,
+        "repeated_lines": 174,
+        "status": "candidate_overlay"
+      }
+    },
+    {
+      "label": "repeat_no_op",
+      "ok": true,
+      "detail": {
+        "added_lines": 0,
+        "new_identities": 0,
+        "repeated_lines": 312,
+        "status": "no_op"
+      }
+    },
+    {
+      "label": "conflicting_same_revision_rejected",
+      "ok": true,
+      "detail": {
+        "key": [
+          "03_win_data.zip",
+          "entities/buildings/energy/energy_storage.ent",
+          "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          7
+        ],
+        "reason": "same fingerprint and line with changed text is not overwritten"
+      }
+    },
+    {
+      "label": "archive_variant_separation",
+      "ok": true,
+      "detail": {
+        "shared_member_names": [],
+        "identity_key_includes_archive": true
+      }
+    },
+    {
+      "label": "missing_range_preserved",
+      "ok": true,
+      "detail": {
+        "member": "lua/buildings/building_base.lua",
+        "requested": [
+          400,
+          410
+        ],
+        "available_windows": [
+          [
+            14,
+            20
+          ],
+          [
+            261,
+            297
+          ],
+          [
+            360,
+            377
+          ],
+          [
+            873,
+            896
+          ]
+        ],
+        "state": "incomplete"
+      }
+    },
+    {
+      "label": "candidate_not_canonical",
+      "ok": true,
+      "detail": {
+        "canonical_mutation": false,
+        "candidate_status": "candidate_not_canonical"
+      }
+    },
+    {
+      "label": "source_reuse",
+      "ok": true,
+      "detail": {
+        "r12_members": 8,
+        "r13_members": 8,
+        "r13_new_identities_vs_r12": 3,
+        "r13_repeated_lines_vs_r12": 174
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "ggk.t20.local_integration_r14.trace",
+  "prior": {
+    "r12": "t20_r12_return/SOURCE_EVIDENCE.json",
+    "r13": "t20_r13_return/SOURCE_EVIDENCE.json",
+    "r13_review": "fixed GitHub review 55c6f7d0b59b10fa0455ccfb6cb95932440fc8f0"
+  },
+  "identities_already_in_r12": [
+    [
+      "00_win_data.zip",
+      "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+    ],
+    [
+      "00_win_data.zip",
+      "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+      "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+    ],
+    [
+      "03_win_data.zip",
+      "entities/buildings/energy/energy_storage.ent",
+      "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e"
+    ],
+    [
+      "03_win_data.zip",
+      "entities/buildings/energy/energy_storage_lvl_2.ent",
+      "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf"
+    ],
+    [
+      "03_win_data.zip",
+      "entities/buildings/energy/energy_storage_lvl_3.ent",
+      "66966ad6076eaf93585a7bff4b6a9cd0ebd51383e2d2f3fc103586e820f57d97"
+    ]
+  ],
+  "identities_new_vs_r12": [
+    [
+      "00_win_data.zip",
+      "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+      "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d"
+    ],
+    [
+      "00_win_data.zip",
+      "lua/buildings/building_base.lua",
+      "5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e"
+    ],
+    [
+      "00_win_data.zip",
+      "lua/buildings/resources/carbonium_factory.lua",
+      "194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787"
+    ]
+  ],
+  "line_accounting": {
+    "r13_total": 312,
+    "repeated_vs_r12": 174,
+    "new_vs_r12": 138
+  },
+  "classification": {
+    "repeated": "previously covered/corroboration or verification input",
+    "new": "new R13 identity/line input",
+    "derived": "integration checks and repaired candidate claims",
+    "unknown": "engine-side semantics"
+  },
+  "native_acquisition": "not performed; sufficiency check found no useful missing bounded native evidence for the selected integration question"
+}

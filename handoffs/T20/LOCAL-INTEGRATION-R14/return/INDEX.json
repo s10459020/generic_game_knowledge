@@ -1,0 +1,16 @@
+{
+  "schema": "ggk.t20.local_integration_r14.index",
+  "delivery": "T20 LOCAL-INTEGRATION-R14",
+  "status": "candidate_not_canonical",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "branch": "handoff/arc-06",
+  "request": {"path": "handoffs/T20/LOCAL-INTEGRATION-R14/REQUEST.md", "commit": "e5548639cafbe301f37684002939da54a968b868", "blob": "6c397a517b2acc5197bb737ba9fdd6a6a345a3d4"},
+  "main_read": {"head": "0889ae4d9cb9682ffcfb6d0fa824e5682d74d5f0", "agents_blob": "7f1eb4669409ef3257c498e742b06239136abaf8", "active_blob_before": "20f3aab33d7c1f7f4662f8faeafe9ef2777d5c0d"},
+  "purpose": "Reuse R12/R13 evidence as a bounded candidate overlay, test integration behavior, repair overclaims, and consume the result in a follow-up Guide query.",
+  "artifacts": ["CHOICE.json","INTEGRATION_RESULT.json","SOURCE_TRACE.json","CONSUMPTION.json","INDEPENDENT_CHECK.json","PACKAGE_CHECK.json","EXECUTION.json","COLLABORATION.md","LIMITATIONS.md","RAW_RUN/core.stdout.json","tools/t20_local_integration_r14.py","tools/t20_local_integration_r14_verify.py","tools/t20_local_integration_r14_package.py"],
+  "source_refs": {"entry": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-pre-r1/integration/ENTRY.json@34255056d0773154a34838452e849495eba26cb4", "review": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-r1/local-integration/review.json@55c6f7d0b59b10fa0455ccfb6cb95932440fc8f0", "r12": "handoffs/T20/LOCAL-RESEARCH-R12/return/SOURCE_EVIDENCE.json@7b2b5099f9313ad0ba89a00bc69bf8861875cf47", "r13": "handoffs/T20/AUTONOMOUS-SELECTION-R13/return/SOURCE_EVIDENCE.json@85f98c56e7f65fca2b14170b2a729378d1afa426", "coverage_tool": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-r1/local-integration/coverage.js@3559f9f2deefff155dc6b3c2b10a097831cbe8ff"},
+  "legal_and_scope": {"public_projection_only": true, "native_originals_published": false, "private_paths_published": false, "runtime_or_gameplay": false, "new_access": false, "canonical_adoption": false, "formal_closure": false, "release": false},
+  "verification": {"independent": "INDEPENDENT_CHECK.json", "package": "PACKAGE_CHECK.json", "readback": "performed after GitHub commit; exact returned blob/commit recorded in final index update"},
+  "limitations": ["fixed canonical manifest path returned 404", "same conversation/context; no independent-AI acceptance", "engine-side semantics remain unknown"]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "ggk.t20.local_integration_r14.execution",
+  "delivery": "T20 LOCAL-INTEGRATION-R14",
+  "started_at": "unknown",
+  "finished_at": "2026-12-09T03:09:35Z",
+  "commands": [
+    "python t20_r14_work/t20_local_integration_r14.py",
+    "python t20_r14_work/t20_local_integration_r14_verify.py",
+    "python t20_r14_work/t20_local_integration_r14_package.py"
+  ],
+  "tool_versions": {
+    "python": "3.10.7",
+    "powershell": "PowerShell host used for filesystem setup and command capture"
+  },
+  "native_source": "existing local static read-only projections only; no new native read",
+  "failures": [
+    {
+      "stage": "formal_manifest_fetch",
+      "error": "GitHub 404 at fixed manifest path",
+      "handling": "recorded limitation; did not promote candidate"
+    }
+  ],
+  "status": "completed_with_declared_authority_limit"
+}
