@@ -1,0 +1,1056 @@
+{
+  "schema": "ggk.research.ktc.r8.resource-flow-role-and-call-argument-replay",
+  "authority": "source-level research candidate only, not formal Game mechanism or effective conservation model",
+  "pins": [
+    {
+      "path": "handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/SOURCE_EXTRACT.json",
+      "ref": "5cf8ca0dbbb0db398c8ad98d9b39743746f366f2",
+      "blob": "83001e65256a97475214c8bdacde294946f8a083"
+    },
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R7/receiver-r1/r23-receiver-adjudication.json",
+      "ref": "7922a2d5e705ee8203576ed01d7479f7b90bd5ae",
+      "blob": "db65d8c3c17d45e174c40182a4715617427806e9"
+    },
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0"
+    },
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R4/receiver-r1/alternative-proof-replay.json",
+      "ref": "4cdeb69d6cee5db95d723574294b9af3ae235d12",
+      "blob": "14fc19cb79fd6fd9f19cb2728b4059058b4689c5"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+      "ref": "60175050d373a55430917a3d69f5dac1260e9bb9",
+      "blob": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    }
+  ],
+  "sourceIdentity": {
+    "archive": "packs/00_win_data.zip",
+    "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+    "member": "lua/units/air/resource_harvester_drone.lua",
+    "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+    "occurrenceCount": 1
+  },
+  "observed": {
+    "target": {
+      "guardStorage": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindActionTarget",
+        "line": 268,
+        "token": "self:GetCurrentStorage() >= self.harvest_storage"
+      },
+      "guardOwner": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindActionTarget",
+        "line": 273,
+        "token": "not EntityService:IsAlive( owner )"
+      },
+      "guardThrottle": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindActionTarget",
+        "line": 277,
+        "token": "IsRequestThrottled"
+      },
+      "vegetationBranch": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindActionTarget",
+        "line": 281,
+        "token": "if self.harvest_vegetation then"
+      },
+      "resourceBranch": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindActionTarget",
+        "line": 290,
+        "token": "self:FindResourceVeinEntity"
+      },
+      "vegetationDefault": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FillInitialParams",
+        "line": 172,
+        "token": "GetIntOrDefault(\"harvest_vegetation\", 1 )"
+      },
+      "searchType": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FillInitialParams",
+        "line": 170,
+        "token": "GetStringOrDefault(\"search_type\""
+      },
+      "filterType": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindResourceVeinEntity",
+        "line": 119,
+        "token": "type=self.search_type"
+      },
+      "unlocked": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:FindResourceVeinEntity",
+        "line": 136,
+        "token": "IsResourceUnlocked"
+      }
+    },
+    "harvest": {
+      "stepBudget": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 435,
+        "token": "( self.harvest_storage / self.harvest_duration ) * dt"
+      },
+      "targetAlive": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 439,
+        "token": "not EntityService:IsAlive( target )"
+      },
+      "loop": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 443,
+        "token": "pairs( self.storage )"
+      },
+      "read": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 445,
+        "token": "GetGatherableResourceAmount"
+      },
+      "reservation": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 446,
+        "token": "resourceAmount = resourceAmount - currentAmount"
+      },
+      "request": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 448,
+        "token": "math.min( resourceAmount, max_change_amount )"
+      },
+      "returnedAmount": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 449,
+        "token": "if harvestAmount > 0.0"
+      },
+      "accumulate": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExecute",
+        "line": 450,
+        "token": "self.current_storage[ resource ] = currentAmount + harvestAmount"
+      },
+      "immediateDebitActive": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "function": "harvester_drone:OnHarvestExecute",
+        "lines": [],
+        "token": "ChangeGatherableResourceAmount"
+      }
+    },
+    "exit": {
+      "targetAlive": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 461,
+        "token": "if EntityService:IsAlive( target )"
+      },
+      "loop": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 463,
+        "token": "pairs( self.current_storage )"
+      },
+      "read": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 464,
+        "token": "GetGatherableResourceAmount"
+      },
+      "debit": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 465,
+        "token": "ChangeGatherableResourceAmount"
+      },
+      "destroyGuard": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 469,
+        "token": "if #resources == 0"
+      },
+      "destroy": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnHarvestExit",
+        "line": 474,
+        "token": "EntityService:DestroyEntity"
+      }
+    },
+    "unload": {
+      "stepBudget": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnUnloadExecute",
+        "line": 336,
+        "token": "( self.harvest_storage / self.unload_duration ) * dt"
+      },
+      "loop": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnUnloadExecute",
+        "line": 337,
+        "token": "pairs( self.storage )"
+      },
+      "branch": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnUnloadExecute",
+        "line": 339,
+        "token": "if amount < max_change_amount"
+      },
+      "call": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:OnUnloadExecute",
+        "line": 352,
+        "token": "self:UnloadResource(resource, change_amount)"
+      },
+      "capacityGuardActive": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "function": "harvester_drone:OnUnloadExecute",
+        "lines": [],
+        "token": "player_storage"
+      },
+      "positiveGuardActive": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "function": "harvester_drone:OnUnloadExecute",
+        "lines": [],
+        "token": "if change_amount > 0"
+      },
+      "owner": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 320,
+        "token": "self:GetDroneOwnerTarget"
+      },
+      "ownerGuard": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 321,
+        "token": "if owner ~= INVALID_ID"
+      },
+      "databaseGuard": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 323,
+        "token": "if database ~= nil"
+      },
+      "ownerCounter": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 325,
+        "token": "database:SetFloat(\"harvested_resources."
+      },
+      "player": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 329,
+        "token": "PlayerService:GetPlayerForEntity"
+      },
+      "credit": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 330,
+        "token": "PlayerService:AddResourceAmount"
+      },
+      "localDebit": {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "occurrenceCount": 1,
+        "function": "harvester_drone:UnloadResource",
+        "line": 332,
+        "token": "self:UpdateResourceStorage(resource, -amount)"
+      }
+    }
+  },
+  "roles": [
+    {
+      "id": "target_stock",
+      "holder": "selected gatherable entity",
+      "resource": "runtime resource argument",
+      "source": "GetGatherableResourceAmount / ChangeGatherableResourceAmount",
+      "kind": "target-side symbolic quantity",
+      "known": "call argument and target alive guard; no proven effect"
+    },
+    {
+      "id": "drone_storage",
+      "holder": "self.storage / UpdateResourceStorage",
+      "resource": "loop resource key",
+      "kind": "drone-held candidate",
+      "known": "call and loop; actual capacity/clamp implementation absent"
+    },
+    {
+      "id": "harvest_session_accumulator",
+      "holder": "self.current_storage",
+      "resource": "loop resource key",
+      "kind": "per-session accumulator",
+      "known": "positive return accumulated; initialization/reset not shown"
+    },
+    {
+      "id": "owner_harvest_counter",
+      "holder": "owner entity database",
+      "resource": "harvested_resources.<resource>",
+      "kind": "counter, not independently identified inventory",
+      "known": "guarded read/add/write"
+    },
+    {
+      "id": "player_resource_account",
+      "holder": "GetPlayerForEntity(owner) / player service",
+      "resource": "runtime resource argument",
+      "kind": "credit request destination",
+      "known": "call argument; effective identity and credit unknown"
+    },
+    {
+      "id": "declared_converter_row",
+      "holder": "building native group",
+      "resource": "literal resourceRef/token",
+      "kind": "declaration, not stock",
+      "known": "direction and token only"
+    },
+    {
+      "id": "pickup_item_stock",
+      "holder": "resource_giver self.entity",
+      "resource": "resource.first/second",
+      "kind": "item-side read candidate",
+      "known": "disjoint windows and pickup callback; effective amount unknown"
+    }
+  ],
+  "actualSourceFindings": {
+    "droneBranch": "crystal declares search_type crystal but no harvest_vegetation in selected LuaDesc; script default is 1 and branches on it. Cannot assume crystal goes directly to resource-vein branch; inherited/merged database and initialization unresolved.",
+    "debitTiming": "OnHarvestExecute target subtraction is commented out. OnHarvestExit requests target value minus accumulated harvest amount only if target alive. No proven conservation or single atomic transfer.",
+    "unload": "OnUnloadExecute computes max_change_amount and applies it per resource. Player capacity clamp and positive guard are commented out. UnloadResource owner database update guarded; player credit request and negative local storage update outside that guard. No checked success in selected body. No effective credit claim.",
+    "pickup": "R10 separate call uses resource.first/second and false, whereas drone call uses resource, amount and true. Meaning of flags and actual owner/account identity not proved."
+  },
+  "pickup": {
+    "archive": "packs/00_win_data.zip",
+    "member": "lua/items/misc/resource_giver.lua",
+    "hash": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+    "proof": [
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 58,
+        "text": "function resource_giver:OnPickUp( owner )"
+      },
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 59,
+        "text": "\tself:AddResources(owner)"
+      },
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 60,
+        "text": "\tEntityService:RemoveEntity( self.entity )"
+      },
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 68,
+        "text": "\tlocal resource = EntityService:GetResourceAmount( self.entity )"
+      },
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 69,
+        "text": "\tif resource.second > 0 then"
+      },
+      {
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 77,
+        "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+      }
+    ],
+    "resources": [
+      {
+        "resource": "tanzanite",
+        "initialAmount": "1",
+        "source": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/items/loot/resources/shard_tanzanite.ent",
+          "occurrence": 1,
+          "central_index": 64548,
+          "source_line": 12,
+          "sha256": "4657a76fa95566baf1099e03863312c7e7f0d6581e6b1dbf3d60a1b06caa7d42",
+          "name": "items/loot/resources/shard_tanzanite_item"
+        },
+        "scriptRef": {
+          "key": "script",
+          "line": 22,
+          "value": "lua/items/misc/resource_giver.lua"
+        }
+      },
+      {
+        "resource": "hazenite",
+        "initialAmount": "1",
+        "source": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/items/loot/resources/shard_hazenite.ent",
+          "occurrence": 1,
+          "central_index": 57015,
+          "source_line": 12,
+          "sha256": "ac3e10382f50939f68b801e5fd1b5e883a471eb2f87914446472a5a6ba3f4ea5",
+          "name": "items/loot/resources/shard_hazenite_item"
+        },
+        "scriptRef": {
+          "key": "script",
+          "line": 22,
+          "value": "lua/items/misc/resource_giver.lua"
+        }
+      }
+    ],
+    "coverage": "partial disjoint windows; AddResources function parent and callback binding not fully acquired"
+  },
+  "acceptedLinks": [
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "100",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "100",
+      "inputToken": "35",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "100",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03L3",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "100",
+      "inputToken": "50",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "150",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "150",
+      "inputToken": "35",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "150",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03L3",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "150",
+      "inputToken": "50",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "200",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "200",
+      "inputToken": "35",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "200",
+      "inputToken": "20",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:K03L3",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "resourceRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:resource:energy",
+        "revision": "rb-r3-energy-pilot-3-native-registry"
+      },
+      "outputToken": "200",
+      "inputToken": "50",
+      "qualification": "accepted literal same-resource ref join, not effective flow"
+    }
+  ],
+  "candidateLinks": [
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "100",
+      "in": "15"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "150",
+      "in": "15"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "200",
+      "in": "15"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "100",
+      "in": "30"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "150",
+      "in": "30"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "200",
+      "in": "30"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "100",
+      "in": "60"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "150",
+      "in": "60"
+    },
+    {
+      "from": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "to": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+      "resourceToken": "energy",
+      "qualification": "candidate cross-snapshot literal-token join only; no exact cross-snapshot resourceRef asserted",
+      "out": "200",
+      "in": "60"
+    }
+  ],
+  "acceptedStorage": [
+    {
+      "id": "riftbreaker:property:storage-max-declaration-projection:P00",
+      "subject": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:building:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      }
+    },
+    {
+      "id": "riftbreaker:property:storage-max-declaration-projection:P02",
+      "subject": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:building:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      }
+    },
+    {
+      "id": "riftbreaker:property:storage-max-declaration-projection:P03",
+      "subject": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:building:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      }
+    }
+  ],
+  "examples": {
+    "twoResourceUnload": {
+      "status": "conditional_call_arguments",
+      "max": 2,
+      "requests": [
+        {
+          "resource": "hazenite",
+          "amount": 2
+        },
+        {
+          "resource": "tanzanite",
+          "amount": 2
+        }
+      ],
+      "total": 4,
+      "effective": "unknown"
+    },
+    "unevenUnload": {
+      "status": "conditional_call_arguments",
+      "max": 2,
+      "requests": [
+        {
+          "resource": "hazenite",
+          "amount": 1
+        },
+        {
+          "resource": "tanzanite",
+          "amount": 2
+        }
+      ],
+      "total": 3,
+      "effective": "unknown"
+    },
+    "zeroUnload": {
+      "status": "conditional_call_arguments",
+      "max": 2,
+      "requests": [
+        {
+          "resource": "hazenite",
+          "amount": 0
+        }
+      ],
+      "total": 0,
+      "effective": "unknown"
+    },
+    "zeroDuration": {
+      "status": "outside_assumed_numeric_domain"
+    },
+    "harvest": {
+      "status": "conditional_call_arguments",
+      "requests": [
+        {
+          "resource": "hazenite",
+          "amount": 2
+        },
+        {
+          "resource": "tanzanite",
+          "amount": 1
+        }
+      ]
+    },
+    "harvestDead": {
+      "status": "exit_call",
+      "requests": []
+    },
+    "harvestNegativeResidual": {
+      "status": "conditional_call_arguments",
+      "requests": [
+        {
+          "resource": "hazenite",
+          "amount": -2
+        }
+      ]
+    },
+    "exitAlive": [
+      {
+        "resource": "hazenite",
+        "requestedTargetValue": 5
+      },
+      {
+        "resource": "tanzanite",
+        "requestedTargetValue": 1
+      }
+    ],
+    "exitDead": []
+  },
+  "scenarioAssumptions": "Synthetic inputs selected solely to test actual visible expressions under finite numeric inputs, positive duration and normal invocation. Not measured gameplay; no assertion of actual multi-resource capacity, invocation order, API clamping, return value, debit/credit or state transition. Negative residual is a possible mathematical argument under supplied hypothetical input, not proven reachable.",
+  "scenarios": [
+    {
+      "path": "collectorToPlayer",
+      "obligations": [
+        {
+          "name": "exact crystal blueprint direct script",
+          "status": "literal_corrob"
+        },
+        {
+          "name": "effective branch selection (vegetation vs vein)",
+          "status": "unknown"
+        },
+        {
+          "name": "native resource eligibility for hazenite/tanzanite",
+          "status": "unknown"
+        },
+        {
+          "name": "target owner/player binding",
+          "status": "unknown"
+        },
+        {
+          "name": "storage initialization and UpdateResourceStorage contract",
+          "status": "unknown"
+        },
+        {
+          "name": "harvest debit completion and scheduling",
+          "status": "unknown"
+        },
+        {
+          "name": "unload invocation and actual player credit semantics",
+          "status": "unknown"
+        }
+      ],
+      "effective": "unknown"
+    },
+    {
+      "path": "pickupToPlayer",
+      "obligations": [
+        {
+          "name": "typed shard declaration + source script",
+          "status": "projection_supported"
+        },
+        {
+          "name": "pickup callback and complete AddResources branch",
+          "status": "partial"
+        },
+        {
+          "name": "effective amount and actual credit semantics",
+          "status": "unknown"
+        }
+      ],
+      "effective": "unknown"
+    },
+    {
+      "path": "converterToStorage",
+      "obligations": [
+        {
+          "name": "exact resource ref join",
+          "status": "accepted_literal"
+        },
+        {
+          "name": "quantity unit/basis and effective converter selection",
+          "status": "unknown"
+        },
+        {
+          "name": "network connectivity and time/supply/arbitration",
+          "status": "unknown"
+        },
+        {
+          "name": "storage owner and actual inventory relation",
+          "status": "unknown"
+        }
+      ],
+      "effective": "unknown"
+    }
+  ],
+  "checks": {
+    "manifestAccepted": true,
+    "sevenConverters": true,
+    "exactAcceptedJoins": true,
+    "candidateJoinDistinct": true,
+    "storageSeparate": true,
+    "zeroConverterNotPositive": true,
+    "droneBranches": true,
+    "harvestDebitDeferred": true,
+    "activeCreditNoSuccessGate": true,
+    "distinctPickupCall": true,
+    "perResourceNotGlobal": true,
+    "zeroNotAbsent": true,
+    "invalidDomain": true,
+    "harvestBranch": true,
+    "negativeResidualNotClamp": true,
+    "exitDebitArguments": true,
+    "allEffectiveUnknown": true
+  },
+  "limits": [
+    "No new local original reads; existing R23 source projection and R10 windows, R4 partial proof and accepted registry consumed. Source quote tokens and line selectors preserve scope. No effective Game/Definition admission or canonical change.",
+    "Cross-snapshot resource token match only, not identity; converter input/output quantities lack compatible units/basis. No net flow, stock sum, duration or rate inferred. Synthetic arithmetic not independent native or independent AI.",
+    "Target population and runtime branch unknown; no full helper bodies; no inference that capacity clamp absent in engine. R24 remains pending until stage synchronization."
+  ]
+}
