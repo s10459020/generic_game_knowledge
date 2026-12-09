@@ -1,0 +1,1989 @@
+{
+  "schema": "ggk.research.ktc.r9.first-activation-countermodel",
+  "authority": "explicit mathematical counter-model over saved declarations; no effective budget, rate or guide claim",
+  "pins": [
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    }
+  ],
+  "sourceValues": [
+    {
+      "name": "buildings/main/headquarters",
+      "short": "headquarters",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/main/headquarters.ent",
+        "occurrence": 1,
+        "sha256": "c4fefc517d05d21751153d042c087be67001880b6b997726ada09943d47e80e7",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "10",
+        "carbonium": "200",
+        "name": "default",
+        "steel": "200"
+      },
+      "cost": {
+        "carbonium": 200,
+        "steel": 200
+      },
+      "energyIn": 0,
+      "energyOut": 20,
+      "inputs": [],
+      "outputs": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": null,
+      "site": null
+    },
+    {
+      "name": "buildings/energy/wind_turbine",
+      "short": "wind_turbine",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/wind_turbine.ent",
+        "occurrence": 1,
+        "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "10",
+        "carbonium": "40",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 40,
+        "steel": 0
+      },
+      "energyIn": 0,
+      "energyOut": 12,
+      "inputs": [],
+      "outputs": [
+        {
+          "resource": "energy",
+          "value": "12"
+        }
+      ],
+      "require": "headquarters",
+      "site": null
+    },
+    {
+      "name": "buildings/energy/solar_panels",
+      "short": "solar_panels",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "occurrence": 1,
+        "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "2.5",
+        "carbonium": "30",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 30,
+        "steel": 0
+      },
+      "energyIn": 0,
+      "energyOut": 20,
+      "inputs": [],
+      "outputs": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "headquarters",
+      "site": null
+    },
+    {
+      "name": "buildings/energy/carbonium_powerplant",
+      "short": "carbonium_powerplant",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/carbonium_powerplant.ent",
+        "occurrence": 1,
+        "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 50,
+        "steel": 0
+      },
+      "energyIn": 0,
+      "energyOut": 60,
+      "inputs": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "energy",
+          "value": "60"
+        }
+      ],
+      "require": "headquarters",
+      "site": "carbon_vein"
+    },
+    {
+      "name": "buildings/resources/carbonium_factory",
+      "short": "carbonium_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 50,
+        "steel": 0
+      },
+      "energyIn": 20,
+      "energyOut": 0,
+      "inputs": [
+        {
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "carbonium",
+          "value": "1"
+        }
+      ],
+      "require": "headquarters",
+      "site": "carbon_vein"
+    },
+    {
+      "name": "buildings/resources/steel_factory",
+      "short": "steel_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/steel_factory.ent",
+        "occurrence": 1,
+        "sha256": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 50,
+        "steel": 0
+      },
+      "energyIn": 20,
+      "energyOut": 0,
+      "inputs": [
+        {
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "resource": "iron_vein",
+          "value": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "steel",
+          "value": "1"
+        }
+      ],
+      "require": "headquarters",
+      "site": "iron_vein"
+    },
+    {
+      "name": "buildings/resources/carbonium_synthesizer",
+      "short": "carbonium_synthesizer",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_synthesizer.ent",
+        "occurrence": 1,
+        "sha256": "972b69f97c0f63cace0de32522a2254ef69e6d551b017aa15428962c50fb9d21",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "30",
+        "name": "default",
+        "steel": "500"
+      },
+      "cost": {
+        "carbonium": 0,
+        "steel": 500
+      },
+      "energyIn": 500,
+      "energyOut": 0,
+      "inputs": [
+        {
+          "resource": "energy",
+          "value": "500"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "carbonium",
+          "value": "2"
+        }
+      ],
+      "require": "headquarters",
+      "site": null
+    },
+    {
+      "name": "buildings/resources/ironium_synthesizer",
+      "short": "ironium_synthesizer",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/ironium_synthesizer.ent",
+        "occurrence": 1,
+        "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+        "source_line": 1
+      },
+      "costEntry": {
+        "building_time": "30",
+        "carbonium": "500",
+        "name": "default"
+      },
+      "cost": {
+        "carbonium": 500,
+        "steel": 0
+      },
+      "energyIn": 500,
+      "energyOut": 0,
+      "inputs": [
+        {
+          "resource": "energy",
+          "value": "500"
+        }
+      ],
+      "outputs": [
+        {
+          "resource": "steel",
+          "value": "2"
+        }
+      ],
+      "require": "headquarters",
+      "site": null
+    }
+  ],
+  "assumptions": [
+    "Assume an already built HQ with a declared energy output token 20. Treat chosen energy numeric tokens as comparable additive simultaneous supply/demand for this counter-model ONLY; actual dimension, unit, basis and time unproved.",
+    "Restricted set of eight buildings (HQ, three selected low-level generators, four material providers). Assume exact positive default construction cost numeric tokens are paid once from hypothetical starting stock, absent fields in selected default group cost vector are zero ONLY for this arithmetic; no replenishment, salvage, discounts, other construction, upgrade, tech gate, storage, allocation or losses.",
+    "Assume the named site and input resource separately supplied together when test scenario lists a vein. No actual site existence, quantity, eligibility, consumption or simultaneous resource use proof. Generators can repeat; ignore map size and limits. Sequential activation means both producers built but only one active at a time, not actual scheduling ability."
+  ],
+  "powerVerification": [
+    {
+      "need": 500,
+      "sites": [],
+      "enumeration": 720,
+      "dp": 720,
+      "pass": true
+    },
+    {
+      "need": 1000,
+      "sites": [],
+      "enumeration": 1470,
+      "dp": 1470,
+      "pass": true
+    },
+    {
+      "need": 20,
+      "sites": [
+        "carbon_vein"
+      ],
+      "enumeration": 0,
+      "dp": 0,
+      "pass": true
+    },
+    {
+      "need": 500,
+      "sites": [
+        "carbon_vein"
+      ],
+      "enumeration": 400,
+      "dp": 400,
+      "pass": true
+    },
+    {
+      "need": 520,
+      "sites": [
+        "carbon_vein"
+      ],
+      "enumeration": 430,
+      "dp": 430,
+      "pass": true
+    },
+    {
+      "need": 1000,
+      "sites": [
+        "carbon_vein"
+      ],
+      "enumeration": 830,
+      "dp": 830,
+      "pass": true
+    },
+    {
+      "need": 500,
+      "sites": [
+        "iron_vein"
+      ],
+      "enumeration": 720,
+      "dp": 720,
+      "pass": true
+    },
+    {
+      "need": 20,
+      "sites": [
+        "iron_vein"
+      ],
+      "enumeration": 0,
+      "dp": 0,
+      "pass": true
+    },
+    {
+      "need": 520,
+      "sites": [
+        "iron_vein"
+      ],
+      "enumeration": 750,
+      "dp": 750,
+      "pass": true
+    },
+    {
+      "need": 1000,
+      "sites": [
+        "iron_vein"
+      ],
+      "enumeration": 1470,
+      "dp": 1470,
+      "pass": true
+    },
+    {
+      "need": 20,
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "enumeration": 0,
+      "dp": 0,
+      "pass": true
+    },
+    {
+      "need": 500,
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "enumeration": 400,
+      "dp": 400,
+      "pass": true
+    },
+    {
+      "need": 40,
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "enumeration": 30,
+      "dp": 30,
+      "pass": true
+    },
+    {
+      "need": 520,
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "enumeration": 430,
+      "dp": 430,
+      "pass": true
+    },
+    {
+      "need": 1000,
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "enumeration": 830,
+      "dp": 830,
+      "pass": true
+    },
+    {
+      "need": 40,
+      "sites": [
+        "iron_vein",
+        "carbon_vein"
+      ],
+      "enumeration": 30,
+      "dp": 30,
+      "pass": true
+    },
+    {
+      "need": 520,
+      "sites": [
+        "iron_vein",
+        "carbon_vein"
+      ],
+      "enumeration": 430,
+      "dp": 430,
+      "pass": true
+    },
+    {
+      "need": 1000,
+      "sites": [
+        "iron_vein",
+        "carbon_vein"
+      ],
+      "enumeration": 830,
+      "dp": 830,
+      "pass": true
+    },
+    {
+      "need": 20,
+      "sites": [
+        "iron_vein",
+        "carbon_vein"
+      ],
+      "enumeration": 0,
+      "dp": 0,
+      "pass": true
+    },
+    {
+      "need": 500,
+      "sites": [
+        "iron_vein",
+        "carbon_vein"
+      ],
+      "enumeration": 400,
+      "dp": 400,
+      "pass": true
+    }
+  ],
+  "cases": [
+    {
+      "sites": [],
+      "carbonium": [
+        {
+          "providers": [
+            "carbonium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 24
+          },
+          "buildingCost": {
+            "carbonium": 0,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 720,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 720,
+            "steel": 500
+          }
+        }
+      ],
+      "steel": [
+        {
+          "providers": [
+            "ironium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 24
+          },
+          "buildingCost": {
+            "carbonium": 500,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 720,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 1220,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSimultaneous": [
+        {
+          "providers": [
+            "carbonium_synthesizer",
+            "ironium_synthesizer"
+          ],
+          "need": 1000,
+          "energy": 1000,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 49
+          },
+          "buildingCost": {
+            "carbonium": 500,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 1470,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 1970,
+            "steel": 500
+          }
+        }
+      ],
+      "bothSequential": [
+        {
+          "providers": [
+            "carbonium_synthesizer",
+            "ironium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 24
+          },
+          "buildingCost": {
+            "carbonium": 500,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 720,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 1220,
+            "steel": 500
+          }
+        }
+      ],
+      "allPlans": {
+        "carbonium": [
+          {
+            "providers": [
+              "carbonium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 0,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 720,
+              "steel": 500
+            }
+          }
+        ],
+        "steel": [
+          {
+            "providers": [
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1220,
+              "steel": 0
+            }
+          }
+        ],
+        "bothSimultaneous": [
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 1000,
+            "energy": 1000,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 49
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 1470,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1970,
+              "steel": 500
+            }
+          }
+        ],
+        "bothSequential": [
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1220,
+              "steel": 500
+            }
+          }
+        ]
+      }
+    },
+    {
+      "sites": [
+        "carbon_vein"
+      ],
+      "carbonium": [
+        {
+          "providers": [
+            "carbonium_factory"
+          ],
+          "need": 20,
+          "energy": 20,
+          "powerCounts": {},
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 50,
+            "steel": 0
+          }
+        }
+      ],
+      "steel": [
+        {
+          "providers": [
+            "ironium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 0,
+            "carbonium_powerplant": 8
+          },
+          "buildingCost": {
+            "carbonium": 500,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 400,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 900,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSimultaneous": [
+        {
+          "providers": [
+            "carbonium_factory",
+            "ironium_synthesizer"
+          ],
+          "need": 520,
+          "energy": 520,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 1,
+            "carbonium_powerplant": 8
+          },
+          "buildingCost": {
+            "carbonium": 550,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 430,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 980,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSequential": [
+        {
+          "providers": [
+            "carbonium_factory",
+            "ironium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 0,
+            "carbonium_powerplant": 8
+          },
+          "buildingCost": {
+            "carbonium": 550,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 400,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 950,
+            "steel": 0
+          }
+        },
+        {
+          "providers": [
+            "carbonium_synthesizer",
+            "ironium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 0,
+            "carbonium_powerplant": 8
+          },
+          "buildingCost": {
+            "carbonium": 500,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 400,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 900,
+            "steel": 500
+          }
+        }
+      ],
+      "allPlans": {
+        "carbonium": [
+          {
+            "providers": [
+              "carbonium_factory"
+            ],
+            "need": 20,
+            "energy": 20,
+            "powerCounts": {},
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 0,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 50,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 0,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 400,
+              "steel": 500
+            }
+          }
+        ],
+        "steel": [
+          {
+            "providers": [
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 900,
+              "steel": 0
+            }
+          }
+        ],
+        "bothSimultaneous": [
+          {
+            "providers": [
+              "carbonium_factory",
+              "ironium_synthesizer"
+            ],
+            "need": 520,
+            "energy": 520,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 550,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 430,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 980,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 1000,
+            "energy": 1000,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 16
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 830,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1330,
+              "steel": 500
+            }
+          }
+        ],
+        "bothSequential": [
+          {
+            "providers": [
+              "carbonium_factory",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 550,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 950,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 900,
+              "steel": 500
+            }
+          }
+        ]
+      }
+    },
+    {
+      "sites": [
+        "iron_vein"
+      ],
+      "carbonium": [
+        {
+          "providers": [
+            "carbonium_synthesizer"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 24
+          },
+          "buildingCost": {
+            "carbonium": 0,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 720,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 720,
+            "steel": 500
+          }
+        }
+      ],
+      "steel": [
+        {
+          "providers": [
+            "steel_factory"
+          ],
+          "need": 20,
+          "energy": 20,
+          "powerCounts": {},
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 50,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSimultaneous": [
+        {
+          "providers": [
+            "carbonium_synthesizer",
+            "steel_factory"
+          ],
+          "need": 520,
+          "energy": 520,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 25
+          },
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 750,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 800,
+            "steel": 500
+          }
+        }
+      ],
+      "bothSequential": [
+        {
+          "providers": [
+            "carbonium_synthesizer",
+            "steel_factory"
+          ],
+          "need": 500,
+          "energy": 500,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 24
+          },
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 500
+          },
+          "powerCost": {
+            "carbonium": 720,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 770,
+            "steel": 500
+          }
+        }
+      ],
+      "allPlans": {
+        "carbonium": [
+          {
+            "providers": [
+              "carbonium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 0,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 720,
+              "steel": 500
+            }
+          }
+        ],
+        "steel": [
+          {
+            "providers": [
+              "steel_factory"
+            ],
+            "need": 20,
+            "energy": 20,
+            "powerCounts": {},
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 0,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 50,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1220,
+              "steel": 0
+            }
+          }
+        ],
+        "bothSimultaneous": [
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "steel_factory"
+            ],
+            "need": 520,
+            "energy": 520,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 25
+            },
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 750,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 800,
+              "steel": 500
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 1000,
+            "energy": 1000,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 49
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 1470,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1970,
+              "steel": 500
+            }
+          }
+        ],
+        "bothSequential": [
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "steel_factory"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 770,
+              "steel": 500
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 24
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 720,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1220,
+              "steel": 500
+            }
+          }
+        ]
+      }
+    },
+    {
+      "sites": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "carbonium": [
+        {
+          "providers": [
+            "carbonium_factory"
+          ],
+          "need": 20,
+          "energy": 20,
+          "powerCounts": {},
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 50,
+            "steel": 0
+          }
+        }
+      ],
+      "steel": [
+        {
+          "providers": [
+            "steel_factory"
+          ],
+          "need": 20,
+          "energy": 20,
+          "powerCounts": {},
+          "buildingCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 50,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSimultaneous": [
+        {
+          "providers": [
+            "carbonium_factory",
+            "steel_factory"
+          ],
+          "need": 40,
+          "energy": 40,
+          "powerCounts": {
+            "wind_turbine": 0,
+            "solar_panels": 1,
+            "carbonium_powerplant": 0
+          },
+          "buildingCost": {
+            "carbonium": 100,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 30,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 130,
+            "steel": 0
+          }
+        }
+      ],
+      "bothSequential": [
+        {
+          "providers": [
+            "carbonium_factory",
+            "steel_factory"
+          ],
+          "need": 20,
+          "energy": 20,
+          "powerCounts": {},
+          "buildingCost": {
+            "carbonium": 100,
+            "steel": 0
+          },
+          "powerCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "cost": {
+            "carbonium": 100,
+            "steel": 0
+          }
+        }
+      ],
+      "allPlans": {
+        "carbonium": [
+          {
+            "providers": [
+              "carbonium_factory"
+            ],
+            "need": 20,
+            "energy": 20,
+            "powerCounts": {},
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 0,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 50,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 0,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 400,
+              "steel": 500
+            }
+          }
+        ],
+        "steel": [
+          {
+            "providers": [
+              "steel_factory"
+            ],
+            "need": 20,
+            "energy": 20,
+            "powerCounts": {},
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 0,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 50,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 900,
+              "steel": 0
+            }
+          }
+        ],
+        "bothSimultaneous": [
+          {
+            "providers": [
+              "carbonium_factory",
+              "steel_factory"
+            ],
+            "need": 40,
+            "energy": 40,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 0
+            },
+            "buildingCost": {
+              "carbonium": 100,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 30,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 130,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_factory",
+              "ironium_synthesizer"
+            ],
+            "need": 520,
+            "energy": 520,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 550,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 430,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 980,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "steel_factory"
+            ],
+            "need": 520,
+            "energy": 520,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 430,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 480,
+              "steel": 500
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 1000,
+            "energy": 1000,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 1,
+              "carbonium_powerplant": 16
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 830,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 1330,
+              "steel": 500
+            }
+          }
+        ],
+        "bothSequential": [
+          {
+            "providers": [
+              "carbonium_factory",
+              "steel_factory"
+            ],
+            "need": 20,
+            "energy": 20,
+            "powerCounts": {},
+            "buildingCost": {
+              "carbonium": 100,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 0,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 100,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_factory",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 550,
+              "steel": 0
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 950,
+              "steel": 0
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "steel_factory"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 50,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 450,
+              "steel": 500
+            }
+          },
+          {
+            "providers": [
+              "carbonium_synthesizer",
+              "ironium_synthesizer"
+            ],
+            "need": 500,
+            "energy": 500,
+            "powerCounts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 8
+            },
+            "buildingCost": {
+              "carbonium": 500,
+              "steel": 500
+            },
+            "powerCost": {
+              "carbonium": 400,
+              "steel": 0
+            },
+            "cost": {
+              "carbonium": 900,
+              "steel": 500
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": {
+    "HQWithOnly500Steel": [],
+    "HQWith50CarbonAndIron": [
+      {
+        "providers": [
+          "steel_factory"
+        ],
+        "cost": {
+          "carbonium": 50,
+          "steel": 0
+        },
+        "power": {}
+      }
+    ],
+    "HQWith500CarbonNoVein": [],
+    "HQWith1220CarbonNoVein": [
+      {
+        "providers": [
+          "ironium_synthesizer"
+        ],
+        "cost": {
+          "carbonium": 1220,
+          "steel": 0
+        },
+        "power": {
+          "wind_turbine": 0,
+          "solar_panels": 24
+        }
+      }
+    ],
+    "bothWith100Carbon": [],
+    "bothWith130Carbon": [
+      {
+        "providers": [
+          "carbonium_factory",
+          "steel_factory"
+        ],
+        "cost": {
+          "carbonium": 130,
+          "steel": 0
+        },
+        "power": {
+          "wind_turbine": 0,
+          "solar_panels": 1,
+          "carbonium_powerplant": 0
+        }
+      }
+    ],
+    "bothSequential100": [
+      {
+        "providers": [
+          "carbonium_factory",
+          "steel_factory"
+        ],
+        "cost": {
+          "carbonium": 100,
+          "steel": 0
+        },
+        "power": {}
+      }
+    ]
+  },
+  "researchAwardBridges": [
+    {
+      "building": "buildings/main/headquarters",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/main/headquarters.ent",
+        "occurrence": 1,
+        "sha256": "c4fefc517d05d21751153d042c087be67001880b6b997726ada09943d47e80e7",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/main/headquarters",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_structures",
+          "visibility": "0",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/energy/wind_turbine",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/wind_turbine.ent",
+        "occurrence": 1,
+        "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/wind_turbine",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_energy_production",
+          "visibility": "1",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/energy/solar_panels",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "occurrence": 1,
+        "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/solar_panels",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_energy_production",
+          "visibility": "1",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/energy/carbonium_powerplant",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/carbonium_powerplant.ent",
+        "occurrence": 1,
+        "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/carbonium_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_energy_production",
+          "visibility": "1",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/resources/carbonium_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "occurrence": 1,
+        "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/carbonium_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_structures",
+          "visibility": "1",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/resources/steel_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/steel_factory.ent",
+        "occurrence": 1,
+        "sha256": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+        "source_line": 1
+      },
+      "awardMatches": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_structures:buildings/resources/steel_factory",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "researchToken": "gui/menu/research/name/basic_structures",
+          "visibility": "1",
+          "prerequisites": [
+            {
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:relationship:research:prerequisite:basic_structures:gui/menu/research/name/buildings_handling",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              },
+              "token": "gui/menu/research/name/buildings_handling"
+            }
+          ]
+        }
+      ],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/resources/carbonium_synthesizer",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_synthesizer.ent",
+        "occurrence": 1,
+        "sha256": "972b69f97c0f63cace0de32522a2254ef69e6d551b017aa15428962c50fb9d21",
+        "source_line": 1
+      },
+      "awardMatches": [],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    },
+    {
+      "building": "buildings/resources/ironium_synthesizer",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/ironium_synthesizer.ent",
+        "occurrence": 1,
+        "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+        "source_line": 1
+      },
+      "awardMatches": [],
+      "qualification": "exact string equality across saved native projection and admitted literal award, not effective unlock or identical runtime identity"
+    }
+  ],
+  "checks": {
+    "values8": true,
+    "energy20": true,
+    "sourceFour": true,
+    "generatorThree": true,
+    "DP": true,
+    "onlySteelCannotActivate": true,
+    "onlyCarbon500CannotActivate": true,
+    "steelSynth1220": true,
+    "iron50": true,
+    "both100NotParallel": true,
+    "both130Parallel": true,
+    "both100Sequential": true,
+    "awardBridge": true,
+    "missingSynthAward": true,
+    "noEffective": true
+  },
+  "conclusions": [
+    "Qualitative access closure does not imply a first operational producer under quantity, stock and energy constraints. In particular 500 steel token can cover one synth cost but cannot cover the extra generator costs under this restricted model.",
+    "Accepted exact award-token relationships link six selected starter building names to research declarations; not an effective permission, initial research state or grant. Missing synth award in selected accepted set is unknown, not no research required.",
+    "Need separate initial StateSnapshot, stock holder, cost requirement, power/activation constraints, site, upgrade transition, access gate and production evidence. Any effective model must prove cross-role numerical compatibility rather than reuse this test assumption."
+  ],
+  "limits": [
+    "No new local source, canonical Game adoption, independent AI or effective game result. Finite enumeration and DP operate on same saved projections; no claim of globally minimal actual build cost. No output quantities or times treated as actual rates."
+  ]
+}
