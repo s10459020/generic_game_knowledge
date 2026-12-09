@@ -1,0 +1,3037 @@
+{
+  "schema": "ggk.r5.source-table-contrast.r1",
+  "inputs": {
+    "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/TABLES.json",
+    "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "blob": "81386e5d77dd729323b52e56712b0093fce832bd"
+  },
+  "sourceSets": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/blueprint_tables/crafting_table.dat",
+      "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+      "rows": 264
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "scripts/blueprint_tables/crafting_table.dat",
+      "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+      "rows": 270
+    },
+    {
+      "archive": "packs/03_win_data.zip",
+      "member": "scripts/blueprint_tables/crafting_table.dat",
+      "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+      "rows": 274
+    }
+  ],
+  "unionKeys": 274,
+  "intersectionKeys": 264,
+  "comparisons": [
+    {
+      "left": "packs/00_win_data.zip",
+      "right": "packs/02_win_data.zip",
+      "shared": 264,
+      "counts": {
+        "exact": 0,
+        "decimalSpellingOnly": 262,
+        "otherDifference": 2
+      },
+      "leftOnly": [],
+      "rightOnly": [
+        "items/skills/dodge_roll_advanced_item",
+        "items/skills/dodge_roll_extreme_item",
+        "items/skills/dodge_roll_superior_item",
+        "items/skills/teleport_advanced_item",
+        "items/skills/teleport_extreme_item",
+        "items/skills/teleport_superior_item"
+      ],
+      "examples": {
+        "exact": [],
+        "decimalSpellingOnly": [
+          {
+            "key": "items/consumables/barricade_advanced_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "125.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 3
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "125",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 3
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_extreme_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "175.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 21
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "175",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 21
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_standard_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "100.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 39
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "100",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 39
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_superior_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "150.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 57
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "150",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 57
+              }
+            }
+          }
+        ],
+        "otherDifference": [
+          {
+            "key": "items/skills/teleport_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "500.000",
+                  "resource": "carbonium"
+                },
+                {
+                  "count": "500.000",
+                  "resource": "steel"
+                },
+                {
+                  "count": "1000.000",
+                  "resource": "uranium"
+                },
+                {
+                  "count": "500.000",
+                  "resource": "tanzanite"
+                }
+              ],
+              "is_unique": "1",
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 6302
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "500",
+                  "resource": "carbonium"
+                },
+                {
+                  "count": "500",
+                  "resource": "steel"
+                }
+              ],
+              "is_unique": "1",
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 6457
+              }
+            }
+          },
+          {
+            "key": "items/skills/teleport_short_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "500.000",
+                  "resource": "carbonium"
+                },
+                {
+                  "count": "500.000",
+                  "resource": "steel"
+                },
+                {
+                  "count": "500.000",
+                  "resource": "tanzanite"
+                },
+                {
+                  "count": "1000.000",
+                  "resource": "uranium"
+                }
+              ],
+              "is_unique": "1",
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 6339
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "500",
+                  "resource": "carbonium"
+                },
+                {
+                  "count": "500",
+                  "resource": "steel"
+                }
+              ],
+              "is_unique": "1",
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 6482
+              }
+            }
+          }
+        ]
+      },
+      "differences": [
+        {
+          "key": "items/skills/teleport_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              },
+              {
+                "count": "1000.000",
+                "resource": "uranium"
+              },
+              {
+                "count": "500.000",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6302
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6457
+            }
+          }
+        },
+        {
+          "key": "items/skills/teleport_short_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              },
+              {
+                "count": "500.000",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000.000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6339
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6482
+            }
+          }
+        }
+      ]
+    },
+    {
+      "left": "packs/00_win_data.zip",
+      "right": "packs/03_win_data.zip",
+      "shared": 264,
+      "counts": {
+        "exact": 0,
+        "decimalSpellingOnly": 238,
+        "otherDifference": 26
+      },
+      "leftOnly": [],
+      "rightOnly": [
+        "items/skills/dodge_roll_advanced_item",
+        "items/skills/dodge_roll_extreme_item",
+        "items/skills/dodge_roll_superior_item",
+        "items/skills/teleport_advanced_item",
+        "items/skills/teleport_extreme_item",
+        "items/skills/teleport_superior_item",
+        "items/skills/tornado_cryo_advanced_item",
+        "items/skills/tornado_cryo_extreme_item",
+        "items/skills/tornado_cryo_item",
+        "items/skills/tornado_cryo_superior_item"
+      ],
+      "examples": {
+        "exact": [],
+        "decimalSpellingOnly": [
+          {
+            "key": "items/consumables/barricade_advanced_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "125.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 3
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "125",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 3
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_extreme_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "175.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 21
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "175",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 21
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_standard_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "100.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 39
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "100",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 39
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_superior_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "150.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 57
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "150",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 57
+              }
+            }
+          }
+        ],
+        "otherDifference": [
+          {
+            "key": "items/consumables/defensive_dome_advanced_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "125.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 219
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 219
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_extreme_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "175.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 237
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 224
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "100.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 255
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 229
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_superior_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "150.000",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/00_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                "line": 273
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 234
+              }
+            }
+          }
+        ]
+      },
+      "differences": [
+        {
+          "key": "items/consumables/defensive_dome_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "125.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 219
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 219
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "175.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 237
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 224
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_item",
+          "left": {
+            "costs": [
+              {
+                "count": "100.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 255
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 229
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "150.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 273
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 234
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "25.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 363
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 311
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "35.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 381
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 316
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_item",
+          "left": {
+            "costs": [
+              {
+                "count": "20.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 399
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 321
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "30.000",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 417
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 326
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "1000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 4768
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4719
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "4000.000",
+                "resource": "titanium"
+              },
+              {
+                "count": "10000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "2000.000",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "10000.000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 4799
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4728
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_item",
+          "left": {
+            "costs": [
+              {
+                "count": "200.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "200.000",
+                "resource": "steel"
+              },
+              {
+                "count": "100.000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 4836
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4737
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000.000",
+                "resource": "titanium"
+              },
+              {
+                "count": "500.000",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 4867
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4746
+            }
+          }
+        },
+        {
+          "key": "items/skills/invisibility_short_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              },
+              {
+                "count": "1000.000",
+                "resource": "cobalt"
+              },
+              {
+                "count": "500.000",
+                "resource": "hazenite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 5077
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4928
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "1000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6172
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 5995
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "10000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "4000.000",
+                "resource": "palladium"
+              },
+              {
+                "count": "2000.000",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "10000.000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6203
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6004
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6240
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6013
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "1000.000",
+                "resource": "palladium"
+              },
+              {
+                "count": "500.000",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6265
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6022
+            }
+          }
+        },
+        {
+          "key": "items/skills/teleport_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              },
+              {
+                "count": "1000.000",
+                "resource": "uranium"
+              },
+              {
+                "count": "500.000",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6302
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6093
+            }
+          }
+        },
+        {
+          "key": "items/skills/teleport_short_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500.000",
+                "resource": "steel"
+              },
+              {
+                "count": "500.000",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000.000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 6339
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6118
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/energy_sensors_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 7692
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "1000",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 7610
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/fusion_core_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 7938
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 7862
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/magnetic_pistons_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "ferdonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 8184
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "1000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8114
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/maintenance_tools_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 8298
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8234
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/plasma_engine_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "ferdonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 8544
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "1000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8486
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/reflective_armor_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 8658
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "1000",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8606
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/repair_tools_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000.000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000.000",
+                "resource": "steel"
+              },
+              {
+                "count": "250.000",
+                "resource": "hazenite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "line": 8772
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "hazenite"
+              },
+              {
+                "count": "1000",
+                "resource": "cobalt"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8726
+            }
+          }
+        }
+      ]
+    },
+    {
+      "left": "packs/02_win_data.zip",
+      "right": "packs/03_win_data.zip",
+      "shared": 270,
+      "counts": {
+        "exact": 245,
+        "decimalSpellingOnly": 0,
+        "otherDifference": 25
+      },
+      "leftOnly": [],
+      "rightOnly": [
+        "items/skills/tornado_cryo_advanced_item",
+        "items/skills/tornado_cryo_extreme_item",
+        "items/skills/tornado_cryo_item",
+        "items/skills/tornado_cryo_superior_item"
+      ],
+      "examples": {
+        "exact": [
+          {
+            "key": "items/consumables/barricade_advanced_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "125",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 3
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "125",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 3
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_extreme_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "175",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 21
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "175",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 21
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_standard_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "100",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 39
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "100",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 39
+              }
+            }
+          },
+          {
+            "key": "items/consumables/barricade_superior_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "150",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 57
+              }
+            },
+            "right": {
+              "costs": [
+                {
+                  "count": "150",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 57
+              }
+            }
+          }
+        ],
+        "decimalSpellingOnly": [],
+        "otherDifference": [
+          {
+            "key": "items/consumables/defensive_dome_advanced_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "125",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 219
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 219
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_extreme_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "175",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 237
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 224
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "100",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 255
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 229
+              }
+            }
+          },
+          {
+            "key": "items/consumables/defensive_dome_superior_item",
+            "left": {
+              "costs": [
+                {
+                  "count": "150",
+                  "resource": "consumables_manufacturing"
+                }
+              ],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/02_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                "line": 273
+              }
+            },
+            "right": {
+              "costs": [],
+              "is_unique": null,
+              "locator": {
+                "archive": "packs/03_win_data.zip",
+                "member": "scripts/blueprint_tables/crafting_table.dat",
+                "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                "line": 234
+              }
+            }
+          }
+        ]
+      },
+      "differences": [
+        {
+          "key": "items/consumables/defensive_dome_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "125",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 219
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 219
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "175",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 237
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 224
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_item",
+          "left": {
+            "costs": [
+              {
+                "count": "100",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 255
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 229
+            }
+          }
+        },
+        {
+          "key": "items/consumables/defensive_dome_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "150",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 273
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 234
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "25",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 363
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 311
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "35",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 381
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 316
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_item",
+          "left": {
+            "costs": [
+              {
+                "count": "20",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 399
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 321
+            }
+          }
+        },
+        {
+          "key": "items/consumables/fertilizer_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "30",
+                "resource": "consumables_manufacturing"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 417
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 326
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "1000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 4861
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4719
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "4000",
+                "resource": "titanium"
+              },
+              {
+                "count": "10000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "2000",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "10000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 4892
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4728
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_item",
+          "left": {
+            "costs": [
+              {
+                "count": "200",
+                "resource": "carbonium"
+              },
+              {
+                "count": "200",
+                "resource": "steel"
+              },
+              {
+                "count": "100",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 4929
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4737
+            }
+          }
+        },
+        {
+          "key": "items/skills/freeze_ray_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000",
+                "resource": "titanium"
+              },
+              {
+                "count": "500",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 4960
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4746
+            }
+          }
+        },
+        {
+          "key": "items/skills/invisibility_short_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              },
+              {
+                "count": "1000",
+                "resource": "cobalt"
+              },
+              {
+                "count": "500",
+                "resource": "hazenite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 5170
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 4928
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_advanced_item",
+          "left": {
+            "costs": [
+              {
+                "count": "1000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "1000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6265
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 5995
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_extreme_item",
+          "left": {
+            "costs": [
+              {
+                "count": "10000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "4000",
+                "resource": "palladium"
+              },
+              {
+                "count": "2000",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "10000",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6296
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6004
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6333
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6013
+            }
+          }
+        },
+        {
+          "key": "items/skills/shield_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "1000",
+                "resource": "palladium"
+              },
+              {
+                "count": "500",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6358
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6022
+            }
+          }
+        },
+        {
+          "key": "items/skills/teleport_short_item",
+          "left": {
+            "costs": [
+              {
+                "count": "500",
+                "resource": "carbonium"
+              },
+              {
+                "count": "500",
+                "resource": "steel"
+              }
+            ],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 6482
+            }
+          },
+          "right": {
+            "costs": [],
+            "is_unique": "1",
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 6118
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/energy_sensors_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 7854
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "1000",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 7610
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/fusion_core_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8100
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 7862
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/magnetic_pistons_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8346
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "1000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8114
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/maintenance_tools_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8460
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "tanzanite"
+              },
+              {
+                "count": "1000",
+                "resource": "uranium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8234
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/plasma_engine_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8706
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "ferdonite"
+              },
+              {
+                "count": "1000",
+                "resource": "titanium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8486
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/reflective_armor_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8820
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "rhodonite"
+              },
+              {
+                "count": "1000",
+                "resource": "palladium"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8606
+            }
+          }
+        },
+        {
+          "key": "items/upgrades/repair_tools_superior_item",
+          "left": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "hazenite"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/02_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+              "line": 8934
+            }
+          },
+          "right": {
+            "costs": [
+              {
+                "count": "3000",
+                "resource": "carbonium"
+              },
+              {
+                "count": "3000",
+                "resource": "steel"
+              },
+              {
+                "count": "250",
+                "resource": "hazenite"
+              },
+              {
+                "count": "1000",
+                "resource": "cobalt"
+              }
+            ],
+            "is_unique": null,
+            "locator": {
+              "archive": "packs/03_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+              "line": 8726
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "tokenInventory": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/blueprint_tables/entity_mods.dat",
+      "sha256": "e54559a91835a6f8fa18f13904c948b1f6cc4aaee9841ffad257147699524bd5"
+    },
+    "rows": 76,
+    "counts": {
+      "decimal": 204,
+      "percent": 536,
+      "comma": 76,
+      "symbolic": 217,
+      "other": 0
+    },
+    "examples": {
+      "decimal": [
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "forcefield",
+          "value": "22.000",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "health",
+          "value": "15.000",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "health_regen",
+          "value": "2.500",
+          "line": 1
+        }
+      ],
+      "symbolic": [
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "forcefield_regen",
+          "value": "random",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "rarity",
+          "value": "ADVANCED",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_extreme_item",
+          "field": "forcefield_regen",
+          "value": "random",
+          "line": 58
+        }
+      ],
+      "percent": [
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "forcefield_regen_cooldown",
+          "value": "-10.000%",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "reflect_damage",
+          "value": "6.000%",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "resistance_all",
+          "value": "6.000%",
+          "line": 1
+        }
+      ],
+      "comma": [
+        {
+          "item": "items/upgrades/anti_corrosive_armor_advanced_item",
+          "field": "resistance_acid",
+          "value": "17,20",
+          "line": 1
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_extreme_item",
+          "field": "resistance_acid",
+          "value": "27,30",
+          "line": 58
+        },
+        {
+          "item": "items/upgrades/anti_corrosive_armor_standard_item",
+          "field": "resistance_acid",
+          "value": "12,15",
+          "line": 115
+        }
+      ]
+    }
+  },
+  "checks": {
+    "sourceSets": true,
+    "uniqueKeys": true,
+    "partition": true,
+    "leftRight": true,
+    "decimalSafe": true,
+    "mods": true
+  },
+  "limits": [
+    "Historical bounded projections only, no new native file read. Compare exact key within selected table occurrences, not effective loader or runtime identity. Missing row in projection is not global absence.",
+    "Decimal normalization compares exact lexical decimal values only, preserves original tokens in evidence; not effective quantity, unit or payment. Order and uniqueness field retained in comparison. Other differences are candidates, not errors.",
+    "Modifier value tokens classified syntactically only. Comma, percent, symbolic and random values are not evaluated; no assumption that commas mean ranges, decimals, or lists.",
+    "R7 return not available at initial check; no new dispatch, no formal knowledge schema or task closure."
+  ],
+  "repair": "First analysis attempt failed because a category name shadowed the second archive index when generating evidence locators. Replaced the shadowed binding with a dedicated detail function, reran against same fixed input."
+}
