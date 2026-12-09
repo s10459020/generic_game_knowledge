@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 DEFINITION-ADMISSION-R22)
+- Fixed REQUEST `handoffs/T20/DEFINITION-ADMISSION-R22/REQUEST.md` @ `ce0c6805e13731409f9f32644a59925317d2a509`, blob `ba23c427fb30ca3cf477222f57fefa68ee14913a`; branch `handoff/arc-06`; return `handoffs/T20/DEFINITION-ADMISSION-R22/return/INDEX.json`.
+- R21 bounded static observation return reviewed @d4ada2599b99f057bcf518a893173dd68b3aeb65, do not rerun. R35 candidate @80581e6f8f8969fabd96ff00ce73807107a07cd6, three definition revisions and 103 Analyze claims; no canonical adoption. Focus independent native/definition/claim applicability review, missing occurrence/HQ3, candidate consumption; no assumed positive effective Guide. Optional existing authorized Terraria binding preflight only if available.
+- Library R5 latest priorities, AI-Native R3 and TWINMOD v2.6 unchanged. Existing authorized static read-only scope, user-triggered only. No gameplay/runtime, new access, canonical mutation, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 GUIDE-FORMALIZATION-R21)
 - Fixed REQUEST `handoffs/T20/GUIDE-FORMALIZATION-R21/REQUEST.md` @ `c9f878ddb29c58c9db27eef76a3336b2f49d5b9f`, blob `3365ede40184b8202be960b071d66d9e310e3cbe`; branch `handoff/arc-06`; return `handoffs/T20/GUIDE-FORMALIZATION-R21/return/INDEX.json`.
 - R20 candidate return available (payload df5e9a3fff3e98bbd1558288c5e1352ad4a3260f); do not rerun. R33 review @36d8d9cc6ae66589397849f1987656559f924c99 establishes remaining structural vs effective proof boundary. Produce admission-ready bounded R3 facts and actual saved-record consumption; follow decisive native Guide gaps, no assumed positive outcome.
