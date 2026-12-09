@@ -1,3 +1,12 @@
+# GGK｜ACTIVE handoff update
+
+## Current — idle (T20/T21 SOURCE-STRUCTURE-R7 bounded return)
+- Return commit [6a6ecefcde1eead7806079de1591715ba0a34a55](https://github.com/s10459020/generic_game_knowledge/commit/6a6ecefcde1eead7806079de1591715ba0a34a55), parent fixed REQUEST 74ea017adc54fb67fceee231e82fc4059e549711; branch `handoff/arc-06`; return `handoffs/T20/SOURCE-STRUCTURE-R7/return/INDEX.json`.
+- Bounded source-structure research returned: allow-listed native projections, selected central-directory structure, Poogret/lifecycle references, biomass sapling/resource/powerplant references, query tool, independent PowerShell/.NET verification 18/18 PASS, package verification 22/22 PASS, raw failures/repairs and limitations.
+- No gameplay, runtime, modification, restricted original publication, or formal closure. Do not rerun this completed delivery; preserve unknown loader/runtime/world effects and await a new ACTIVE entry.
+
+## Previous ACTIVE history
+
 # GGK｜現行工程交付入口
 
 ## Current — ready (T20/T21 SOURCE-STRUCTURE-R7)
