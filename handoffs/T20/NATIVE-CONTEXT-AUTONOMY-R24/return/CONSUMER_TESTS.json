@@ -1,0 +1,269 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.consumer_tests",
+  "savedRecord": "APP_RESULT.json",
+  "baseEvidence": {
+    "landing": {
+      "spawnerFunction": {
+        "startLine": 32,
+        "endLine": 42,
+        "lines": [
+          {
+            "line": 32,
+            "text": "function drone_spawner_building:SpawnLandingSpots()"
+          },
+          {
+            "line": 33,
+            "text": "\tif ( self.drone_landing_spots == nil or #self.drone_landing_spots == 0 ) then"
+          },
+          {
+            "line": 34,
+            "text": "\t\tself.drone_landing_spots = {}"
+          },
+          {
+            "line": 35,
+            "text": ""
+          },
+          {
+            "line": 36,
+            "text": "\t\tlocal attachments = Split( self.drone_attachments, \",\" )"
+          },
+          {
+            "line": 37,
+            "text": "\t\tfor spot in Iter( attachments ) do"
+          },
+          {
+            "line": 38,
+            "text": "\t\t\tlocal entity = EntityService:SpawnAndAttachEntity(self.entity, spot );"
+          },
+          {
+            "line": 39,
+            "text": "\t\t\tInsert(self.drone_landing_spots, entity);"
+          },
+          {
+            "line": 40,
+            "text": "\t\tend"
+          },
+          {
+            "line": 41,
+            "text": "\tend"
+          },
+          {
+            "line": 42,
+            "text": "end"
+          }
+        ]
+      },
+      "requiredTokens": [
+        "Split",
+        "SpawnAndAttachEntity",
+        "Insert"
+      ]
+    },
+    "radius": {
+      "spawnerFunction": {
+        "startLine": 16,
+        "endLine": 23,
+        "lines": [
+          {
+            "line": 16,
+            "text": "function drone_spawner_building:FillInitialParams()"
+          },
+          {
+            "line": 17,
+            "text": "\tlocal database = EntityService:GetBlueprintDatabase( self.entity ) or self.data;"
+          },
+          {
+            "line": 18,
+            "text": "\tself.drone_search_radius = database:GetFloatOrDefault(\"drone_search_radius\", database:GetFloatOrDefault(\"radius\", 25.0));"
+          },
+          {
+            "line": 19,
+            "text": "\tself.drone_attachments = database:GetStringOrDefault( \"drone_attachments\", \"att_landing\" )"
+          },
+          {
+            "line": 20,
+            "text": "\tself.drone_per_attachment = database:GetIntOrDefault( \"drone_per_spot\", 2 )"
+          },
+          {
+            "line": 21,
+            "text": "\tself.drones_visible = database:GetIntOrDefault( \"drone_visible_on_spot\", 1 ) == 1"
+          },
+          {
+            "line": 22,
+            "text": "\tself.drone_blueprint = database:GetStringOrDefault( \"drone_blueprint\", \"error\" )"
+          },
+          {
+            "line": 23,
+            "text": "end"
+          }
+        ]
+      },
+      "harvesterFunction": {
+        "startLine": 163,
+        "endLine": 182,
+        "lines": [
+          {
+            "line": 163,
+            "text": "function harvester_drone:FillInitialParams()"
+          },
+          {
+            "line": 164,
+            "text": "    if self.data:HasFloat(\"drone_search_radius\") then"
+          },
+          {
+            "line": 165,
+            "text": "        self.search_radius = self.data:GetFloat(\"drone_search_radius\")"
+          },
+          {
+            "line": 166,
+            "text": "    else"
+          },
+          {
+            "line": 167,
+            "text": "        self.search_radius = self.data:GetFloat(\"search_radius\")"
+          },
+          {
+            "line": 168,
+            "text": "    end"
+          },
+          {
+            "line": 169,
+            "text": ""
+          },
+          {
+            "line": 170,
+            "text": "    self.search_type = self.data:GetStringOrDefault(\"search_type\",\"\");"
+          },
+          {
+            "line": 171,
+            "text": ""
+          },
+          {
+            "line": 172,
+            "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+          },
+          {
+            "line": 173,
+            "text": "    self.harvest_storage = self.data:GetFloat(\"harvest_storage\");"
+          },
+          {
+            "line": 174,
+            "text": "    self.harvest_duration = self.data:GetFloat(\"harvest_time\");"
+          },
+          {
+            "line": 175,
+            "text": "    self.unload_duration = self.data:GetFloat(\"unload_time\");"
+          },
+          {
+            "line": 176,
+            "text": "    self.exclude_targets = self.exclude_targets or {};"
+          },
+          {
+            "line": 177,
+            "text": ""
+          },
+          {
+            "line": 178,
+            "text": "    if self.debug == nil then"
+          },
+          {
+            "line": 179,
+            "text": "        self.debug = self:CreateStateMachine();"
+          },
+          {
+            "line": 180,
+            "text": "        self.debug:AddState(\"debug\", { execute=\"OnDebugExecute\" } );"
+          },
+          {
+            "line": 181,
+            "text": "    end"
+          },
+          {
+            "line": 182,
+            "text": "end"
+          }
+        ]
+      }
+    },
+    "ground": {
+      "direct": [
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/units/ground/stregaros_alpha.ent",
+          "line": 3,
+          "text": "\tname  \"units/ground/stregaros_alpha\"",
+          "memberSha256": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0"
+        }
+      ],
+      "next": [
+        {
+          "archive": "00_win_data.zip",
+          "member": "entities/units/ground/stregaros.ent",
+          "line": 310,
+          "text": "\tname  \"units/ground/stregaros_base\"",
+          "memberSha256": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab"
+        }
+      ],
+      "alphaSelectors": [
+        {
+          "line": 22,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 24,
+          "text": "\t\tmax_health \t\t\t\t\t\"800\""
+        },
+        {
+          "line": 25,
+          "text": "\t\thealth \t\t\t\t\t\t\"800\""
+        },
+        {
+          "line": 35,
+          "text": "\t\t\t\thealth \t\t\t\t\t\t\t\t\"0\""
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "app:distinct-question-consumed",
+      "pass": true
+    },
+    {
+      "id": "app:saved-evidence-refs",
+      "pass": true
+    },
+    {
+      "id": "app:conditional-not-effective",
+      "pass": true
+    },
+    {
+      "id": "app:exact-ground-resolution",
+      "pass": true
+    },
+    {
+      "id": "app:resource-negative-preserved",
+      "pass": true
+    },
+    {
+      "id": "negative:shared-evidence-withdrawal",
+      "pass": true
+    },
+    {
+      "id": "negative:local-evidence-withdrawal",
+      "pass": true
+    },
+    {
+      "id": "negative:wrong-present-ground-endpoint",
+      "pass": true
+    },
+    {
+      "id": "negative:wrong-variant-check",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "limits": [
+    "Consumption answers a bounded conditional Wiki/Guide question only; it does not turn source observations into effective game facts."
+  ]
+}

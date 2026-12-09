@@ -1,0 +1,81 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.collaboration",
+  "delivery": "T20/T21 NATIVE-CONTEXT-AUTONOMY-R24",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "start",
+      "operation": "read main AGENTS and ACTIVE",
+      "outcome": "R24 selected",
+      "origin": "direct_observation",
+      "evidence": {
+        "mainHead": "3ae34b5629b197ada834b0955c32e1a76d364469",
+        "agentsBlob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+        "activeBlob": "568f95540e725c015dfc8e5e6baddcbf129be65b",
+        "requestCommit": "4003260115fa814fec1e3554e6678bfc56bd6b48",
+        "requestBlob": "ccbf12a631d9402906466461621da518ed50de9e"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "selection",
+      "operation": "select new ground-unit base/health question before new answer read",
+      "outcome": "recorded",
+      "origin": "agent_report",
+      "evidence": "QUESTION_SELECTION.json",
+      "contextIsolation": "same_continuation_context; fresh Codex context unavailable; independent-AI acceptance not claimed"
+    },
+    {
+      "seq": 3,
+      "phase": "research",
+      "operation": "bounded native ZIP exploration and exact extraction",
+      "outcome": "11 unique members; direct base and health selectors resolved; no exact type_produced=crystal match",
+      "origin": "direct_observation",
+      "evidence": "SOURCE_EXTRACT.json"
+    },
+    {
+      "seq": 4,
+      "phase": "verification",
+      "operation": "independent Python literal/selector checks and .NET ZIP/hash check",
+      "outcome": "pass; one initial >2GB ReadAllBytes failure repaired with streaming hash",
+      "origin": "direct_observation",
+      "evidence": [
+        "INDEPENDENT_CHECK.json",
+        "DOTNET_SOURCE_CHECK.json",
+        "RAW_RUN/03_dotnet_initial_failure.json"
+      ]
+    },
+    {
+      "seq": 5,
+      "phase": "consumption",
+      "operation": "consume saved evidence into bounded Wiki/conditional-Guide answer",
+      "outcome": "candidate_result; 9 tests pass; five unknowns retained",
+      "origin": "direct_observation",
+      "evidence": [
+        "APP_RESULT.json",
+        "CONSUMER_TESTS.json"
+      ]
+    },
+    {
+      "seq": 6,
+      "phase": "repair",
+      "operation": "BOM reader and evidence-digest check fixes",
+      "outcome": "retested pass",
+      "origin": "direct_observation",
+      "evidence": [
+        "RAW_RUN/07_consume.stdout.json",
+        "RECORD_CHECK.json"
+      ]
+    }
+  ],
+  "humanIntervention": {
+    "discussion": "user-triggered continuation only",
+    "dataOrGameplayIntervention": false,
+    "manualSourceHandling": false,
+    "unknown": false
+  },
+  "limits": [
+    "No gameplay, runtime observation, new access, restricted original publication, canonical mutation, or formal admission.",
+    "No independent-AI acceptance claim; the new question was selected in the same continuation context."
+  ]
+}

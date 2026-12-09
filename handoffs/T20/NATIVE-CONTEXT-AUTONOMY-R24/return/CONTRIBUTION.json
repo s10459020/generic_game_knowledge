@@ -1,0 +1,1179 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:r24-native-context-autonomy-candidate",
+  "scope": "riftbreaker",
+  "frameworkRevision": "AI-Native-R3",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "digest": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "sourceSnapshotRefs": [
+    {
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+      "scope": "riftbreaker"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "id": "riftbreaker:definition:ktc-native-context-selector",
+      "revision": "rb-r24-native-context-selector-1",
+      "scope": "riftbreaker"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/EXECUTION.json",
+    "revision": "r24-final"
+  },
+  "extensions": {
+    "status": "candidate_only_not_effective_game",
+    "newClaimCounts": {
+      "definitions": 1,
+      "claims": 11,
+      "relationships": 7,
+      "objects": 4
+    },
+    "r23Reuse": {
+      "payload": "5cf8ca0dbbb0db398c8ad98d9b39743746f366f2",
+      "receiverAdjudication": "7922a2d5e705ee8203576ed01d7479f7b90bd5ae",
+      "reusedAsPriorEvidence": true,
+      "notReextracted": true
+    }
+  },
+  "unresolvedRefs": [
+    {
+      "id": "r24:unresolved:engine-api-and-effective-collector",
+      "reason": "Source calls do not establish engine predicate semantics, data inheritance, valid landing spot count, spawn success, effective crystal eligibility, harvesting completion or player credit."
+    },
+    {
+      "id": "r24:unresolved:independent-ai-context",
+      "reason": "Same continuation context; no independent-AI acceptance claimed."
+    }
+  ],
+  "verificationRefs": [
+    {
+      "location": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/SOURCE_EVIDENCE.json",
+      "revision": "r24-final"
+    },
+    {
+      "location": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/DOTNET_SOURCE_CHECK.json",
+      "revision": "r24-final"
+    },
+    {
+      "location": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/INDEPENDENT_CHECK.json",
+      "revision": "r24-final"
+    },
+    {
+      "location": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/CONSUMER_TESTS.json",
+      "revision": "r24-final"
+    }
+  ],
+  "changes": {
+    "game": {
+      "game.definition": [
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "game.definition",
+          "id": "riftbreaker:definition:ktc-native-context-selector",
+          "qualification": "candidate",
+          "status": "ok",
+          "content": {
+            "definitionId": "riftbreaker:definition:ktc-native-context-selector",
+            "definitionRevision": "rb-r24-native-context-selector-1",
+            "knowledgeKind": "selector",
+            "meaning": "Exact source-visible selector/value or bounded reference under a unique native member and function/block window; it does not assert runtime inheritance or effective behavior.",
+            "valueOrRoleSpec": {
+              "identity": "snapshot + native variant + member + selector + role",
+              "valueType": "string/object/relationship"
+            },
+            "validation": [
+              "Require exact source member occurrence and digest.",
+              "Preserve literal token, direction, role, and selector window.",
+              "Reject existing-but-wrong endpoints, wrong variants, and withdrawn evidence."
+            ],
+            "uncertaintyPolicy": "Candidate source projection only; opaque engine APIs, runtime inheritance, and effective game behavior remain unresolved.",
+            "applicability": {
+              "semanticPredicate": "Exact source-visible selector or bounded function control-flow observation.",
+              "variant": "packs/00_win_data.zip",
+              "sourceSnapshot": {
+                "id": "steam:780310:22623738",
+                "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+                "scope": "riftbreaker"
+              }
+            },
+            "provenance": [
+              {
+                "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+                "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+                "revision": "r24-source-extract-1",
+                "selector": "functions=FillInitialParams|SpawnLandingSpots|SpawnDrones"
+              },
+              {
+                "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+                "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+                "revision": "r24-source-extract-1",
+                "selector": "functions=FindResourceVeinEntity|FindActionTarget"
+              }
+            ]
+          },
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "inputs": [
+            {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          ],
+          "evidence": [
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "functions=FillInitialParams|SpawnLandingSpots|SpawnDrones"
+            },
+            {
+              "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+              "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "functions=FindResourceVeinEntity|FindActionTarget"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "No runtime inheritance, spawn success, valid spot count, resource credit, or effective semantic admission."
+            ]
+          }
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.claim": [
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:object:crystal-collector-spawner",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.object",
+              "sourceRole": "building-consumer-script",
+              "selector": "lua/buildings/drone_spawner_building.lua:functions=FillInitialParams|SpawnLandingSpots|SpawnDrones",
+              "content": {
+                "id": "r24:native:lua/buildings/drone_spawner_building.lua",
+                "member": "lua/buildings/drone_spawner_building.lua",
+                "role": "consumer_script",
+                "memberSha256": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "building-consumer-script",
+              "selector": "lua/buildings/drone_spawner_building.lua:functions=FillInitialParams|SpawnLandingSpots|SpawnDrones"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FillInitialParams"
+            },
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function SpawnLandingSpots"
+            },
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function SpawnDrones"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "function FillInitialParams",
+              "function SpawnLandingSpots",
+              "function SpawnDrones"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:object:harvester-script",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.object",
+              "sourceRole": "drone-consumer-script",
+              "selector": "lua/units/air/resource_harvester_drone.lua:functions=FindActionTarget|FindResourceVeinEntity",
+              "content": {
+                "id": "r24:native:lua/units/air/resource_harvester_drone.lua",
+                "member": "lua/units/air/resource_harvester_drone.lua",
+                "role": "consumer_script",
+                "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "drone-consumer-script",
+              "selector": "lua/units/air/resource_harvester_drone.lua:functions=FindActionTarget|FindResourceVeinEntity"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+              "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FindActionTarget"
+            },
+            {
+              "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+              "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FindResourceVeinEntity"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "function FindActionTarget",
+              "function FindResourceVeinEntity"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:object:stregaros-crystal",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.object",
+              "sourceRole": "ground-unit-variant",
+              "selector": "member=entities/units/ground/stregaros_crystal.ent/header",
+              "content": {
+                "id": "r24:native:entities/units/ground/stregaros_crystal.ent",
+                "member": "entities/units/ground/stregaros_crystal.ent",
+                "name": "units/ground/stregaros_crystal",
+                "memberSha256": "0e0a8f135e2c18ef7b930a6a5380c4d00843711e18fca0288381ea3c89e41fac"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "ground-unit-variant",
+              "selector": "member=entities/units/ground/stregaros_crystal.ent/header"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "0e0a8f135e2c18ef7b930a6a5380c4d00843711e18fca0288381ea3c89e41fac",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_crystal.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "header+base_blueprint"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "header+base_blueprint"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:object:stregaros-alpha",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.object",
+              "sourceRole": "ground-unit-base-target",
+              "selector": "member=entities/units/ground/stregaros_alpha.ent/header+HealthDesc",
+              "content": {
+                "id": "r24:native:entities/units/ground/stregaros_alpha.ent",
+                "member": "entities/units/ground/stregaros_alpha.ent",
+                "name": "units/ground/stregaros_alpha",
+                "healthSelectors": {
+                  "max_health": "800",
+                  "health": "800"
+                },
+                "memberSha256": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "ground-unit-base-target",
+              "selector": "member=entities/units/ground/stregaros_alpha.ent/header+HealthDesc"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_alpha.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "header+HealthDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "header+HealthDesc"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:collector-landing-attachment",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "source-control-flow",
+              "selector": "SpawnLandingSpots:Split->SpawnAndAttachEntity->Insert",
+              "content": {
+                "participants": [
+                  {
+                    "role": "sourceField",
+                    "id": "r24:native:building:drone_attachments",
+                    "token": "att_landing,att_landing_1,att_landing_2"
+                  },
+                  {
+                    "role": "consumerCall",
+                    "id": "r24:native:lua:SpawnAndAttachEntity",
+                    "token": "SpawnAndAttachEntity(self.entity, spot)"
+                  },
+                  {
+                    "role": "storedCollection",
+                    "id": "r24:native:self.drone_landing_spots",
+                    "token": "self.drone_landing_spots"
+                  }
+                ],
+                "relation": "source-visible attachment-token to landing-entity path"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "source-control-flow",
+              "selector": "SpawnLandingSpots:Split->SpawnAndAttachEntity->Insert"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+              "location": "local:packs/00_win_data.zip/entities/buildings/resources/crystal_collector.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:93"
+            },
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function SpawnLandingSpots"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "line:93",
+              "function SpawnLandingSpots"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:collector-radius-transfer",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "source-control-flow",
+              "selector": "building drone_search_radius -> harvester search_radius",
+              "content": {
+                "participants": [
+                  {
+                    "role": "buildingField",
+                    "id": "r24:native:building:drone_search_radius",
+                    "token": "drone_search_radius"
+                  },
+                  {
+                    "role": "spawnerRead",
+                    "id": "r24:native:spawner:GetFloatOrDefault",
+                    "token": "GetFloatOrDefault(\"drone_search_radius\")"
+                  },
+                  {
+                    "role": "droneRead",
+                    "id": "r24:native:harvester:GetFloat",
+                    "token": "GetFloat(\"drone_search_radius\")"
+                  }
+                ],
+                "relation": "source-visible radius parameter handoff"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "source-control-flow",
+              "selector": "building drone_search_radius -> harvester search_radius"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+              "location": "local:packs/00_win_data.zip/lua/buildings/drone_spawner_building.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FillInitialParams"
+            },
+            {
+              "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+              "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FillInitialParams"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "function FillInitialParams",
+              "function FillInitialParams"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:crystal-search-predicate",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "source-control-flow",
+              "selector": "FindResourceVeinEntity predicate",
+              "content": {
+                "participants": [
+                  {
+                    "role": "droneField",
+                    "id": "r24:native:drone:search_type",
+                    "token": "crystal"
+                  },
+                  {
+                    "role": "predicateType",
+                    "id": "r24:native:predicate:type",
+                    "token": "type=self.search_type"
+                  },
+                  {
+                    "role": "predicateSignature",
+                    "id": "r24:native:predicate:signature",
+                    "token": "ResourceComponent,GridMarkerComponent"
+                  },
+                  {
+                    "role": "playerCondition",
+                    "id": "r24:native:predicate:unlock",
+                    "token": "PlayerService:IsResourceUnlocked(self.player, result.first)"
+                  }
+                ],
+                "relation": "conditional source-visible resource-candidate predicate"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "source-control-flow",
+              "selector": "FindResourceVeinEntity predicate"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "77bc2e133a82489db2bb2ba164d9a09e1e6a0e2bfa80efb0e7d1378e4ee74445",
+              "location": "local:packs/00_win_data.zip/entities/units/drones/drone_crystal_collector.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:26"
+            },
+            {
+              "digest": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+              "location": "local:packs/00_win_data.zip/lua/units/air/resource_harvester_drone.lua",
+              "revision": "r24-source-extract-1",
+              "selector": "function FindResourceVeinEntity"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "line:26",
+              "function FindResourceVeinEntity"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:stregaros-direct-base",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "native-reference",
+              "selector": "stregaros_crystal base_blueprint",
+              "content": {
+                "participants": [
+                  {
+                    "role": "source",
+                    "id": "r24:native:entities/units/ground/stregaros_crystal.ent",
+                    "token": "units/ground/stregaros_crystal"
+                  },
+                  {
+                    "role": "target",
+                    "id": "r24:native:entities/units/ground/stregaros_alpha.ent",
+                    "token": "units/ground/stregaros_alpha"
+                  }
+                ],
+                "relation": "literal base_blueprint reference; runtime inheritance unknown"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "native-reference",
+              "selector": "stregaros_crystal base_blueprint"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "0e0a8f135e2c18ef7b930a6a5380c4d00843711e18fca0288381ea3c89e41fac",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_crystal.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:5"
+            },
+            {
+              "digest": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_alpha.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:3"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "line:5",
+              "line:3"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:stregaros-health-selector",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "native-selector",
+              "selector": "stregaros_alpha HealthDesc",
+              "content": {
+                "participants": [
+                  {
+                    "role": "member",
+                    "id": "r24:native:entities/units/ground/stregaros_alpha.ent",
+                    "token": "units/ground/stregaros_alpha"
+                  },
+                  {
+                    "role": "selector",
+                    "id": "r24:native:selector:HealthDesc.max_health",
+                    "token": "max_health"
+                  },
+                  {
+                    "role": "literal",
+                    "id": "r24:native:value:800",
+                    "token": "800"
+                  }
+                ],
+                "relation": "named health selector/value in exact target member; not effective inherited health"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "native-selector",
+              "selector": "stregaros_alpha HealthDesc"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_alpha.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "lines:22-25"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "lines:22-25"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:relation:stregaros-next-base",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "native-reference",
+              "selector": "stregaros_alpha base_blueprint",
+              "content": {
+                "participants": [
+                  {
+                    "role": "source",
+                    "id": "r24:native:entities/units/ground/stregaros_alpha.ent",
+                    "token": "units/ground/stregaros_alpha"
+                  },
+                  {
+                    "role": "target",
+                    "id": "r24:native:entities/units/ground/stregaros.ent#stregaros_base",
+                    "token": "units/ground/stregaros_base"
+                  }
+                ],
+                "relation": "literal next base reference resolved to named block; runtime inheritance unknown"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "native-reference",
+              "selector": "stregaros_alpha base_blueprint"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "f018b451437c7952a3a3fdf921498070ae264cf9feaf9bd4d21ce59a70a828b0",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros_alpha.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:5"
+            },
+            {
+              "digest": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab",
+              "location": "local:packs/00_win_data.zip/entities/units/ground/stregaros.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "line:310"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "line:5",
+              "line:310"
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "id": "riftbreaker:r24:claim:resource-type-negative",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "id": "riftbreaker:definition:ktc-native-context-selector",
+            "revision": "rb-r24-native-context-selector-1",
+            "scope": "riftbreaker"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r24-native-context-selector-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "scope": "riftbreaker"
+            }
+          },
+          "content": {
+            "assertion": {
+              "kind": "game.relationship",
+              "sourceRole": "bounded-negative-search",
+              "selector": "ResourceComponent type_produced scan",
+              "content": {
+                "participants": [
+                  {
+                    "role": "searchToken",
+                    "id": "r24:native:drone:search_type",
+                    "token": "crystal"
+                  },
+                  {
+                    "role": "searchResult",
+                    "id": "r24:native:resource-scan:no-exact-type-produced-crystal",
+                    "token": "no exact type_produced=crystal match in bounded EntityBlueprint scan"
+                  }
+                ],
+                "relation": "bounded absence result; engine-side classification unresolved"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "role": "bounded-negative-search",
+              "selector": "ResourceComponent type_produced scan"
+            },
+            "definitionRef": {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            },
+            "identityQualification": "literal source candidate; not effective identity"
+          },
+          "evidence": [
+            {
+              "digest": "aafaa9c3f2ccfba74b5a9648fb2eda492a25d1ba3f496e792c3cb2caefc6256a",
+              "location": "local:packs/00_win_data.zip/entities/items/loot/resources/sample_crystal.ent",
+              "revision": "r24-source-extract-1",
+              "selector": "ResourceComponent type_produced=sample_crystal"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r24-q-native-context-and-ground-health"
+            ],
+            "state": "sufficient_for_bounded_candidate",
+            "limits": [
+              "Source-visible only; no engine semantics, runtime inheritance, spawn success, effective eligibility, or player credit."
+            ]
+          },
+          "inputs": [
+            {
+              "id": "riftbreaker:definition:ktc-native-context-selector",
+              "revision": "rb-r24-native-context-selector-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "conflictRefs": [],
+          "mappingRefs": [],
+          "qualificationBasis": {
+            "method": "Exact member/selector extraction with independent direct ZIP and .NET verification",
+            "evidenceWindow": [
+              "ResourceComponent type_produced=sample_crystal"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.app_result",
+  "status": "candidate_result",
+  "question": "What bounded Wiki/conditional-Guide statement can be made about crystal collector landing/spawn context, target-selection context, and a separately selected ground-unit base/health reference?",
+  "answer": {
+    "sourceVisible": true,
+    "statement": "The selected crystal collector data names the drone-spawner script, a 100 search radius, three landing attachment tokens, the crystal drone blueprint and per-spot values 1/2/4. The spawner source reads the radius and attachment/blueprint fields, creates landing entities from the split attachment tokens, then spawns the selected blueprint at each landing entity and sets the drone owner target to that attachment. The drone source reads the building-provided drone_search_radius when present, records search_type=crystal, and exposes a target-selection fork: harvest_vegetation defaults to 1 unless data overrides it; only the false branch calls FindResourceVeinEntity, whose candidate predicate carries ResourceComponent,GridMarkerComponent and an IsResourceUnlocked check. These are source-visible controls, not effective runtime results.",
+    "conditionalGuide": "If the native data path supplies harvest_vegetation=0 and the opaque engine calls proceed normally, the resource-vein branch is the source-visible candidate path for the crystal search token. This is conditional and must not be presented as confirmed collection behavior.",
+    "groundReference": "stregaros_crystal directly names units/ground/stregaros_alpha; that exact member has HealthDesc max_health=800 and health=800. The alpha member in turn names units/ground/stregaros_base, resolved to a named block in entities/units/ground/stregaros.ent. This preserves exact source tokens and selectors only; no runtime inheritance is inferred.",
+    "resourceEligibility": "No exact type_produced=crystal ResourceComponent block was found in the bounded EntityBlueprint scan. sample_crystal is a separate item with type_produced=sample_crystal and is not substituted for crystal. Engine-side type matching and resource amount behavior remain unresolved.",
+    "effectiveCollectorMechanism": "unknown"
+  },
+  "evidenceRefs": [
+    {
+      "member": "entities/buildings/resources/crystal_collector.ent",
+      "selectors": [
+        {
+          "line": 91,
+          "text": "\t\t\tdrone_search_radius\tfloat:\"100\""
+        },
+        {
+          "line": 92,
+          "text": "\t\t\tdrone_blueprint\t\tstring:\"units/drones/drone_crystal_collector\""
+        },
+        {
+          "line": 93,
+          "text": "\t\t\tdrone_attachments\tstring:\"att_landing,att_landing_1,att_landing_2\""
+        },
+        {
+          "line": 94,
+          "text": "\t\t\tdrone_per_spot\t\tint:\"1\""
+        }
+      ]
+    },
+    {
+      "member": "entities/units/drones/drone_crystal_collector.ent",
+      "selectors": [
+        {
+          "line": 25,
+          "text": "\t\t\tsearch_radius \t\t\tfloat:\"100.0\" // if spawned by building this param will be overriden by buildings `drone_search_radius`"
+        },
+        {
+          "line": 26,
+          "text": "\t\t\tsearch_type\t\t\t\tstring:\"crystal\""
+        }
+      ]
+    },
+    {
+      "member": "lua/buildings/drone_spawner_building.lua",
+      "functions": [
+        "FillInitialParams",
+        "SpawnLandingSpots",
+        "OnLoad",
+        "OnBuildingEnd",
+        "SpawnDrones"
+      ]
+    },
+    {
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "functions": [
+        "FindResourceVeinEntity",
+        "FillInitialParams",
+        "FindActionTarget",
+        "OnHarvestExecute"
+      ]
+    },
+    {
+      "member": "entities/units/ground/stregaros_crystal.ent",
+      "selectors": [
+        {
+          "line": 5,
+          "text": "\tbase_blueprint \"units/ground/stregaros_alpha\""
+        }
+      ]
+    },
+    {
+      "member": "entities/units/ground/stregaros_alpha.ent",
+      "selectors": [
+        {
+          "line": 3,
+          "text": "\tname  \"units/ground/stregaros_alpha\""
+        },
+        {
+          "line": 5,
+          "text": "\tbase_blueprint \"units/ground/stregaros_base\""
+        },
+        {
+          "line": 22,
+          "text": "\tHealthDesc"
+        },
+        {
+          "line": 24,
+          "text": "\t\tmax_health \t\t\t\t\t\"800\""
+        },
+        {
+          "line": 25,
+          "text": "\t\thealth \t\t\t\t\t\t\"800\""
+        },
+        {
+          "line": 35,
+          "text": "\t\t\t\thealth \t\t\t\t\t\t\t\t\"0\""
+        },
+        {
+          "line": 99,
+          "text": "\t\t    name \"units/ground/stregaros_alpha/attack\""
+        },
+        {
+          "line": 159,
+          "text": "\t\t\t\t\t\tname \t\t\t\t\t\t\"close_attack\""
+        }
+      ]
+    }
+  ],
+  "receiverBoundary": "candidate_only_no_canonical_admission",
+  "unknowns": [
+    "engine API behavior",
+    "effective harvest_vegetation value in the full resolved data path",
+    "valid landing-spot count and spawn success",
+    "effective crystal eligibility and credit",
+    "runtime inheritance semantics"
+  ]
+}

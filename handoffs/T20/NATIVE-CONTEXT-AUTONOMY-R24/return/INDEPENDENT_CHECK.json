@@ -1,0 +1,133 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.independent_check",
+  "status": "pass",
+  "method": "fresh direct ZIP read and literal/selector checks with independent expected values; exact endpoint, role, and withdrawal negatives",
+  "checks": [
+    {
+      "id": "archive:sha256",
+      "pass": true,
+      "actual": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "expected": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"
+    },
+    {
+      "id": "members:exact-unique",
+      "pass": true
+    },
+    {
+      "id": "members:expected-digest",
+      "pass": true,
+      "checked": 8
+    },
+    {
+      "id": "collector:declared-fields",
+      "pass": true
+    },
+    {
+      "id": "collector:per-spot",
+      "pass": true
+    },
+    {
+      "id": "consumer:attachment-resolution",
+      "pass": true
+    },
+    {
+      "id": "consumer:radius-transfer",
+      "pass": true
+    },
+    {
+      "id": "consumer:spawn-target-role",
+      "pass": true
+    },
+    {
+      "id": "consumer:state-entry",
+      "pass": true
+    },
+    {
+      "id": "target:crystal-token",
+      "pass": true
+    },
+    {
+      "id": "target:predicate-signature",
+      "pass": true
+    },
+    {
+      "id": "target:player-unlock-filter",
+      "pass": true
+    },
+    {
+      "id": "target:selection-fork",
+      "pass": true
+    },
+    {
+      "id": "target:engine-boundary",
+      "pass": true
+    },
+    {
+      "id": "resource:no-exact-crystal-type",
+      "pass": true
+    },
+    {
+      "id": "resource:sample-is-not-crystal",
+      "pass": true
+    },
+    {
+      "id": "ground:direct-base-token",
+      "pass": true
+    },
+    {
+      "id": "ground:health-selector",
+      "pass": true
+    },
+    {
+      "id": "ground:next-base-resolution",
+      "pass": true
+    },
+    {
+      "id": "negative:false-present-edge",
+      "pass": true,
+      "evidence": {
+        "source": "entities/units/drones/drone_crystal_collector.ent",
+        "assertedTarget": "entities/units/drones/drone_resource_collector.ent",
+        "actualToken": "units/drones/drone_crystal_collector",
+        "result": "reject_existing_but_wrong_endpoint",
+        "pass": true
+      }
+    },
+    {
+      "id": "negative:wrong-ground-variant",
+      "pass": true,
+      "evidence": {
+        "source": "entities/units/ground/stregaros_crystal.ent",
+        "assertedTarget": "entities/units/ground/stregaros_ultra.ent",
+        "actualToken": "units/ground/stregaros_alpha",
+        "result": "reject_existing_but_wrong_variant",
+        "pass": true
+      }
+    },
+    {
+      "id": "negative:withdrawal-shared-edge",
+      "pass": true,
+      "removed": "SpawnAndAttachEntity"
+    },
+    {
+      "id": "negative:withdrawal-local-health",
+      "pass": true,
+      "removed": "800"
+    },
+    {
+      "id": "negative:wrong-archive-variant",
+      "pass": true,
+      "wrongArchiveMemberCount": 0,
+      "wrongSha256": null
+    }
+  ],
+  "failed": [],
+  "counts": {
+    "selectedMembers": 11,
+    "checks": 24
+  },
+  "limits": [
+    "Same continuation context; no independent-AI acceptance claimed.",
+    "Source-call and data-selector observations do not establish engine API behavior, runtime inheritance, spawn success, valid spot counts, or effective resource credit."
+  ]
+}

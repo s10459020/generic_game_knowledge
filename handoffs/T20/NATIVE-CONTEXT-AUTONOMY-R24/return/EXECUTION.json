@@ -1,0 +1,147 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.execution",
+  "delivery": "T20/T21 NATIVE-CONTEXT-AUTONOMY-R24",
+  "startedAt": "unknown",
+  "environment": {
+    "workspace": "E:/Desktop/riftbreaker-codex",
+    "gameRoot": "D:/Gamer_Platform/Steam/steamapps/common/Riftbreaker",
+    "appid": "780310",
+    "buildId": "22623738",
+    "python": {
+      "command": [
+        "python",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Python 3.10.7\n",
+      "stderr": ""
+    },
+    "powershell": {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "exitCode": 0,
+      "stdout": "5.1.19041.6456\n",
+      "stderr": ""
+    }
+  },
+  "inputs": {
+    "mainHead": "3ae34b5629b197ada834b0955c32e1a76d364469",
+    "agents": {
+      "blob": "7f1eb4669409ef3257c498e742b06239136abaf8"
+    },
+    "active": {
+      "blob": "568f95540e725c015dfc8e5e6baddcbf129be65"
+    },
+    "request": {
+      "commit": "4003260115fa814fec1e3554e6678bfc56bd6b48",
+      "blob": "ccbf12a631d9402906466461621da518ed50de9e"
+    },
+    "receiverAdjudication": "7922a2d5e705ee8203576ed01d7479f7b90bd5ae",
+    "archive": {
+      "path": "packs/00_win_data.zip",
+      "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"
+    }
+  },
+  "events": {
+    "01_exploration.stdout.json": {
+      "command": "python t20_r24_work/r24_explore.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "candidateMemberCount": 1892,
+        "membersWithHits": 1245,
+        "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"
+      }
+    },
+    "02_extract.stdout.json": {
+      "command": "python t20_r24_work/r24_extract.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+        "selected": 11,
+        "allUnique": true,
+        "stregarosAlphaMatches": 1,
+        "stregarosBaseMatches": 1,
+        "exactCrystalResourceTypes": 0
+      }
+    },
+    "03_dotnet_initial_failure.json": {
+      "command": "powershell ... r24_dotnet_verify.ps1",
+      "exitCode": 1,
+      "outcome": "ReadAllBytes rejected the 7.8GB archive as larger than the 2GB API limit; replaced with streaming SHA-256.",
+      "origin": "direct_observation"
+    },
+    "04_dotnet_verify.stdout.json": {
+      "command": "powershell ... r24_dotnet_verify.ps1",
+      "exitCode": 0,
+      "stdout": {
+        "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+        "allUnique": true,
+        "memberHashExpected": true,
+        "wrongVariant": {
+          "memberPresent": false,
+          "differsFrom00": true
+        }
+      }
+    },
+    "05_independent_check.stdout.json": {
+      "command": "python t20_r24_work/r24_verify.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "pass": true,
+        "failed": [],
+        "checks": 24
+      }
+    },
+    "06_package.stdout.json": {
+      "command": "python t20_r24_work/r24_package.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "definitions": 1,
+        "claims": 11,
+        "relationships": 7,
+        "objects": 4
+      }
+    },
+    "07_consume.stdout.json": {
+      "command": "python t20_r24_work/r24_consume.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "appStatus": "candidate_result",
+        "pass": true,
+        "tests": 9,
+        "unknowns": 5
+      }
+    },
+    "08_record_check.stdout.json": {
+      "command": "python t20_r24_work/r24_record_check.py ...",
+      "exitCode": 0,
+      "stdout": {
+        "pass": true,
+        "failed": [],
+        "counts": {
+          "definitions": 1,
+          "claims": 11,
+          "relationships": 7,
+          "objects": 4
+        }
+      }
+    }
+  },
+  "finalStatus": "local_package_ready_for_remote_return",
+  "failuresAndRepairs": [
+    ".NET ReadAllBytes failed on archive >2GB; repaired to streaming SHA-256 and reran pass.",
+    "Python UTF-8 reader rejected PowerShell BOM; repaired to utf-8-sig and reran pass.",
+    "First record digest check used basename instead of relative member path; repaired and reran pass."
+  ],
+  "unknowns": [
+    "wall-clock duration not measured",
+    "engine API behavior",
+    "runtime inheritance",
+    "effective resource eligibility/credit",
+    "independent AI context"
+  ]
+}

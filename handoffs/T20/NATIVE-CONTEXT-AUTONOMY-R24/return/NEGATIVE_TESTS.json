@@ -1,0 +1,76 @@
+{
+  "schema": "ggk.t20.native_context_autonomy_r24.negative_tests",
+  "independentChecks": [
+    {
+      "id": "negative:false-present-edge",
+      "pass": true,
+      "evidence": {
+        "source": "entities/units/drones/drone_crystal_collector.ent",
+        "assertedTarget": "entities/units/drones/drone_resource_collector.ent",
+        "actualToken": "units/drones/drone_crystal_collector",
+        "result": "reject_existing_but_wrong_endpoint",
+        "pass": true
+      }
+    },
+    {
+      "id": "negative:wrong-ground-variant",
+      "pass": true,
+      "evidence": {
+        "source": "entities/units/ground/stregaros_crystal.ent",
+        "assertedTarget": "entities/units/ground/stregaros_ultra.ent",
+        "actualToken": "units/ground/stregaros_alpha",
+        "result": "reject_existing_but_wrong_variant",
+        "pass": true
+      }
+    },
+    {
+      "id": "negative:withdrawal-shared-edge",
+      "pass": true,
+      "removed": "SpawnAndAttachEntity"
+    },
+    {
+      "id": "negative:withdrawal-local-health",
+      "pass": true,
+      "removed": "800"
+    },
+    {
+      "id": "negative:wrong-archive-variant",
+      "pass": true,
+      "wrongArchiveMemberCount": 0,
+      "wrongSha256": null
+    }
+  ],
+  "consumerChecks": [
+    {
+      "id": "negative:shared-evidence-withdrawal",
+      "pass": true
+    },
+    {
+      "id": "negative:local-evidence-withdrawal",
+      "pass": true
+    },
+    {
+      "id": "negative:wrong-present-ground-endpoint",
+      "pass": true
+    },
+    {
+      "id": "negative:wrong-variant-check",
+      "pass": true
+    }
+  ],
+  "repeatConflict": {
+    "schema": "ggk.t20.native_context_autonomy_r24.repeat_conflict_test",
+    "repeat": {
+      "sameCanonical": true,
+      "sha256": "eac4bf68e6f50de965da71a24896742fbc5255b62f271178527300c0a76b05f6"
+    },
+    "conflict": {
+      "conflictingIds": [
+        "riftbreaker:r24:relation:collector-landing-attachment"
+      ],
+      "pass": true
+    },
+    "pass": true
+  },
+  "pass": true
+}
