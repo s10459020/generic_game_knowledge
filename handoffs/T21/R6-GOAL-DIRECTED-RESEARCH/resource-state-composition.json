@@ -1,0 +1,871 @@
+{
+  "schema": "ggk.research.resource-state-composition",
+  "authority": "research model, no admission or actual engine effects",
+  "pins": {
+    "harvester": {
+      "path": "handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/SOURCE_EXTRACT.json",
+      "ref": "5cf8ca0dbbb0db398c8ad98d9b39743746f366f2"
+    },
+    "role": {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R8/receiver-r1/resource-flow-role-and-call-argument-replay.json",
+      "ref": "3ae34b5629b197ada834b0955c32e1a76d364469"
+    },
+    "build": {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R9/receiver-r1/construction-phase-obligation-replay.json",
+      "ref": "438175110e49f4cdce3e4f0dfdc9d5f118b836d4"
+    },
+    "budget": {
+      "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/finite-stock-obligations.json",
+      "ref": "e219d8e2d6e2d8299181388bc86b2e061410a3d2"
+    }
+  },
+  "states": [
+    {
+      "id": "S_target",
+      "element": "StateDefinition",
+      "holder": "gatherable entity instance",
+      "resource": "resolved runtime resource",
+      "role": "gatherable quantity",
+      "effect": "unknown"
+    },
+    {
+      "id": "S_cargo",
+      "element": "StateDefinition",
+      "holder": "drone instance",
+      "resource": "runtime storage key",
+      "role": "transport stock",
+      "effect": "unknown"
+    },
+    {
+      "id": "S_session",
+      "element": "StateDefinition",
+      "holder": "drone harvest invocation/session",
+      "resource": "runtime storage key",
+      "role": "non-additive accumulator",
+      "effect": "visible positive-return increment; initialization unknown"
+    },
+    {
+      "id": "S_counter",
+      "element": "StateDefinition",
+      "holder": "owner entity database",
+      "resource": "harvested_resources.<resource>",
+      "role": "non-additive statistic",
+      "effect": "guarded write request"
+    },
+    {
+      "id": "S_player",
+      "element": "StateDefinition",
+      "holder": "resolved player account",
+      "resource": "runtime credit argument",
+      "role": "credit destination",
+      "effect": "unknown"
+    },
+    {
+      "id": "S_payer",
+      "element": "StateDefinition",
+      "holder": "actual construction payer",
+      "resource": "applicable cost resource",
+      "role": "spendable stock",
+      "effect": "unknown"
+    },
+    {
+      "id": "S_built",
+      "element": "StateDefinition",
+      "holder": "building instance",
+      "resource": null,
+      "role": "lifecycle and production availability",
+      "effect": "unknown"
+    }
+  ],
+  "sourceFindings": {
+    "harvest": [
+      "435-450: per-step bounded request, target read less own current accumulator; positive returned amount updates session",
+      "451: immediate target debit commented",
+      "461-465: exit target alive guard and read-minus-accumulator argument",
+      "468-474: resource-list empty guard and component removal/destruction requests",
+      "480-481: UnlockAllTargets and SetTargetActionFinished"
+    ],
+    "locks": [
+      "FindActionTarget 285/292 LockTarget requests; FindResourceVeinEntity 122 tests IsTargetLocked; OnHarvestExit 480 UnlockAllTargets. Lock calls observed; exclusivity, acquisition failure, scope and scheduling unknown. Overlap countermodel only if exclusion insufficient or not established; no actual race claimed."
+    ],
+    "unload": [
+      "320-325 owner counter conditional write",
+      "329-330 player resolution and credit request",
+      "332 negative local storage update after credit request; no checked success in selected body",
+      "336-352 per-resource request bound; capacity and positive guards commented"
+    ],
+    "pickup": [
+      "resource_giver OnPickUp 58-60 calls AddResources then RemoveEntity; 68-77 partial read and credit request. Owner argument and false flag differ from drone player binding and true flag."
+    ],
+    "construction": [
+      "building_creator 59 GetMaterials call; not evidence of payer or payment; effective transaction unknown."
+    ]
+  },
+  "assumptions": [
+    "All synthetic numeric values are illustrative, not native values or game observations. Unload enumerates credit/debit amounts 0,2,4 independently and same/different payer, ignoring other concurrent events; the possible set is not a claim about engine implementation. Owner counter request assumes valid owner/database with initial zero. Harvest request return is assumed exactly requested, target setter assumed write or clamp; no observed interleaving, destruction or lock failure; abstract scheduling contrast only."
+  ],
+  "unload": [
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 0,
+      "debit": 0,
+      "cargo": 4,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": false,
+      "localTransferConserved": true
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 0,
+      "debit": 2,
+      "cargo": 2,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": -2,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 0,
+      "debit": 4,
+      "cargo": 0,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": -4,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 2,
+      "debit": 0,
+      "cargo": 4,
+      "player": 10,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 2,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 2,
+      "debit": 2,
+      "cargo": 2,
+      "player": 10,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": false,
+      "localTransferConserved": true
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 2,
+      "debit": 4,
+      "cargo": 0,
+      "player": 10,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": -2,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 4,
+      "debit": 0,
+      "cargo": 4,
+      "player": 12,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 4,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 4,
+      "debit": 2,
+      "cargo": 2,
+      "player": 12,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 2,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": false,
+      "request": 4,
+      "credit": 4,
+      "debit": 4,
+      "cargo": 0,
+      "player": 12,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": false,
+      "localTransferConserved": true
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 0,
+      "debit": 0,
+      "cargo": 4,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": false,
+      "localTransferConserved": true
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 0,
+      "debit": 2,
+      "cargo": 2,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": -2,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 0,
+      "debit": 4,
+      "cargo": 0,
+      "player": 8,
+      "payer": 8,
+      "counterWriteRequested": 4,
+      "stockDelta": -4,
+      "canPay10": false,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 2,
+      "debit": 0,
+      "cargo": 4,
+      "player": 10,
+      "payer": 10,
+      "counterWriteRequested": 4,
+      "stockDelta": 2,
+      "canPay10": true,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 2,
+      "debit": 2,
+      "cargo": 2,
+      "player": 10,
+      "payer": 10,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": true,
+      "localTransferConserved": true
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 2,
+      "debit": 4,
+      "cargo": 0,
+      "player": 10,
+      "payer": 10,
+      "counterWriteRequested": 4,
+      "stockDelta": -2,
+      "canPay10": true,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 4,
+      "debit": 0,
+      "cargo": 4,
+      "player": 12,
+      "payer": 12,
+      "counterWriteRequested": 4,
+      "stockDelta": 4,
+      "canPay10": true,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 4,
+      "debit": 2,
+      "cargo": 2,
+      "player": 12,
+      "payer": 12,
+      "counterWriteRequested": 4,
+      "stockDelta": 2,
+      "canPay10": true,
+      "localTransferConserved": false
+    },
+    {
+      "sameHolder": true,
+      "request": 4,
+      "credit": 4,
+      "debit": 4,
+      "cargo": 0,
+      "player": 12,
+      "payer": 12,
+      "counterWriteRequested": 4,
+      "stockDelta": 0,
+      "canPay10": true,
+      "localTransferConserved": true
+    }
+  ],
+  "unloadSummary": [
+    {
+      "sameHolder": false,
+      "n": 9,
+      "canPay10": 0,
+      "conserved": 3,
+      "canPayAndConserved": 0
+    },
+    {
+      "sameHolder": true,
+      "n": 9,
+      "canPay10": 6,
+      "conserved": 3,
+      "canPayAndConserved": 2
+    }
+  ],
+  "harvest": [
+    {
+      "initial": 6,
+      "scheduling": "exclusive_serial",
+      "clamp": false,
+      "requests": [
+        4,
+        2
+      ],
+      "exitRequestedValues": [
+        2,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        2
+      ],
+      "physicalStockSum": 6,
+      "nonnegative": true,
+      "conserved": true
+    },
+    {
+      "initial": 6,
+      "scheduling": "exclusive_serial",
+      "clamp": true,
+      "requests": [
+        4,
+        2
+      ],
+      "exitRequestedValues": [
+        2,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        2
+      ],
+      "physicalStockSum": 6,
+      "nonnegative": true,
+      "conserved": true
+    },
+    {
+      "initial": 6,
+      "scheduling": "overlap_before_exit",
+      "clamp": false,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        2,
+        -2
+      ],
+      "target": -2,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 6,
+      "nonnegative": false,
+      "conserved": true
+    },
+    {
+      "initial": 6,
+      "scheduling": "overlap_before_exit",
+      "clamp": true,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        2,
+        -2
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 8,
+      "nonnegative": true,
+      "conserved": false
+    },
+    {
+      "initial": 8,
+      "scheduling": "exclusive_serial",
+      "clamp": false,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        4,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 8,
+      "nonnegative": true,
+      "conserved": true
+    },
+    {
+      "initial": 8,
+      "scheduling": "exclusive_serial",
+      "clamp": true,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        4,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 8,
+      "nonnegative": true,
+      "conserved": true
+    },
+    {
+      "initial": 8,
+      "scheduling": "overlap_before_exit",
+      "clamp": false,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        4,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 8,
+      "nonnegative": true,
+      "conserved": true
+    },
+    {
+      "initial": 8,
+      "scheduling": "overlap_before_exit",
+      "clamp": true,
+      "requests": [
+        4,
+        4
+      ],
+      "exitRequestedValues": [
+        4,
+        0
+      ],
+      "target": 0,
+      "cargo": [
+        4,
+        4
+      ],
+      "physicalStockSum": 8,
+      "nonnegative": true,
+      "conserved": true
+    }
+  ],
+  "stockCases": {
+    "total": 21,
+    "positive": 14,
+    "zero": 7,
+    "positiveCases": [
+      {
+        "env": [],
+        "seed": [
+          500,
+          0
+        ],
+        "first": "buildings/resources/ironium_synthesizer",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "neededNet": 500,
+        "resource": "steel"
+      },
+      {
+        "env": [],
+        "seed": [
+          0,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 500,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          50,
+          0
+        ],
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 500,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          100,
+          0
+        ],
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 450,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          500,
+          0
+        ],
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 50,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          0,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 500,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          250,
+          250
+        ],
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 300,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          50,
+          0
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "neededNet": 500,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          100,
+          0
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "neededNet": 500,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          500,
+          0
+        ],
+        "first": "buildings/resources/ironium_synthesizer",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "neededNet": 500,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          0,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/steel_factory",
+        "neededNet": 50,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          250,
+          250
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "neededNet": 250,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          50,
+          0
+        ],
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/steel_factory",
+        "neededNet": 50,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          0,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/steel_factory",
+        "neededNet": 50,
+        "resource": "carbonium"
+      }
+    ],
+    "zeroCases": [
+      {
+        "env": [],
+        "seed": [
+          500,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 0,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein"
+        ],
+        "seed": [
+          500,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 0,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "iron_vein"
+        ],
+        "seed": [
+          500,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 0,
+        "resource": "carbonium"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          100,
+          0
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "neededNet": 0,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          500,
+          0
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "neededNet": 0,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          250,
+          250
+        ],
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "neededNet": 0,
+        "resource": "steel"
+      },
+      {
+        "env": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "seed": [
+          500,
+          500
+        ],
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "neededNet": 0,
+        "resource": "carbonium"
+      }
+    ]
+  },
+  "sufficiency": [
+    {
+      "appGoal": "Wiki: source-declared unload operation",
+      "needed": [
+        "ordered visible call sites",
+        "literal arguments",
+        "guard scope"
+      ],
+      "notNeeded": [
+        "effective credit",
+        "target conservation",
+        "construction payer"
+      ]
+    },
+    {
+      "appGoal": "Guide: reach a payer stock threshold before construction",
+      "needed": [
+        "effective credit to relevant account",
+        "identity or transfer to construction payer",
+        "net stock increase before payment",
+        "applicable cost and availability"
+      ],
+      "notUniversallyNeeded": [
+        "exact rate if no deadline and attainability supported",
+        "full source-side conservation proof",
+        "historical statistic behavior"
+      ]
+    },
+    {
+      "appGoal": "Guide: guarantee a finite available resource can fund the next building",
+      "needed": [
+        "source availability bound",
+        "effective acquisition and delivery",
+        "competing withdrawals/reservations",
+        "credit and payer binding",
+        "payment and failure effect"
+      ],
+      "notUniversallyNeeded": [
+        "all unrelated converter semantics",
+        "all game resource definitions"
+      ]
+    },
+    {
+      "appGoal": "Guide: minimize time or repeated operation",
+      "needed": [
+        "scheduling and duration",
+        "effective quantities per time or event",
+        "capacity and throughput",
+        "initial and concurrent state"
+      ],
+      "notUniversallyNeeded": [
+        "unrelated source functions"
+      ]
+    }
+  ],
+  "proposedKnowledge": {
+    "identity": "scope + native context + holder selector/Ref + resource Ref + state role; instance/time in App state; not merge by resource name",
+    "transitions": "Mechanism should distinguish requested operation, guard, return, confirmed effect, order, and unknown failure/atomicity. Separate Analyze source calls from admitted Game effects. Use existing roles and definition selectors; no new mandatory kind.",
+    "demandSelection": "Trace backwards from target spendable balance. Resolve only holder/credit/payer and net available amount needed for route. If target competition could change finite feasibility, investigate target locking and depletion; do not make conservation or exact rate universal prerequisites."
+  }
+}
