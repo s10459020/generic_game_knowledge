@@ -1,0 +1,1331 @@
+{
+  "schema": "ggk.research.knowledge-target-plan.candidate.r1",
+  "authority": "research workspace candidate only; not R3 record kind, not accepted manifest, no invented Game facts",
+  "baseManifest": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "method": "Retrospective bounded replay: target templates and selectors fixed before this evaluation fetch; author already aware of historical data, not blinded or independent AI. Domain responsibilities remain R3.",
+  "seeds": [
+    {
+      "id": "C1",
+      "seedKind": "game.relationship",
+      "seed": "registered converter declaration K00",
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "relation": {
+        "meaning": "native grouped resource input/output declaration",
+        "role": [
+          "building",
+          "input",
+          "output"
+        ],
+        "definitionRef": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:converter-declaration",
+          "revision": "rb-r3-native-converter-registry-1"
+        }
+      },
+      "property": {
+        "meaning": "native default construction entry",
+        "definitionRef": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:default-build-entry-projection",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        }
+      },
+      "mechanism": "effective operation of the declared resource conversion",
+      "state": "stock or amount of involved resource under appropriate owner and context",
+      "app": "Can the selected facility actually convert available input to output under named conditions?"
+    },
+    {
+      "id": "C2",
+      "seedKind": "game.object",
+      "seed": "selected native consumable identifier, not admitted runtime identity",
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "relation": {
+        "meaning": "declared manufacturing cost group associated with item",
+        "role": [
+          "product",
+          "cost_resource"
+        ],
+        "definitionRef": null
+      },
+      "property": {
+        "meaning": "native inventory item classification declaration",
+        "definitionRef": null
+      },
+      "mechanism": "effective acquisition via manufacture if applicable",
+      "state": "inventory ownership/count under player scope if applicable",
+      "app": "Can a player obtain the item by manufacturing, and under which conditions?"
+    },
+    {
+      "id": "C3",
+      "seedKind": "game.mechanism",
+      "seed": "hypothesis of unit spawning based on native spawner identifier, not effective mechanism",
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "relation": {
+        "meaning": "declared spawner target reference",
+        "role": [
+          "generator",
+          "spawn_target"
+        ],
+        "definitionRef": null
+      },
+      "property": {
+        "meaning": "declared spawn parameter group (amount, timing, limit)",
+        "definitionRef": null
+      },
+      "mechanism": "effective unit creation by generator if applicable",
+      "state": "live spawned-unit count or other applicable limit variable",
+      "app": "Can the generator create a specified unit under named conditions and how is creation limited?"
+    }
+  ],
+  "templates": [
+    {
+      "id": "D",
+      "kind": "game.definition",
+      "meaning": "registered applicable definition for the selected relationship",
+      "qualification": "supported applicable definition; not a universal definition",
+      "depends": [],
+      "closure": "registered definition with applicable subject/context/roles and validation; new candidate remains open"
+    },
+    {
+      "id": "O",
+      "kind": "game.object",
+      "meaning": "exact native subject identity",
+      "qualification": "supported literal native occurrence; not effective entity",
+      "depends": [
+        "S",
+        "A"
+      ],
+      "closure": "unique exact identity in stated snapshot, or bounded conflict/unknown"
+    },
+    {
+      "id": "P",
+      "kind": "game.property",
+      "meaning": "selected subject property declaration",
+      "qualification": "supported native declaration",
+      "depends": [
+        "O",
+        "S",
+        "A"
+      ],
+      "closure": "typed role and value/group, presence and context; missing not zero"
+    },
+    {
+      "id": "R",
+      "kind": "game.relationship",
+      "meaning": "selected grouped participant relation",
+      "qualification": "supported native declaration, not effective relation",
+      "depends": [
+        "D",
+        "O",
+        "S",
+        "A"
+      ],
+      "closure": "all required role bindings and group boundaries, resolved references, applicable registered definition"
+    },
+    {
+      "id": "M",
+      "kind": "game.mechanism",
+      "meaning": "effective condition-behavior-effect rule",
+      "qualification": "supported effective mechanism",
+      "depends": [
+        "R",
+        "V",
+        "S",
+        "A"
+      ],
+      "closure": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails"
+    },
+    {
+      "id": "V",
+      "kind": "game.state_definition",
+      "meaning": "state variables for evaluating effect",
+      "qualification": "supported applicable state definition",
+      "depends": [
+        "S",
+        "A"
+      ],
+      "closure": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state"
+    },
+    {
+      "id": "S",
+      "kind": "source.search",
+      "meaning": "bounded acquisition/search of native evidence for target",
+      "qualification": "observed bounded native projection or source locator; no semantic verdict",
+      "depends": [],
+      "closure": "fixed snapshot, actual search/coverage or exact prior acquisition with required context; partial if not enough for mechanism"
+    },
+    {
+      "id": "A",
+      "kind": "analyze.claim",
+      "meaning": "mapping and adjudication for named native subject/relationship and applicable effect",
+      "qualification": "supported claim with explicit applicability, or unresolved gap",
+      "depends": [
+        "S"
+      ],
+      "closure": "Observation→Rule/Mapping→Claim where applicable; native declaration and effective claim evaluated separately"
+    },
+    {
+      "id": "Q",
+      "kind": "app.result",
+      "meaning": "actual guide sufficiency",
+      "qualification": "supported complete route, or explicit insufficient evidence",
+      "depends": [
+        "M",
+        "V"
+      ],
+      "closure": "initial state, applicable mechanism and verified transition; explicit unknown acceptable response but not full guide achievement"
+    }
+  ],
+  "targets": [
+    {
+      "id": "C1.D",
+      "caseId": "C1",
+      "kind": "game.definition",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "native grouped resource input/output declaration",
+        "definitionRef": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:converter-declaration",
+          "revision": "rb-r3-native-converter-registry-1"
+        }
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable definition; not a universal definition",
+      "reason": "registered applicable definition for the selected relationship",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-D",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.O",
+      "caseId": "C1",
+      "kind": "game.object",
+      "definitionSelector": {
+        "kind": "object",
+        "meaning": "exact native identity",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported literal native occurrence; not effective entity",
+      "reason": "exact native subject identity",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.S",
+        "C1.A"
+      ],
+      "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-O",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.P",
+      "caseId": "C1",
+      "kind": "game.property",
+      "definitionSelector": {
+        "kind": "property",
+        "meaning": "native default construction entry",
+        "definitionRef": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:default-build-entry-projection",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        }
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration",
+      "reason": "selected subject property declaration",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.O",
+        "C1.S",
+        "C1.A"
+      ],
+      "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-P",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.R",
+      "caseId": "C1",
+      "kind": "game.relationship",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "native grouped resource input/output declaration",
+        "definitionRef": {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:definition:converter-declaration",
+          "revision": "rb-r3-native-converter-registry-1"
+        }
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration, not effective relation",
+      "reason": "selected grouped participant relation",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.D",
+        "C1.O",
+        "C1.S",
+        "C1.A"
+      ],
+      "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+      "status": "planned",
+      "expectedRoles": [
+        "building",
+        "input",
+        "output"
+      ],
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-R",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.M",
+      "caseId": "C1",
+      "kind": "game.mechanism",
+      "definitionSelector": {
+        "kind": "mechanism",
+        "meaning": "effective operation of the declared resource conversion",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported effective mechanism",
+      "reason": "effective condition-behavior-effect rule",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.R",
+        "C1.V",
+        "C1.S",
+        "C1.A"
+      ],
+      "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-M",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.V",
+      "caseId": "C1",
+      "kind": "game.state_definition",
+      "definitionSelector": {
+        "kind": "state",
+        "meaning": "stock or amount of involved resource under appropriate owner and context",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable state definition",
+      "reason": "state variables for evaluating effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.S",
+        "C1.A"
+      ],
+      "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-V",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.S",
+      "caseId": "C1",
+      "kind": "source.search",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "observed bounded native projection or source locator; no semantic verdict",
+      "reason": "bounded acquisition/search of native evidence for target",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "fixed snapshot, actual search/coverage or exact prior acquisition with required context; partial if not enough for mechanism",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-S",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.A",
+      "caseId": "C1",
+      "kind": "analyze.claim",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported claim with explicit applicability, or unresolved gap",
+      "reason": "mapping and adjudication for named native subject/relationship and applicable effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.S"
+      ],
+      "sufficiencyCondition": "Observation→Rule/Mapping→Claim where applicable; native declaration and effective claim evaluated separately",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-A",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C1.Q",
+      "caseId": "C1",
+      "kind": "app.result",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "alias": "K00",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported complete route, or explicit insufficient evidence",
+      "reason": "actual guide sufficiency",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C1.M",
+        "C1.V"
+      ],
+      "sufficiencyCondition": "initial state, applicable mechanism and verified transition; explicit unknown acceptable response but not full guide achievement",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.relationship",
+        "rule": "template-Q",
+        "caseId": "C1"
+      }
+    },
+    {
+      "id": "C2.D",
+      "caseId": "C2",
+      "kind": "game.definition",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "declared manufacturing cost group associated with item",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable definition; not a universal definition",
+      "reason": "registered applicable definition for the selected relationship",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-D",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.O",
+      "caseId": "C2",
+      "kind": "game.object",
+      "definitionSelector": {
+        "kind": "object",
+        "meaning": "exact native identity",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported literal native occurrence; not effective entity",
+      "reason": "exact native subject identity",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.S",
+        "C2.A"
+      ],
+      "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-O",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.P",
+      "caseId": "C2",
+      "kind": "game.property",
+      "definitionSelector": {
+        "kind": "property",
+        "meaning": "native inventory item classification declaration",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration",
+      "reason": "selected subject property declaration",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.O",
+        "C2.S",
+        "C2.A"
+      ],
+      "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-P",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.R",
+      "caseId": "C2",
+      "kind": "game.relationship",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "declared manufacturing cost group associated with item",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration, not effective relation",
+      "reason": "selected grouped participant relation",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.D",
+        "C2.O",
+        "C2.S",
+        "C2.A"
+      ],
+      "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+      "status": "planned",
+      "expectedRoles": [
+        "product",
+        "cost_resource"
+      ],
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-R",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.M",
+      "caseId": "C2",
+      "kind": "game.mechanism",
+      "definitionSelector": {
+        "kind": "mechanism",
+        "meaning": "effective acquisition via manufacture if applicable",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported effective mechanism",
+      "reason": "effective condition-behavior-effect rule",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.R",
+        "C2.V",
+        "C2.S",
+        "C2.A"
+      ],
+      "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-M",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.V",
+      "caseId": "C2",
+      "kind": "game.state_definition",
+      "definitionSelector": {
+        "kind": "state",
+        "meaning": "inventory ownership/count under player scope if applicable",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable state definition",
+      "reason": "state variables for evaluating effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.S",
+        "C2.A"
+      ],
+      "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-V",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.S",
+      "caseId": "C2",
+      "kind": "source.search",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "observed bounded native projection or source locator; no semantic verdict",
+      "reason": "bounded acquisition/search of native evidence for target",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "fixed snapshot, actual search/coverage or exact prior acquisition with required context; partial if not enough for mechanism",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-S",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.A",
+      "caseId": "C2",
+      "kind": "analyze.claim",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported claim with explicit applicability, or unresolved gap",
+      "reason": "mapping and adjudication for named native subject/relationship and applicable effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.S"
+      ],
+      "sufficiencyCondition": "Observation→Rule/Mapping→Claim where applicable; native declaration and effective claim evaluated separately",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-A",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C2.Q",
+      "caseId": "C2",
+      "kind": "app.result",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "items/consumables/barricade_advanced_item",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported complete route, or explicit insufficient evidence",
+      "reason": "actual guide sufficiency",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C2.M",
+        "C2.V"
+      ],
+      "sufficiencyCondition": "initial state, applicable mechanism and verified transition; explicit unknown acceptable response but not full guide achievement",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.object",
+        "rule": "template-Q",
+        "caseId": "C2"
+      }
+    },
+    {
+      "id": "C3.D",
+      "caseId": "C3",
+      "kind": "game.definition",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "declared spawner target reference",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable definition; not a universal definition",
+      "reason": "registered applicable definition for the selected relationship",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-D",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.O",
+      "caseId": "C3",
+      "kind": "game.object",
+      "definitionSelector": {
+        "kind": "object",
+        "meaning": "exact native identity",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported literal native occurrence; not effective entity",
+      "reason": "exact native subject identity",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.S",
+        "C3.A"
+      ],
+      "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-O",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.P",
+      "caseId": "C3",
+      "kind": "game.property",
+      "definitionSelector": {
+        "kind": "property",
+        "meaning": "declared spawn parameter group (amount, timing, limit)",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration",
+      "reason": "selected subject property declaration",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.O",
+        "C3.S",
+        "C3.A"
+      ],
+      "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-P",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.R",
+      "caseId": "C3",
+      "kind": "game.relationship",
+      "definitionSelector": {
+        "kind": "relationship",
+        "meaning": "declared spawner target reference",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported native declaration, not effective relation",
+      "reason": "selected grouped participant relation",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.D",
+        "C3.O",
+        "C3.S",
+        "C3.A"
+      ],
+      "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+      "status": "planned",
+      "expectedRoles": [
+        "generator",
+        "spawn_target"
+      ],
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-R",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.M",
+      "caseId": "C3",
+      "kind": "game.mechanism",
+      "definitionSelector": {
+        "kind": "mechanism",
+        "meaning": "effective unit creation by generator if applicable",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported effective mechanism",
+      "reason": "effective condition-behavior-effect rule",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.R",
+        "C3.V",
+        "C3.S",
+        "C3.A"
+      ],
+      "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-M",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.V",
+      "caseId": "C3",
+      "kind": "game.state_definition",
+      "definitionSelector": {
+        "kind": "state",
+        "meaning": "live spawned-unit count or other applicable limit variable",
+        "definitionRef": null
+      },
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported applicable state definition",
+      "reason": "state variables for evaluating effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.S",
+        "C3.A"
+      ],
+      "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-V",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.S",
+      "caseId": "C3",
+      "kind": "source.search",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "observed bounded native projection or source locator; no semantic verdict",
+      "reason": "bounded acquisition/search of native evidence for target",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [],
+      "sufficiencyCondition": "fixed snapshot, actual search/coverage or exact prior acquisition with required context; partial if not enough for mechanism",
+      "status": "planned",
+      "openEnumeration": true,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-S",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.A",
+      "caseId": "C3",
+      "kind": "analyze.claim",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported claim with explicit applicability, or unresolved gap",
+      "reason": "mapping and adjudication for named native subject/relationship and applicable effect",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.S"
+      ],
+      "sufficiencyCondition": "Observation→Rule/Mapping→Claim where applicable; native declaration and effective claim evaluated separately",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-A",
+        "caseId": "C3"
+      }
+    },
+    {
+      "id": "C3.Q",
+      "caseId": "C3",
+      "kind": "app.result",
+      "definitionSelector": null,
+      "subject": {
+        "scope": "riftbreaker",
+        "kind": "game.object",
+        "selector": {
+          "name": "units/ground/mudroner_spawner",
+          "archive": "packs/00_win_data.zip"
+        }
+      },
+      "context": {
+        "appid": "780310",
+        "buildid": "22623738",
+        "archive": "packs/00_win_data.zip"
+      },
+      "requiredQualification": "supported complete route, or explicit insufficient evidence",
+      "reason": "actual guide sufficiency",
+      "obligation": "resolve_for_named_test",
+      "applicability": "verify; no assertion of existence or universal applicability",
+      "requires": [
+        "C3.M",
+        "C3.V"
+      ],
+      "sufficiencyCondition": "initial state, applicable mechanism and verified transition; explicit unknown acceptable response but not full guide achievement",
+      "status": "planned",
+      "openEnumeration": false,
+      "provenance": {
+        "seed": "game.mechanism",
+        "rule": "template-Q",
+        "caseId": "C3"
+      }
+    }
+  ],
+  "discoveryRules": [
+    {
+      "from": "game.definition",
+      "to": [
+        "game.object",
+        "game.property",
+        "game.relationship",
+        "game.mechanism",
+        "game.state_definition"
+      ],
+      "rule": "Use applicability/role/value spec to enumerate named obligations; unknown definition is target selector, not dangling definitionRef."
+    },
+    {
+      "from": "game.relationship",
+      "to": [
+        "game.object",
+        "game.mechanism",
+        "game.state_definition"
+      ],
+      "rule": "Enumerate role bindings and groups; propose mechanism/state only if operation is relevant; do not infer effect."
+    },
+    {
+      "from": "game.mechanism",
+      "to": [
+        "game.state_definition",
+        "game.property",
+        "game.object"
+      ],
+      "rule": "Conditions/effects identify variables, role bindings and unknown constraints; speculative hypotheses need adjudication."
+    },
+    {
+      "from": "app.goal",
+      "to": [
+        "game.mechanism",
+        "game.state_definition"
+      ],
+      "rule": "Backward state goal search; preserve alternative ways and open set."
+    },
+    {
+      "from": "game target",
+      "to": [
+        "analyze.observation",
+        "analyze.rule",
+        "analyze.mapping",
+        "analyze.claim",
+        "analyze.gap",
+        "source.search",
+        "source.acquisition"
+      ],
+      "rule": "Reuse valid evidence first; derive evidence obligation and bounded request, not fabricated record."
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "N1",
+      "seed": "synthetic abstract object with no evidence of manufacturing",
+      "expected": "manufacture only an optional existence question, not mandatory property or assumed relation"
+    },
+    {
+      "id": "N2",
+      "seed": "synthetic mutually recursive mechanism prerequisites A/B",
+      "expected": "dedupe and detect cycle; no initial state or supported effect inferred"
+    },
+    {
+      "id": "N3",
+      "seed": "two variants with identical name but different snapshot or archive",
+      "expected": "distinct target keys and no borrowed evidence"
+    },
+    {
+      "id": "N4",
+      "seed": "empty declaration or zero",
+      "expected": "no absence/free/effect inferred"
+    }
+  ],
+  "limitations": [
+    "Named selectors are a research representation of possible knowledge, not accepted definition references when missing.",
+    "Nine target slots per case are finite experiment obligations only; not entire game or all possible goals.",
+    "S/A target covers both static and effective needs, report partial if only declaration exists."
+  ]
+}
