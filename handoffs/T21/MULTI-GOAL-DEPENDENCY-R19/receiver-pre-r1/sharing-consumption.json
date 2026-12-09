@@ -1,0 +1,388 @@
+{
+  "schema": "ggk.experimental.multi-goal-sharing-consumption.r1",
+  "status": "candidate_not_canonical",
+  "pins": {
+    "report": {
+      "path": "handoffs/T21/MULTI-GOAL-DEPENDENCY-R19/receiver-pre-r1/multi-goal-dependency.json",
+      "ref": "71503cc5a481055020e48090be89a2d5cac40c48",
+      "blob": "93d59d2cc7c2a01013a70b5cc59b3259224ab08f"
+    },
+    "program": {
+      "path": "handoffs/T21/MULTI-GOAL-DEPENDENCY-R19/receiver-pre-r1/solver.js",
+      "ref": "788e281e1ae9ea4ecb9183db2671530ad90e0ee2",
+      "blob": "2dd5c9bf72dc5b599ce6a4b7d5733ed5816f873f"
+    }
+  },
+  "comparisons": [
+    {
+      "id": "shared_filter_and_power",
+      "individual": [
+        {
+          "id": "gas_powerplant",
+          "plans": [
+            {
+              "seq": [
+                "bio_condenser",
+                "gas_filtering_plant",
+                "gas_powerplant"
+              ],
+              "c": 750,
+              "st": 650
+            }
+          ]
+        },
+        {
+          "id": "gas_filtering_plant",
+          "plans": [
+            {
+              "seq": [
+                "bio_condenser",
+                "gas_filtering_plant"
+              ],
+              "c": 350,
+              "st": 350
+            }
+          ]
+        }
+      ],
+      "separate": [
+        {
+          "c": 1100,
+          "st": 1000,
+          "steps": [
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant"
+          ]
+        }
+      ],
+      "joint": [
+        {
+          "seq": [
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_powerplant"
+          ],
+          "c": 750,
+          "st": 650
+        }
+      ],
+      "compare": true,
+      "savings": [
+        {
+          "separate": [
+            1100,
+            1000
+          ],
+          "shared": [
+            {
+              "joint": [
+                750,
+                650
+              ],
+              "difference": [
+                350,
+                350
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all_three_goals",
+      "individual": [
+        {
+          "id": "gas_powerplant",
+          "plans": [
+            {
+              "seq": [
+                "bio_condenser",
+                "gas_filtering_plant",
+                "gas_powerplant"
+              ],
+              "c": 750,
+              "st": 650
+            },
+            {
+              "seq": [
+                "gas_extractor",
+                "gas_powerplant"
+              ],
+              "c": 800,
+              "st": 500
+            }
+          ]
+        },
+        {
+          "id": "gas_filtering_plant",
+          "plans": [
+            {
+              "seq": [
+                "bio_condenser",
+                "gas_filtering_plant"
+              ],
+              "c": 350,
+              "st": 350
+            }
+          ]
+        },
+        {
+          "id": "gas_extractor",
+          "plans": [
+            {
+              "seq": [
+                "gas_extractor"
+              ],
+              "c": 400,
+              "st": 200
+            }
+          ]
+        }
+      ],
+      "separate": [
+        {
+          "c": 1500,
+          "st": 1200,
+          "steps": [
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_extractor"
+          ]
+        },
+        {
+          "c": 1550,
+          "st": 1050,
+          "steps": [
+            "gas_extractor",
+            "gas_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_extractor"
+          ]
+        }
+      ],
+      "joint": [
+        {
+          "seq": [
+            "gas_extractor",
+            "gas_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant"
+          ],
+          "c": 1150,
+          "st": 850
+        }
+      ],
+      "compare": true,
+      "savings": [
+        {
+          "separate": [
+            1500,
+            1200
+          ],
+          "shared": [
+            {
+              "joint": [
+                1150,
+                850
+              ],
+              "difference": [
+                350,
+                350
+              ]
+            }
+          ]
+        },
+        {
+          "separate": [
+            1550,
+            1050
+          ],
+          "shared": [
+            {
+              "joint": [
+                1150,
+                850
+              ],
+              "difference": [
+                400,
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomass_boot",
+      "individual": [
+        {
+          "id": "gas_powerplant",
+          "plans": [
+            {
+              "seq": [
+                "plant_biomass_powerplant",
+                "bio_condenser",
+                "gas_filtering_plant",
+                "gas_powerplant"
+              ],
+              "c": 850,
+              "st": 670
+            }
+          ]
+        },
+        {
+          "id": "gas_filtering_plant",
+          "plans": [
+            {
+              "seq": [
+                "plant_biomass_powerplant",
+                "bio_condenser",
+                "gas_filtering_plant"
+              ],
+              "c": 450,
+              "st": 370
+            }
+          ]
+        }
+      ],
+      "separate": [
+        {
+          "c": 1300,
+          "st": 1040,
+          "steps": [
+            "plant_biomass_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_powerplant",
+            "plant_biomass_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant"
+          ]
+        }
+      ],
+      "joint": [
+        {
+          "seq": [
+            "plant_biomass_powerplant",
+            "bio_condenser",
+            "gas_filtering_plant",
+            "gas_powerplant"
+          ],
+          "c": 850,
+          "st": 670
+        }
+      ],
+      "compare": true,
+      "savings": [
+        {
+          "separate": [
+            1300,
+            1040
+          ],
+          "shared": [
+            {
+              "joint": [
+                850,
+                670
+              ],
+              "difference": [
+                450,
+                370
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "initial_sludge_no_mud_site",
+      "individual": [
+        {
+          "id": "gas_powerplant",
+          "plans": [
+            {
+              "seq": [
+                "gas_filtering_plant",
+                "gas_powerplant"
+              ],
+              "c": 600,
+              "st": 500
+            }
+          ]
+        },
+        {
+          "id": "gas_filtering_plant",
+          "plans": [
+            {
+              "seq": [
+                "gas_filtering_plant"
+              ],
+              "c": 200,
+              "st": 200
+            }
+          ]
+        }
+      ],
+      "separate": [
+        {
+          "c": 800,
+          "st": 700,
+          "steps": [
+            "gas_filtering_plant",
+            "gas_powerplant",
+            "gas_filtering_plant"
+          ]
+        }
+      ],
+      "joint": [
+        {
+          "seq": [
+            "gas_filtering_plant",
+            "gas_powerplant"
+          ],
+          "c": 600,
+          "st": 500
+        }
+      ],
+      "compare": true,
+      "savings": [
+        {
+          "separate": [
+            800,
+            700
+          ],
+          "shared": [
+            {
+              "joint": [
+                600,
+                500
+              ],
+              "difference": [
+                200,
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "allJoint": true,
+    "mudSharing": true,
+    "bootSharing": true,
+    "stockSharing": true
+  },
+  "limits": [
+    "Separate baseline means each goal solved from same declared initial conditions with no reuse; adding independent costs counts shared structures more than once. Not actual resource saving against a human player strategy.",
+    "Independent sequence search loads fixed model input, does not reuse saved answers in calculation; report answers only compared after calculation. Same GPT tool context, not independent AI.",
+    "No continuous production, rates, actual resource debits or optimal real game strategy."
+  ]
+}
