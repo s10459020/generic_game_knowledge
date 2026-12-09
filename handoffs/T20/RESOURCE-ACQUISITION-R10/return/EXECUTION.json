@@ -1,0 +1,36 @@
+{
+  "appid": "780310",
+  "buildid": "22623738",
+  "delivery": "T20/T21 RESOURCE-ACQUISITION-R10",
+  "elapsed_core_seconds": 47.548,
+  "game_execution": false,
+  "manual_intervention": false,
+  "operations": [
+    "read fixed allowlisted native bodies and exact hashes from local ZIP archives",
+    "scanned five archives for bounded exact tokens over text extensions",
+    "compared selected same-role archive variants for resource_carbon and loot_table",
+    "followed source-visible item, harvester, loot, collector and resource-spawner references",
+    "ran independent static verifier and package checker"
+  ],
+  "request_blob": "fe41bc8d49c77d76e43008509d936eb91bc1309a",
+  "request_commit": "47efdc805d7322d8050aef11979adfd357bee71e",
+  "runtime_execution": false,
+  "source_root": "redacted-local-authorized-root",
+  "verification": {
+    "independent": {"command": "PowerShell/.NET ZIP reread", "status": "PASS", "passed": 43, "failed": 0},
+    "package": {"status": "PASS", "passed": 32, "failed": 0},
+    "raw_outputs": [
+      "RAW_RUN/core.stdout.json",
+      "RAW_RUN/independent_verify.initial_failure.stdout.json",
+      "RAW_RUN/independent_verify.final.stdout.json",
+      "RAW_RUN/package.initial.stdout.json",
+      "RAW_RUN/package.final.stdout.json"
+    ]
+  },
+  "failures_and_repairs": [
+    {"stage": "independent", "initial": "flora:drone-wiring failed because the verifier required an explicit field absent from drone_flora_collector.ent", "repair": "verified the native script default GetIntOrDefault(\"harvest_vegetation\", 1 ) and changed the check to the actual source contract", "final": "PASS"},
+    {"stage": "serialization", "initial": "PowerShell Set-Content emitted a UTF-8 BOM in INDEPENDENT_VERIFY.json", "repair": "switched verifier output to UTF8Encoding(false) and reran the same 43 checks", "final": "PASS"},
+    {"stage": "package", "initial": "self-required PACKAGE_CHECK.json was missing on first pass", "repair": "retained first-pass output, materialized PACKAGE_CHECK.json, then reran", "final": "PASS"}
+  ],
+  "unmeasured": "full workflow elapsed and engine-side effects"
+}

@@ -1,0 +1,108 @@
+{
+  "answer": "Native evidence exposes item credit, vegetation/vein harvesting, loot-table declarations, loot spawn/collection, and resource-spawner calls; effective availability/rates and engine effects remain unproved.",
+  "chains": {
+    "loot_table_to_collection": [
+      {
+        "from": "scripts/blueprint_tables/loot_table.dat:652-658 (00); 667-673 (03)",
+        "kind": "source_declaration",
+        "qualification": "sampled exact blocks; counts retained in SEARCH_RESULTS",
+        "to": "LootItems props/bush/... -> biomass_plant_item"
+      },
+      {
+        "from": "scripts/blueprint_tables/loot_table.dat:45637-45644 (00); 47818-47825 (03)",
+        "kind": "source_declaration",
+        "qualification": "sampled exact blocks; no rate interpretation",
+        "to": "LootItems props/special/great_tree/... -> biomass_animal_item"
+      },
+      {
+        "boundary": "engine item/event service",
+        "from": "lua/spawners/loot_spawner.lua:55-89",
+        "kind": "source_action",
+        "to": "ItemService:SpawnLoot or CreateItemInInventoryRequest; optional loot_award event"
+      },
+      {
+        "boundary": "engine item service",
+        "from": "lua/units/air/loot_collector_drone.lua:64-71",
+        "kind": "source_action",
+        "to": "ItemService:FlyItemToInventory(pawn, loot_entity)"
+      }
+    ],
+    "poogret_reuse": [
+      {
+        "from": "prior R8 return 4094e50.../REFERENCE_CHAINS.json",
+        "kind": "reused_prior_evidence",
+        "qualification": "not reread as new R10 evidence; kept separate from biomass paths",
+        "to": "poogret -> poogret_poo -> sample_poo_item -> sample_poo"
+      }
+    ],
+    "resource_item_credit": [
+      {
+        "from": "entities/items/loot/resources/biomass_plant.ent:16-19",
+        "kind": "source_declaration",
+        "to": "ResourceComponent.type_produced=biomass_plant"
+      },
+      {
+        "from": "entities/items/loot/resources/biomass_plant.ent:22-33",
+        "kind": "source_reference",
+        "to": "item_bp + lua/items/misc/resource_giver.lua"
+      },
+      {
+        "boundary": "engine/player service",
+        "from": "lua/items/misc/resource_giver.lua:58-78",
+        "kind": "source_action",
+        "to": "PlayerService:AddResourceAmount(owner, resource.first, resource.second, false)"
+      }
+    ],
+    "resource_spawner": [
+      {
+        "from": "entities/spawners/resource_spawner.ent:5-8",
+        "kind": "source_reference",
+        "to": "lua/spawners/resource_spawner.lua"
+      },
+      {
+        "boundary": "engine resource service",
+        "from": "lua/spawners/resource_spawner.lua:16-34",
+        "kind": "source_action",
+        "to": "ResourceService:SpawnResources or SpawnResourcesInfinite"
+      }
+    ],
+    "vegetation_or_vein_harvest": [
+      {
+        "from": "entities/buildings/resources/flora_collector.ent:66-81",
+        "kind": "source_reference",
+        "to": "drone_flora_collector + flora_collector.lua"
+      },
+      {
+        "from": "entities/units/drones/drone_flora_collector.ent:22-31",
+        "kind": "source_reference",
+        "to": "resource_harvester_drone.lua, harvest_vegetation=1"
+      },
+      {
+        "boundary": "engine entity service",
+        "from": "lua/units/air/resource_harvester_drone.lua:13-39",
+        "kind": "source_action",
+        "to": "GetGatherableResources/GetGatherResourceAmount/ChangeGatherResourceAmount"
+      },
+      {
+        "boundary": "engine/player service",
+        "from": "lua/units/air/resource_harvester_drone.lua:319-332",
+        "kind": "source_action",
+        "to": "PlayerService:AddResourceAmount(player, resource, amount, true)"
+      },
+      {
+        "boundary": "engine entity service",
+        "from": "lua/units/air/resource_harvester_drone.lua:459-475",
+        "kind": "source_action",
+        "to": "target cleanup after gatherable resources are exhausted"
+      }
+    ]
+  },
+  "no_runtime": true,
+  "schema": "ggk.t20_t21.resource_acquisition_r10.guide_result",
+  "scope": "bounded source-only acquisition seed",
+  "unknown": [
+    "No exact world producer, eligibility set, effective chance, amount distribution, or collection rate is inferred from the sampled loot declarations.",
+    "No claim is made that every biomass_plant or biomass_animal occurrence is reachable from every container or vegetation type.",
+    "The selected Lua calls do not expose engine implementation, inventory capacity semantics, or runtime state."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "observed": [
+    "biomass_plant and biomass_animal item blueprints declare ResourceComponent tokens and reuse resource_giver; source-visible credit call is PlayerService:AddResourceAmount.",
+    "flora and resource collector drones use the same harvester script family; vegetation and vein access branch through engine EntityService methods, then unload to PlayerService.",
+    "loot_table.dat contains concrete biomass_plant_item and biomass_animal_item LootItem declarations; loot_spawner and loot collector provide source-visible spawn/transfer calls.",
+    "resource_spawner.lua exposes finite/infinite ResourceService spawn calls, but the effect of those calls is an engine boundary."
+  ],
+  "question": "Which source-visible mechanisms can place or credit a resource item, and what remains outside source proof?",
+  "reuse": "replace converter-only acquisition assumptions with qualified source pathways and explicit engine boundaries",
+  "schema": "ggk.t20_t21.resource_acquisition_r10.wiki_query",
+  "unknown": [
+    "No exact world producer, eligibility set, effective chance, amount distribution, or collection rate is inferred from the sampled loot declarations.",
+    "No claim is made that every biomass_plant or biomass_animal occurrence is reachable from every container or vegetation type.",
+    "The selected Lua calls do not expose engine implementation, inventory capacity semantics, or runtime state."
+  ]
+}
