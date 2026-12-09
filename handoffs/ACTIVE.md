@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 TECH-PROVIDER-R19)
+- Fixed REQUEST `handoffs/T20/TECH-PROVIDER-R19/REQUEST.md` @ `8406814e3e6094265cb139ec0946d51de35446b2`, blob `c02ef7bc8b8266f2df51a04455ef565dbdd25faf`; branch `handoff/arc-06`; return `handoffs/T20/TECH-PROVIDER-R19/return/INDEX.json`.
+- R18 receiver review @fa3ba4d09dea05e7a90b2430726c7d8b7fcc56b7; accept bounded structural source gains and improved envelopes, not independent knowledge consumption. Technology coverage @2bc64a5b3d02cd3f403d83453d0157fea590a44c; prioritize actual gas-facility award/provider and prerequisite gaps, structural extraction, claim-specific refs and distinct saved-record consumption. No prescribed positive result.
+- Existing authorized static read-only scope; user-triggered. No runtime, new access, canonical promotion, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 STRUCTURAL-EXCHANGE-R18 bounded return)
 - Final return commit [5ead6a972d4da1eb181575c10f933d98c1faf37f](https://github.com/s10459020/generic_game_knowledge/commit/5ead6a972d4da1eb181575c10f933d98c1faf37f), payload commit [f309c0abfb9fd8c52c9fbc3bc206c5dc4e578711](https://github.com/s10459020/generic_game_knowledge/commit/f309c0abfb9fd8c52c9fbc3bc206c5dc4e578711); parent fixed REQUEST [ff393431650c8a180dfedc960c150b3b3f09cae1](https://github.com/s10459020/generic_game_knowledge/commit/ff393431650c8a180dfedc960c150b3b3f09cae1); branch `handoff/arc-06`; return `handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEX.json`.
 - Completed a new exact structural increment: balanced native block extraction establishes the selected item's target-specific `ResearchCost` row and the nested `LootItems`/`LootItem` parent relationship across 00/02/03 archive variants. The saved candidate was reloaded and consumed for a distinct conditional Guide question; archive fingerprints and numeric token variants remain separate.
