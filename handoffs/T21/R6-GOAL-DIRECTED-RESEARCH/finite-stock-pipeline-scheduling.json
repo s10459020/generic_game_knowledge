@@ -1,0 +1,2200 @@
+{
+  "schema": "ggk.research.finite-stock-pipeline-scheduling",
+  "authority": "synthetic discrete event model; not actual game timings or storage access",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/level-aware-production-frontiers.json",
+    "ref": "b420673138c93524404e896e3a5aa767770d5173"
+  },
+  "assumptions": [
+    "One abstract interval per action, inputs consumed from start-of-interval stock, output available only at end. An action is indivisible and optional; each device may act once per interval. No output waste or loss, shared accessible pools assumed; no transport or simultaneous direct handoff. Capacity values are literal storage max sums only under pooled assumption; alternative caps are artificial. No actual clock or duration, batch semantics, storage pooling or access proven.",
+    "Each station service consumes 50 charged plasma and 10000 energy; other station inputs and all upstream palladium, resin, energy assumed sufficient and external. Only plasma/charged plasma modeled; no construction, permission, network, operating cost for water/coolant, or full game service. Initial prefills assumed. Search objective earliest interval, witness tends to lower energy within retained earliest states; not a global energy optimum across different arrival times. Repeated identical state at later time omitted because time-homogeneous rules and no expiry."
+  ],
+  "scenarios": [
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "pooled declared caps",
+      "capP": 100,
+      "capC": 100,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 10,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 12100,
+      "resin": 24,
+      "palladium": 8,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 10,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "pooled declared caps",
+      "capP": 100,
+      "capC": 100,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 26,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 36300,
+      "resin": 72,
+      "palladium": 24,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 10,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 11,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 12,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 13,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 75,
+          "services": 0
+        },
+        {
+          "tick": 14,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 75,
+          "services": 0
+        },
+        {
+          "tick": 15,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 75,
+          "services": 0
+        },
+        {
+          "tick": 16,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 75,
+          "services": 0
+        },
+        {
+          "tick": 17,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 18,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 19,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 20,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 21,
+          "produce": 1,
+          "convert": 1,
+          "take": 1,
+          "plasma": 25,
+          "charged": 75,
+          "services": 1
+        },
+        {
+          "tick": 22,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 75,
+          "services": 1
+        },
+        {
+          "tick": 23,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 75,
+          "services": 1
+        },
+        {
+          "tick": 24,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 75,
+          "services": 1
+        },
+        {
+          "tick": 25,
+          "produce": 0,
+          "convert": 1,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 26,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 100,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 100,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "charged buffer 25",
+      "capP": 100,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "charged buffer 25",
+      "capP": 100,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 10,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 12100,
+      "resin": 24,
+      "palladium": 8,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 10,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 26,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 36300,
+      "resin": 72,
+      "palladium": 24,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 10,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 11,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 12,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 13,
+          "produce": 1,
+          "convert": 1,
+          "take": 1,
+          "plasma": 25,
+          "charged": 25,
+          "services": 1
+        },
+        {
+          "tick": 14,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 1
+        },
+        {
+          "tick": 15,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 1
+        },
+        {
+          "tick": 16,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 1
+        },
+        {
+          "tick": 17,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 18,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 19,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 20,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 21,
+          "produce": 1,
+          "convert": 1,
+          "take": 1,
+          "plasma": 25,
+          "charged": 25,
+          "services": 2
+        },
+        {
+          "tick": 22,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 25,
+          "services": 2
+        },
+        {
+          "tick": 23,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 25,
+          "services": 2
+        },
+        {
+          "tick": 24,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 2
+        },
+        {
+          "tick": 25,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 26,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "pooled declared caps",
+      "capP": 100,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 6,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 11100,
+      "resin": 12,
+      "palladium": 4,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "pooled declared caps",
+      "capP": 100,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 14,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 33300,
+      "resin": 36,
+      "palladium": 12,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 10,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 11,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 100,
+          "services": 0
+        },
+        {
+          "tick": 12,
+          "produce": 1,
+          "convert": 0,
+          "take": 1,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 13,
+          "produce": 0,
+          "convert": 1,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 14,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "charged buffer 25",
+      "capP": 100,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "charged buffer 25",
+      "capP": 100,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 6,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 11100,
+      "resin": 12,
+      "palladium": 4,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 14,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 33300,
+      "resin": 36,
+      "palladium": 12,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 25,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 5,
+          "produce": 1,
+          "convert": 1,
+          "take": 0,
+          "plasma": 25,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 6,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 7,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 8,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 9,
+          "produce": 1,
+          "convert": 1,
+          "take": 1,
+          "plasma": 25,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 10,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 50,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 11,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 75,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 12,
+          "produce": 1,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 13,
+          "produce": 0,
+          "convert": 1,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 14,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "pooled declared caps",
+      "capP": 400,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 3,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 11100,
+      "resin": 12,
+      "palladium": 4,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "pooled declared caps",
+      "capP": 400,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 5,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 33300,
+      "resin": 36,
+      "palladium": 12,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 4,
+          "convert": 1,
+          "take": 1,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 4,
+          "produce": 0,
+          "convert": 1,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 5,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "charged buffer 25",
+      "capP": 400,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "charged buffer 25",
+      "capP": 400,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 3,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 11100,
+      "resin": 12,
+      "palladium": 4,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 5,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 33300,
+      "resin": 36,
+      "palladium": 12,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 4,
+          "convert": 1,
+          "take": 1,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 4,
+          "produce": 0,
+          "convert": 1,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 5,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "pooled declared caps",
+      "capP": 800,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 3,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 12100,
+      "resin": 24,
+      "palladium": 8,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 8,
+          "convert": 0,
+          "take": 0,
+          "plasma": 200,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 0,
+          "convert": 2,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "pooled declared caps",
+      "capP": 800,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 5,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 36300,
+      "resin": 72,
+      "palladium": 24,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 8,
+          "convert": 0,
+          "take": 0,
+          "plasma": 200,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 8,
+          "convert": 2,
+          "take": 0,
+          "plasma": 200,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 8,
+          "convert": 2,
+          "take": 1,
+          "plasma": 200,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 4,
+          "produce": 0,
+          "convert": 2,
+          "take": 1,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 5,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "plasma buffer 75",
+      "capP": 75,
+      "capC": 200,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "charged buffer 25",
+      "capP": 800,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "charged buffer 25",
+      "capP": 800,
+      "capC": 25,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": null,
+      "reason": "no goal in finite abstract state search within 100 intervals"
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 1,
+      "earliest": 4,
+      "s": [
+        0,
+        0,
+        1
+      ],
+      "energy": 12100,
+      "resin": 24,
+      "palladium": 8,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "label": "plasma buffer 100, charged 50",
+      "capP": 100,
+      "capC": 50,
+      "initial": [
+        0,
+        0
+      ],
+      "goal": 3,
+      "earliest": 8,
+      "s": [
+        0,
+        0,
+        3
+      ],
+      "energy": 36300,
+      "resin": 72,
+      "palladium": 24,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 4,
+          "convert": 0,
+          "take": 0,
+          "plasma": 100,
+          "charged": 0,
+          "services": 0
+        },
+        {
+          "tick": 2,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 25,
+          "services": 0
+        },
+        {
+          "tick": 3,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 0
+        },
+        {
+          "tick": 4,
+          "produce": 4,
+          "convert": 1,
+          "take": 1,
+          "plasma": 100,
+          "charged": 25,
+          "services": 1
+        },
+        {
+          "tick": 5,
+          "produce": 4,
+          "convert": 1,
+          "take": 0,
+          "plasma": 100,
+          "charged": 50,
+          "services": 1
+        },
+        {
+          "tick": 6,
+          "produce": 4,
+          "convert": 1,
+          "take": 1,
+          "plasma": 100,
+          "charged": 25,
+          "services": 2
+        },
+        {
+          "tick": 7,
+          "produce": 0,
+          "convert": 1,
+          "take": 0,
+          "plasma": 0,
+          "charged": 50,
+          "services": 2
+        },
+        {
+          "tick": 8,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 0,
+          "charged": 0,
+          "services": 3
+        }
+      ]
+    }
+  ],
+  "prefilled": [
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L1 converter",
+        "p": 1,
+        "c": 1,
+        "level": 1
+      },
+      "goal": 1,
+      "initial": [
+        100,
+        50
+      ],
+      "earliest": 1,
+      "s": [
+        100,
+        0,
+        1
+      ],
+      "energy": 10000,
+      "resin": 0,
+      "palladium": 0,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 100,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "one L1 ionizer, one L2 converter",
+        "p": 1,
+        "c": 1,
+        "level": 2
+      },
+      "goal": 1,
+      "initial": [
+        100,
+        50
+      ],
+      "earliest": 1,
+      "s": [
+        100,
+        0,
+        1
+      ],
+      "energy": 10000,
+      "resin": 0,
+      "palladium": 0,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 100,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "four L1 ionizers, one L2 converter",
+        "p": 4,
+        "c": 1,
+        "level": 2
+      },
+      "goal": 1,
+      "initial": [
+        100,
+        50
+      ],
+      "earliest": 1,
+      "s": [
+        100,
+        0,
+        1
+      ],
+      "energy": 10000,
+      "resin": 0,
+      "palladium": 0,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 100,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    },
+    {
+      "plan": {
+        "name": "eight L1 ionizers, two L1 converters",
+        "p": 8,
+        "c": 2,
+        "level": 1
+      },
+      "goal": 1,
+      "initial": [
+        100,
+        50
+      ],
+      "earliest": 1,
+      "s": [
+        100,
+        0,
+        1
+      ],
+      "energy": 10000,
+      "resin": 0,
+      "palladium": 0,
+      "trace": [
+        {
+          "tick": 1,
+          "produce": 0,
+          "convert": 0,
+          "take": 1,
+          "plasma": 100,
+          "charged": 0,
+          "services": 1
+        }
+      ]
+    }
+  ]
+}
