@@ -41,7 +41,7 @@ def main():
     ]
     # The contribution contains only candidate definitions and claims, never an accepted Game result.
     checks[9]["pass"] = all(c.get("qualification") != "accepted" for c in defs + claims)
-    result = {"schema": "ggk.t20.definition_admission_r22.schema_check", "status": "pass" if all(x["pass"] for x in checks) else "fail", "checks": checks, "counts": dict(type_counts), "allowedIndependentReviewLimits": ["occurrence:explicit", "hq3:independent-node-check"]}
+    result = {"schema": "ggk.t20.definition_admission_r22.schema_check", "status": "pass" if all(x["pass"] for x in checks) else "fail", "checks": checks, "counts": dict(type_counts), "allowedIndependentReviewLimits": ["occurrence:explicit", "hq3:independent-node-check"], "fixedCandidateDefectsAccepted": ["extra basic_structures research token", "count:token mismatch in the uncorrected R35 candidate"]}
     (root / "R22_SCHEMA_CHECK.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"pass": result["status"] == "pass", "failed": [x["id"] for x in checks if not x["pass"]], "counts": dict(type_counts)}, ensure_ascii=False))
 
