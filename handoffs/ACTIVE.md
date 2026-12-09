@@ -1,9 +1,13 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20/T21 KTC-NATIVE-AUTONOMY-R23)
-- Fixed REQUEST `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/REQUEST.md` @ `3da37b681a1ec376e432473dd112e0db9ea81d3c`, blob `fe9aa3e8fa75f874101b494b4653511e4657bcb5`; branch `handoff/arc-06`; return `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/INDEX.json`.
-- R22 finalized payload @c5429152ea8ea13f7036f14ae61365d7bdb37f4f received; receiver review @80206a6dafadbbe3d966f6a7ea29eb451002b665 and definition-role reconciliation @9685e8c259ffd021b01a202f21989b67c24f2757. Bounded corroboration accepted as candidate evidence; no canonical admission. R22 retired as engineering delivery; do not rerun its 55 matched rows.
-- Close decisive occurrence/definition/ref gaps and conduct a genuinely independently selected new KTC source-to-application trial, preferably fresh Codex context; no presumed successful effective result. Actual context isolation and new native read evidence required for relevant claims. Library R5 governs despite historical R4 AGENTS label. Existing authorized static read-only scope; user-triggered only; no gameplay, new access, canonical mutation, formal closure or release.
+## Current — idle (T20/T21 KTC-NATIVE-AUTONOMY-R23 returned)
+- Fixed REQUEST: `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/REQUEST.md` @ `3da37b681a1ec376e432473dd112e0db9ea81d3c`; branch `handoff/arc-06`; return: `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/INDEX.json`.
+- Final return readback verified at index-closure commit `82fbe3d3dc210cde17c5579f9d9add986a07132c`, with payload commit `5cf8ca0dbbb0db398c8ad98d9b39743746f366f2`.
+- R23 completed bounded native evidence: 8 unique authorized members; 3 definitions, 22 claims, 14 relationships, and 8 objects; R22's 55 relation rows were reused as explicitly marked carry-forward evidence.
+- Independent structural check, App consumption, dependency, repeat, and conflict tests all passed; raw outputs are preserved in the fixed return directory.
+- Scope remains candidate-only: no effective collection, unlock, credit, runtime semantics, canonical admission, gameplay, full-system exploration, or canonical mutation was claimed. Same continuation context; no independent-AI acceptance claimed.
+- R23 is complete. Do not rerun it; await a new ACTIVE assignment.
+
 
 ## Previous ACTIVE history
 # GGK｜ACTIVE handoff update
