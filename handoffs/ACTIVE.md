@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 STRUCTURAL-EXCHANGE-R18)
+- Fixed REQUEST `handoffs/T20/STRUCTURAL-EXCHANGE-R18/REQUEST.md` @ `ff393431650c8a180dfedc960c150b3b3f09cae1`, blob `3339134a71a041b35e11b31974d7646356accfdb`; branch `handoff/arc-06`; return `handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEX.json`.
+- R17 final reviewed: 11 original envelopes nonconforming; 22 receiver candidate records and six different conditional source-context queries saved. Use fixed candidate entry @2fdadef1a2fe5cb97eb71a6f96c77a47dc57d695 and bounded exchange lint @e0c7f7ed47f132f33e94788bfcf9f1babcd48430; actual native block/context gaps, reusable increment and different useful application, no prescribed game answer. Existing R3 authority unchanged.
+- User-triggered only, existing authorized static read-only scope, no new access, runtime, canonical promotion, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 ACQUISITION-CONTEXT-R17 bounded return)
 - Final return commit [04ac8215835e93cbef4f40f96b4c9beab346ccdc](https://github.com/s10459020/generic_game_knowledge/commit/04ac8215835e93cbef4f40f96b4c9beab346ccdc), payload commit [e902a73d5c1fe4e8977c366ed4f308ca202e6473](https://github.com/s10459020/generic_game_knowledge/commit/e902a73d5c1fe4e8977c366ed4f308ca202e6473); parent fixed REQUEST [50f9322c801c075714ca3be605a92a80a3243c21](https://github.com/s10459020/generic_game_knowledge/commit/50f9322c801c075714ca3be605a92a80a3243c21); branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTEXT-R17/return/INDEX.json`.
 - Completed a bounded source-visible acquisition/crafting context increment for `items/skills/damage_trail_cryo_extreme_item`: preserved raw ResearchCost occurrences separately from the R16 selected-cost denominators; resolved the named loot parent, treasure records, research award context and shard/resource-giver boundary for ferdonite. The Guide result is explicitly conditional and does not claim effective obtainability, unlock, selection, chance success, payment or collection.
