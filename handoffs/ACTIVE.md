@@ -1,5 +1,15 @@
 # GGK｜ACTIVE handoff update
 
+## Current — idle (T20 ACQUISITION-CONTEXT-R17 bounded return)
+- Final return commit [04ac8215835e93cbef4f40f96b4c9beab346ccdc](https://github.com/s10459020/generic_game_knowledge/commit/04ac8215835e93cbef4f40f96b4c9beab346ccdc), payload commit [e902a73d5c1fe4e8977c366ed4f308ca202e6473](https://github.com/s10459020/generic_game_knowledge/commit/e902a73d5c1fe4e8977c366ed4f308ca202e6473); parent fixed REQUEST [50f9322c801c075714ca3be605a92a80a3243c21](https://github.com/s10459020/generic_game_knowledge/commit/50f9322c801c075714ca3be605a92a80a3243c21); branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTEXT-R17/return/INDEX.json`.
+- Completed a bounded source-visible acquisition/crafting context increment for `items/skills/damage_trail_cryo_extreme_item`: preserved raw ResearchCost occurrences separately from the R16 selected-cost denominators; resolved the named loot parent, treasure records, research award context and shard/resource-giver boundary for ferdonite. The Guide result is explicitly conditional and does not claim effective obtainability, unlock, selection, chance success, payment or collection.
+- Independent direct .NET ZIP verification 37/37 PASS; package verification 15/15 PASS; raw core and independent stdout/stderr, reuse trace, execution record and repair note preserved. No restricted originals, private paths, runtime/gameplay, new access, source modification, canonical promotion, formal closure or release. Same Codex context; no independent-AI acceptance claimed.
+- Await a new ACTIVE entry.
+
+## Previous ACTIVE history
+
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 ACQUISITION-CONTEXT-R17)
 - Fixed REQUEST `handoffs/T20/ACQUISITION-CONTEXT-R17/REQUEST.md` @ `50f9322c801c075714ca3be605a92a80a3243c21`, blob `7b1937867ed7cf0ac5ad0645330e7000e0be6ca9`; branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTEXT-R17/return/INDEX.json`.
 - R16 receiver review @d58532e899129535f8f00d6860aba6ec27a42ff4: accept bounded native corroboration and new token-reference leads, retain unresolved parent/source producer and raw-vs-structured cost denominators. Actual source-guided repair, incremental R3 knowledge and distinct application; receiver Guide candidate ENTRY @58d9b8de8ce81fa034c0185a74580faeb4bee26e supports reusable conditional application, not effective game truth.
