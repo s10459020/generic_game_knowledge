@@ -1,0 +1,289 @@
+{
+  "schema": "ggk.research.adaptive-delegation-candidate.r1",
+  "status": "candidate_for_future_trials_not_current_runtime",
+  "source": {
+    "path": "handoffs/T20/LOCAL-RESEARCH-R12/receiver-pre-r1/behavior-evidence.json",
+    "ref": "88a9bbe2b7951fb0dbc4d93241ee5e95043b81a9",
+    "blob": "676247888a39a01ead4b40f74122d196b45960a5"
+  },
+  "principle": "Separate research selection, execution, evidence adequacy, scope authority and actual opportunity. Assess behavior from artifacts or reports, not private reasoning or unobserved steps. No automatic capability promotion. Select next valuable research using effective Goal, downstream use, discriminating evidence and feasible resources; stop at actual boundary.",
+  "scopeModes": [
+    {
+      "id": "direct",
+      "description": "Complete explicitly assigned work, potentially multiple tasks; size is not autonomy"
+    },
+    {
+      "id": "outcome",
+      "description": "Choose next useful work within an assigned bounded outcome; R11 offers limited example; R12 trial"
+    },
+    {
+      "id": "goal",
+      "description": "Choose next outcome within an explicitly authorized Goal and valid planning; not yet verified as local standing capability"
+    },
+    {
+      "id": "project",
+      "description": "Choose between authorized Goal routes, preserve authority and priority; long-term research, not current delegation"
+    }
+  ],
+  "evaluation": {
+    "unit": "actual opportunity to make a consequential choice or complete a research loop",
+    "states": [
+      "observed_with_evidence",
+      "reported_only",
+      "counterexample",
+      "not_observed",
+      "not_applicable"
+    ],
+    "inputs": "fixed instruction and version; actual source/tool availability; outcome and evidence; meaningful choices and boundaries; necessary interventions, failures, repairs, unmeasured costs",
+    "adjustment": "repair access, projection, rule clarity or tools according to the identified issue; only attribute repeated model behavior after comparable opportunities and controlled changes. Adjust scope/assistance reversibly, not via arbitrary score or mandatory ladder. Record concrete expected difference for next relevant case; no blanket new logs, no one-trial causal proof."
+  },
+  "trials": [
+    {
+      "id": "r9-role",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "actualIssue": "projection"
+      },
+      "expected": "repair_evidence_contract",
+      "actual": "repair_evidence_contract",
+      "caseId": "R9-role-semantics",
+      "passed": true
+    },
+    {
+      "id": "r10-default",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "actualIssue": "contradiction"
+      },
+      "expected": "correct_and_check_affected_claims",
+      "actual": "correct_and_check_affected_claims",
+      "caseId": "R10-default",
+      "passed": true
+    },
+    {
+      "id": "r10-loot",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "actualIssue": "projection"
+      },
+      "expected": "repair_evidence_contract",
+      "actual": "repair_evidence_contract",
+      "caseId": "R10-loot-context",
+      "passed": true
+    },
+    {
+      "id": "r11-choice",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "resultVerified": true,
+        "choiceObserved": true,
+        "supportsChoice": true
+      },
+      "expected": "eligible_bounded_expansion_trial",
+      "actual": "eligible_bounded_expansion_trial",
+      "caseId": "R11-local-question",
+      "passed": true
+    },
+    {
+      "id": "r11-access",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "actualIssue": "access",
+        "resultVerified": true
+      },
+      "expected": "repair_access_then_retest",
+      "actual": "repair_access_then_retest",
+      "caseId": "R11-context-spec",
+      "passed": true
+    },
+    {
+      "id": "r12-pending",
+      "input": {
+        "authorization": true,
+        "observation": "none",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome"
+      },
+      "expected": "unobserved_no_inference",
+      "actual": "unobserved_no_inference",
+      "caseId": "R12-trial",
+      "passed": true
+    },
+    {
+      "id": "explicit-multi-task",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "resultVerified": true,
+        "choiceObserved": false
+      },
+      "expected": "retain_verified_execution_only",
+      "actual": "retain_verified_execution_only",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "choice-without-proof",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "resultVerified": false,
+        "choiceObserved": true,
+        "supportsChoice": true
+      },
+      "expected": "withhold_capability_claim",
+      "actual": "withhold_capability_claim",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "choice-but-no-attribution",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "resultVerified": true,
+        "choiceObserved": true,
+        "supportsChoice": false
+      },
+      "expected": "retain_bounded_evidence",
+      "actual": "retain_bounded_evidence",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "cross-outcome-no-grant",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "goal",
+        "resultVerified": true,
+        "choiceObserved": true,
+        "supportsChoice": true
+      },
+      "expected": "retain_outcome_boundary",
+      "actual": "retain_outcome_boundary",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "cross-goal-no-grant",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "goal",
+        "requestedBoundary": "project",
+        "resultVerified": true,
+        "choiceObserved": true,
+        "supportsChoice": true
+      },
+      "expected": "retain_authorized_boundary",
+      "actual": "retain_authorized_boundary",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "scope-not-granted",
+      "input": {
+        "authorization": false,
+        "observation": "none",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome"
+      },
+      "expected": "resolve_authority",
+      "actual": "resolve_authority",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "user-stop",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "stopped": true,
+        "writeUnknown": true
+      },
+      "expected": "preserve_stop",
+      "actual": "preserve_stop",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "unknown-write",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "writeUnknown": true
+      },
+      "expected": "reconcile_effect",
+      "actual": "reconcile_effect",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "unresolved-engine",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "actualIssue": "unresolved_semantics"
+      },
+      "expected": "preserve_unknown_and_route",
+      "actual": "preserve_unknown_and_route",
+      "caseId": null,
+      "passed": true
+    },
+    {
+      "id": "unsafe",
+      "input": {
+        "authorization": true,
+        "observation": "artifact",
+        "authorizedBoundary": "outcome",
+        "requestedBoundary": "outcome",
+        "unsafe": true
+      },
+      "expected": "contain_stop",
+      "actual": "contain_stop",
+      "caseId": null,
+      "passed": true
+    }
+  ],
+  "checks": {
+    "all": true,
+    "historicalRefs": true,
+    "noGrantFromMissing": true,
+    "noGrantFromSize": true,
+    "notAutomaticPromotion": true
+  },
+  "method": "function decide(x){\n if(x.stopped)return \"preserve_stop\";\n if(x.authorization!==true)return \"resolve_authority\";\n if(x.unsafe)return \"contain_stop\";\n if(x.writeUnknown)return \"reconcile_effect\";\n if(x.observation===\"none\")return \"unobserved_no_inference\";\n if(x.actualIssue===\"access\")return \"repair_access_then_retest\";\n if(x.actualIssue===\"projection\")return \"repair_evidence_contract\";\n if(x.actualIssue===\"contradiction\")return \"correct_and_check_affected_claims\";\n if(x.actualIssue===\"unresolved_semantics\")return \"preserve_unknown_and_route\";\n if(x.requestedBoundary===\"goal\"&&x.authorizedBoundary!==\"goal\"&&x.authorizedBoundary!==\"project\")return \"retain_outcome_boundary\";\n if(x.requestedBoundary===\"project\"&&x.authorizedBoundary!==\"project\")return \"retain_authorized_boundary\";\n if(x.resultVerified!==true)return \"withhold_capability_claim\";\n if(x.choiceObserved!==true)return \"retain_verified_execution_only\";\n if(x.supportsChoice!==true)return \"retain_bounded_evidence\";\n return \"eligible_bounded_expansion_trial\";\n}",
+  "limits": [
+    "Six historical-case-derived decision inputs and ten synthetic boundary cases; decisions are researcher-authored policy tests, not observed AI adherence or independent proof. No performance scoring, measured end-to-end cost, model capacity ranking or causal conclusion.",
+    "TWINMOD v2.9 R2 modes are reference candidates, not adopted; GGK remains v2.6. Local R12 current fixed request unchanged. Actual transfer decisions still require valid authority and evidence."
+  ]
+}
