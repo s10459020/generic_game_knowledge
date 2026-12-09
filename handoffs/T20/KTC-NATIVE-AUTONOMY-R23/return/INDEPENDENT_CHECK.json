@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "id": "source:archive-hash",
+      "pass": true
+    },
+    {
+      "id": "source:variant",
+      "pass": true
+    },
+    {
+      "id": "source:all-selected-unique",
+      "pass": true
+    },
+    {
+      "id": "source:dotnet-all-unique",
+      "pass": true
+    },
+    {
+      "id": "source:member-hash-parity",
+      "members": [
+        {
+          "dotnetSha256": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+          "member": "entities/buildings/resources/crystal_collector.ent",
+          "pass": true,
+          "pythonSha256": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4"
+        },
+        {
+          "dotnetSha256": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0",
+          "member": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+          "pass": true,
+          "pythonSha256": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0"
+        },
+        {
+          "dotnetSha256": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2",
+          "member": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+          "pass": true,
+          "pythonSha256": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2"
+        },
+        {
+          "dotnetSha256": "77bc2e133a82489db2bb2ba164d9a09e1e6a0e2bfa80efb0e7d1378e4ee74445",
+          "member": "entities/units/drones/drone_crystal_collector.ent",
+          "pass": true,
+          "pythonSha256": "77bc2e133a82489db2bb2ba164d9a09e1e6a0e2bfa80efb0e7d1378e4ee74445"
+        },
+        {
+          "dotnetSha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+          "member": "entities/units/drones/drone_resource_collector.ent",
+          "pass": true,
+          "pythonSha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547"
+        },
+        {
+          "dotnetSha256": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+          "member": "lua/buildings/drone_spawner_building.lua",
+          "pass": true,
+          "pythonSha256": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2"
+        },
+        {
+          "dotnetSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+          "member": "lua/units/air/resource_harvester_drone.lua",
+          "pass": true,
+          "pythonSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "research:exact-occurrence",
+      "pass": true
+    },
+    {
+      "id": "research:member-hash",
+      "pass": true
+    },
+    {
+      "id": "record:definition-shape",
+      "pass": true
+    },
+    {
+      "id": "record:claim-shape",
+      "pass": true
+    },
+    {
+      "id": "claim:variant-isolation",
+      "pass": true
+    },
+    {
+      "checked": 14,
+      "id": "claim:participant-refs",
+      "pass": true
+    },
+    {
+      "id": "app:source-chain",
+      "pass": true
+    },
+    {
+      "id": "app:negative-variant",
+      "pass": true
+    },
+    {
+      "id": "app:negative-missing-evidence",
+      "pass": true
+    },
+    {
+      "id": "r22:fixed-row-reuse",
+      "pass": true
+    },
+    {
+      "id": "admission:no-effective-game",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "claims": 22,
+    "definitions": 3,
+    "objects": 8,
+    "relationships": 14
+  },
+  "issues": [],
+  "limits": [
+    "Static source projection only; no runtime or gameplay observation.",
+    "Same continuation context; independent-AI acceptance not claimed."
+  ],
+  "method": "independent comparison of Python compact projection against PowerShell .NET ZIP enumeration, plus R3 content/reference checks",
+  "schema": "ggk.t20.ktc_native_autonomy_r23.independent_check",
+  "status": "pass"
+}

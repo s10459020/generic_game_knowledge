@@ -1,0 +1,312 @@
+{
+  "archive": "packs/00_win_data.zip",
+  "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+  "buildingFacts": [
+    {
+      "buildingBlock": {
+        "end": 33,
+        "sha256": "2a645f3657f7affca16646b1acd321b3270551a56cbf284e7554858e10208ca4",
+        "start": 5
+      },
+      "converterBlock": {
+        "end": 62,
+        "sha256": "109dd3958426c99854591235e0a2fa27f12edb119aac1ade86b7e6c1aebbe868",
+        "start": 35
+      },
+      "converterTokens": [
+        {
+          "resource": "energy",
+          "value": "15"
+        }
+      ],
+      "declaredDroneBlueprint": "units/drones/drone_crystal_collector",
+      "dronePerSpot": "1",
+      "luaBlock": {
+        "end": 98,
+        "sha256": "00902d224f636b01a598afb2405de4a52d908ec383c04c7c4d601382a61e3159",
+        "start": 82
+      },
+      "member": "entities/buildings/resources/crystal_collector.ent",
+      "memberSha256": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+      "name": "crystal_collector",
+      "script": "lua/buildings/drone_spawner_building.lua",
+      "selectors": {
+        "building": "member=entities/buildings/resources/crystal_collector.ent/block=BuildingDesc",
+        "converter": "member=entities/buildings/resources/crystal_collector.ent/block=ResourceConverterDesc",
+        "lua": "member=entities/buildings/resources/crystal_collector.ent/block=LuaDesc"
+      }
+    },
+    {
+      "buildingBlock": {
+        "end": 36,
+        "sha256": "8cf75c57d360fd7fc1f1046c36ee8602edd122f5f20d1ecec8cd79593863cb42",
+        "start": 7
+      },
+      "converterBlock": {
+        "end": 65,
+        "sha256": "64341571df1c2336451e4454976e7c05f5468fdd9190ce1e9247f3b32af2e9cc",
+        "start": 38
+      },
+      "converterTokens": [
+        {
+          "resource": "energy",
+          "value": "30"
+        }
+      ],
+      "declaredDroneBlueprint": "units/drones/drone_crystal_collector",
+      "dronePerSpot": "2",
+      "luaBlock": {
+        "end": 83,
+        "sha256": "10dabc242b80262e3090f4f14a1abfa0a784ea1a19e61643c2c581eea72d2260",
+        "start": 67
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+      "memberSha256": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0",
+      "name": "crystal_collector_lvl_2",
+      "script": "lua/buildings/drone_spawner_building.lua",
+      "selectors": {
+        "building": "member=entities/buildings/resources/crystal_collector_lvl_2.ent/block=BuildingDesc",
+        "converter": "member=entities/buildings/resources/crystal_collector_lvl_2.ent/block=ResourceConverterDesc",
+        "lua": "member=entities/buildings/resources/crystal_collector_lvl_2.ent/block=LuaDesc"
+      }
+    },
+    {
+      "buildingBlock": {
+        "end": 35,
+        "sha256": "cfca6720d25451b6895da42399af0c934a61bb4d31fc8da39d9963add92b21fa",
+        "start": 7
+      },
+      "converterBlock": {
+        "end": 64,
+        "sha256": "c39789dedb8071bf0ae24c3722fde3454fb40688c255cad4d254f4b58c24fa85",
+        "start": 37
+      },
+      "converterTokens": [
+        {
+          "resource": "energy",
+          "value": "60"
+        }
+      ],
+      "declaredDroneBlueprint": "units/drones/drone_crystal_collector",
+      "dronePerSpot": "4",
+      "luaBlock": {
+        "end": 82,
+        "sha256": "597e240b5b69718c2973b0070a00bf7b23dd98238ef0b07bd176904bbc125b72",
+        "start": 66
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+      "memberSha256": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2",
+      "name": "crystal_collector_lvl_3",
+      "script": "lua/buildings/drone_spawner_building.lua",
+      "selectors": {
+        "building": "member=entities/buildings/resources/crystal_collector_lvl_3.ent/block=BuildingDesc",
+        "converter": "member=entities/buildings/resources/crystal_collector_lvl_3.ent/block=ResourceConverterDesc",
+        "lua": "member=entities/buildings/resources/crystal_collector_lvl_3.ent/block=LuaDesc"
+      }
+    },
+    {
+      "baseBlueprint": "\tbase_blueprint \t\"units/drones/drone_base\"",
+      "harvestStorage": "5.0",
+      "harvestTime": "5.0",
+      "harvestVegetation": null,
+      "luaBlock": {
+        "end": 33,
+        "sha256": "4e36a2321d9da082a6da2cb38e7f5bfe0c7749aed7eaefa86d69647507a87f76",
+        "start": 19
+      },
+      "member": "entities/units/drones/drone_crystal_collector.ent",
+      "memberSha256": "77bc2e133a82489db2bb2ba164d9a09e1e6a0e2bfa80efb0e7d1378e4ee74445",
+      "name": "drone_crystal_collector",
+      "role": "declared crystal collector drone",
+      "script": "lua/units/air/resource_harvester_drone.lua",
+      "searchType": "crystal",
+      "selectors": {
+        "lua": "member=entities/units/drones/drone_crystal_collector.ent/block=LuaDesc"
+      }
+    },
+    {
+      "baseBlueprint": "\tbase_blueprint \t\"units/drones/drone_base\"",
+      "harvestStorage": "5.0",
+      "harvestTime": "5.0",
+      "harvestVegetation": "0",
+      "luaBlock": {
+        "end": 35,
+        "sha256": "ae08012c2cdcd8db94d4a21123e8e72a72cb77e53ae9b621c5d45de1bdc5adff",
+        "start": 20
+      },
+      "member": "entities/units/drones/drone_resource_collector.ent",
+      "memberSha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+      "name": "drone_resource_collector",
+      "role": "base resource collector drone",
+      "script": "lua/units/air/resource_harvester_drone.lua",
+      "searchType": null,
+      "selectors": {
+        "lua": "member=entities/units/drones/drone_resource_collector.ent/block=LuaDesc"
+      }
+    }
+  ],
+  "chain": [
+    "crystal_collector building LuaDesc drone_blueprint -> units/drones/drone_crystal_collector",
+    "drone_crystal_collector base_blueprint -> units/drones/drone_resource_collector",
+    "both drone definitions LuaDesc script -> lua/units/air/resource_harvester_drone.lua",
+    "drone_spawner_building.lua reads database drone_blueprint and calls SpawnEntity"
+  ],
+  "groupIdentities": [
+    {
+      "id": {
+        "id": "r23:source-group:entities_buildings_resources_crystal_collector_ent:LuaDesc",
+        "revision": "r23-native-group-1",
+        "scope": "riftbreaker"
+      },
+      "member": "entities/buildings/resources/crystal_collector.ent",
+      "memberSha256": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+      "occurrenceCount": 1,
+      "role": "crystal collector LuaDesc parent group",
+      "selector": "member=entities/buildings/resources/crystal_collector.ent/block=LuaDesc"
+    },
+    {
+      "id": {
+        "id": "r23:source-group:entities_buildings_resources_crystal_collector_lvl_2_ent:LuaDesc",
+        "revision": "r23-native-group-1",
+        "scope": "riftbreaker"
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+      "memberSha256": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0",
+      "occurrenceCount": 1,
+      "role": "crystal collector LuaDesc parent group",
+      "selector": "member=entities/buildings/resources/crystal_collector_lvl_2.ent/block=LuaDesc"
+    },
+    {
+      "id": {
+        "id": "r23:source-group:entities_buildings_resources_crystal_collector_lvl_3_ent:LuaDesc",
+        "revision": "r23-native-group-1",
+        "scope": "riftbreaker"
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+      "memberSha256": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2",
+      "occurrenceCount": 1,
+      "role": "crystal collector LuaDesc parent group",
+      "selector": "member=entities/buildings/resources/crystal_collector_lvl_3.ent/block=LuaDesc"
+    },
+    {
+      "id": {
+        "id": "r23:source-group:entities_units_drones_drone_crystal_collector_ent:LuaDesc",
+        "revision": "r23-native-group-1",
+        "scope": "riftbreaker"
+      },
+      "member": "entities/units/drones/drone_crystal_collector.ent",
+      "memberSha256": "77bc2e133a82489db2bb2ba164d9a09e1e6a0e2bfa80efb0e7d1378e4ee74445",
+      "occurrenceCount": 1,
+      "role": "declared crystal collector drone",
+      "selector": "member=entities/units/drones/drone_crystal_collector.ent/block=LuaDesc"
+    },
+    {
+      "id": {
+        "id": "r23:source-group:entities_units_drones_drone_resource_collector_ent:LuaDesc",
+        "revision": "r23-native-group-1",
+        "scope": "riftbreaker"
+      },
+      "member": "entities/units/drones/drone_resource_collector.ent",
+      "memberSha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+      "occurrenceCount": 1,
+      "role": "base resource collector drone",
+      "selector": "member=entities/units/drones/drone_resource_collector.ent/block=LuaDesc"
+    }
+  ],
+  "independentCheckRef": {
+    "digest": "da85c2c4679c3b97c71c44d63bc753ebc4ca8b42b2816c4a34e00969e11863ec",
+    "location": "handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/DOTNET_SOURCE_CHECK.json",
+    "revision": "r23-dotnet-source-check-1"
+  },
+  "memberOccurrencePolicy": "Each selected exact member was counted in the ZIP central directory; the independent .NET check reports one exact occurrence for all 8 selected members including research_tree.rt.",
+  "schema": "ggk.t20.ktc_native_autonomy_r23.source_evidence",
+  "scriptFacts": [
+    {
+      "functions": [
+        {
+          "end": 24,
+          "function": "drone_spawner_building:FillInitialParams",
+          "start": 16
+        },
+        {
+          "end": 60,
+          "function": "drone_spawner_building:OnLoad",
+          "start": 47
+        },
+        {
+          "end": 142,
+          "function": "drone_spawner_building:SpawnDrones",
+          "start": 105
+        },
+        {
+          "end": 98,
+          "function": "drone_spawner_building:OnActivate",
+          "start": 93
+        },
+        {
+          "end": 104,
+          "function": "drone_spawner_building:OnDeactivate",
+          "start": 99
+        }
+      ],
+      "member": "lua/buildings/drone_spawner_building.lua",
+      "memberSha256": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2"
+    },
+    {
+      "functions": [
+        {
+          "end": 183,
+          "function": "harvester_drone:FillInitialParams",
+          "start": 163
+        },
+        {
+          "end": 162,
+          "function": "harvester_drone:FindResourceVeinEntity",
+          "start": 116
+        },
+        {
+          "end": 298,
+          "function": "harvester_drone:FindActionTarget",
+          "start": 267
+        },
+        {
+          "end": 334,
+          "function": "harvester_drone:UnloadResource",
+          "start": 319
+        },
+        {
+          "end": 360,
+          "function": "harvester_drone:OnUnloadExecute",
+          "start": 335
+        },
+        {
+          "end": 483,
+          "function": "harvester_drone:OnHarvestExit",
+          "start": 459
+        },
+        {
+          "end": 458,
+          "function": "harvester_drone:OnHarvestExecute",
+          "start": 434
+        }
+      ],
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "memberSha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08"
+    }
+  ],
+  "semanticLimits": [
+    "The chain is source-visible and candidate-only.",
+    "No effective spawn, target selection, harvesting, storage, unlock, player credit or collection success is admitted."
+  ],
+  "sourceExtractRef": {
+    "digest": "98c622b503b3115771f698db1c895152e753126fa33e115b6781b35d60d5738b",
+    "location": "handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/SOURCE_EXTRACT.json",
+    "revision": "r23-source-extract-1"
+  },
+  "sourceSnapshot": {
+    "id": "steam:780310:22623738",
+    "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+    "scope": "riftbreaker"
+  },
+  "variant": "packs/00_win_data.zip"
+}

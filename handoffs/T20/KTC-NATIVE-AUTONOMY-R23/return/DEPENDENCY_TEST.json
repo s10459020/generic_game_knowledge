@@ -1,0 +1,82 @@
+{
+  "after": [
+    {
+      "building": "crystal_collector",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector:declared-drone-blueprint"
+      ],
+      "complete": false,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": []
+    },
+    {
+      "building": "crystal_collector_lvl_2",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector_lvl_2:declared-drone-blueprint"
+      ],
+      "complete": false,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": []
+    },
+    {
+      "building": "crystal_collector_lvl_3",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector_lvl_3:declared-drone-blueprint"
+      ],
+      "complete": false,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": []
+    }
+  ],
+  "before": [
+    {
+      "building": "crystal_collector",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector:declared-drone-blueprint"
+      ],
+      "complete": true,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": [
+        "riftbreaker:r23:claim:relation:drone-crystal_collector:script"
+      ]
+    },
+    {
+      "building": "crystal_collector_lvl_2",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector_lvl_2:declared-drone-blueprint"
+      ],
+      "complete": true,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": [
+        "riftbreaker:r23:claim:relation:drone-crystal_collector:script"
+      ]
+    },
+    {
+      "building": "crystal_collector_lvl_3",
+      "buildingToDrone": [
+        "riftbreaker:r23:claim:relation:crystal_collector_lvl_3:declared-drone-blueprint"
+      ],
+      "complete": true,
+      "droneToBase": [
+        "riftbreaker:r23:claim:relation:drone-crystal:base-resource-collector"
+      ],
+      "droneToScript": [
+        "riftbreaker:r23:claim:relation:drone-crystal_collector:script"
+      ]
+    }
+  ],
+  "meaning": "Removing the shared crystal-drone script edge makes the selected static chain unresolved; this is a candidate dependency test, not runtime dependency proof.",
+  "pass": true,
+  "schema": "ggk.t20.ktc_native_autonomy_r23.dependency_test",
+  "withdrawnClaim": "riftbreaker:r23:claim:relation:drone-crystal_collector:script"
+}
