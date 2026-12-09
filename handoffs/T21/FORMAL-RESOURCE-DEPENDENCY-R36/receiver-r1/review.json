@@ -1,0 +1,3608 @@
+{
+  "schema": "ggk.receiver.r36.formal-resource-dependency",
+  "manifest": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "query": {
+    "path": "handoffs/T21/FORMAL-RESOURCE-DEPENDENCY-R36/receiver-r1/query.js",
+    "revision": "12d3f89e46ffb9a87381c93db4e6f3577c35bc05",
+    "blob": "ed394d6037c1611ac3feb9786055b02f476db4e5"
+  },
+  "sourceEvidence": {
+    "primary": "69dc597140b4212f18ef40f3b55383e68376c863",
+    "independent": "373fd8543a146bbffbb66197169c88cefb41fb19",
+    "revision": "750e1fa5e351506da13e6c62a92e6b83caaeed4f"
+  },
+  "counts": {
+    "assets": 13,
+    "records": 597,
+    "accepted": 101
+  },
+  "checks": {
+    "formalCount": true,
+    "selected00": true,
+    "selected03": true,
+    "independentSourceParity": true,
+    "baseTokenClosure": true,
+    "noBio": true,
+    "noSite": true,
+    "noInstalled": true,
+    "withdrawal": true,
+    "sameTargetCost": true,
+    "energy": true,
+    "unknownNotFalse": true
+  },
+  "compare": [
+    {
+      "alias": "K00",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "4"
+      ],
+      "priorityIndependent": [
+        "4"
+      ],
+      "resetInterval": [],
+      "resetIndependent": []
+    },
+    {
+      "alias": "K02",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "4"
+      ],
+      "priorityIndependent": [
+        "4"
+      ],
+      "resetInterval": [],
+      "resetIndependent": []
+    },
+    {
+      "alias": "K03L3",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "4"
+      ],
+      "priorityIndependent": [
+        "4"
+      ],
+      "resetInterval": [],
+      "resetIndependent": []
+    },
+    {
+      "alias": "P00",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "9"
+      ],
+      "priorityIndependent": [
+        "9"
+      ],
+      "resetInterval": [
+        "0.5"
+      ],
+      "resetIndependent": [
+        "0.5"
+      ]
+    },
+    {
+      "alias": "P02",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "9"
+      ],
+      "priorityIndependent": [
+        "9"
+      ],
+      "resetInterval": [
+        "0.5"
+      ],
+      "resetIndependent": [
+        "0.5"
+      ]
+    },
+    {
+      "alias": "P03",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "9"
+      ],
+      "priorityIndependent": [
+        "9"
+      ],
+      "resetInterval": [
+        "0.5"
+      ],
+      "resetIndependent": [
+        "0.5"
+      ]
+    },
+    {
+      "alias": "K03",
+      "exactOccurrence": true,
+      "rowsMatch": true,
+      "priority": [
+        "4"
+      ],
+      "priorityIndependent": [
+        "4"
+      ],
+      "resetInterval": [],
+      "resetIndependent": []
+    }
+  ],
+  "scenarios": {
+    "normal": {
+      "archive": "00_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "identitySha": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "100"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "100",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "20",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "biomass_plant",
+          "carbon_vein",
+          "energy",
+          "carbonium"
+        ],
+        "paths": [
+          {
+            "alias": "P00",
+            "output": "energy",
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "requires": [
+              "biomass_plant"
+            ]
+          },
+          {
+            "alias": "K00",
+            "output": "carbonium",
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "requires": [
+              "energy",
+              "carbon_vein"
+            ]
+          }
+        ],
+        "missing": [],
+        "covered": true
+      },
+      "providers": [
+        "K00",
+        "K02",
+        "K03L3"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K00",
+          "installed": true,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K02",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "noBio": {
+      "archive": "00_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "identitySha": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "100"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "100",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "20",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "carbon_vein"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "carbon_vein"
+        ],
+        "paths": [],
+        "missing": [
+          {
+            "alias": "K00",
+            "resource": "energy",
+            "providerInSelectedScope": true,
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          },
+          {
+            "alias": "P00",
+            "resource": "biomass_plant",
+            "providerInSelectedScope": false,
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          }
+        ],
+        "covered": false
+      },
+      "providers": [
+        "K00",
+        "K02",
+        "K03L3"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K00",
+          "installed": true,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K02",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "noSite": {
+      "archive": "00_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "identitySha": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "100"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "100",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "20",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "biomass_plant",
+          "energy"
+        ],
+        "paths": [
+          {
+            "alias": "P00",
+            "output": "energy",
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "requires": [
+              "biomass_plant"
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "alias": "K00",
+            "resource": "carbon_vein",
+            "providerInSelectedScope": false,
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          }
+        ],
+        "covered": false
+      },
+      "providers": [
+        "K00",
+        "K02",
+        "K03L3"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K00",
+          "installed": true,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K02",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "noBuildings": {
+      "archive": "00_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "identitySha": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "100"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "100",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "20",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "installed": [],
+        "reachable": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "paths": [],
+        "missing": [],
+        "covered": false
+      },
+      "providers": [
+        "K00",
+        "K02",
+        "K03L3"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K00",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K02",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "other": {
+      "archive": "03_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K03",
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "2004f9528ad4107821abd6a06cb06e0a6902b01ee69db2dfdf4b8874a05b6347",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "paths": [],
+        "missing": [],
+        "covered": false
+      },
+      "providers": [
+        "K03"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K03",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "withdraw": {
+      "archive": "00_win_data.zip",
+      "target": "carbonium",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "paths": [],
+        "missing": [
+          {
+            "alias": "K00",
+            "resource": "energy",
+            "providerInSelectedScope": true,
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          }
+        ],
+        "covered": false
+      },
+      "providers": [
+        "K00",
+        "K02",
+        "K03L3"
+      ],
+      "bootstrap": [
+        {
+          "alias": "K00",
+          "installed": true,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K02",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "installed": false,
+          "ownTargetConstructionToken": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "energy",
+            "carbon_vein"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    },
+    "energy": {
+      "archive": "00_win_data.zip",
+      "target": "energy",
+      "selected": [
+        {
+          "alias": "K00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory.ent",
+          "occurrence": 1,
+          "identitySha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "50",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 31,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "150",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 34,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "K03L3",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K03L3",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K03L3",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbon_vein",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "2.5"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "400",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            }
+          ],
+          "unobservedFields": [
+            "steel"
+          ],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": [
+            {
+              "line": 33,
+              "native_key": "resource_requirement",
+              "native_token": "\"carbon_vein\""
+            }
+          ]
+        },
+        {
+          "alias": "P00",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "occurrence": 1,
+          "identitySha": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P00",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "100"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "100",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "20",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 15,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P02",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "occurrence": 1,
+          "identitySha": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P02",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "150"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "200",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "40",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        },
+        {
+          "alias": "P03",
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "occurrence": 1,
+          "identitySha": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "objectRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "relationshipRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:P03",
+            "revision": "rb-r3-native-converter-registry-1"
+          },
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:biomass_plant",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "ref": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:energy",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              },
+              "token": "200"
+            }
+          ],
+          "cost": [
+            {
+              "name": "carbonium",
+              "token": "300",
+              "resourceRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:object:resource:carbonium",
+                "revision": "rb-r3-energy-pilot-3-native-registry"
+              }
+            },
+            {
+              "name": "steel",
+              "token": "80",
+              "resourceRef": "unknown"
+            }
+          ],
+          "unobservedFields": [],
+          "requirements": [
+            {
+              "line": 18,
+              "native_key": "require",
+              "native_token": "\"headquarters\""
+            }
+          ],
+          "siteReferences": []
+        }
+      ],
+      "tokenDependency": {
+        "initial": [
+          "biomass_plant",
+          "carbon_vein"
+        ],
+        "installed": [
+          "P00",
+          "K00"
+        ],
+        "reachable": [
+          "biomass_plant",
+          "carbon_vein",
+          "energy",
+          "carbonium"
+        ],
+        "paths": [
+          {
+            "alias": "P00",
+            "output": "energy",
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:P00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "requires": [
+              "biomass_plant"
+            ]
+          },
+          {
+            "alias": "K00",
+            "output": "carbonium",
+            "relationshipRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            },
+            "requires": [
+              "energy",
+              "carbon_vein"
+            ]
+          }
+        ],
+        "missing": [],
+        "covered": true
+      },
+      "providers": [
+        "P00",
+        "P02",
+        "P03"
+      ],
+      "bootstrap": [
+        {
+          "alias": "P00",
+          "installed": true,
+          "ownTargetConstructionToken": [],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "biomass_plant"
+          ]
+        },
+        {
+          "alias": "P02",
+          "installed": false,
+          "ownTargetConstructionToken": [],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P02",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "biomass_plant"
+          ]
+        },
+        {
+          "alias": "P03",
+          "installed": false,
+          "ownTargetConstructionToken": [],
+          "buildRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:P03",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          },
+          "declaredInputs": [
+            "biomass_plant"
+          ]
+        }
+      ],
+      "effectiveGuide": "insufficient_evidence",
+      "limits": "Literal declaration graph only: token presence is an assumed set, not stock, capacity, availability, actual site, building existence, payment, throughput or world state. Missing providers mean only selected admitted scope."
+    }
+  },
+  "limits": "Formal Game query uses admitted records and recursive input presence, registered definitions, fixed archive identity. Historical direct projection independently cross-checks selected literal rows; not new native re-read. Priority and reset tokens only source observations, not new Game facts. No world-state transition, full evidence selector revalidation or independent AI."
+}
