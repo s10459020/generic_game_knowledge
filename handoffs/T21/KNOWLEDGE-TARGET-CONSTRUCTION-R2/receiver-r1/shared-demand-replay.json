@@ -1,0 +1,829 @@
+{
+  "schema": "ggk.research.ktc.r2.shared-demand-replay",
+  "pins": [
+    {
+      "path": "handoffs/T21/COVERAGE-APPLICATION-R40/receiver-r1/crafting-resource.json",
+      "ref": "9210bcb47aa3f3b5e9e26957e4fc16a3d5f405dc",
+      "blob": "bf19844fb932216cb43f19987a995a5ad338cae7"
+    },
+    {
+      "path": "handoffs/T21/COVERAGE-CRAFTING-R39/receiver-r1/crafting.json",
+      "ref": "50a79b7070a0f853393dae60a88a1acebd90ac18",
+      "blob": "bd052903979f0b2559edc58449d0469f8d23847f"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    }
+  ],
+  "demands": [
+    {
+      "id": "Q1",
+      "question": "Determine whether a player can obtain items/consumables/barricade_advanced_item via manufacturing under applicable conditions",
+      "recipe": {
+        "key": "items/consumables/barricade_advanced_item",
+        "line": 3,
+        "costs": [
+          {
+            "count": "125.000",
+            "resource": "consumables_manufacturing"
+          }
+        ],
+        "definitionStatus": "unique_definition_candidate"
+      },
+      "requirements": [
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "relationship",
+          "definitionSelector": {
+            "kind": "relationship",
+            "selector": "declared-crafting-cost-group",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "key": "items/consumables/barricade_advanced_item"
+          },
+          "qualification": "native_declaration",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "relationship",
+          "definitionSelector": {
+            "kind": "relationship",
+            "selector": "positive-output-provider-declaration",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "native_declaration",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "mechanism",
+          "definitionSelector": {
+            "kind": "mechanism",
+            "selector": "effective-resource-supply",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "state",
+          "definitionSelector": {
+            "kind": "state",
+            "selector": "resource-stock-or-capacity",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "mechanism",
+          "definitionSelector": {
+            "kind": "mechanism",
+            "selector": "effective-manufacture",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "key": "items/consumables/barricade_advanced_item"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "Determine whether a player can obtain items/consumables/barricade_standard_item via manufacturing under applicable conditions",
+      "recipe": {
+        "key": "items/consumables/barricade_standard_item",
+        "line": 39,
+        "costs": [
+          {
+            "count": "100.000",
+            "resource": "consumables_manufacturing"
+          }
+        ],
+        "definitionStatus": "unique_definition_candidate"
+      },
+      "requirements": [
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "relationship",
+          "definitionSelector": {
+            "kind": "relationship",
+            "selector": "declared-crafting-cost-group",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "key": "items/consumables/barricade_standard_item"
+          },
+          "qualification": "native_declaration",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "relationship",
+          "definitionSelector": {
+            "kind": "relationship",
+            "selector": "positive-output-provider-declaration",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "native_declaration",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "mechanism",
+          "definitionSelector": {
+            "kind": "mechanism",
+            "selector": "effective-resource-supply",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "state",
+          "definitionSelector": {
+            "kind": "state",
+            "selector": "resource-stock-or-capacity",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "resource": "consumables_manufacturing"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        },
+        {
+          "scope": "riftbreaker",
+          "snapshot": {
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "archive": "packs/00_win_data.zip",
+          "kind": "mechanism",
+          "definitionSelector": {
+            "kind": "mechanism",
+            "selector": "effective-manufacture",
+            "definitionRef": null
+          },
+          "subjectSelector": {
+            "key": "items/consumables/barricade_standard_item"
+          },
+          "qualification": "effective",
+          "context": {
+            "archive": "packs/00_win_data.zip",
+            "mode": "unknown"
+          }
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"mechanism\",\"selector\":\"effective-manufacture\"},\"kind\":\"mechanism\",\"qualification\":\"effective\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"key\":\"items/consumables/barricade_advanced_item\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "mechanism",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-manufacture",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "qualification": "effective",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q1"
+      ],
+      "id": "KTC2-SHARED-1",
+      "evidenceStatus": "unresolved",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": null,
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "effective",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-manufacture",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "knownProjection": false,
+        "missing": "applicable conditions, state variables, consumer behavior, effects, timing and constraints"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "trace actual native consumer and condition/effect context; preserve engine boundary and unknowns",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"mechanism\",\"selector\":\"effective-manufacture\"},\"kind\":\"mechanism\",\"qualification\":\"effective\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"key\":\"items/consumables/barricade_standard_item\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "mechanism",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-manufacture",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "qualification": "effective",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q2"
+      ],
+      "id": "KTC2-SHARED-2",
+      "evidenceStatus": "unresolved",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": null,
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "effective",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-manufacture",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "knownProjection": false,
+        "missing": "applicable conditions, state variables, consumer behavior, effects, timing and constraints"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "trace actual native consumer and condition/effect context; preserve engine boundary and unknowns",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"mechanism\",\"selector\":\"effective-resource-supply\"},\"kind\":\"mechanism\",\"qualification\":\"effective\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"resource\":\"consumables_manufacturing\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "mechanism",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-resource-supply",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "qualification": "effective",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q1",
+        "Q2"
+      ],
+      "id": "KTC2-SHARED-3",
+      "evidenceStatus": "unresolved",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": null,
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "effective",
+        "definitionSelector": {
+          "kind": "mechanism",
+          "selector": "effective-resource-supply",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "knownProjection": false,
+        "missing": "applicable conditions, state variables, consumer behavior, effects, timing and constraints"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "resource": "consumables_manufacturing"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "trace actual native consumer and condition/effect context; preserve engine boundary and unknowns",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"relationship\",\"selector\":\"declared-crafting-cost-group\"},\"kind\":\"relationship\",\"qualification\":\"native_declaration\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"key\":\"items/consumables/barricade_advanced_item\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "relationship",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "declared-crafting-cost-group",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "qualification": "native_declaration",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q1"
+      ],
+      "id": "KTC2-SHARED-4",
+      "evidenceStatus": "candidate",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": {
+        "line": 3,
+        "costs": [
+          {
+            "count": "125.000",
+            "resource": "consumables_manufacturing"
+          }
+        ],
+        "definitionStatus": "unique_definition_candidate"
+      },
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "native_declaration",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "declared-crafting-cost-group",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "knownProjection": true,
+        "missing": "applicable registered definition, precise native parent context and claim adjudication"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "key": "items/consumables/barricade_advanced_item"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "reuse pinned table or building projection; obtain exact parent/occurrence if qualification insufficient",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"relationship\",\"selector\":\"declared-crafting-cost-group\"},\"kind\":\"relationship\",\"qualification\":\"native_declaration\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"key\":\"items/consumables/barricade_standard_item\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "relationship",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "declared-crafting-cost-group",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "qualification": "native_declaration",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q2"
+      ],
+      "id": "KTC2-SHARED-5",
+      "evidenceStatus": "candidate",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": {
+        "line": 39,
+        "costs": [
+          {
+            "count": "100.000",
+            "resource": "consumables_manufacturing"
+          }
+        ],
+        "definitionStatus": "unique_definition_candidate"
+      },
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "native_declaration",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "declared-crafting-cost-group",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "knownProjection": true,
+        "missing": "applicable registered definition, precise native parent context and claim adjudication"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "key": "items/consumables/barricade_standard_item"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "reuse pinned table or building projection; obtain exact parent/occurrence if qualification insufficient",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"relationship\",\"selector\":\"positive-output-provider-declaration\"},\"kind\":\"relationship\",\"qualification\":\"native_declaration\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"resource\":\"consumables_manufacturing\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "relationship",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "positive-output-provider-declaration",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "qualification": "native_declaration",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q1",
+        "Q2"
+      ],
+      "id": "KTC2-SHARED-6",
+      "evidenceStatus": "candidate",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": [
+        {
+          "name": "buildings/main/armory_lvl_5",
+          "member": "entities/buildings/main/armory_lvl_5.ent",
+          "occurrence": 1,
+          "sha256": "ff94fc6e8290a3fdce5eaf5a3a2adfe401c3650d505a5237386262077500746a",
+          "output": {
+            "resource": "consumables_manufacturing",
+            "value": "10"
+          }
+        },
+        {
+          "name": "buildings/main/armory_lvl_4",
+          "member": "entities/buildings/main/armory_lvl_4.ent",
+          "occurrence": 1,
+          "sha256": "df6f56c5308c4b99d4eeec78b217020148cede90e3a502a95d5e810793e7f06c",
+          "output": {
+            "resource": "consumables_manufacturing",
+            "value": "7.5"
+          }
+        },
+        {
+          "name": "buildings/main/armory_lvl_3",
+          "member": "entities/buildings/main/armory_lvl_3.ent",
+          "occurrence": 1,
+          "sha256": "c083c93c1053dc5c2a29e41f839b66f8aeba589e841acea1eb417109c7e163d1",
+          "output": {
+            "resource": "consumables_manufacturing",
+            "value": "5"
+          }
+        },
+        {
+          "name": "buildings/main/armory",
+          "member": "entities/buildings/main/armory.ent",
+          "occurrence": 1,
+          "sha256": "a42ff446672b5c420c9eae9f88e9d09b3aa87c62d1d58cf085536b34e612e241",
+          "output": {
+            "resource": "consumables_manufacturing",
+            "value": "1.5"
+          }
+        },
+        {
+          "name": "buildings/main/armory_lvl_2",
+          "member": "entities/buildings/main/armory_lvl_2.ent",
+          "occurrence": 1,
+          "sha256": "f421f1ae3c9adeea256a06fb7b8f3b20d695cec5fada3f7ed2e2bbea26e062f6",
+          "output": {
+            "resource": "consumables_manufacturing",
+            "value": "2.5"
+          }
+        }
+      ],
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "native_declaration",
+        "definitionSelector": {
+          "kind": "relationship",
+          "selector": "positive-output-provider-declaration",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "knownProjection": true,
+        "missing": "applicable registered definition, precise native parent context and claim adjudication"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "resource": "consumables_manufacturing"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "reuse pinned table or building projection; obtain exact parent/occurrence if qualification insufficient",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    },
+    {
+      "key": "{\"archive\":\"packs/00_win_data.zip\",\"context\":{\"archive\":\"packs/00_win_data.zip\",\"mode\":\"unknown\"},\"definitionSelector\":{\"definitionRef\":null,\"kind\":\"state\",\"selector\":\"resource-stock-or-capacity\"},\"kind\":\"state\",\"qualification\":\"effective\",\"scope\":\"riftbreaker\",\"snapshot\":{\"appid\":\"780310\",\"buildid\":\"22623738\"},\"subjectSelector\":{\"resource\":\"consumables_manufacturing\"}}",
+      "target": {
+        "scope": "riftbreaker",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "kind": "state",
+        "definitionSelector": {
+          "kind": "state",
+          "selector": "resource-stock-or-capacity",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "qualification": "effective",
+        "context": {
+          "archive": "packs/00_win_data.zip",
+          "mode": "unknown"
+        }
+      },
+      "origins": [
+        "Q1",
+        "Q2"
+      ],
+      "id": "KTC2-SHARED-7",
+      "evidenceStatus": "unresolved",
+      "registryStatus": "unregistered_or_outside_known_scope",
+      "detail": null,
+      "demandSatisfied": false,
+      "analyzeObligation": {
+        "kind": "analyze.claim",
+        "requiredQualification": "effective",
+        "definitionSelector": {
+          "kind": "state",
+          "selector": "resource-stock-or-capacity",
+          "definitionRef": null
+        },
+        "subjectSelector": {
+          "resource": "consumables_manufacturing"
+        },
+        "knownProjection": false,
+        "missing": "applicable conditions, state variables, consumer behavior, effects, timing and constraints"
+      },
+      "sourceRequest": {
+        "kind": "AcquireRequest",
+        "snapshotConstraint": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "scope": {
+          "archive": "packs/00_win_data.zip"
+        },
+        "selector": {
+          "resource": "consumables_manufacturing"
+        },
+        "allowedOperation": "authorized static evidence only; no new access implied",
+        "neededContext": "trace actual native consumer and condition/effect context; preserve engine boundary and unknowns",
+        "completeness": "named target sufficiency; not whole game",
+        "status": "prospective_not_executed"
+      }
+    }
+  ],
+  "summary": {
+    "initialObligations": 10,
+    "unique": 7,
+    "shared": 3,
+    "duplicateOriginsPreserved": 3,
+    "sourceRequests": 7,
+    "actualNewRequestsExecuted": 0,
+    "guideSatisfied": 0
+  },
+  "checks": {
+    "twoRecipes": true,
+    "tenBeforeMerge": true,
+    "sevenUnique": true,
+    "threeShared": true,
+    "provenanceRetained": true,
+    "orderInvariant": true,
+    "variantDistinct": true,
+    "qualificationDistinct": true,
+    "staticCannotSatisfyEffective": true,
+    "noFakeDefinition": true,
+    "allCrossDomain": true,
+    "providerFive": true,
+    "noFullGuide": true,
+    "knownAcceptedIndex": true
+  },
+  "limits": [
+    "Two researcher-selected questions on real native projections; not user-provided gameplay goals or independent AI.",
+    "Candidate source-derived targets are not formal admitted definitions or runtime facts. Native provider declarations and effective supply distinct.",
+    "Shared resource state/effective supply may ultimately be qualified by player/mode or other context; unknown retained. Key merge only same scope and required qualification; no universal cross-context equivalence.",
+    "Prospective requests are not dispatched; do not manufacture source.search records."
+  ]
+}
