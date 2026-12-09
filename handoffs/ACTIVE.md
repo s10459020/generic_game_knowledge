@@ -1,5 +1,11 @@
 # GGK｜ACTIVE handoff update
 
+## Current — idle (T20 LOCAL-INTEGRATION-R14 bounded return)
+- Return commit [5d538e2d3a661ca51a58af712a82806b8b4f6d1c](https://github.com/s10459020/generic_game_knowledge/commit/5d538e2d3a661ca51a58af712a82806b8b4f6d1c), payload commit [b801dd24daf28ddb23e7a69d13119ac4e20c066f](https://github.com/s10459020/generic_game_knowledge/commit/b801dd24daf28ddb23e7a69d13119ac4e20c066f); parent fixed REQUEST [e5548639cafbe301f37684002939da54a968b868](https://github.com/s10459020/generic_game_knowledge/commit/e5548639cafbe301f37684002939da54a968b868); branch `handoff/arc-06`; return `handoffs/T20/LOCAL-INTEGRATION-R14/return/INDEX.json`.
+- Reused R12/R13 evidence as a bounded candidate overlay: R13 relative accounting is 3 new identities, 174 repeated lines and 138 added lines. Repeat application is no-op; same-revision conflict is rejected; archive variants and missing ranges stay separated/incomplete.
+- R14 repaired the R13 build-time fallback overclaim and absent building_base range, consumed the corrected result in a follow-up Guide query, and preserved canonical separation because the fixed manifest path returned 404. Independent static check 12/12 PASS; package check 11/11 PASS. No native reread, runtime/gameplay, modification, new access, restricted publication, canonical adoption, formal closure or release. Same Codex context; no independent-AI acceptance claimed.
+- Await a new ACTIVE entry.
+
 ## Current — ready (T20 LOCAL-INTEGRATION-R14)
 - Fixed REQUEST `handoffs/T20/LOCAL-INTEGRATION-R14/REQUEST.md` @ `e5548639cafbe301f37684002939da54a968b868`, blob `6c397a517b2acc5197bb737ba9fdd6a6a345a3d4`; branch `handoff/arc-06`; return `handoffs/T20/LOCAL-INTEGRATION-R14/return/INDEX.json`.
 - R13 bounded review @55c6f7d0b59b10fa0455ccfb6cb95932440fc8f0. Trial autonomous research plus reuse, candidate integration, subsequent consumption and maintenance using existing R3 entry and coverage helper; no prescribed game answer. Distinguish repeated evidence from new knowledge and necessary verification.
