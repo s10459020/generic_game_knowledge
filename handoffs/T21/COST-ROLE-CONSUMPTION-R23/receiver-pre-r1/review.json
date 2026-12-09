@@ -410,7 +410,7 @@
       }
     ]
   },
-  "querySource": "function query({action,archive,budget,withdraw=[]}){const removed=new Set(withdraw);if(![\"research\",\"construction\",\"manufacture\"].includes(action))return {state:\"invalid_action\"};if(action===\"research\"&&!matches.some(x=>x.archive===archive))return {state:\"unknown_variant\"};if(action===\"construction\"&&archive!==\"packs/00_win_data.zip\")return {state:\"unknown_variant\"};let rows=action===\"research\"?roles.research.filter(r=>r.archive===archive):action===\"construction\"?roles.construction:[];if(!rows.length||rows.some(r=>removed.has(r.recordRef.id)))return {state:\"insufficient_evidence\"};let missing=rows.filter(r=>!Object.hasOwn(budget,r.resource)||!Number.isFinite(budget[r.resource])||budget[r.resource]<Number(r.token)).map(r=>r.resource);return {state:missing.length?\"declared_threshold_not_met\":\"declared_threshold_met\",missing,role:action,effectivePayment:\"unknown\",refs:[...new Set(rows.map(r=>r.recordRef.id))]};}",
+  "querySource": "function query({action,archive,budget,withdraw=[]}){if(![\"research\",\"construction\",\"manufacture\"].includes(action))return {state:\"invalid_action\"};if(!budget||typeof budget!==\"object\"||Array.isArray(budget))return {state:\"invalid_budget\"};const removed=new Set(withdraw);if(action===\"research\"&&!matches.some(x=>x.archive===archive))return {state:\"unknown_variant\"};if(action===\"construction\"&&archive!==\"packs/00_win_data.zip\")return {state:\"unknown_variant\"};let rows=action===\"research\"?roles.research.filter(r=>r.archive===archive):action===\"construction\"?roles.construction:[];if(!rows.length||rows.some(r=>removed.has(r.recordRef.id)))return {state:\"insufficient_evidence\"};const unknown=rows.filter(r=>!Object.hasOwn(budget,r.resource)||budget[r.resource]===null).map(r=>r.resource);if(rows.some(r=>Object.hasOwn(budget,r.resource)&&budget[r.resource]!==null&&(!Number.isFinite(budget[r.resource])||budget[r.resource]<0)))return {state:\"invalid_budget\"};const missing=rows.filter(r=>Number.isFinite(budget[r.resource])&&budget[r.resource]<Number(r.token)).map(r=>r.resource);return {state:missing.length?\"declared_threshold_not_met\":unknown.length?\"unknown_budget\":\"declared_threshold_met\",missing,unknown,role:action,effectivePayment:\"unknown\",refs:[...new Set(rows.map(r=>r.recordRef.id))]};}",
   "cases": [
     {
       "input": {
@@ -426,6 +426,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "research",
         "effectivePayment": "unknown",
         "refs": [
@@ -448,6 +449,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "research",
         "effectivePayment": "unknown",
         "refs": [
@@ -470,6 +472,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "research",
         "effectivePayment": "unknown",
         "refs": [
@@ -494,6 +497,7 @@
         "missing": [
           "ferdonite"
         ],
+        "unknown": [],
         "role": "research",
         "effectivePayment": "unknown",
         "refs": [
@@ -530,6 +534,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "construction",
         "effectivePayment": "unknown",
         "refs": [
@@ -552,6 +557,7 @@
         "missing": [
           "carbonium"
         ],
+        "unknown": [],
         "role": "construction",
         "effectivePayment": "unknown",
         "refs": [
@@ -594,6 +600,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "construction",
         "effectivePayment": "unknown",
         "refs": [
@@ -635,6 +642,7 @@
       "result": {
         "state": "declared_threshold_met",
         "missing": [],
+        "unknown": [],
         "role": "research",
         "effectivePayment": "unknown",
         "refs": [
@@ -642,6 +650,112 @@
         ]
       },
       "expected": "declared_threshold_met"
+    },
+    {
+      "input": {
+        "action": "research",
+        "archive": "packs/00_win_data.zip",
+        "budget": {
+          "carbonium": 10000,
+          "steel": 10000,
+          "titanium": 4000
+        }
+      },
+      "expected": "unknown_budget",
+      "result": {
+        "state": "unknown_budget",
+        "missing": [],
+        "unknown": [
+          "ferdonite"
+        ],
+        "role": "research",
+        "effectivePayment": "unknown",
+        "refs": [
+          "riftbreaker:r18:observation:balanced-scope"
+        ]
+      }
+    },
+    {
+      "input": {
+        "action": "research",
+        "archive": "packs/00_win_data.zip",
+        "budget": {
+          "carbonium": 10000,
+          "steel": 10000,
+          "titanium": 4000,
+          "ferdonite": null
+        }
+      },
+      "expected": "unknown_budget",
+      "result": {
+        "state": "unknown_budget",
+        "missing": [],
+        "unknown": [
+          "ferdonite"
+        ],
+        "role": "research",
+        "effectivePayment": "unknown",
+        "refs": [
+          "riftbreaker:r18:observation:balanced-scope"
+        ]
+      }
+    },
+    {
+      "input": {
+        "action": "research",
+        "archive": "packs/00_win_data.zip",
+        "budget": {
+          "carbonium": 10000,
+          "steel": 10000,
+          "titanium": 4000,
+          "ferdonite": 0
+        }
+      },
+      "expected": "declared_threshold_not_met",
+      "result": {
+        "state": "declared_threshold_not_met",
+        "missing": [
+          "ferdonite"
+        ],
+        "unknown": [],
+        "role": "research",
+        "effectivePayment": "unknown",
+        "refs": [
+          "riftbreaker:r18:observation:balanced-scope"
+        ]
+      }
+    },
+    {
+      "input": {
+        "action": "research",
+        "archive": "packs/00_win_data.zip",
+        "budget": {
+          "carbonium": 10000,
+          "steel": 10000,
+          "titanium": 4000,
+          "ferdonite": "2000"
+        }
+      },
+      "expected": "invalid_budget",
+      "result": {
+        "state": "invalid_budget"
+      }
+    },
+    {
+      "input": {
+        "action": "research",
+        "archive": "packs/00_win_data.zip",
+        "budget": {
+          "carbonium": 10000,
+          "steel": 10000,
+          "titanium": 4000,
+          "ferdonite": -1
+        }
+      },
+      "expected": "invalid_budget",
+      "result": {
+        "state": "invalid_budget"
+      }
     }
   ],
   "checks": {
@@ -652,13 +766,16 @@
     "budgetCases": true,
     "researchShortfall": true,
     "constructionShortfall": true,
-    "noPaymentClaim": true
+    "noPaymentClaim": true,
+    "unknownBudgetDistinct": true
   },
   "limits": [
     "ResearchCost is a native structural role, not proof of effective research payment or unlock.",
     "The formal construction fields are declared tokens; resource dimensions, units and basis remain unknown.",
     "No pooled budget, no cross-snapshot effective totals, no positive manufacturing cost inference from table name.",
     "Only three exact target blocks (12 occurrences) have recovered roles here; other flat entries unadjudicated by this study.",
-    "Same GPT; no new native acquisition or independent AI; source record dependency links remain coarse."
-  ]
+    "Same GPT; no new native acquisition or independent AI; source record dependency links remain coarse.",
+    "Budget inputs are hypothetical comparable tokens for one action, not actual inventories or payments. Missing amount is unknown."
+  ],
+  "revisionNote": "r2 distinguishes absent/null budget from explicit zero and rejects invalid budget; resource-token comparisons remain conditional on explicit numeric comparability. No resource pooling or effective payment claim."
 }
