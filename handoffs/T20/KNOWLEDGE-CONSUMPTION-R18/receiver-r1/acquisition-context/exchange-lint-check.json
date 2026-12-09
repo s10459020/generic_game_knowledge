@@ -1,0 +1,126 @@
+{
+  "schema": "ggk.experimental.exchange-lint-check.r1",
+  "pins": {
+    "entry": {
+      "path": "handoffs/T20/KNOWLEDGE-CONSUMPTION-R18/receiver-r1/acquisition-context/ENTRY.json",
+      "ref": "2fdadef1a2fe5cb97eb71a6f96c77a47dc57d695",
+      "blob": "7065350a7e9c2396ad06b323d0bbf85813908aa8"
+    },
+    "contribution": {
+      "path": "handoffs/T20/KNOWLEDGE-CONSUMPTION-R18/receiver-r1/acquisition-context/CONTRIBUTION.json",
+      "ref": "64b8a7121577188026a1f752cf04348842a8b047",
+      "blob": "c5f062d4e51d87103f0ffd421e493688097e5908"
+    },
+    "old": {
+      "path": "handoffs/T20/ACQUISITION-CONTEXT-R17/return/CONTRIBUTION.json",
+      "ref": "e902a73d5c1fe4e8977c366ed4f308ca202e6473",
+      "blob": "c1aa4aa55cb64aac83d508e4950a0111c0e767c5"
+    },
+    "manifest": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    }
+  },
+  "program": {
+    "path": "handoffs/T20/KNOWLEDGE-CONSUMPTION-R18/receiver-r1/acquisition-context/exchange-lint.js",
+    "ref": "e0c7f7ed47f132f33e94788bfcf9f1babcd48430",
+    "blob": "42797fae1541bb3cb729b391b780acbc24a00867"
+  },
+  "good": {
+    "ok": true,
+    "recordCount": 22,
+    "errors": [],
+    "limits": "Bounded exchange lint for seven named kinds and fixed GitHub refs; not full R3 schema, native evidence, definition applicability, or semantic acceptance."
+  },
+  "original": {
+    "ok": false,
+    "recordCount": 11,
+    "errorCount": 180,
+    "firstIssues": [
+      {
+        "path": "contribution",
+        "issue": "missing definitionRevisionRefs"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing schema"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing context"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing inputs"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing evidence"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing coverage"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "outer identity mismatch"
+      },
+      {
+        "path": "riftbreaker:locator:r17:ferdonite:crafting-target",
+        "issue": "missing or unlisted snapshot/revision"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "missing_context",
+      "rejected": true,
+      "firstIssue": {
+        "path": "riftbreaker:locator:r17-reported-loot:0",
+        "issue": "missing context"
+      }
+    },
+    {
+      "name": "wrong_ref_revision",
+      "rejected": true,
+      "firstIssue": {
+        "path": "riftbreaker:observation:r17-loot-sample:0:ferdonite",
+        "issue": "unresolved input ref"
+      }
+    },
+    {
+      "name": "invalid_status",
+      "rejected": true,
+      "firstIssue": {
+        "path": "riftbreaker:acquisition:r17-reported-loot:0",
+        "issue": "invalid status"
+      }
+    },
+    {
+      "name": "missing_observation_parent",
+      "rejected": true,
+      "firstIssue": {
+        "path": "riftbreaker:observation:r17-loot-sample:0:ferdonite",
+        "issue": "content missing parentContext"
+      }
+    },
+    {
+      "name": "wrong_base_manifest",
+      "rejected": true,
+      "firstIssue": {
+        "path": "baseManifestRef",
+        "issue": "must use exact fixed manifest"
+      }
+    },
+    {
+      "name": "duplicate_record_id",
+      "rejected": true,
+      "firstIssue": {
+        "path": "riftbreaker:locator:r17-reported-loot:0",
+        "issue": "invalid or duplicate id"
+      }
+    }
+  ],
+  "limits": "Same GPT code-mode tests on actual fixed contribution and mutations. Does not independently confirm source semantics or entire R3."
+}
