@@ -1,0 +1,586 @@
+{
+  "research": "Goal-directed external seed alternatives and rare-mine interpretation sensitivity",
+  "source": {
+    "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R9/receiver-r1/construction-bootstrap-capability.json",
+    "ref": "04ec862f9005df069ae822747274e03db8065de0",
+    "scope": 311,
+    "modeledBuildings": 304
+  },
+  "assumptions": [
+    "HQ already reachable; its declared output grants abstract energy capability. Each initial material seed is an abstract available token, not a sufficient amount. Each seeded vein supplies both a site and resource token in this experiment; no other environment or stock seeded. Rules monotone, retain constructed buildings, ignore consumption, effective tech/payment/timing/activation; exact names in selected R9 model only. RequireToken unresolved blocks construction. Target means a modeled production rule fires, not stock already seeded.",
+    "Rare mine alternatives: all-four requires all four site/input tokens and outputs all; name-pair assumes matching stem; order-pair assumes ordered rows (titanium and palladium positions differ); any-all assumes any selected vein supports all output tokens. None is established actual behavior."
+  ],
+  "seeds": [
+    "carbonium",
+    "steel",
+    "carbon_vein",
+    "iron_vein",
+    "uranium_ore_vein",
+    "titanium_vein",
+    "palladium_vein",
+    "cobalt_vein"
+  ],
+  "goalsets": [
+    [
+      "carbonium"
+    ],
+    [
+      "steel"
+    ],
+    [
+      "carbonium",
+      "steel"
+    ],
+    [
+      "titanium"
+    ],
+    [
+      "palladium"
+    ],
+    [
+      "uranium"
+    ],
+    [
+      "plasma"
+    ],
+    [
+      "carbonium",
+      "steel",
+      "uranium",
+      "plasma"
+    ]
+  ],
+  "minimal": {
+    "all-four": {
+      "carbonium": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "carbonium+steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "titanium": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ]
+      ],
+      "palladium": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ]
+      ],
+      "uranium": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ]
+      ],
+      "plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ]
+      ],
+      "carbonium+steel+uranium+plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein",
+          "palladium_vein",
+          "cobalt_vein"
+        ]
+      ]
+    },
+    "name-pair": {
+      "carbonium": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "carbonium+steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "titanium": [
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ]
+      ],
+      "palladium": [
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ]
+      ],
+      "uranium": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ]
+      ],
+      "plasma": [
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ]
+      ],
+      "carbonium+steel+uranium+plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "palladium_vein"
+        ]
+      ]
+    },
+    "order-pair": {
+      "carbonium": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "carbonium+steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "titanium": [
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ]
+      ],
+      "palladium": [
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ]
+      ],
+      "uranium": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ]
+      ],
+      "plasma": [
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ]
+      ],
+      "carbonium+steel+uranium+plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein",
+          "titanium_vein"
+        ]
+      ]
+    },
+    "any-all": {
+      "carbonium": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "carbonium+steel": [
+        [
+          "carbonium"
+        ],
+        [
+          "steel"
+        ]
+      ],
+      "titanium": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ],
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ],
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ],
+        [
+          "carbonium",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "cobalt_vein"
+        ]
+      ],
+      "palladium": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ],
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ],
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ],
+        [
+          "carbonium",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "cobalt_vein"
+        ]
+      ],
+      "uranium": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ],
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ],
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ],
+        [
+          "carbonium",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "cobalt_vein"
+        ]
+      ],
+      "plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ],
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ],
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ],
+        [
+          "carbonium",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "cobalt_vein"
+        ]
+      ],
+      "carbonium+steel+uranium+plasma": [
+        [
+          "carbonium",
+          "uranium_ore_vein"
+        ],
+        [
+          "steel",
+          "uranium_ore_vein"
+        ],
+        [
+          "carbonium",
+          "titanium_vein"
+        ],
+        [
+          "steel",
+          "titanium_vein"
+        ],
+        [
+          "carbonium",
+          "palladium_vein"
+        ],
+        [
+          "steel",
+          "palladium_vein"
+        ],
+        [
+          "carbonium",
+          "cobalt_vein"
+        ],
+        [
+          "steel",
+          "cobalt_vein"
+        ]
+      ]
+    }
+  },
+  "samplePaths": {
+    "name-pair": {
+      "seeds": [
+        "carbonium",
+        "uranium_ore_vein",
+        "palladium_vein"
+      ],
+      "produced": [
+        "ammo_manufacturing",
+        "carbonium",
+        "consumables_manufacturing",
+        "download",
+        "energy",
+        "palladium",
+        "plasma",
+        "player_ammo_manufacturing",
+        "steel",
+        "uranium",
+        "uranium_ore"
+      ],
+      "witness": {
+        "p:energy": {
+          "building": "buildings/energy/wind_turbine",
+          "inputs": []
+        },
+        "p:steel": {
+          "building": "buildings/resources/ironium_synthesizer",
+          "inputs": [
+            "energy"
+          ]
+        },
+        "p:uranium_ore": {
+          "building": "buildings/resources/rare_element_mine",
+          "inputs": [
+            "energy",
+            "uranium_ore_vein"
+          ]
+        },
+        "p:palladium": {
+          "building": "buildings/resources/rare_element_mine",
+          "inputs": [
+            "energy",
+            "palladium_vein"
+          ]
+        },
+        "p:uranium": {
+          "building": "buildings/resources/uranium_centrifuge",
+          "inputs": [
+            "energy",
+            "uranium_ore"
+          ]
+        },
+        "p:plasma": {
+          "building": "buildings/resources/ionizer",
+          "inputs": [
+            "energy",
+            "palladium"
+          ]
+        },
+        "p:carbonium": {
+          "building": "buildings/resources/carbonium_synthesizer",
+          "inputs": [
+            "energy"
+          ]
+        }
+      }
+    }
+  },
+  "implications": [
+    "Need for startup stock depends on synthesizer routes and HQ assumption. Do not equate abstract seed tokens to quantities.",
+    "Compare interpretations using goals rather than investigate all 114 candidate knowledge obligations. Prioritize selection/pairing only when it changes the chosen goal or route.",
+    "Actual material availability, site conditions and effective transition remain open."
+  ]
+}
