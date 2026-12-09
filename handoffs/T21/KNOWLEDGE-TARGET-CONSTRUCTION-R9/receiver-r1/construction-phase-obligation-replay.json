@@ -1,0 +1,374 @@
+{
+  "schema": "ggk.research.ktc.r9.construction-phase-obligation-replay",
+  "authority": "bounded selected source-window evidence and conditional expressions; no actual transition",
+  "pins": [
+    {
+      "path": "handoffs/T20/GUIDE-FORMALIZATION-R21/return/SOURCE_EVIDENCE.json",
+      "ref": "12e2860a0a9e07947d25b5ff937758f37423712f",
+      "blob": "9572bcd96db35c522caec5d30b3a4902910afee2"
+    },
+    {
+      "path": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/SOURCE_EXTRACT.json",
+      "ref": "e7090f97c3b85a7d3c7517a9537a77843f0d2092",
+      "blob": "f0aeaa17d2c69fcf100c8639569d5c1ce962a971"
+    },
+    {
+      "path": "handoffs/T21/INITIAL-RESOURCE-R37/receiver-r1/award-bridge.json",
+      "ref": "04ec862f9005df069ae822747274e03db8065de0",
+      "blob": "46c5c587831a349b294dc09dd6e286475988a9d0"
+    },
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R9/receiver-r1/first-activation-countermodel.json",
+      "ref": "1cadff6fa635d1faceb060a0453859d607768463",
+      "blob": "f0283efef9ed0d321f8d930078cb29d645d866a1"
+    }
+  ],
+  "facts": {
+    "engineGuard": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 20,
+      "token": "BuildingService.CalculateBuildTime"
+    },
+    "engineReturn": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 21,
+      "token": "BuildingService:CalculateBuildTime( self.parent )"
+    },
+    "defaultTime": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 24,
+      "token": "GetFloatOrDefault( \"building_time\", 1 )"
+    },
+    "fallback": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 25,
+      "token": "time * BuildingService:GetBuildingSpeedMultiplier() * DifficultyService:GetBuildingSpeedMultiplier()"
+    },
+    "durationSetup": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 58,
+      "token": "math.max( 0.1, self:CalculateBuildingBuildTime( self.data ) )"
+    },
+    "materials": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 59,
+      "token": "self:GetMaterials()"
+    },
+    "buildEvent": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 157,
+      "token": "_OnBuild(evt)"
+    },
+    "eventStatus": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 158,
+      "token": "self.buildingFinished = 2"
+    },
+    "upgradeFlag": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 159,
+      "token": "evt:GetUpgrading()"
+    },
+    "pause": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 248,
+      "token": "PauseGuiTimer"
+    },
+    "waitSpace": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 250,
+      "token": "ChangeState(\"wait_for_space\")"
+    },
+    "resume": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 275,
+      "token": "ResumeGuiTimer"
+    },
+    "buildingEnter": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 295,
+      "token": "_OnBuildingEnter"
+    },
+    "enterStatus": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 297,
+      "token": "self.buildingFinished = 1"
+    },
+    "recalculate": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 310,
+      "token": "self:CalculateBuildingBuildTime( database )"
+    },
+    "limit": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 312,
+      "token": "state:SetDurationLimit( self.buildingTime )"
+    },
+    "laterStatus": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 376,
+      "token": "self.buildingFinished = 0"
+    },
+    "hide": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 374,
+      "token": "ChangeState(\"hide_scaffolding\")"
+    },
+    "hideDuration": {
+      "member": "lua/buildings/building_creator.lua",
+      "memberSha256": "8ce1135cbb68970d4c48b8bd73b60284f3126bb9becf3701633b1ac6521346c2",
+      "line": 677,
+      "token": "self.extendLength * 2"
+    }
+  },
+  "downstream": {
+    "member": "lua/buildings/drone_spawner_building.lua",
+    "sha": "4e3d87d9ff02471b29a37603070cd19557af1898506f7a6697d63b04e7008fe2",
+    "occurrenceCount": 1,
+    "lines": [
+      {
+        "line": 88,
+        "text": "function drone_spawner_building:OnBuildingEnd()"
+      },
+      {
+        "line": 89,
+        "text": "\tself:SpawnLandingSpots()"
+      },
+      {
+        "line": 90,
+        "text": "\tself:SpawnDrones()"
+      },
+      {
+        "line": 91,
+        "text": "end"
+      }
+    ]
+  },
+  "demands": [
+    {
+      "id": "initial_stock",
+      "kind": "app.state_snapshot",
+      "requires": [
+        "stock holder",
+        "resource identity",
+        "actual amount",
+        "scenario/variant"
+      ],
+      "status": "unknown"
+    },
+    {
+      "id": "construction_declaration",
+      "kind": "game.property",
+      "requires": [
+        "selected default entry",
+        "exact subject"
+      ],
+      "status": "literal_projection_supported"
+    },
+    {
+      "id": "access",
+      "kind": "game.relationship_or_mechanism",
+      "requires": [
+        "award literal",
+        "effective permission",
+        "initial research state",
+        "site/require applicability"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "payment",
+      "kind": "game.mechanism",
+      "requires": [
+        "actual payment transaction",
+        "payer",
+        "resource identity and amount",
+        "failure/rollback"
+      ],
+      "status": "unknown"
+    },
+    {
+      "id": "duration",
+      "kind": "analyze.source_expression",
+      "requires": [
+        "engine availability",
+        "database binding",
+        "multipliers",
+        "numeric meaning",
+        "state scheduling"
+      ],
+      "status": "conditional_expression_supported"
+    },
+    {
+      "id": "completion",
+      "kind": "game.mechanism",
+      "requires": [
+        "full state transition",
+        "successful construction",
+        "actual completion event"
+      ],
+      "status": "unknown"
+    },
+    {
+      "id": "activation",
+      "kind": "analyze.source_call",
+      "requires": [
+        "completion event binding",
+        "OnBuildingEnd body",
+        "spawn and engine success"
+      ],
+      "status": "partial_source_visible"
+    }
+  ],
+  "examples": [
+    {
+      "context": {
+        "engine": false,
+        "dataBinding": true,
+        "buildingTime": 10,
+        "speed": 0.5,
+        "difficulty": 2
+      },
+      "result": {
+        "status": "conditional_expression_value",
+        "value": 10,
+        "effective": "unknown"
+      }
+    },
+    {
+      "context": {
+        "engine": false,
+        "dataBinding": true,
+        "buildingTime": 2.5,
+        "speed": 2,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "conditional_expression_value",
+        "value": 5,
+        "effective": "unknown"
+      }
+    },
+    {
+      "context": {
+        "engine": false,
+        "dataBinding": true,
+        "buildingTime": 0.01,
+        "speed": 1,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "conditional_expression_value",
+        "value": 0.1,
+        "effective": "unknown"
+      }
+    },
+    {
+      "context": {
+        "engine": false,
+        "dataBinding": true,
+        "speed": 1,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "conditional_expression_value",
+        "value": 1,
+        "effective": "unknown"
+      }
+    },
+    {
+      "context": {
+        "engine": true,
+        "dataBinding": true,
+        "buildingTime": 10,
+        "speed": 1,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "opaque_engine_return",
+        "value": "unknown"
+      }
+    },
+    {
+      "context": {
+        "engine": null,
+        "dataBinding": true,
+        "buildingTime": 10,
+        "speed": 1,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "unknown_branch"
+      }
+    },
+    {
+      "context": {
+        "engine": false,
+        "dataBinding": false,
+        "buildingTime": 10,
+        "speed": 1,
+        "difficulty": 1
+      },
+      "result": {
+        "status": "unknown_inputs"
+      }
+    }
+  ],
+  "negative": {
+    "removeFallback": {
+      "status": "unknown_missing_evidence"
+    },
+    "removeEngineBranch": {
+      "status": "unknown_missing_evidence"
+    },
+    "removeClamp": {
+      "status": "unknown_missing_evidence"
+    },
+    "removeUnrelatedMaterials": {
+      "status": "conditional_expression_value",
+      "value": 10,
+      "effective": "unknown"
+    }
+  },
+  "checks": {
+    "engineBranch": true,
+    "unknownBranch": true,
+    "missingBinding": true,
+    "fallback": true,
+    "clamp": true,
+    "default": true,
+    "withdrawal": true,
+    "notPayment": true,
+    "stateCodesNotAssumed": true,
+    "activationBody": true,
+    "noInitialAward": true,
+    "sixLiteralBridges": true
+  },
+  "findings": [
+    "Build time has opaque engine path or explicit fallback with database literal and two multipliers. The selected call sites clamp the calculation at 0.1. No same-unit/effective total duration or selected building cost-entry binding established.",
+    "There is a wait-for-space transition and GUI timer pause/resume in selected windows. A state duration limit does not prove total elapsed build completion. buildingFinished codes are assigned at multiple stages; their semantic meanings and exact terminal condition not proven.",
+    "GetMaterials() occurs alongside graphics/visual material handling; do not treat it as payment evidence. No actual cost deduction, successful event binding, or proof of activation from construction completion. R24 collector OnBuildingEnd body is downstream candidate, not verified event wiring.",
+    "R37 initial item award and R9 research award joins remain literal, not actual initial stock/permission."
+  ],
+  "limits": [
+    "No original reread or independent AI. Synthetic fallback expression tests use chosen finite numbers, not game values. No exact full function parent around R21 lines 19-26 and no complete state machine. No framework, task or canonical change."
+  ]
+}
