@@ -1,3 +1,12 @@
+# GGK｜ACTIVE handoff update
+
+## Current — idle (T20/T21 CROSS-FORMAT-DISCOVERY-R8 bounded return)
+- Return commit [4094e50e8484870a76cfc8d39b7aa88d52efa4d9](https://github.com/s10459020/generic_game_knowledge/commit/4094e50e8484870a76cfc8d39b7aa88d52efa4d9), parent fixed REQUEST bf412508003de68131087431711965f8cb95c767; branch `handoff/arc-06`; return `handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/return/INDEX.json`.
+- Five-pack central-directory denominator 70,948 entries and 13 allow-listed native body projections returned. Sapling route reaches `SpawnCultivatorSaplingsAt`; Poogret route reaches `sample_poo`; no inspected Poogret/sapling lead proves `biomass_plant` production. Independent verification 25/25 PASS; package verification 25/25 PASS; raw repair output preserved.
+- No gameplay, runtime, modification, restricted original publication, or formal closure. Do not rerun this completed delivery; preserve engine/runtime unknowns and await a new ACTIVE entry.
+
+## Previous ACTIVE history
+
 # GGK｜現行工程交付入口
 
 ## Current — ready (T20/T21 CROSS-FORMAT-DISCOVERY-R8)
