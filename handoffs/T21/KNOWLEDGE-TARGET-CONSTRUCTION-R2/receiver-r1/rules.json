@@ -1,0 +1,109 @@
+{
+  "schema": "ggk.research.ktc.r2.rule-candidate",
+  "authority": "research only; R3 remains formal",
+  "base": {
+    "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R1/receiver-r1/contract-candidate.json",
+    "ref": "d0cfd5c3da105fe1e405b5b063908b109c087601",
+    "blob": "91708b34031725a553fb0b6e6c402832cd938f17"
+  },
+  "snapshot": {
+    "appid": "780310",
+    "buildid": "22623738"
+  },
+  "inputs": [
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/UNITS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_02.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/RESEARCH_01.json",
+      "reason": "R38 unresolved parent identity contamination; no use as actual parent"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/TABLES.json",
+      "reason": "different source grammar; separate cross-structure extension later"
+    }
+  ],
+  "rules": [
+    {
+      "id": "O",
+      "kind": "object",
+      "selector": "observed projection family, exact row identity",
+      "action": "candidate identity definition per family; exact member occurrence + source_line + name, not runtime object"
+    },
+    {
+      "id": "P",
+      "kind": "property",
+      "selector": "observed nonnull top-level field group except name,source_line,references,base_blueprint",
+      "action": "candidate property definition per family/group; preserve field types and shapes, unresolved semantics; no all-object obligation inferred"
+    },
+    {
+      "id": "R",
+      "kind": "relationship",
+      "selector": "explicit projected reference entries {key,value,line}",
+      "action": "candidate role definition per family/key; subject and literal reference target; exact same-pack name matching only; script/localization etc not assumed object"
+    },
+    {
+      "id": "M",
+      "kind": "mechanism",
+      "selector": "presence of explicit script reference or grouped converter/spawner field",
+      "action": "hypothesis probe per family and marker; determine actual conditions/effects/constraints, not assert exists; script may be UI or unrelated"
+    },
+    {
+      "id": "V",
+      "kind": "state",
+      "selector": "M target requiring effect evaluation",
+      "action": "candidate state-definition discovery target per M marker; require variable identity/owner/type/invariant and actual state transition evidence; not assume state exists"
+    },
+    {
+      "id": "X",
+      "kind": "app.demand",
+      "selector": "any O/P/R/M/V target",
+      "action": "expected Wiki or Guide sufficiency demand; formal Game qualification and evidence required before satisfaction"
+    },
+    {
+      "id": "A",
+      "kind": "analyze.gap",
+      "selector": "any O/P/R/M/V target",
+      "action": "prospective mapping/claim obligation with required literal or effective qualification; not create actual gap record without attempt"
+    },
+    {
+      "id": "S",
+      "kind": "source.search",
+      "selector": "any O/P/R/M/V target",
+      "action": "prospective bounded source request by family, group, archive, occurrence; existing projection reuse for static, actual raw context/effective semantics for missing; not execute by planning"
+    }
+  ],
+  "identity": "target key canonical tuple [snapshot, archive, family, knowledgeKind, selector, qualification]; demand origin not part of identity; scope-specific membership + distinct origins preserved. Different family or pack not merged on shape similarity. Definition selector may be missing registry Ref, never fabricated.",
+  "composition": "typed edges from app demand to Game target to Analyze obligation to Source request. Definition candidate is separate prospective selector. M/V effective needs distinct from static P/R; proposed conditional edges M->V and marker group; no dependency closure from cyclic unknown. O/P/R qualification literal only, M/V effective investigation optional applicability; group observed membership not entire eligible population.",
+  "tests": [
+    "source-first rows then fields vs object-first grouped identity then fields must generate identical keys/members",
+    "reverse order stable",
+    "merge two demands preserves origins and no double count",
+    "incremental chunk four updates membership and preserves old targets",
+    "no null-as-absence or unobserved universal property",
+    "same-pack reference match exact name; ambiguous/missing retained; no script target as proven entity",
+    "all four domain obligations generated, no actual Game records",
+    "unknown Definition candidates counted separately from supported registry definitions"
+  ],
+  "limitations": [
+    "Rule patterns and field exclusions authored after inspecting projection schema, not independent autonomous discovery or blind experiment.",
+    "Families are projection labels and may not match semantic classes.",
+    "All generated definitions are target proposals for investigation, not formal registry entries or truth.",
+    "Open source universe remains unknown. No global game completion denominator."
+  ]
+}
