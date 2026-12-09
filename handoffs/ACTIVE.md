@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 ACQUISITION-CONTINUATION-R16)
+- Fixed REQUEST `handoffs/T20/ACQUISITION-CONTINUATION-R16/REQUEST.md` @ `9218c177e27cda5c88a9016efb61131d381a287a`, blob `74857bc397d7c1f3ce02623a96a23745d06921db`; branch `handoff/arc-06`; return `handoffs/T20/ACQUISITION-CONTINUATION-R16/return/INDEX.json`.
+- R15 receiver review @002924bf0becf5be1673d543110799180a36978b: recovered authority and four prior literal rows, not demonstrated novel inference or independent AI. Current research leads: crafting-resource-frontier @1e5e289ec060ce6645742e9b4bc6e922147a2c1c and crafting-gap-source-leads @d64111a648e3aaf29c686c35b2aa4a8396d46f57. New source-grounded acquisition/cross-system research and reusable contribution, genuinely distinct consumption, independent evidence. Choose useful unresolved question; do not simply reformat the receiver's known results.
+- Prefer actual fresh context if available; same-context is not independent AI. Existing authorized static read-only source scope; no runtime, new access, canonical mutation, formal closure or release. User-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 AUTHORITY-RESUME-R15 bounded return)
 - Final return commit [ba4ad5fe531b007af33df6f888b247573c6f24bd](https://github.com/s10459020/generic_game_knowledge/commit/ba4ad5fe531b007af33df6f888b247573c6f24bd); payload commit [af3b96897997f61909784dfc8063e3bf1bcf2d93](https://github.com/s10459020/generic_game_knowledge/commit/af3b96897997f61909784dfc8063e3bf1bcf2d93), verification-normalization commit [4b657d912abc68fec79efc804bde92146c70f1b8](https://github.com/s10459020/generic_game_knowledge/commit/4b657d912abc68fec79efc804bde92146c70f1b8); parent fixed REQUEST [7e62840f6d474dca6cb4dc8f30e0191a92caefa9](https://github.com/s10459020/generic_game_knowledge/commit/7e62840f6d474dca6cb4dc8f30e0191a92caefa9); branch `handoff/arc-06`; return `handoffs/T20/AUTHORITY-RESUME-R15/return/INDEX.json`.
 - Recovered exact-case R3 manifest (`AI-NATIVE-FRAMEWORK-R3`), verified 15/15 assets, 71/71 declared counts and 8/8 definitions, and used admitted literal roles without canonical rewrite. Produced a new four-family energy declaration matrix consuming candidate energy alternatives and the prior biomass Guide.
