@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 KTC-NATIVE-AUTONOMY-R23)
+- Fixed REQUEST `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/REQUEST.md` @ `3da37b681a1ec376e432473dd112e0db9ea81d3c`, blob `fe9aa3e8fa75f874101b494b4653511e4657bcb5`; branch `handoff/arc-06`; return `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/INDEX.json`.
+- R22 finalized payload @c5429152ea8ea13f7036f14ae61365d7bdb37f4f received; receiver review @80206a6dafadbbe3d966f6a7ea29eb451002b665 and definition-role reconciliation @9685e8c259ffd021b01a202f21989b67c24f2757. Bounded corroboration accepted as candidate evidence; no canonical admission. R22 retired as engineering delivery; do not rerun its 55 matched rows.
+- Close decisive occurrence/definition/ref gaps and conduct a genuinely independently selected new KTC source-to-application trial, preferably fresh Codex context; no presumed successful effective result. Actual context isolation and new native read evidence required for relevant claims. Library R5 governs despite historical R4 AGENTS label. Existing authorized static read-only scope; user-triggered only; no gameplay, new access, canonical mutation, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 DEFINITION-ADMISSION-R22)
 - Fixed REQUEST `handoffs/T20/DEFINITION-ADMISSION-R22/REQUEST.md` @ `ce0c6805e13731409f9f32644a59925317d2a509`, blob `ba23c427fb30ca3cf477222f57fefa68ee14913a`; branch `handoff/arc-06`; return `handoffs/T20/DEFINITION-ADMISSION-R22/return/INDEX.json`.
 - R21 bounded static observation return reviewed @d4ada2599b99f057bcf518a893173dd68b3aeb65, do not rerun. R35 candidate @80581e6f8f8969fabd96ff00ce73807107a07cd6, three definition revisions and 103 Analyze claims; no canonical adoption. Focus independent native/definition/claim applicability review, missing occurrence/HQ3, candidate consumption; no assumed positive effective Guide. Optional existing authorized Terraria binding preflight only if available.
