@@ -1,0 +1,272 @@
+{
+  "schema": "ggk.research.ktc.r4.alternative-proof-replay",
+  "authority": "candidate research results, not formal Game adoption",
+  "pins": [
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R3/receiver-r1/semantic-constraint-replay.json",
+      "ref": "bb77c9b8e4e6e5ebb08798593be3b44e2baa9aa0",
+      "blob": "2b827a901f6771ca3ff6ccc27dda15db30c03505"
+    },
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R3/receiver-r1/convergence-replay.json",
+      "ref": "53237fb1f0d4068af141107c99b128530fbee10c",
+      "blob": "f8782a70ebaf850750421df32827fea1775d7f0c"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_02.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "6fabf6745bd8d6e3edcd0551b82ecf0cc0280cfb"
+    },
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SEARCH_RESULTS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "a74cfcf8401d3e386a233d2f1af455fe1217cc95"
+    },
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0"
+    }
+  ],
+  "question": {
+    "origin": "R3 C2 effective Tanzanite acquisition (collector-specific obligation remains open)",
+    "newExploratoryTarget": "Find a distinct static acquisition route candidate for the named resource by type_produced, not by hardcoded object name",
+    "scope": "packs/00_win_data.zip",
+    "qualification": "bounded saved native projections"
+  },
+  "sourceOperations": [
+    {
+      "operation": "search_saved_item_projections",
+      "selector": {
+        "archive": "packs/00_win_data.zip",
+        "resource_component_type_produced": "tanzanite"
+      },
+      "searched": 796,
+      "unsearched": "other sources and full native originals"
+    },
+    {
+      "operation": "join_saved_search_hits_and_script_windows",
+      "method": "exact archive/member, root-relative line translation, literal script reference and selected script member; no full parent/body acquisition"
+    }
+  ],
+  "analyze": {
+    "primary": [
+      {
+        "source": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/items/loot/resources/shard_tanzanite.ent",
+          "occurrence": 1,
+          "central_index": 64548,
+          "source_line": 12,
+          "sha256": "4657a76fa95566baf1099e03863312c7e7f0d6581e6b1dbf3d60a1b06caa7d42",
+          "name": "items/loot/resources/shard_tanzanite_item"
+        },
+        "declaration": {
+          "initial_amount": "1",
+          "type_produced": "tanzanite"
+        },
+        "scriptRef": {
+          "key": "script",
+          "line": 22,
+          "value": "lua/items/misc/resource_giver.lua"
+        },
+        "matchingSearchHits": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "line": 33,
+            "member": "entities/items/loot/resources/shard_tanzanite.ent",
+            "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+          }
+        ],
+        "script": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/items/misc/resource_giver.lua",
+          "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+          "lines": [
+            {
+              "line": 58,
+              "text": "function resource_giver:OnPickUp( owner )"
+            },
+            {
+              "line": 59,
+              "text": "\tself:AddResources(owner)"
+            },
+            {
+              "line": 60,
+              "text": "\tEntityService:RemoveEntity( self.entity )"
+            },
+            {
+              "line": 68,
+              "text": "\tlocal resource = EntityService:GetResourceAmount( self.entity )"
+            },
+            {
+              "line": 69,
+              "text": "\tif resource.second > 0 then"
+            },
+            {
+              "line": 77,
+              "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+            }
+          ],
+          "coverage": "disjoint bounded windows, not full function"
+        },
+        "staticStatus": "supported_projection_chain",
+        "effectiveStatus": "unknown",
+        "limits": "Search sample does not carry occurrence/hash; corroborates locator and literal reference, not independent identity. Same script name does not prove effective loader binding. No generated/collected/credited amount inferred."
+      }
+    ],
+    "control": [
+      {
+        "source": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/items/loot/resources/shard_hazenite.ent",
+          "occurrence": 1,
+          "central_index": 57015,
+          "source_line": 12,
+          "sha256": "ac3e10382f50939f68b801e5fd1b5e883a471eb2f87914446472a5a6ba3f4ea5",
+          "name": "items/loot/resources/shard_hazenite_item"
+        },
+        "declaration": {
+          "initial_amount": "1",
+          "type_produced": "hazenite"
+        },
+        "scriptRef": {
+          "key": "script",
+          "line": 22,
+          "value": "lua/items/misc/resource_giver.lua"
+        },
+        "matchingSearchHits": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "line": 33,
+            "member": "entities/items/loot/resources/shard_hazenite.ent",
+            "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+          }
+        ],
+        "script": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/items/misc/resource_giver.lua",
+          "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+          "lines": [
+            {
+              "line": 58,
+              "text": "function resource_giver:OnPickUp( owner )"
+            },
+            {
+              "line": 59,
+              "text": "\tself:AddResources(owner)"
+            },
+            {
+              "line": 60,
+              "text": "\tEntityService:RemoveEntity( self.entity )"
+            },
+            {
+              "line": 68,
+              "text": "\tlocal resource = EntityService:GetResourceAmount( self.entity )"
+            },
+            {
+              "line": 69,
+              "text": "\tif resource.second > 0 then"
+            },
+            {
+              "line": 77,
+              "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+            }
+          ],
+          "coverage": "disjoint bounded windows, not full function"
+        },
+        "staticStatus": "supported_projection_chain",
+        "effectiveStatus": "unknown",
+        "limits": "Search sample does not carry occurrence/hash; corroborates locator and literal reference, not independent identity. Same script name does not prove effective loader binding. No generated/collected/credited amount inferred."
+      }
+    ],
+    "rule": "A non-null resource component with matching type_produced is a native declaration; an exact script reference with matching saved search hit and script window forms a supported bounded projection chain; cannot promote to effective action. Alternate route discovery does not satisfy a specific collector mechanism target."
+  },
+  "gameCandidate": {
+    "kind": "game.relationship",
+    "selector": "declared resource-item production token and script reference (separate Source link)",
+    "status": "unregistered_definition_candidate; not Game fact",
+    "requiredNext": "independent original identity/parent and definition admission; effective mechanism needs eligibility, event dispatch, API and effect evidence"
+  },
+  "app": {
+    "staticQuestion": "Does the selected saved projection show a Tanzanite-bearing item candidate referencing a script containing a player resource credit call?",
+    "resultKind": "supported",
+    "limits": "named selected projection only",
+    "originalGuide": "insufficient_evidence",
+    "unresolved": [
+      "collector binding",
+      "actual item spawn and pickup conditions",
+      "effective resource credit semantics"
+    ]
+  },
+  "requests": [
+    {
+      "id": "REQ-1",
+      "targets": [
+        "H1"
+      ],
+      "requestedMember": "entities/units/ground/drexolian.ent",
+      "dependency": [],
+      "status": "unresolved_original_not_available",
+      "reason": "GitHub default branch search did not locate target exact content for REQ-1/2/3; held evidence does not cover required native context; local originals not acquired. REQ-4 remains conditional."
+    },
+    {
+      "id": "REQ-2",
+      "targets": [
+        "S2"
+      ],
+      "requestedMember": "lua/units/ground/spawner.lua",
+      "dependency": [],
+      "status": "unresolved_original_not_available",
+      "reason": "GitHub default branch search did not locate target exact content for REQ-1/2/3; held evidence does not cover required native context; local originals not acquired. REQ-4 remains conditional."
+    },
+    {
+      "id": "REQ-3",
+      "targets": [
+        "C2",
+        "U4"
+      ],
+      "requestedMember": "lua/buildings/drone_spawner_building.lua",
+      "dependency": [],
+      "status": "unresolved_original_not_available",
+      "reason": "GitHub default branch search did not locate target exact content for REQ-1/2/3; held evidence does not cover required native context; local originals not acquired. REQ-4 remains conditional."
+    },
+    {
+      "id": "REQ-4",
+      "targets": [
+        "U3",
+        "U5"
+      ],
+      "requestedMember": "lua/units/air/resource_harvester_drone.lua",
+      "dependency": [
+        "U4"
+      ],
+      "status": "waiting_for_dependency",
+      "reason": "GitHub default branch search did not locate target exact content for REQ-1/2/3; held evidence does not cover required native context; local originals not acquired. REQ-4 remains conditional."
+    }
+  ],
+  "tests": {
+    "derivedSeed": true,
+    "rowCount": true,
+    "oneSelected": true,
+    "positive": true,
+    "secondResource": true,
+    "distinctIdentity": true,
+    "removedSearch": true,
+    "removedScript": true,
+    "removedItem": true,
+    "wrongScope": true,
+    "unknownEffective": true,
+    "priorCollectorNotClosed": true
+  },
+  "limits": [
+    "No new original game member read; source access is to saved projections.",
+    "Researcher-selected alternative probe and control; not blind/another AI.",
+    "Search hits and projection are not necessarily independently extracted. No formal Game adoption, effective mechanism or complete Guide."
+  ]
+}
