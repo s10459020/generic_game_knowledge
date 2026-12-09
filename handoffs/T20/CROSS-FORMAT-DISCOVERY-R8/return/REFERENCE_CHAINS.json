@@ -1,0 +1,78 @@
+{
+  "cross_link_result": {
+    "biomass_plant_in_poogret_lead_set": false,
+    "biomass_plant_in_sapling_prefab_bodies": false,
+    "qualification": "bounded inspected sources only; not a global absence claim"
+  },
+  "poogret_chain": [
+    {
+      "detail": "spawn_treasure_bp declaration",
+      "from": "entities/units/ground/poogret.ent:14",
+      "kind": "source_reference",
+      "to": "props/special/interactive/poogret_poo"
+    },
+    {
+      "detail": "spawn action at animation marker",
+      "from": "lua/units/ground/poogret.lua:100-103",
+      "kind": "source_action",
+      "to": "EntityService:SpawnEntity(spawn_treasure_bp)"
+    },
+    {
+      "detail": "interactive item declaration",
+      "from": "entities/props/special/interactive/poogret_poo.ent:71",
+      "kind": "source_reference",
+      "to": "items/loot/resources/sample_poo_item"
+    },
+    {
+      "detail": "resource token is sample_poo",
+      "from": "entities/items/loot/resources/sample_poo.ent:37",
+      "kind": "source_declaration",
+      "to": "ResourceComponent.type_produced=sample_poo"
+    }
+  ],
+  "question": "Does an exact sapling token lead through the objective/cultivator/drone formats to a concrete plant-spawn boundary, and is the Poogret chain a biomass_plant producer?",
+  "sapling_chain": [
+    {
+      "detail": "finds finished cultivator by blueprint",
+      "from": "lua/graph/objective/objective_cultivate_sapling.lua:30",
+      "kind": "source_reference",
+      "to": "buildings/resources/flora_cultivator"
+    },
+    {
+      "detail": "writes sapling_item and queues event",
+      "from": "lua/graph/objective/objective_cultivate_sapling.lua:37-40",
+      "kind": "source_action",
+      "to": "CultivateSapling"
+    },
+    {
+      "detail": "constructs biome-specific default item when it exists",
+      "from": "lua/buildings/resources/flora_cultivator.lua:64-67",
+      "kind": "source_reference",
+      "to": "items/loot/saplings/biomas_sapling_<biome>_item"
+    },
+    {
+      "detail": "passes item database plant_prefab",
+      "from": "lua/buildings/resources/flora_cultivator.lua:205-206",
+      "kind": "source_action",
+      "to": "BuildingService:CreateFloraCultivatorComponent"
+    },
+    {
+      "detail": "plant_prefab branch reaches explicit engine boundary",
+      "from": "lua/units/air/planter_drone.lua:126-134",
+      "kind": "source_action",
+      "to": "BuildingService:SpawnCultivatorSaplingsAt"
+    },
+    {
+      "detail": "alternate plant_blueprint branch is kept separate",
+      "from": "lua/units/air/planter_drone.lua:120-125",
+      "kind": "source_action",
+      "to": "EntityService:SpawnEntity + EnableVegetationChain"
+    }
+  ],
+  "unknowns": [
+    "SpawnCultivatorSaplingsAt engine effect and resulting plant identity/rates are external to inspected Lua.",
+    "prefab bodies expose TileablePrefab bounds/color only in the selected two files; placement/vegetation semantics remain engine-side.",
+    "No runtime or gameplay observation was performed."
+  ]
+}
+

@@ -1,0 +1,137 @@
+{
+    "schema":  "ggk.t20_t21.cross_format_r8.independent_verify",
+    "method":  "PowerShell System.IO.Compression.ZipFile + fixed SHA-256 + direct token/denominator checks",
+    "status":  "PASS",
+    "checks":  [
+                   {
+                       "name":  "hash:lua/units/air/planter_drone.lua",
+                       "passed":  true,
+                       "detail":  "actual=8a5811a0577f0dee94d958baee2e1db4d2e96939ce24dcc185508d5f0a45e77b"
+                   },
+                   {
+                       "name":  "hash:lua/props/special/cultivated_plant/cultivated_plant.lua",
+                       "passed":  true,
+                       "detail":  "actual=04f19ac3bde4ebd8484b5dd875022603bc368d1d5c69660614f73c9cb826b34e"
+                   },
+                   {
+                       "name":  "hash:entities/props/special/interactive/poogret_poo.ent",
+                       "passed":  true,
+                       "detail":  "actual=ef5aa3d1c77ff8e8c233095110ec408490d546fec2597ce0baca51e9e98881be"
+                   },
+                   {
+                       "name":  "hash:lua/units/ground/poogret.lua",
+                       "passed":  true,
+                       "detail":  "actual=2ea29a3f537590a05ea27adb899bc9ff782b7ba0f2a11e9a50755be9d790a409"
+                   },
+                   {
+                       "name":  "hash:entities/units/ground/poogret.ent",
+                       "passed":  true,
+                       "detail":  "actual=08c4615bd245af6e03c393615f219cb96c7fb61b283047c102bf584e1376c512"
+                   },
+                   {
+                       "name":  "hash:entities/units/drones/drone_flora_cultivator.ent",
+                       "passed":  true,
+                       "detail":  "actual=66fbf428aff58e2aeb8c52e513e8fce9e8239870df963419ed8b55c3ec82ca80"
+                   },
+                   {
+                       "name":  "hash:biomes/cultivator_saplings/prefabs/biomas_sapling_metallic/biomas_sapling_metallic.prefab",
+                       "passed":  true,
+                       "detail":  "actual=49f31e89bdee3f9b32e11236559bfbc7b2bab56ae9d39dbe1cfba0095a1d1092"
+                   },
+                   {
+                       "name":  "hash:lua/buildings/resources/flora_cultivator.lua",
+                       "passed":  true,
+                       "detail":  "actual=f2d317416d0c403eb5b6cd65a0514929ba7de3532ebdaa9afdbe6a7455c24fdd"
+                   },
+                   {
+                       "name":  "hash:entities/items/saplings/biomass_sapling.ent",
+                       "passed":  true,
+                       "detail":  "actual=39c68c5a386200cacd44455944fdb37a1b53d2356afd4b7e06c724b44b3492f2"
+                   },
+                   {
+                       "name":  "hash:entities/items/loot/resources/sample_poo.ent",
+                       "passed":  true,
+                       "detail":  "actual=91c48a2cb8ea7ac3247a7dbfa0537fb786be4145b166f29af1282f2ad478e232"
+                   },
+                   {
+                       "name":  "hash:biomes/cultivator_saplings/prefabs/biomas_sapling_jungle/biomas_sapling_jungle.prefab",
+                       "passed":  true,
+                       "detail":  "actual=11f497ab6ea0b68856f094cf23d22a4e1fb3b8ba857b2f0303eef74b781430e7"
+                   },
+                   {
+                       "name":  "hash:entities/buildings/resources/flora_cultivator.ent",
+                       "passed":  true,
+                       "detail":  "actual=fdb5e79d19396b509c03e586a557964bcbf8a6e84bdbbf27702a4a785fe4b277"
+                   },
+                   {
+                       "name":  "hash:lua/graph/objective/objective_cultivate_sapling.lua",
+                       "passed":  true,
+                       "detail":  "actual=3ab9636b84a65988f35dba3bbd5ba7d2edfec2b0411e354eddb3c9574b3571d9"
+                   },
+                   {
+                       "name":  "sapling:objective-event",
+                       "passed":  true,
+                       "detail":  "objective reaches cultivator and queues event"
+                   },
+                   {
+                       "name":  "sapling:flora-prefab",
+                       "passed":  true,
+                       "detail":  "item database prefab reaches cultivator component"
+                   },
+                   {
+                       "name":  "sapling:drone-engine-boundary",
+                       "passed":  true,
+                       "detail":  "drone reaches explicit engine call"
+                   },
+                   {
+                       "name":  "sapling:alternate-blueprint-kept",
+                       "passed":  true,
+                       "detail":  "blueprint route is distinct"
+                   },
+                   {
+                       "name":  "poogret:treasure-ref",
+                       "passed":  true,
+                       "detail":  "poogret entity declares treasure blueprint"
+                   },
+                   {
+                       "name":  "poogret:spawn-action",
+                       "passed":  true,
+                       "detail":  "poogret script has eat and spawn actions"
+                   },
+                   {
+                       "name":  "poogret:sample-item",
+                       "passed":  true,
+                       "detail":  "poogret poo resolves to sample_poo token"
+                   },
+                   {
+                       "name":  "negative:no-biomass-in-poogret-lead",
+                       "passed":  true,
+                       "detail":  "no biomass_plant token in inspected Poogret lead bodies"
+                   },
+                   {
+                       "name":  "negative:prefab-no-biomass",
+                       "passed":  true,
+                       "detail":  "selected prefab bodies do not declare biomass_plant"
+                   },
+                   {
+                       "name":  "metadata:central-denominator",
+                       "passed":  true,
+                       "detail":  "actual=67628,232,355,2704,29"
+                   },
+                   {
+                       "name":  "query:wrong-member",
+                       "passed":  true,
+                       "detail":  "missing member rejected"
+                   },
+                   {
+                       "name":  "query:archive-disambiguation",
+                       "passed":  true,
+                       "detail":  "same member exists in two archive variants"
+                   }
+               ],
+    "passed":  25,
+    "failed":  0,
+    "runtime_execution":  false,
+    "manual_intervention":  false
+}
+
