@@ -1,0 +1,79 @@
+{
+  "edges": [
+    {
+      "from": "r12:biomass_energy_path",
+      "kind": "guide_correction",
+      "status": "supported_source_projection",
+      "to": "plant:terrain"
+    },
+    {
+      "from": "r12:biomass_energy_path",
+      "kind": "guide_correction",
+      "status": "supported_source_projection",
+      "to": "storage:terrain"
+    },
+    {
+      "from": "plant:terrain",
+      "kind": "placement_boundary",
+      "status": "literal-to-engine-boundary",
+      "to": "building_base:space"
+    },
+    {
+      "from": "r12:biomass_energy_path",
+      "kind": "script_reference_check",
+      "status": "no_converter_call_in_bounded_script",
+      "to": "carbonium_factory:script"
+    },
+    {
+      "from": "r12:biomass_energy_path",
+      "kind": "construction_duration_boundary",
+      "status": "conditional_source_path",
+      "to": "building_base:build_time"
+    },
+    {
+      "from": "r12:biomass_energy_path",
+      "kind": "storage_operation_boundary",
+      "status": "source_visible_engine_call",
+      "to": "building_base:storage"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "r12:biomass_energy_path",
+      "kind": "reused_projection",
+      "ref": "7b2b5099f9313ad0ba89a00bc69bf8861875cf47"
+    },
+    {
+      "id": "plant:terrain",
+      "kind": "native_literal",
+      "ref": "00_win_data.zip::plant_biomass_powerplant levels:exclude_terrain_types"
+    },
+    {
+      "id": "storage:terrain",
+      "kind": "native_literal",
+      "ref": "03_win_data.zip::energy_storage levels:exclude_terrain_types"
+    },
+    {
+      "id": "building_base:build_time",
+      "kind": "source_script",
+      "ref": "00_win_data.zip::lua/buildings/building_base.lua:14-20"
+    },
+    {
+      "id": "building_base:space",
+      "kind": "source_script",
+      "ref": "00_win_data.zip::lua/buildings/building_base.lua:271-297"
+    },
+    {
+      "id": "carbonium_factory:script",
+      "kind": "source_script",
+      "ref": "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua:1-31"
+    },
+    {
+      "id": "building_base:storage",
+      "kind": "source_script",
+      "ref": "00_win_data.zip::lua/buildings/building_base.lua:873-896"
+    }
+  ],
+  "schema": "ggk.t20.autonomous_selection_r13.reference_graph",
+  "separation": "R12 reused knowledge, new native observations, derived Guide correction and unresolved engine effects are kept separate."
+}

@@ -1,0 +1,100 @@
+{
+  "answer": {
+    "guide_revision": [
+      "Do not recommend the biomass powerplant or its selected energy-storage companions on magma_hot_ground or magma_very_hot_ground: all inspected levels explicitly list those terrain types in exclude_terrain_types.",
+      "Keep the R12 headquarters/building-cost/research prerequisites conditional; terrain exclusion is an additional declared placement constraint.",
+      "Treat building_time as a blueprint input whose effective duration may be recalculated by BuildingService and speed multipliers, not as a guaranteed wall-clock duration.",
+      "The biomass definition's carbonium_factory.lua reference does not prove converter runtime semantics; the bounded script is visual/building-base behavior, while ResourceConverterDesc remains the literal source declaration.",
+      "Energy storage operation is source-connected to BuildingService:OperateBuildingStorage during activation/deactivation, but network/capacity/effective energy behavior remains unknown."
+    ],
+    "sufficiency": "Sufficient to repair the narrow R12 Guide with explicit terrain and construction boundaries; insufficient for actual placement success, rate, research execution, energy network behavior or complete world feasibility."
+  },
+  "choice_ref": "CHOICE.json",
+  "claims": [
+    {
+      "claim": "All three selected plant_biomass_powerplant levels declare the same excluded terrain types magma_hot_ground,magma_very_hot_ground.",
+      "id": "R13-C01",
+      "refs": [
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent:16",
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent:19",
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent:19"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The base, level-2 and level-3 energy storage definitions declare the same excluded terrain types.",
+      "id": "R13-C02",
+      "refs": [
+        "03_win_data.zip::entities/buildings/energy/energy_storage.ent:17",
+        "03_win_data.zip::entities/buildings/energy/energy_storage_lvl_2.ent:19",
+        "03_win_data.zip::entities/buildings/energy/energy_storage_lvl_3.ent:18"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The building base script exposes a conditional build-time path: BuildingService:CalculateBuildTime when available, otherwise building_time is multiplied by building and difficulty speed multipliers.",
+      "id": "R13-C03",
+      "refs": [
+        "00_win_data.zip::lua/buildings/building_base.lua:14-20"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The building base script checks BuildingService:IsBuildingSpaceOccupied and waits when space is occupied, but the inspected source does not expose the engine implementation of terrain eligibility.",
+      "id": "R13-C04",
+      "refs": [
+        "00_win_data.zip::lua/buildings/building_base.lua:271-297,331-357"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The biomass powerplant's carbonium_factory.lua reference is not itself a source-visible converter implementation: the bounded script contains visual rock animation/destroy methods and no resource conversion call.",
+      "id": "R13-C05",
+      "refs": [
+        "00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent:70-79",
+        "00_win_data.zip::lua/buildings/resources/carbonium_factory.lua:1-31"
+      ],
+      "status": "supported_source_projection"
+    },
+    {
+      "claim": "The building base toggles BuildingService:OperateBuildingStorage on activation/deactivation; this is a source-visible storage operation boundary, not proof of network or effective energy semantics.",
+      "id": "R13-C06",
+      "refs": [
+        "00_win_data.zip::lua/buildings/building_base.lua:873-896"
+      ],
+      "status": "supported_source_projection"
+    }
+  ],
+  "initial_conditions": [
+    "Reuse R12's qualified item-credit, research-award and converter/storage projections.",
+    "Snapshot steam:780310:22623738; no runtime or gameplay.",
+    "Treat literal terrain/building/script fields as Source observations, not effective placement or rate facts."
+  ],
+  "not_claimed": [
+    "runtime/gameplay",
+    "complete feasible Guide",
+    "effective terrain acceptance",
+    "wall-clock build duration",
+    "energy rate/units",
+    "full framework adoption",
+    "canonical closure"
+  ],
+  "question": "Which omitted source-visible conditions materially change the R12 biomass-item to energy Guide, and which construction/script details remain engine boundaries?",
+  "reopened_or_deferred": [
+    {
+      "question": "actual terrain validation and placement success",
+      "reason": "BuildingService/engine implementation not exposed by accessible bounded source",
+      "reopen": "only if new lawful source-visible evidence distinguishes the service rule"
+    },
+    {
+      "question": "effective converter rate and energy network",
+      "reason": "no runtime and no source-visible engine implementation",
+      "reopen": "do not repeat closed engine-only search without new evidence"
+    }
+  ],
+  "schema": "ggk.t20.autonomous_selection_r13.knowledge_result",
+  "wiki_result": {
+    "not_global": "The exclusions do not prove every other terrain is valid or that the route is reachable in a world state.",
+    "use": "R13 turns R12's generic conditional energy path into a terrain-aware, construction-aware source projection."
+  }
+}

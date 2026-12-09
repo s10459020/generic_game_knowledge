@@ -1,0 +1,53 @@
+{
+  "active_blob": "8e1ffb04d8cdece428b106868bcb259b33e5ada8",
+  "agents_blob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+  "cost": "full-turn elapsed not measured; core execution measured only",
+  "delivery": "T20 AUTONOMOUS-SELECTION-R13",
+  "elapsed_core_seconds": 1.862,
+  "failures_and_repairs": [
+    {
+      "failure": "Verifier function H collided with PowerShell history alias",
+      "repair": "renamed verifier function to Get-Sha",
+      "evidence": "RAW_RUN/independent_failure_sequence.md"
+    },
+    {
+      "failure": "Verifier could not read return CHOICE.json",
+      "repair": "copied the saved choice record into the return package",
+      "evidence": "RAW_RUN/independent_failure_sequence.md"
+    },
+    {
+      "failure": "Verifier contained one-character typo in building_base expected hash",
+      "repair": "corrected expected SHA-256 and reran",
+      "evidence": "RAW_RUN/independent_failure_sequence.md"
+    }
+  ],
+  "gameplay": false,
+  "independent_ai_acceptance": false,
+  "main_head": "abef877f7181ff53c01d55e6f9d9688e50d55910",
+  "manual_intervention": false,
+  "mode_commit": "b3f86d756abb7e4bb59c25323b1acbe28d974824",
+  "new_access": false,
+  "operations": [
+    "read main AGENTS/ACTIVE and fixed R13 REQUEST",
+    "saved autonomous candidate comparison before new derivation",
+    "reused R12 and read receiver review after selection",
+    "read 8 new native source members",
+    "revised narrow Guide and recorded sufficiency/deferred boundaries",
+    "ran independent static and package checks"
+  ],
+  "read_set": [
+    "packs/00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent",
+    "packs/00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+    "packs/00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+    "packs/03_win_data.zip::entities/buildings/energy/energy_storage.ent",
+    "packs/03_win_data.zip::entities/buildings/energy/energy_storage_lvl_2.ent",
+    "packs/03_win_data.zip::entities/buildings/energy/energy_storage_lvl_3.ent",
+    "packs/00_win_data.zip::lua/buildings/resources/carbonium_factory.lua",
+    "packs/00_win_data.zip::lua/buildings/building_base.lua"
+  ],
+  "request_blob": "ea277c80d244c777ac3ea19c9299c0198aad2367",
+  "request_commit": "468e95b3a9942439848780ae7cd58e8e6572b0ad",
+  "runtime_execution": false,
+  "same_codex_conversation": true,
+  "schema": "ggk.t20.autonomous_selection_r13.execution"
+}

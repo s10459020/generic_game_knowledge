@@ -1,0 +1,75 @@
+{
+    "schema":  "ggk.t20.autonomous_selection_r13.independent_check",
+    "status":  "PASS",
+    "passed":  13,
+    "failed":  0,
+    "checks":  [
+                   {
+                       "name":  "hash:plant-levels",
+                       "passed":  true,
+                       "detail":  "three plant exact member hashes"
+                   },
+                   {
+                       "name":  "hash:storage-levels",
+                       "passed":  true,
+                       "detail":  "three storage exact member hashes"
+                   },
+                   {
+                       "name":  "hash:scripts",
+                       "passed":  true,
+                       "detail":  "script exact member hashes cf=194c7d3150661c22064e56e4fe0891731f656a68e0635638472e6f8612376787 bb=5ed93fe4b1c037967211f0d3e031cb3b0326ced9cb07eff360380bba8a69783e"
+                   },
+                   {
+                       "name":  "terrain:all-levels",
+                       "passed":  true,
+                       "detail":  "all six definitions retain same terrain exclusion"
+                   },
+                   {
+                       "name":  "prereq:hq",
+                       "passed":  true,
+                       "detail":  "HQ prerequisite present across selected levels"
+                   },
+                   {
+                       "name":  "script:build-time",
+                       "passed":  true,
+                       "detail":  "conditional build-time path"
+                   },
+                   {
+                       "name":  "script:space",
+                       "passed":  true,
+                       "detail":  "space occupancy wait boundary"
+                   },
+                   {
+                       "name":  "script:storage",
+                       "passed":  true,
+                       "detail":  "storage operate boundary"
+                   },
+                   {
+                       "name":  "script:carbonium-boundary",
+                       "passed":  true,
+                       "detail":  "referenced script bounded code has visual methods, no converter call"
+                   },
+                   {
+                       "name":  "answer:terrain",
+                       "passed":  true,
+                       "detail":  "Guide correction preserves literal/engine boundary"
+                   },
+                   {
+                       "name":  "answer:duration",
+                       "passed":  true,
+                       "detail":  "duration not promoted to wall-clock fact"
+                   },
+                   {
+                       "name":  "answer:script",
+                       "passed":  true,
+                       "detail":  "script and converter semantics separated"
+                   },
+                   {
+                       "name":  "choice:saved-first",
+                       "passed":  true,
+                       "detail":  "choice recorded before derivation"
+                   }
+               ],
+    "note":  "Independent PowerShell reread of native ZIP bytes and answer boundaries; not a replay of core output.",
+    "generated_utc":  "2026-12-09T02:48:35.8279076Z"
+}

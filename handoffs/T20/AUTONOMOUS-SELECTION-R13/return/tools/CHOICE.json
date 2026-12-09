@@ -1,0 +1,63 @@
+{
+  "schema": "ggk.t20.autonomous_selection_r13.choice",
+  "delivery": "T20 AUTONOMOUS-SELECTION-R13",
+  "context": {
+    "scope": "riftbreaker",
+    "snapshot": "steam:780310:22623738",
+    "available_local_resources": [
+      "existing R12 compact knowledge and source locators",
+      "authorized local read-only five-pack static source",
+      "R12 reusable extraction and verification pattern",
+      "fixed R13 request and R12 operating mode"
+    ],
+    "same_codex_conversation": true,
+    "independent_ai_acceptance": false
+  },
+  "candidates_considered": [
+    {
+      "id": "terrain_buildability",
+      "question": "Which explicit source conditions can change the feasibility of the biomass-item to powerplant route?",
+      "expected_gain": "high",
+      "usefulness": "directly changes a Guide's placement and prerequisite advice",
+      "distinguishing_evidence": "BuildingDesc exclusion, headquarters requirement and construction fields, with possible nearby construction consumer",
+      "feasibility": "high; bounded native reads are locally available",
+      "selected": true
+    },
+    {
+      "id": "research_upgrade_completeness",
+      "question": "Can the existing research/upgrade chain be expanded to every biomass branch and level?",
+      "expected_gain": "medium",
+      "usefulness": "useful but largely overlaps R12's already returned level-1/2/3 declarations",
+      "distinguishing_evidence": "research-tree groups and awards",
+      "feasibility": "high",
+      "selected": false,
+      "reason_not_selected": "less new value than resolving a concrete omitted feasibility condition"
+    },
+    {
+      "id": "storage_network",
+      "question": "What source-visible storage/connector topology is required for biomass energy?",
+      "expected_gain": "medium",
+      "usefulness": "could improve energy Guide, but effective network semantics are engine-boundary heavy",
+      "distinguishing_evidence": "storage and connector definitions",
+      "feasibility": "medium",
+      "selected": false,
+      "reason_not_selected": "likely to reproduce declarations without resolving the consequential downstream behavior"
+    },
+    {
+      "id": "script_semantics",
+      "question": "Can carbonium_factory/building scripts prove converter runtime semantics?",
+      "expected_gain": "low_to_medium",
+      "usefulness": "potentially consequential",
+      "distinguishing_evidence": "source calls still terminate at engine services",
+      "feasibility": "low for a complete answer under the no-runtime boundary",
+      "selected": false,
+      "reason_not_selected": "known engine-boundary risk and lower expected usable result"
+    }
+  ],
+  "selection": {
+    "selected_id": "terrain_buildability",
+    "reason": "R12 produced a useful conditional energy path but its review identified omitted terrain conditions. Terrain exclusion is a concrete, source-visible prerequisite that can materially change Guide applicability and can be independently checked locally without rereading the completed biomass loot evidence.",
+    "stop_or_continue_rule": "Continue to nearby construction-consumer evidence only if it can distinguish a source literal from an effective placement claim; otherwise retain the explicit engine boundary and stop at a useful bounded result."
+  },
+  "saved_before_new_derivation": true
+}
