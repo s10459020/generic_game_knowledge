@@ -1,0 +1,681 @@
+{
+  "schema": "ggk.t20.stock_flow_r20.consumption",
+  "question": "Which selected converter declarations are type-ready for this changed initial resource-type set, and where does download appear in the saved source records?",
+  "input": {
+    "schema": "ggk.t20.stock_flow_r20.consumption_input",
+    "scenario": "energy_download_liquid_bootstrap_without_biomass",
+    "availableResourceTypes": [
+      "energy",
+      "water",
+      "flammable_gas_vent",
+      "mud_vein",
+      "sludge",
+      "flammable_gas"
+    ],
+    "interpretation": "same saved source records with biomass_plant type removed"
+  },
+  "usedKnowledgeRefs": [
+    "riftbreaker:r20:gap:engine-semantics",
+    "riftbreaker:r20:observation:entities-buildings-energy-energy-storage-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-energy-storage-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-energy-storage-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+    "riftbreaker:r20:observation:entities-buildings-main-communications-hub-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-main-communications-hub-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-liquid-material-storage-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-liquid-material-storage-lvl-2-ent",
+    "riftbreaker:r20:observation:entities-buildings-resources-liquid-material-storage-lvl-3-ent",
+    "riftbreaker:r20:observation:entities-items-loot-resources-biomass-plant-ent",
+    "riftbreaker:r20:observation:entities-resources-resource-energy-ent",
+    "riftbreaker:r20:observation:entities-resources-resource-flammable-gas-ent",
+    "riftbreaker:r20:observation:entities-resources-resource-sludge-ent",
+    "riftbreaker:r20:observation:entities-resources-volume-resource-flammable-gas-ent",
+    "riftbreaker:r20:observation:entities-resources-volume-resource-mud-ent",
+    "riftbreaker:r20:observation:entities-resources-volume-resource-sludge-ent",
+    "riftbreaker:r20:observation:entities-resources-volume-resource-water-ent",
+    "riftbreaker:r20:observation:lua-buildings-main-communications-hub-lua",
+    "riftbreaker:r20:observation:lua-buildings-resources-gas-extractor-lua",
+    "riftbreaker:r20:observation:lua-items-misc-resource-giver-lua",
+    "riftbreaker:r20:observation:scripts-research-research-tree-rt",
+    "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+  ],
+  "facilities": {
+    "entities/buildings/resources/bio_composter.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-ent",
+      "requiredInputs": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "100",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 73,
+            "end": 78,
+            "sha256": "32025f9ab83504e449dafad1615e696214c75025f66fbd8b01992e2689f6c21a"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/bio_composter_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-lvl-2-ent",
+      "requiredInputs": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "200",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 76,
+            "end": 81,
+            "sha256": "96e2fe139daf141203ea9c83c9ab4d462f07420384662f02e48d1aa50f9ca2c2"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/bio_composter_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-composter-lvl-3-ent",
+      "requiredInputs": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "300",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 76,
+            "end": 81,
+            "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/bio_condenser.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-ent",
+      "requiredInputs": [
+        "mud_vein"
+      ],
+      "declaredOutputs": [
+        "sludge"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "sludge",
+          "max": "200",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 66,
+            "end": 71,
+            "sha256": "042ae2727af32a75754ee614db67db170dd34db31b77e079fe989b876acb8c0a"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/bio_condenser_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-lvl-2-ent",
+      "requiredInputs": [
+        "mud_vein"
+      ],
+      "declaredOutputs": [
+        "sludge"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "sludge",
+          "max": "400",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 69,
+            "end": 74,
+            "sha256": "b97e74cd6dcc2064e2217d4c89644968cb9e78513b6d89bcad5e7f37aa4a2b0f"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/bio_condenser_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-bio-condenser-lvl-3-ent",
+      "requiredInputs": [
+        "mud_vein"
+      ],
+      "declaredOutputs": [
+        "sludge"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "sludge",
+          "max": "600",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 69,
+            "end": 74,
+            "sha256": "469d96b19e26cb23b759fb21902ee5a074b63405a8eed3d685cb2208c85e5b64"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_extractor.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-ent",
+      "requiredInputs": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "300",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 68,
+            "end": 73,
+            "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_extractor_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-2-ent",
+      "requiredInputs": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "300",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 72,
+            "end": 77,
+            "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_extractor_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-extractor-lvl-3-ent",
+      "requiredInputs": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "300",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 72,
+            "end": 77,
+            "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_filtering_plant.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-ent",
+      "requiredInputs": [
+        "sludge",
+        "energy"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "100",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 67,
+            "end": 72,
+            "sha256": "32025f9ab83504e449dafad1615e696214c75025f66fbd8b01992e2689f6c21a"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_filtering_plant_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-lvl-2-ent",
+      "requiredInputs": [
+        "sludge",
+        "energy"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "200",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 69,
+            "end": 74,
+            "sha256": "96e2fe139daf141203ea9c83c9ab4d462f07420384662f02e48d1aa50f9ca2c2"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/resources/gas_filtering_plant_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-resources-gas-filtering-plant-lvl-3-ent",
+      "requiredInputs": [
+        "sludge",
+        "energy"
+      ],
+      "declaredOutputs": [
+        "flammable_gas"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "flammable_gas",
+          "max": "300",
+          "attachment": "att_out_1",
+          "lineScope": {
+            "start": 69,
+            "end": 74,
+            "sha256": "ff53d162375e62e1c81b742336b6ddd29261a475c567880e0424eb985e173f43"
+          }
+        }
+      ],
+      "priority": "4",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/gas_powerplant.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-ent",
+      "requiredInputs": [
+        "flammable_gas"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "500",
+          "attachment": null,
+          "lineScope": {
+            "start": 62,
+            "end": 66,
+            "sha256": "c7ee899ddb5fe5953d8b0c9063a3e703e3fb1dc686d274cfdfe9063805b5dcd1"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/gas_powerplant_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-2-ent",
+      "requiredInputs": [
+        "flammable_gas"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "750",
+          "attachment": null,
+          "lineScope": {
+            "start": 65,
+            "end": 69,
+            "sha256": "932bc045e4a7be0a0b66e808d27d0c54c60bf16efbb1af9b913c38db97901cfe"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/gas_powerplant_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-gas-powerplant-lvl-3-ent",
+      "requiredInputs": [
+        "flammable_gas"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "1000",
+          "attachment": null,
+          "lineScope": {
+            "start": 65,
+            "end": 69,
+            "sha256": "7ef2e07cf49a3cee63e668f45d952777bd36883f3243b9dc99a5c6bdf1f500d5"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/plant_biomass_powerplant.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-ent",
+      "requiredInputs": [
+        "biomass_plant"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "100",
+          "attachment": null,
+          "lineScope": {
+            "start": 59,
+            "end": 63,
+            "sha256": "029c93e14e727ca5a72ab379b08ef8eee1dda5d65179fbe2922be1084aa3a747"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-lvl-2-ent",
+      "requiredInputs": [
+        "biomass_plant"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "150",
+          "attachment": null,
+          "lineScope": {
+            "start": 62,
+            "end": 66,
+            "sha256": "e5b7b8bea6f7987a13b4d6f05b67889a3bc7268bfa56804d70e10904cf7174e5"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-energy-plant-biomass-powerplant-lvl-3-ent",
+      "requiredInputs": [
+        "biomass_plant"
+      ],
+      "declaredOutputs": [
+        "energy"
+      ],
+      "staticTypeReady": false,
+      "missingDeclaredInputs": [
+        "biomass_plant"
+      ],
+      "storage": [
+        {
+          "group": null,
+          "resource": "energy",
+          "max": "200",
+          "attachment": null,
+          "lineScope": {
+            "start": 62,
+            "end": 66,
+            "sha256": "c3db493282bb325af110f1d72bbbdcefff3034bd104a426326769e068a414052"
+          }
+        }
+      ],
+      "priority": "9",
+      "reset_interval": "0.5",
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/main/communications_hub.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-ent",
+      "requiredInputs": [
+        "energy"
+      ],
+      "declaredOutputs": [
+        "download"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [],
+      "priority": "2",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/main/communications_hub_lvl_2.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-lvl-2-ent",
+      "requiredInputs": [
+        "energy"
+      ],
+      "declaredOutputs": [
+        "download"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [],
+      "priority": "2",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    },
+    "entities/buildings/main/communications_hub_lvl_3.ent": {
+      "sourceRecordId": "riftbreaker:r20:observation:entities-buildings-main-communications-hub-lvl-3-ent",
+      "requiredInputs": [
+        "energy"
+      ],
+      "declaredOutputs": [
+        "download"
+      ],
+      "staticTypeReady": true,
+      "missingDeclaredInputs": [],
+      "storage": [],
+      "priority": "2",
+      "reset_interval": null,
+      "quantitativeMeaning": "unknown"
+    }
+  },
+  "downloadBridge": {
+    "sourceVisibleProducers": [
+      "entities/buildings/main/communications_hub.ent",
+      "entities/buildings/main/communications_hub_lvl_2.ent",
+      "entities/buildings/main/communications_hub_lvl_3.ent"
+    ],
+    "sourceVisibleResearchCosts": [
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl3",
+        "count": "2000.000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+      },
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl2",
+        "count": "1000.000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+      },
+      {
+        "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+        "count": "1500.000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+      },
+      {
+        "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+        "count": "1000.000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+      },
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl1",
+        "count": "600.000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt"
+      },
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl3",
+        "count": "2000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+      },
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl2",
+        "count": "1000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+      },
+      {
+        "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+        "count": "1500",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+      },
+      {
+        "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+        "count": "1000",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+      },
+      {
+        "research_name": "gui/menu/research/name/gas_energy_lvl1",
+        "count": "600",
+        "sourceRecordId": "riftbreaker:r20:observation:scripts-research-research-tree-rt-04"
+      }
+    ],
+    "semanticLink": "unknown"
+  },
+  "limits": [
+    "static type matching only",
+    "no event ordering, rate, seconds/ticks, payment, depletion or effective unlock semantics"
+  ]
+}

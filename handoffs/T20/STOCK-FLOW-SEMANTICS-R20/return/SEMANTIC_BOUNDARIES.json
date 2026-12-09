@@ -1,0 +1,47 @@
+{
+  "schema": "ggk.t20.stock_flow_r20.semantic_boundaries",
+  "qualified": [
+    {
+      "claim": "converter input/output",
+      "basis": "GameplayResource resource/value under ResourceConverterDesc"
+    },
+    {
+      "claim": "facility storage",
+      "basis": "Storage resource/max or group/max under ResourceStorageDesc"
+    },
+    {
+      "claim": "site token",
+      "basis": "resource_requirement plus matching ResourceVolumeDesc type"
+    },
+    {
+      "claim": "resource item/component",
+      "basis": "ResourceComponent type_produced/initial_amount"
+    },
+    {
+      "claim": "research cost/prerequisite",
+      "basis": "ResearchNodeRequirement and ResearchCost native fields"
+    }
+  ],
+  "not_qualified": [
+    {
+      "claim": "value is rate or per-second",
+      "reason": "no unit field/engine rule"
+    },
+    {
+      "claim": "reset_interval is seconds/ticks",
+      "reason": "literal only"
+    },
+    {
+      "claim": "storage max is global capacity",
+      "reason": "facility-local declaration only"
+    },
+    {
+      "claim": "volume amount is depletion",
+      "reason": "ResourceVolumeDesc literal only"
+    },
+    {
+      "claim": "download accumulates or pays research",
+      "reason": "no selected resource component/consumer semantics"
+    }
+  ]
+}

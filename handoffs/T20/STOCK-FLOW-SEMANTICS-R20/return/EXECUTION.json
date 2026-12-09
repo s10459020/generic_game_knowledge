@@ -1,0 +1,49 @@
+{
+  "schema": "ggk.t20.stock_flow_r20.execution",
+  "status": "completed_candidate",
+  "authority": {
+    "repository": "s10459020/generic_game_knowledge",
+    "branch": "handoff/arc-06",
+    "activeHeadObserved": "5844d5ae944b233eed478a9e16d863e33589e4f9",
+    "agentsBlob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+    "activeBlob": "f10a0481dcaebc0fe784f81707bc1f4b6706483e",
+    "requestCommit": "d2c53fdc9e56972490bd9f26b40c17a2df1a5b6b",
+    "requestBlob": "36fab4fdd934df9ca7cbca08c3ce30b0efcda6ad"
+  },
+  "fixedInputs": [
+    {"name": "R26 stock-flow-time review", "commit": "61ae9aab17142940107cef0d456b91cbac02dd2a", "blob": "ec119180ed97f1fb11322a8c10db77e0a6b2decb"},
+    {"name": "R25 state-transition review", "commit": "f963ba65f1c791af1b99d287a0d0aef5c0237e93", "blob": "a50a0efe7a4f4ff6a95d52299dcb4fb2d583814c"},
+    {"name": "R19 corrected contribution", "commit": "64641769f054adedf68cf66e38645188f06d39e4", "blob": "3a23c4f0e3ae69fe354006233cd4d42a970103e8"}
+  ],
+  "environment": {
+    "sourceSnapshot": "Steam AppID 780310 / BuildID 22623738",
+    "python": "3.10.7",
+    "node": "v24.15.0",
+    "powershell": "7.7.0",
+    "accessMode": "authorized local static read-only archive extraction"
+  },
+  "commands": [
+    {"command": "python t20_r20_work/r20_stock_flow.py --game-root [authorized-local-game-root] --out t20_r20_work/extracted", "output": "assets=40 observations=40 locators=40 acquisitions=40 facility_entities=27 research_nodes=10", "raw": "RAW_RUN/01_extract.stdout.json"},
+    {"command": "python t20_r20_work/r20_consumer.py --contribution t20_r20_return/CONTRIBUTION.json --input t20_r20_work/CONSUMPTION_INPUT_BASE.json --out t20_r20_return/CONSUMER_BASE.json", "output": "facility_count=21 type_ready=21 download producers=3", "raw": "RAW_RUN/02_consumer_base.stdout.json"},
+    {"command": "python t20_r20_work/r20_consumer.py --contribution t20_r20_return/CONTRIBUTION.json --input t20_r20_work/CONSUMPTION_INPUT_CHANGED.json --out t20_r20_return/CONSUMER_CHANGED.json", "output": "facility_count=21 type_ready=15 download producers=3", "raw": "RAW_RUN/03_consumer_changed.stdout.json"},
+    {"command": "python t20_r20_work/r20_mutation.py --contribution t20_r20_return/CONTRIBUTION.json --input t20_r20_work/CONSUMPTION_INPUT_BASE.json --out t20_r20_return/DEPENDENCY_TEST.json", "output": "PASS; one withdrawn observation changed only bio_composter", "raw": "RAW_RUN/04_mutation.stdout.json"},
+    {"command": "python t20_r20_work/r20_independent.py --game-root [authorized-local-game-root] --evidence t20_r20_return/SOURCE_EVIDENCE.json --out t20_r20_return/INDEPENDENT_CHECK.json", "output": "PASS; 14 independent checks", "raw": "RAW_RUN/05_independent.stdout.json"},
+    {"command": "python t20_r20_work/r20_compact_contribution.py", "output": "40 locator/acquisition records compacted to 5 grouped records; observation-local exact windows preserved", "raw": "RAW_RUN/06_compact.stdout.json"},
+    {"command": "python t20_r20_work/r20_finalize_refs.py", "output": "SHA-256 verification and execution references finalized", "raw": "RAW_RUN/08_finalize_refs.stdout.json"},
+    {"command": "node t20_r20_work/r20_run_lint.js t20_r20_return t20_r20_return/tools/manifest_subset.json", "output": "PASS", "raw": "RAW_RUN/07_lint.stdout.json"}
+  ],
+  "repairs": [
+    "Fixed CRLF-sensitive balanced-block regex so native converter and storage blocks were read.",
+    "Fixed nested line locators to use absolute entity offsets rather than child-relative offsets.",
+    "Replaced an initially loose research-context check with a balanced ResearchNode parser; independent check then passed.",
+    "Compacted repeated locator/acquisition envelopes after the first contribution exceeded the exchange size target; claim-specific native windows remain on observations.",
+    "Made the two same-path research-tree observation IDs archive-qualified so the fixed exchange lint can validate both variants independently."
+  ],
+  "failures": [
+    "No unresolved execution failure remains.",
+    "The source does not expose engine units, cadence, payment, ordering, depletion, or effective runtime semantics in the selected static boundary."
+  ],
+  "notPerformed": [
+    "No gameplay/runtime observation, engine reverse engineering, source edit, canonical promotion, formal closure, or release was performed."
+  ]
+}

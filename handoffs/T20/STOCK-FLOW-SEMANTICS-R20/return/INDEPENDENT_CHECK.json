@@ -1,0 +1,216 @@
+{
+  "schema": "ggk.t20.stock_flow_r20.independent_check",
+  "method": "separate direct ZIP parser with literal structural oracles; no extractor import",
+  "checks": [
+    {
+      "id": "entities/buildings/resources/bio_composter.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "biomass_plant",
+          "energy",
+          "water"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "100"
+      },
+      "expected": {
+        "in": [
+          "biomass_plant",
+          "energy",
+          "water"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "100"
+      }
+    },
+    {
+      "id": "entities/buildings/resources/bio_condenser.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "mud_vein"
+        ],
+        "out": [
+          "sludge"
+        ],
+        "priority": "4",
+        "first_max": "200"
+      },
+      "expected": {
+        "in": [
+          "mud_vein"
+        ],
+        "out": [
+          "sludge"
+        ],
+        "priority": "4",
+        "first_max": "200"
+      }
+    },
+    {
+      "id": "entities/buildings/resources/gas_extractor.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "energy",
+          "flammable_gas_vent"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "300"
+      },
+      "expected": {
+        "in": [
+          "energy",
+          "flammable_gas_vent"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "300"
+      }
+    },
+    {
+      "id": "entities/buildings/resources/gas_filtering_plant.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "energy",
+          "sludge"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "100"
+      },
+      "expected": {
+        "in": [
+          "energy",
+          "sludge"
+        ],
+        "out": [
+          "flammable_gas"
+        ],
+        "priority": "4",
+        "first_max": "100"
+      }
+    },
+    {
+      "id": "entities/buildings/energy/gas_powerplant.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "flammable_gas"
+        ],
+        "out": [
+          "energy"
+        ],
+        "priority": "9",
+        "first_max": "500"
+      },
+      "expected": {
+        "in": [
+          "flammable_gas"
+        ],
+        "out": [
+          "energy"
+        ],
+        "priority": "9",
+        "first_max": "500"
+      }
+    },
+    {
+      "id": "entities/buildings/energy/plant_biomass_powerplant.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "biomass_plant"
+        ],
+        "out": [
+          "energy"
+        ],
+        "priority": "9",
+        "first_max": "100"
+      },
+      "expected": {
+        "in": [
+          "biomass_plant"
+        ],
+        "out": [
+          "energy"
+        ],
+        "priority": "9",
+        "first_max": "100"
+      }
+    },
+    {
+      "id": "entities/buildings/main/communications_hub.ent:converter-storage",
+      "pass": true,
+      "actual": {
+        "in": [
+          "energy"
+        ],
+        "out": [
+          "download"
+        ],
+        "priority": "2",
+        "first_max": null
+      },
+      "expected": {
+        "in": [
+          "energy"
+        ],
+        "out": [
+          "download"
+        ],
+        "priority": "2",
+        "first_max": null
+      }
+    },
+    {
+      "id": "resource-energy-component",
+      "pass": true
+    },
+    {
+      "id": "resource-biomass-item-component",
+      "pass": true
+    },
+    {
+      "id": "volume-gas-vent",
+      "pass": true
+    },
+    {
+      "id": "volume-sludge",
+      "pass": true
+    },
+    {
+      "id": "research-node:gui/menu/research/name/gas_energy_lvl2",
+      "pass": true
+    },
+    {
+      "id": "research-node:gui/menu/research/name/resource_handling_liquid_lvl3",
+      "pass": true
+    },
+    {
+      "id": "projection-assets",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "limits": [
+    "static structural verification only",
+    "no engine/runtime semantics",
+    "literal oracle checks only selected scope"
+  ]
+}
