@@ -1,9 +1,10 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20/T21 LOCAL-RESEARCH-R12; game knowledge research)
-- Fixed REQUEST `handoffs/T20/LOCAL-RESEARCH-R12/REQUEST.md` @ `32096731a315d70eb205d0083c7fba7eab2db674`, blob `0d35741fc03b42b82843d51fcc6d52e48634e265`; branch `handoff/arc-06`; return `handoffs/T20/LOCAL-RESEARCH-R12/return/INDEX.json`.
-- Read fixed operational candidate `handoffs/T20/LOCAL-RESEARCH-R12/LOCAL-RESEARCH-MODE.md` @ `b3f86d756abb7e4bb59c25323b1acbe28d974824`, blob `304765196c7111d8ee909e4f5aecfba65f33661b`. User asks to reduce segmented inference and enable local AI to research, derive, verify and revise using nearby resources. Complete meaningful connected game research locally rather than extraction-only stages. GPT handles consequential adjudication and integration; no mandatory intermediate handoff.
-- R11 bounded return reviewed @ `af8246ad41400b9ef5b7c0ae8ca0cdb987089ddb`. Same context, full formal R3 unavailable at attempted path; no independent AI acceptance. R12 is a trial, not formal framework adoption. Existing read-only static scope, public compact projections only, no game/runtime/modification/new access, no formal closure or release. User-triggered only.
+## Current — idle (T20 LOCAL-RESEARCH-R12 bounded return)
+- Return commit [7b2b5099f9313ad0ba89a00bc69bf8861875cf47](https://github.com/s10459020/generic_game_knowledge/commit/7b2b5099f9313ad0ba89a00bc69bf8861875cf47), parent fixed REQUEST [32096731a315d70eb205d0083c7fba7eab2db674](https://github.com/s10459020/generic_game_knowledge/commit/32096731a315d70eb205d0083c7fba7eab2db674); branch `handoff/arc-06`; return `handoffs/T20/LOCAL-RESEARCH-R12/return/INDEX.json`.
+- Completed a connected local research increment: reused the prior bounded biomass credit path, read 8 new native building/research members, and returned a conditional biomass-item → biomass-powerplant → energy path with HQ/building-cost/storage/research/level-2 branch references. Native declarations, prior projections, conditional application result and engine unknowns remain separated.
+- Independent static verification 16/16 PASS; package verification 21/21 PASS; read-set, execution events, repair warning and raw outputs preserved. No runtime/gameplay, modification, new access, restricted original publication, formal closure or release.
+- Same Codex conversation as R11; no independent-AI acceptance claimed. LOCAL-RESEARCH-MODE is a bounded operational trial, not full R3 adoption. Await a new ACTIVE entry.
 
 ## Previous ACTIVE history (R11 bounded return reviewed)
 # GGK｜ACTIVE handoff update
