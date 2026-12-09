@@ -1,0 +1,170 @@
+{
+  "schema": "ggk.research.acquisition-route-composition",
+  "authority": "bounded source-level research candidate, no effective credit admission",
+  "sources": [
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88"
+    },
+    {
+      "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/resource-state-composition.json",
+      "ref": "b1e212642a95d45e25213bd8902c57ea476a4321"
+    }
+  ],
+  "observations": [
+    {
+      "member": "lua/units/air/loot_collector_drone.lua",
+      "sha256": "2174e835343f7c1e7efe4bf524065bd990587bd5e63d180aef65fa37bd12221c",
+      "lineRanges": [
+        [
+          64,
+          66
+        ],
+        [
+          68,
+          72
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          145,
+          149
+        ]
+      ],
+      "facts": [
+        "CollectLootEntity obtains drone owner and resolves player-controlled pawn through GetPlayerForEntity.",
+        "ValidateTarget precedes FlyItemToInventory(pawn,loot_entity) request; then returns true in visible branch. Return true is not evidence of completed transfer.",
+        "Separate selected window contains ItemService:CanFitResourceGiver(test_owner,test_entity); full parent and effective binding not established."
+      ]
+    },
+    {
+      "member": "lua/items/misc/resource_giver.lua",
+      "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+      "lineRanges": [
+        [
+          10,
+          14
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          66,
+          70
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          87,
+          91
+        ]
+      ],
+      "facts": [
+        "Registers PickedUpItemRequest handler and initializes self.added=false.",
+        "OnPickUp calls AddResources then RemoveEntity.",
+        "Partial windows include self.added=true, ResourceAmount read, positive amount condition, owner assignment helper.player_id, AddResourceAmount(owner,resource.first,resource.second,false). Missing parent/guard lines prevent establishing exact owner selection and dedup semantics."
+      ]
+    },
+    {
+      "members": [
+        "entities/items/loot/resources/biomass_plant.ent",
+        "entities/items/loot/resources/biomass_animal.ent"
+      ],
+      "lineRanges": [
+        [
+          12,
+          16
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          31,
+          35
+        ]
+      ],
+      "facts": [
+        "Named item blueprint, ResourceComponent declaration, InventoryItemDesc type misc, resource_giver.lua script token.",
+        "ResourceComponent field values and effective resource token not established by these windows; do not equate file/blueprint name with material."
+      ]
+    }
+  ],
+  "sharedObligations": [
+    {
+      "id": "credit_effect",
+      "kind": "game.mechanism",
+      "selector": "applicable resource-credit service and effective net delta, including flag and context",
+      "consumers": [
+        "harvest",
+        "pickup",
+        "loot_collector"
+      ]
+    },
+    {
+      "id": "credit_holder",
+      "kind": "game.relationship",
+      "selector": "actual credit destination account and binding to payer",
+      "consumers": [
+        "harvest",
+        "pickup",
+        "loot_collector"
+      ]
+    },
+    {
+      "id": "resource_identity",
+      "kind": "game.object",
+      "selector": "exact resource argument correspondence to required resource; route/variant qualified",
+      "consumers": [
+        "harvest",
+        "pickup",
+        "loot_collector"
+      ]
+    },
+    {
+      "id": "threshold",
+      "kind": "app.demand",
+      "selector": "actual net credited amount sufficient before payment",
+      "consumers": [
+        "harvest",
+        "pickup",
+        "loot_collector"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "harvest",
+      "observed": "target acquisition -> drone storage update -> unload owner resolution -> credit request (true)",
+      "localDemands": [
+        "target/resource eligibility",
+        "lock/exclusion if finite shared availability matters",
+        "storage and unload activation/credit completion"
+      ]
+    },
+    {
+      "id": "pickup",
+      "observed": "OnPickUp -> AddResources request then RemoveEntity; partial credit request (false)",
+      "localDemands": [
+        "complete AddResources guard and owner conversion",
+        "callback applicability",
+        "effective pickup quantity and removal/credit ordering"
+      ]
+    },
+    {
+      "id": "loot_collector",
+      "observed": "drone owner -> player-controlled pawn -> ValidateTarget -> FlyItemToInventory request",
+      "localDemands": [
+        "effective target validation and inventory flight completion",
+        "binding to resource giver pickup callback or alternative applicable credit path"
+      ],
+      "conditionalReuse": "pickup demands only if actual callback linkage is established; do not assume FlyItemToInventory implies OnPickUp"
+    }
+  ],
+  "conclusion": "All routes can be evaluated against a shared net-spendable-stock goal, but same API name cannot establish same effective account, flag or effects. Common demand selectors may be reused as research questions; accepted facts require context compatibility. For an OR acquisition goal, resolve one sufficient path before spending resources on all alternatives; for reliable route selection compare applicability, finite supply and failure conditions as needed."
+}
