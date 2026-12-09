@@ -1,0 +1,505 @@
+{
+  "schema": "ggk.framework.incremental-rederive.prototype.r1",
+  "inputs": {
+    "fixture": {
+      "commit": "4286c1ebc3cb07aa38f3b60d14258674a414131f",
+      "blob": "041831d80aca3172da4df2c9349e0cdc0fe13d53"
+    },
+    "r9Review": {
+      "commit": "d30ac9c13e881bd3ac857fb0a66810d1d007ae91",
+      "blob": "ad8fd89ca36291a5175fa55fefba584f842fdcb2"
+    }
+  },
+  "results": [
+    {
+      "id": "add_titanium",
+      "before": {
+        "res:energy": true,
+        "res:cobalt_vein": true,
+        "res:palladium_vein": true,
+        "res:uranium_ore_vein": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:cobalt_vein": true,
+        "res:palladium_vein": true,
+        "res:uranium_ore_vein": true,
+        "res:titanium_vein": true
+      },
+      "ruleCounts": [
+        87,
+        87
+      ],
+      "changedRules": [],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [
+        "res:cobalt",
+        "res:palladium",
+        "res:plasma",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore"
+      ],
+      "stableCount": 3,
+      "candidateRules": 84,
+      "fullScans": 261,
+      "incrementalScans": 252,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": true,
+        "res:plasma": true,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "remove_titanium",
+      "before": {
+        "res:energy": true,
+        "res:cobalt_vein": true,
+        "res:palladium_vein": true,
+        "res:uranium_ore_vein": true,
+        "res:titanium_vein": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:cobalt_vein": true,
+        "res:palladium_vein": true,
+        "res:uranium_ore_vein": true
+      },
+      "ruleCounts": [
+        87,
+        87
+      ],
+      "changedRules": [],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [
+        "res:cobalt",
+        "res:palladium",
+        "res:plasma",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore"
+      ],
+      "stableCount": 3,
+      "candidateRules": 84,
+      "fullScans": 261,
+      "incrementalScans": 252,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "replace_semantics",
+      "before": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "ruleCounts": [
+        87,
+        96
+      ],
+      "changedRules": [
+        "buildings/resources/rare_element_mine",
+        "buildings/resources/rare_element_mine_lvl_2",
+        "buildings/resources/rare_element_mine_lvl_3",
+        "buildings/resources/rare_element_mine#uranium_ore_vein",
+        "buildings/resources/rare_element_mine#titanium_vein",
+        "buildings/resources/rare_element_mine#palladium_vein",
+        "buildings/resources/rare_element_mine#cobalt_vein",
+        "buildings/resources/rare_element_mine_lvl_2#uranium_ore_vein",
+        "buildings/resources/rare_element_mine_lvl_2#titanium_vein",
+        "buildings/resources/rare_element_mine_lvl_2#palladium_vein",
+        "buildings/resources/rare_element_mine_lvl_2#cobalt_vein",
+        "buildings/resources/rare_element_mine_lvl_3#uranium_ore_vein",
+        "buildings/resources/rare_element_mine_lvl_3#titanium_vein",
+        "buildings/resources/rare_element_mine_lvl_3#palladium_vein",
+        "buildings/resources/rare_element_mine_lvl_3#cobalt_vein"
+      ],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [
+        "res:supercoolant",
+        "res:titanium"
+      ],
+      "stableCount": 1,
+      "candidateRules": 93,
+      "fullScans": 288,
+      "incrementalScans": 279,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": true,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "retract_hypothesis",
+      "before": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "ruleCounts": [
+        96,
+        87
+      ],
+      "changedRules": [
+        "buildings/resources/rare_element_mine#uranium_ore_vein",
+        "buildings/resources/rare_element_mine#titanium_vein",
+        "buildings/resources/rare_element_mine#palladium_vein",
+        "buildings/resources/rare_element_mine#cobalt_vein",
+        "buildings/resources/rare_element_mine_lvl_2#uranium_ore_vein",
+        "buildings/resources/rare_element_mine_lvl_2#titanium_vein",
+        "buildings/resources/rare_element_mine_lvl_2#palladium_vein",
+        "buildings/resources/rare_element_mine_lvl_2#cobalt_vein",
+        "buildings/resources/rare_element_mine_lvl_3#uranium_ore_vein",
+        "buildings/resources/rare_element_mine_lvl_3#titanium_vein",
+        "buildings/resources/rare_element_mine_lvl_3#palladium_vein",
+        "buildings/resources/rare_element_mine_lvl_3#cobalt_vein",
+        "buildings/resources/rare_element_mine",
+        "buildings/resources/rare_element_mine_lvl_2",
+        "buildings/resources/rare_element_mine_lvl_3"
+      ],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [
+        "res:supercoolant",
+        "res:titanium"
+      ],
+      "stableCount": 1,
+      "candidateRules": 84,
+      "fullScans": 261,
+      "incrementalScans": 252,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "remove_single_producer",
+      "before": {
+        "res:biomass_plant": true,
+        "res:water": true
+      },
+      "after": {
+        "res:biomass_plant": true,
+        "res:water": true
+      },
+      "ruleCounts": [
+        87,
+        86
+      ],
+      "changedRules": [
+        "buildings/energy/plant_biomass_powerplant"
+      ],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [],
+      "stableCount": 1,
+      "candidateRules": 83,
+      "fullScans": 258,
+      "incrementalScans": 249,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "remove_family",
+      "before": {
+        "res:biomass_plant": true,
+        "res:water": true
+      },
+      "after": {
+        "res:biomass_plant": true,
+        "res:water": true
+      },
+      "ruleCounts": [
+        87,
+        84
+      ],
+      "changedRules": [
+        "buildings/energy/plant_biomass_powerplant",
+        "buildings/energy/plant_biomass_powerplant_lvl_2",
+        "buildings/energy/plant_biomass_powerplant_lvl_3"
+      ],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:player_ammo_manufacturing",
+        "res:steel"
+      ],
+      "stableCount": 1,
+      "candidateRules": 81,
+      "fullScans": 84,
+      "incrementalScans": 81,
+      "match": true,
+      "answers": {
+        "res:energy": null,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": null
+      }
+    },
+    {
+      "id": "unrelated_seed",
+      "before": {
+        "res:energy": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:unindexed_probe": true
+      },
+      "ruleCounts": [
+        87,
+        87
+      ],
+      "changedRules": [],
+      "affected": [
+        "res:unindexed_probe"
+      ],
+      "diff": [
+        "res:unindexed_probe"
+      ],
+      "stableCount": 7,
+      "candidateRules": 0,
+      "fullScans": 261,
+      "incrementalScans": 0,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    },
+    {
+      "id": "evidence_revision",
+      "before": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "after": {
+        "res:energy": true,
+        "res:titanium_vein": true
+      },
+      "ruleCounts": [
+        87,
+        87
+      ],
+      "changedRules": [
+        "buildings/resources/rare_element_mine",
+        "buildings/resources/rare_element_mine_lvl_2",
+        "buildings/resources/rare_element_mine_lvl_3"
+      ],
+      "affected": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:cobalt",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:mud",
+        "res:palladium",
+        "res:plasma",
+        "res:plasma_charged",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:water"
+      ],
+      "diff": [],
+      "stableCount": 1,
+      "candidateRules": 84,
+      "fullScans": 261,
+      "incrementalScans": 252,
+      "match": true,
+      "answers": {
+        "res:energy": true,
+        "res:supercoolant": null,
+        "res:plasma": null,
+        "res:steel": true
+      }
+    }
+  ],
+  "checks": {
+    "allMatch": true,
+    "semanticSwitch": true,
+    "alternativeRetained": true,
+    "allProducersGone": true,
+    "unrelated": true,
+    "evidenceOnly": true,
+    "cycleRemoved": true,
+    "cycleAlternative": true
+  },
+  "synthetic": {
+    "unsupportedCycleRemoved": true,
+    "alternativeCycleRetained": true
+  },
+  "cost": {
+    "fullRuleScans": 1935,
+    "incrementalRuleScans": 1617
+  },
+  "limitations": [
+    "Controlled edits to real source-derived models, not actual game changes. Evidence-only revision is a simulated review annotation, not resolved R9 semantics.",
+    "Positive ALL/ANY rules, context assumptions, unknown as absent; no general negation, temporal/numeric semantics, actual source effects or complete provenance. Conservative dependency expansion and delete/rederive, not minimal proof graph. Co-output closure avoids stale or inconsistent facts. Recomputes affected subgraph even if truth unchanged.",
+    "Counts are rule condition evaluations only; graph traversal, validation, copying, I/O and actual elapsed cost not included. No overall speed claim. Full solve uses same rule semantics; not independent solver or native validation. No formal framework adoption."
+  ],
+  "tool": {
+    "commit": "424131f56ab26c505fea224f7c78aecf4f1c9ab0",
+    "blob": "058f6a494aeb577e305038c3f98f255c41d48e40"
+  }
+}
