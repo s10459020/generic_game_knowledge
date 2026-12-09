@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "award": 37,
+    "definitions": 3,
+    "prerequisite": 18,
+    "tokenAward": 35,
+    "tokenResearch": 12,
+    "total": 102
+  },
+  "dependency": {
+    "after": [
+      "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_extractor_lvl_3"
+    ],
+    "before": [
+      "riftbreaker:r35:claim:award:gas_extractor_lvl3:0",
+      "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_extractor_lvl_3"
+    ],
+    "meaning": "Withdrawal removes only the selected literal provider; it does not prove effective game dependency semantics.",
+    "operation": "withdraw one provider claim",
+    "pass": true,
+    "schema": "ggk.t20.definition_admission_r22.dependency_test",
+    "target": "buildings/resources/gas_extractor_lvl_3",
+    "unrelatedAfter": [
+      "riftbreaker:r35:claim:award:gas_energy_lvl3:0",
+      "riftbreaker:r35:claim:token:award_blueprint:buildings/energy/gas_powerplant_lvl_3"
+    ],
+    "unrelatedBefore": [
+      "riftbreaker:r35:claim:award:gas_energy_lvl3:0",
+      "riftbreaker:r35:claim:token:award_blueprint:buildings/energy/gas_powerplant_lvl_3"
+    ],
+    "unrelatedTarget": "buildings/energy/gas_powerplant_lvl_3",
+    "withdrawnId": "riftbreaker:r35:claim:award:gas_extractor_lvl3:0"
+  },
+  "pass": true,
+  "repeatConflict": {
+    "conflict": {
+      "conflictingIds": [
+        "riftbreaker:r35:claim:award:gas_extractor_lvl3:0"
+      ],
+      "mutatedTarget": "buildings/resources/CONFLICTED_TOKEN",
+      "originalTarget": "buildings/resources/gas_extractor_lvl_3",
+      "pass": true,
+      "policy": "same identity plus conflicting literal projection is rejected",
+      "sameId": "riftbreaker:r35:claim:award:gas_extractor_lvl3:0"
+    },
+    "repeat": {
+      "pass": true,
+      "sameCanonicalHash": "058b713bea0538678ff0ad416d23d7a857b3852336e0067b489cd9b8826351fb"
+    },
+    "schema": "ggk.t20.definition_admission_r22.repeat_conflict_test"
+  },
+  "schema": "ggk.t20.definition_admission_r22.consumer_tests"
+}

@@ -1,0 +1,27 @@
+{
+  "applied": [
+    {
+      "correction": "Removed basic_structures from the corrected selected 12-node claim set; preserved the original R35 input and exclusion in CLAIM_REVIEW.",
+      "defect": "R35 selected 13 research-name tokens including basic_structures"
+    },
+    {
+      "correction": "Directly parsed the fixed 00 ZIP member and marked only literal source verification repaired; no semantic upgrade.",
+      "defect": "R35 marked HQ3 relation coverage localIndependentNodeCheck=false"
+    },
+    {
+      "correction": "Kept occurrence unresolved in definitions, claims, and contribution unresolvedRefs.",
+      "defect": "R35 occurrence/unique-member identity was not explicit"
+    },
+    {
+      "correction": "Returned 35 unique award token claims while preserving all 37 award occurrence claims with sequence and parent context.",
+      "defect": "Award token identity count could be confused with repeated award occurrences"
+    }
+  ],
+  "notApplied": [
+    "No Game object/result admission",
+    "No manifest mutation",
+    "No gameplay/runtime/reverse-engineering work",
+    "No cross-variant mixing"
+  ],
+  "schema": "ggk.t20.definition_admission_r22.correction_plan"
+}

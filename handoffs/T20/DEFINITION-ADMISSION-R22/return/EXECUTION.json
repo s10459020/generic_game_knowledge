@@ -1,0 +1,49 @@
+{
+  "commands": [
+    "Get-ChildItem -Force | Where-Object { $_.Name -match 'terraria' } | ConvertTo-Json -Compress",
+    "python t20_r22_work/r22_independent_review.py --game-root [authorized-local-game-root] --candidate t20_r22_work/R35_CANDIDATE_SUMMARY.json --source-evidence t20_r22_work/SOURCE_EVIDENCE_R21.json --out t20_r22_return/INDEPENDENT_REVIEW.json",
+    "python t20_r22_work/r22_build_package.py --summary t20_r22_work/R35_CANDIDATE_SUMMARY.json --review t20_r22_return/INDEPENDENT_REVIEW.json --out t20_r22_return",
+    "python t20_r22_work/r22_consumer_tests.py --contribution t20_r22_return/CONTRIBUTION.json --out t20_r22_return",
+    "python t20_r22_work/r22_schema_check.py --root t20_r22_return",
+    "python t20_r22_work/r22_finalize_package.py --root t20_r22_return"
+  ],
+  "failuresOrUnfinished": [
+    "Exact archive occurrence/unique-member identity remains unresolved",
+    "No effective Game admission",
+    "Optional Terraria preflight unavailable"
+  ],
+  "manualExecution": false,
+  "outputFingerprints": {
+    "CANDIDATE_INPUT_REF.json": "3b4990dc2fb1c1b10501ba88530f7a5ec260c062ccf465b73e815d72d05805c1",
+    "CLAIM_REVIEW.json": "593960c07ddcdbc3f75a50c76013dbbcd2077ce2241340d528824d307248e7ff",
+    "COLLABORATION.json": "c0d51f75e53ef0bd8d719b5395bc180bad199d7d5bca04cd09ca855fcc258bd0",
+    "CONSUMER_TESTS.json": "1a11260f0ae0642f0e7682cb5f8dff718e3bdff49f753c05edc5cf8d7defa21b",
+    "CONTRIBUTION.json": "7a8a4455be7f3e9ee9bcf6b3e85c9490000cc55beed96b7166b7cfbd2a941099",
+    "CORRECTION_PLAN.json": "477d88c7069a68d458c01cfcc3b7f4c9bf6d432d13910434ef0ff4877df72c45",
+    "DEPENDENCY_TEST.json": "5bb80bb7273afafbcfcc6cfc4590c9e4de6e248a4992bbbd1344e114c1bd4dd2",
+    "INDEPENDENT_REVIEW.json": "bc69750fca21ced6caccdff7cf54842835196de836dc734efe17f66399e5f2e5",
+    "R22_SCHEMA_CHECK.json": "5fe0c9520b5ea360fa2b49021921545a4c34651e8839ce8bd2a0c3481e67fb40",
+    "REPEAT_CONFLICT_TEST.json": "5e6d5336ee71804a9812fdc6073972d3977d5a6441065415d6659ff8f13390e6",
+    "REUSE_TRACE.json": "0f941e9f10467b7ad3948eea6dd8c5ab3a0ff80cd9a7bf6382c82a6a3ce929d4",
+    "SEMANTIC_BOUNDARIES.json": "1b550bd50eb3d27072871342f25c1b00cd38e651bf9652654b6d389e846f7460",
+    "T13_TERRARIA_PREFLIGHT.json": "5c072f1014a044979153311e096c3508ea7dec9dc67fd16c4aa61ff5d09423b2",
+    "WIKI_RESULT.json": "f43c61a6b35506d8cce5415b93ddb23841ad1597da8b78409ae42c01df32c62a"
+  },
+  "rawOutputs": {
+    "00_pwsh_version.stdout.txt": "4691140b852f8ac3e60954bc08d09aa7da507de2e1c1febab25b6afe5a31de9e",
+    "00_python_version.stdout.txt": "49bdace57e988f5b04d4be44c8c681d4aa402ba88b30131e2620ff7f010cb7bd",
+    "01_independent_review.stdout.json": "542f0100c39ab5ea187f1c3cea312909330633e7b830135cbd5c7ccce03613cb",
+    "02_build_package.stdout.json": "a332151a95180744035b62cb9ecf2fd68c56a12bd9c7043bc8b9f9465ff85bc5",
+    "03_consumer_tests.stdout.json": "b3bef8737d48681a4fb623a873b376c59d84ec658e8b119dc73d19aa78931cce",
+    "04_schema_check.stdout.json": "ca2548b943778f29bf2c44b77ded72874d6be7f9a6148a6103ede99cb4db4122",
+    "05_terraria_preflight.stdout.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "schema": "ggk.t20.definition_admission_r22.execution",
+  "status": "completed",
+  "tools": {
+    "parser": "direct zipfile + brace-bounded native text parser",
+    "powershell": "PowerShell 7.7.0",
+    "python": "Python 3.10.7",
+    "source": "authorized local 00 archive only"
+  }
+}
