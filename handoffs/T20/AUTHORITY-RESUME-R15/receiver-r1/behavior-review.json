@@ -1,0 +1,129 @@
+{
+  "schema": "ggk.r5.r15-receiver-and-behavior-review.r1",
+  "pins": {
+    "comparison": {
+      "path": "handoffs/T20/AUTHORITY-RESUME-R15/return/COMPARISON_RESULT.json",
+      "ref": "ba4ad5fe531b007af33df6f888b247573c6f24bd",
+      "blob": "65fad6d6285e236e7a6db8d150e4b69ba01fc9f9"
+    },
+    "input": {
+      "path": "handoffs/T20/AUTHORITY-RESUME-R15/return/R3_INPUTS.json",
+      "ref": "ba4ad5fe531b007af33df6f888b247573c6f24bd",
+      "blob": "7f83c01bd120f067b96d4e3dde428c0063299ca2"
+    },
+    "prior": {
+      "path": "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-pre-r1/energy-alternatives.json",
+      "ref": "e06b0d83987437235ad45c9aad545489f2fbc997",
+      "blob": "f387f617a9f6c0f37a0c7407ccb1345a0ec483ec"
+    },
+    "consumption": {
+      "path": "handoffs/T20/AUTHORITY-RESUME-R15/return/CONSUMPTION.json",
+      "ref": "ba4ad5fe531b007af33df6f888b247573c6f24bd",
+      "blob": "f161a0d9e627a634dbac093c5172ee81c1ff6977"
+    },
+    "manifest": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    "craft": {
+      "path": "handoffs/T20/AUTHORITY-RESUME-R15/receiver-r1/crafting-resource-frontier.json",
+      "ref": "1e5e289ec060ce6645742e9b4bc6e922147a2c1c",
+      "blob": "2a05bcb185198046a4d7e289b8bee5f7f0eeda64"
+    }
+  },
+  "code": {
+    "path": "handoffs/T20/AUTHORITY-RESUME-R15/return/tools/t20_authority_resume_r15.py",
+    "ref": "ba4ad5fe531b007af33df6f888b247573c6f24bd",
+    "blob": "f562550b8dbbf076c28229b5162dccdc76162dc4"
+  },
+  "checks": {
+    "priorRowsExact": true,
+    "allDefinitionMetadata": true,
+    "consumptionIsIdentical": true,
+    "coreReadsPrefilledInput": true,
+    "coreCopiesGuide": true,
+    "noR3Contribution": true
+  },
+  "rows": [
+    {
+      "family": "wind_turbine",
+      "checks": {
+        "inputs": true,
+        "outputs": true,
+        "cost": true,
+        "storage": true,
+        "terrain": true,
+        "require": true
+      }
+    },
+    {
+      "family": "solar_panels",
+      "checks": {
+        "inputs": true,
+        "outputs": true,
+        "cost": true,
+        "storage": true,
+        "terrain": true,
+        "require": true
+      }
+    },
+    {
+      "family": "carbonium_powerplant",
+      "checks": {
+        "inputs": true,
+        "outputs": true,
+        "cost": true,
+        "storage": true,
+        "terrain": true,
+        "require": true
+      }
+    },
+    {
+      "family": "plant_biomass_powerplant",
+      "checks": {
+        "inputs": true,
+        "outputs": true,
+        "cost": true,
+        "storage": true,
+        "terrain": true,
+        "require": true
+      }
+    }
+  ],
+  "refs": [
+    {
+      "id": "riftbreaker:definition:resource-native-ref",
+      "rev": "rb-r3-energy-pilot-3-native-registry",
+      "found": true
+    },
+    {
+      "id": "riftbreaker:definition:building-native-ref",
+      "rev": "rb-r3-native-converter-registry-1",
+      "found": true
+    },
+    {
+      "id": "riftbreaker:definition:converter-declaration",
+      "rev": "rb-r3-native-converter-registry-1",
+      "found": true
+    },
+    {
+      "id": "riftbreaker:definition:default-build-entry-projection",
+      "rev": "rb-r3-wiki-adoption-receiving-1",
+      "found": true
+    },
+    {
+      "id": "riftbreaker:definition:storage-max-declaration-projection",
+      "rev": "rb-r3-wiki-adoption-receiving-1",
+      "found": true
+    }
+  ],
+  "assessment": {
+    "authority": "exact-case manifest access reported and receiver verified same fixed manifest and five metadata refs; 15/15,71/71,8/8 in R15 are copied prior audit values, not proven fresh local revalidation",
+    "reuse": "all four base rows match prior candidate energy comparison, valid reformulation but no new game-source/semantic inference established",
+    "consumption": "answer is exact same guide_outcome copied by program; not separate new question solved by consuming increment",
+    "maintenance": "no new R3 contribution or dependency behavior demonstrated, independent AI explicitly unavailable; retain valid candidate results and do not close",
+    "behavior": "core reads prefilled R3_INPUTS, static interpretations, follow-up repeats answer; don't assume model limitation or deliberate avoidance; likely task choice/sufficiency interpretation and usable authority access tooling, need actual new problem and answer with source-qualified contribution and readback"
+  },
+  "next": "Use crafting-resource frontier as concrete high-value example of gap-driven native research; permit alternative valuable connected question. Do not precompute final answer for Codex; test local independent source-derived contribution and genuinely distinct subsequent query; request separate context only when actually available, no false independence."
+}
