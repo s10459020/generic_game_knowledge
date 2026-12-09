@@ -1,0 +1,287 @@
+{
+  "schema": "ggk.experimental.staged-infrastructure-consumption.r1",
+  "status": "candidate_not_canonical",
+  "pins": {
+    "model": {
+      "path": "handoffs/T21/EARLY-RESEARCH-INFRA-R21/receiver-pre-r1/model.json",
+      "ref": "91200eeb7049800826c25e218acb60e1877ac6ff",
+      "blob": "60808f696936215c114b2befeacead475c200a67"
+    },
+    "report": {
+      "path": "handoffs/T21/EARLY-RESEARCH-INFRA-R21/receiver-pre-r1/research-infrastructure.json",
+      "ref": "6cbad6196cea3b621e84517f50a07009b4a993ba",
+      "blob": "89eece0306c34faceb150959cd507ac2ca8b4eb2"
+    }
+  },
+  "earlyCore": [
+    "carbonium_factory",
+    "steel_factory",
+    "energy_storage",
+    "solid_material_storage",
+    "energy_connector"
+  ],
+  "fullCore": [
+    "carbonium_factory",
+    "steel_factory",
+    "communications_hub",
+    "energy_storage",
+    "solid_material_storage",
+    "energy_connector"
+  ],
+  "earlyDemand": 40,
+  "lateDemand": 90,
+  "generatorOrder": [
+    "wind_turbine",
+    "solar_panels",
+    "carbonium_powerplant",
+    "plant_biomass_powerplant"
+  ],
+  "fullCaps": [
+    8,
+    8,
+    2,
+    2
+  ],
+  "fresh": [
+    {
+      "counts": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "output": 120,
+      "observedCost": {
+        "carbonium": 100,
+        "steel": 0
+      },
+      "addedCost": {
+        "carbonium": 100,
+        "steel": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "solar_first",
+      "caps": [
+        0,
+        8,
+        0,
+        0
+      ],
+      "early": {
+        "counts": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "output": 40,
+        "observedCost": {
+          "carbonium": 60,
+          "steel": 0
+        },
+        "addedCost": {
+          "carbonium": 60,
+          "steel": 0
+        }
+      },
+      "late": [
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "output": 100,
+          "observedCost": {
+            "carbonium": 110,
+            "steel": 0
+          },
+          "addedCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "differenceFromFresh": 10,
+          "steelDifferenceFromFresh": 0
+        }
+      ],
+      "lateCoreIncrement": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    },
+    {
+      "id": "carbon_first",
+      "caps": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "early": {
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "output": 60,
+        "observedCost": {
+          "carbonium": 50,
+          "steel": 0
+        },
+        "addedCost": {
+          "carbonium": 50,
+          "steel": 0
+        }
+      },
+      "late": [
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "output": 120,
+          "observedCost": {
+            "carbonium": 100,
+            "steel": 0
+          },
+          "addedCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "differenceFromFresh": 0,
+          "steelDifferenceFromFresh": 0
+        }
+      ],
+      "lateCoreIncrement": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    },
+    {
+      "id": "wind_first",
+      "caps": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "early": {
+        "counts": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "output": 48,
+        "observedCost": {
+          "carbonium": 160,
+          "steel": 0
+        },
+        "addedCost": {
+          "carbonium": 160,
+          "steel": 0
+        }
+      },
+      "late": [
+        {
+          "counts": [
+            4,
+            0,
+            1,
+            0
+          ],
+          "output": 108,
+          "observedCost": {
+            "carbonium": 210,
+            "steel": 0
+          },
+          "addedCost": {
+            "carbonium": 50,
+            "steel": 0
+          },
+          "differenceFromFresh": 110,
+          "steelDifferenceFromFresh": 0
+        }
+      ],
+      "lateCoreIncrement": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    },
+    {
+      "id": "biomass_first",
+      "caps": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "early": {
+        "counts": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "output": 100,
+        "observedCost": {
+          "carbonium": 100,
+          "steel": 20
+        },
+        "addedCost": {
+          "carbonium": 100,
+          "steel": 20
+        }
+      },
+      "late": [
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "output": 100,
+          "observedCost": {
+            "carbonium": 100,
+            "steel": 20
+          },
+          "addedCost": {
+            "carbonium": 0,
+            "steel": 0
+          },
+          "differenceFromFresh": 0,
+          "steelDifferenceFromFresh": 20
+        }
+      ],
+      "lateCoreIncrement": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    }
+  ],
+  "checks": {
+    "earlyDemand": true,
+    "lateDemand": true,
+    "fresh": true,
+    "solar": true,
+    "carbon": true,
+    "wind": true,
+    "biomass": true,
+    "retention": true,
+    "freshMatchesPrevious": true
+  },
+  "limits": [
+    "New saved-model question, no original scenario answer used in calculation (previous answer checked after enumeration).",
+    "Model assumes explicit HQ/technology/placement/fuel eligibility for chosen generators and both core stages, common additive energy token scale, retention of all previously built generators, no refunds or demolition, nonreplenished observed build cost tokens. No actual energy rates, payment, unlocks, facility construction or resource sufficiency proven.",
+    "The early stage assumes no communications hub yet; late stage adds its observed cost and input. Generator costs exclude the common core costs. Omitted cost tokens remain unobserved.",
+    "Same GPT, no independent AI or new native read. Staged results demonstrate conditional investment-path dependence, not optimal actual game strategies."
+  ]
+}
