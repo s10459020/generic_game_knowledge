@@ -1,5 +1,15 @@
 # GGK｜ACTIVE handoff update
 
+## Current — idle (T20 STRUCTURAL-EXCHANGE-R18 bounded return)
+- Final return commit [5ead6a972d4da1eb181575c10f933d98c1faf37f](https://github.com/s10459020/generic_game_knowledge/commit/5ead6a972d4da1eb181575c10f933d98c1faf37f), payload commit [f309c0abfb9fd8c52c9fbc3bc206c5dc4e578711](https://github.com/s10459020/generic_game_knowledge/commit/f309c0abfb9fd8c52c9fbc3bc206c5dc4e578711); parent fixed REQUEST [ff393431650c8a180dfedc960c150b3b3f09cae1](https://github.com/s10459020/generic_game_knowledge/commit/ff393431650c8a180dfedc960c150b3b3f09cae1); branch `handoff/arc-06`; return `handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEX.json`.
+- Completed a new exact structural increment: balanced native block extraction establishes the selected item's target-specific `ResearchCost` row and the nested `LootItems`/`LootItem` parent relationship across 00/02/03 archive variants. The saved candidate was reloaded and consumed for a distinct conditional Guide question; archive fingerprints and numeric token variants remain separate.
+- Independent direct .NET ZIP verification 15/15 PASS; fixed R3 exchange lint `ok=true`, 8 records, 0 errors; package verification 30/30 PASS. Raw core, consumer, independent, lint and finalization outputs plus repair/reuse/collaboration records are preserved. No runtime/gameplay, new access, source modification, restricted originals/private paths, canonical promotion, formal closure or release. Same Codex context; no independent-AI acceptance claimed.
+- Await a new ACTIVE entry.
+
+## Previous ACTIVE history
+
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 STRUCTURAL-EXCHANGE-R18)
 - Fixed REQUEST `handoffs/T20/STRUCTURAL-EXCHANGE-R18/REQUEST.md` @ `ff393431650c8a180dfedc960c150b3b3f09cae1`, blob `3339134a71a041b35e11b31974d7646356accfdb`; branch `handoff/arc-06`; return `handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEX.json`.
 - R17 final reviewed: 11 original envelopes nonconforming; 22 receiver candidate records and six different conditional source-context queries saved. Use fixed candidate entry @2fdadef1a2fe5cb97eb71a6f96c77a47dc57d695 and bounded exchange lint @e0c7f7ed47f132f33e94788bfcf9f1babcd48430; actual native block/context gaps, reusable increment and different useful application, no prescribed game answer. Existing R3 authority unchanged.
