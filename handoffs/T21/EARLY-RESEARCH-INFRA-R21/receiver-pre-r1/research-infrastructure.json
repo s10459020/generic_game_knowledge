@@ -1,0 +1,1903 @@
+{
+  "schema": "ggk.experimental.early-research-infra-input.r1",
+  "scope": "riftbreaker",
+  "variant": "research_00",
+  "snapshot": "steam:780310:22623738",
+  "pins": {
+    "build": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    "tech": {
+      "path": "handoffs/T21/TECH-AWARD-COVERAGE-R20/receiver-pre-r1/tech-award-coverage.json",
+      "ref": "2bc64a5b3d02cd3f403d83453d0157fea590a44c",
+      "blob": "57ca04fe1a4ada1aee6ab69f0ce9a1a41aafa538"
+    },
+    "hq": {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r3/hq-upgrade-frontier.json",
+      "ref": "69eb221396277808b7d105a73d464fa18a4b6ef7",
+      "blob": "4e9c5520e70b2cd6c78ae4f4a60e7f0746eaca7e"
+    }
+  },
+  "actions": [
+    {
+      "id": "wind_turbine",
+      "bp": "buildings/energy/wind_turbine",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/wind_turbine.ent",
+        "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+        "occurrence": 1,
+        "central_index": 3122,
+        "row": 2
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "40",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 40
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "12"
+        }
+      ],
+      "storage": [
+        {
+          "max": "12",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2730,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carbonium_powerplant",
+      "bp": "buildings/energy/carbonium_powerplant",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/carbonium_powerplant.ent",
+        "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+        "occurrence": 1,
+        "central_index": 14058,
+        "row": 9
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 50
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": "carbon_vein",
+      "input": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "60"
+        }
+      ],
+      "storage": [
+        {
+          "max": "60",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2700,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy_connector",
+      "bp": "buildings/energy/energy_connector",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/energy_connector.ent",
+        "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+        "occurrence": 1,
+        "central_index": 43155,
+        "row": 23
+      },
+      "costToken": {
+        "building_time": "1",
+        "carbonium": "5",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 5
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": null,
+      "output": null,
+      "storage": [
+        {
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2706,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy_storage",
+      "bp": "buildings/energy/energy_storage",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/energy_storage.ent",
+        "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+        "occurrence": 1,
+        "central_index": 43508,
+        "row": 25
+      },
+      "costToken": {
+        "building_time": "30",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 50
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": null,
+      "output": null,
+      "storage": [
+        {
+          "max": "10000",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2712,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solar_panels",
+      "bp": "buildings/energy/solar_panels",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "occurrence": 1,
+        "central_index": 48160,
+        "row": 27
+      },
+      "costToken": {
+        "building_time": "2.5",
+        "carbonium": "30",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 30
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "storage": [
+        {
+          "max": "20",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2724,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plant_biomass_powerplant",
+      "bp": "buildings/energy/plant_biomass_powerplant",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "occurrence": 1,
+        "central_index": 58520,
+        "row": 35
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "100",
+        "name": "default",
+        "steel": "20"
+      },
+      "knownCosts": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "unobservedCostFields": [],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": [
+        {
+          "resource": "biomass_plant",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "100",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_energy_production",
+          "line": 2718,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_energy_production",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solid_material_storage",
+      "bp": "buildings/resources/solid_material_storage",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/solid_material_storage.ent",
+        "sha256": "c4546641d69201c19eb992928af66a52e75a989d8796fea8932a80f7caf01b64",
+        "occurrence": 1,
+        "central_index": 19102,
+        "row": 67
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "100",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 100
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": null,
+      "output": null,
+      "storage": [
+        {
+          "max": "500"
+        },
+        {
+          "max": "0",
+          "resource": "energy"
+        }
+      ],
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_structures",
+          "line": 2821,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_structures",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel_factory",
+      "bp": "buildings/resources/steel_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/steel_factory.ent",
+        "sha256": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+        "occurrence": 1,
+        "central_index": 35323,
+        "row": 92
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 50
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": "iron_vein",
+      "input": [
+        {
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "resource": "iron_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "steel",
+          "value": "1"
+        }
+      ],
+      "storage": null,
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_structures",
+          "line": 2827,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_structures",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carbonium_factory",
+      "bp": "buildings/resources/carbonium_factory",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "sha256": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "occurrence": 1,
+        "central_index": 63524,
+        "row": 123
+      },
+      "costToken": {
+        "building_time": "10",
+        "carbonium": "50",
+        "name": "default"
+      },
+      "knownCosts": {
+        "carbonium": 50
+      },
+      "unobservedCostFields": [
+        "steel"
+      ],
+      "require": "headquarters",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": "carbon_vein",
+      "input": [
+        {
+          "resource": "energy",
+          "value": "20"
+        },
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "carbonium",
+          "value": "1"
+        }
+      ],
+      "storage": null,
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_structures",
+          "line": 2815,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_structures",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communications_hub",
+      "bp": "buildings/main/communications_hub",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/main/communications_hub.ent",
+        "sha256": "c01e05416e3989e593d098ee9b8c856c152027783d8624e74a27e634dd998ac7",
+        "occurrence": 1,
+        "central_index": 60983,
+        "row": 369
+      },
+      "costToken": {
+        "building_time": "120",
+        "carbonium": "400",
+        "name": "default",
+        "steel": "600"
+      },
+      "knownCosts": {
+        "carbonium": 400,
+        "steel": 600
+      },
+      "unobservedCostFields": [],
+      "require": "headquarters_lvl_2",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "site": null,
+      "input": [
+        {
+          "resource": "energy",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "download",
+          "value": "1"
+        }
+      ],
+      "storage": null,
+      "awards": [
+        {
+          "research": "gui/menu/research/name/basic_structures",
+          "line": 2773,
+          "visible": "1",
+          "observation": "riftbreaker:observation:research:research_00:basic_structures",
+          "requires": [
+            "gui/menu/research/name/buildings_handling"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "All cost and energy values are source declaration tokens. No missing cost field is inferred zero: totals sum observed fields only. Under an explicitly hypothetical common additive token scale, one output token is comparable with one input token. This is NOT a proven rate, energy balance, feasible capacity, operating stability or game budget.",
+    "One of each named core facility is assumed built. Generator counts are hypothetical, independently capped by caller; explicit source/placement eligibility and input-type assumptions; no world layout, fuel amounts, timing, network losses or actual unlock/payment. Do not interpret storage max as generation.",
+    "Exact HQ requirement token evaluated against explicit caller supplied HQ blueprint/token set; no inherited/effective HQ semantics assumed. Research chains only selected declaration, not actual completed state. The 04 HQ gate study is not merged with 00."
+  ],
+  "status": "candidate_not_canonical",
+  "cases": [
+    {
+      "id": "all",
+      "scenario": {
+        "id": "all",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 2,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 2
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "conditional_token_balance",
+        "plans": [
+          {
+            "counts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 2,
+              "plant_biomass_powerplant": 0
+            },
+            "output": 120,
+            "margin": 30,
+            "cost": {
+              "carbonium": 755,
+              "steel": 600
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel",
+              "carbonium_powerplant:steel"
+            ]
+          }
+        ],
+        "enumerated": 729
+      }
+    },
+    {
+      "id": "no_carbon_generator",
+      "scenario": {
+        "id": "no_carbon_generator",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 0,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 0
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "conditional_token_balance",
+        "plans": [
+          {
+            "counts": {
+              "wind_turbine": 0,
+              "solar_panels": 0,
+              "carbonium_powerplant": 0,
+              "plant_biomass_powerplant": 1
+            },
+            "output": 100,
+            "margin": 10,
+            "cost": {
+              "carbonium": 755,
+              "steel": 620
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel"
+            ]
+          },
+          {
+            "counts": {
+              "wind_turbine": 0,
+              "solar_panels": 5,
+              "carbonium_powerplant": 0,
+              "plant_biomass_powerplant": 0
+            },
+            "output": 100,
+            "margin": 10,
+            "cost": {
+              "carbonium": 805,
+              "steel": 600
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel",
+              "solar_panels:steel"
+            ]
+          }
+        ],
+        "enumerated": 243
+      }
+    },
+    {
+      "id": "one_carbon_no_biomass",
+      "scenario": {
+        "id": "one_carbon_no_biomass",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 1,
+          "plant_biomass_powerplant": 0
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 1
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 0
+          }
+        ],
+        "resultKind": "conditional_token_balance",
+        "plans": [
+          {
+            "counts": {
+              "wind_turbine": 0,
+              "solar_panels": 2,
+              "carbonium_powerplant": 1,
+              "plant_biomass_powerplant": 0
+            },
+            "output": 100,
+            "margin": 10,
+            "cost": {
+              "carbonium": 765,
+              "steel": 600
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel",
+              "solar_panels:steel",
+              "carbonium_powerplant:steel"
+            ]
+          }
+        ],
+        "enumerated": 162
+      }
+    },
+    {
+      "id": "no_fuel_generator",
+      "scenario": {
+        "id": "no_fuel_generator",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 0,
+          "plant_biomass_powerplant": 0
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 0
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 0
+          }
+        ],
+        "resultKind": "conditional_token_balance",
+        "plans": [
+          {
+            "counts": {
+              "wind_turbine": 0,
+              "solar_panels": 5,
+              "carbonium_powerplant": 0,
+              "plant_biomass_powerplant": 0
+            },
+            "output": 100,
+            "margin": 10,
+            "cost": {
+              "carbonium": 805,
+              "steel": 600
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel",
+              "solar_panels:steel"
+            ]
+          }
+        ],
+        "enumerated": 81
+      }
+    },
+    {
+      "id": "wind_only",
+      "scenario": {
+        "id": "wind_only",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 0,
+          "carbonium_powerplant": 0,
+          "plant_biomass_powerplant": 0
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 0
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 0
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 0
+          }
+        ],
+        "resultKind": "conditional_token_balance",
+        "plans": [
+          {
+            "counts": {
+              "wind_turbine": 8,
+              "solar_panels": 0,
+              "carbonium_powerplant": 0,
+              "plant_biomass_powerplant": 0
+            },
+            "output": 96,
+            "margin": 6,
+            "cost": {
+              "carbonium": 975,
+              "steel": 600
+            },
+            "missingCostFields": [
+              "carbonium_factory:steel",
+              "steel_factory:steel",
+              "energy_storage:steel",
+              "solid_material_storage:steel",
+              "energy_connector:steel",
+              "wind_turbine:steel"
+            ]
+          }
+        ],
+        "enumerated": 9
+      }
+    },
+    {
+      "id": "hq2_missing",
+      "scenario": {
+        "id": "hq2_missing",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 2,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [
+          {
+            "id": "communications_hub",
+            "reason": "hq_requirement_not_assumed"
+          }
+        ],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 2
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "assumptions_not_satisfied",
+        "plans": [],
+        "enumerated": 0
+      }
+    },
+    {
+      "id": "basic_structures_missing",
+      "scenario": {
+        "id": "basic_structures_missing",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 2,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [
+          {
+            "id": "carbonium_factory",
+            "reason": "selected_research_chain_not_assumed_complete"
+          },
+          {
+            "id": "steel_factory",
+            "reason": "selected_research_chain_not_assumed_complete"
+          },
+          {
+            "id": "communications_hub",
+            "reason": "selected_research_chain_not_assumed_complete"
+          },
+          {
+            "id": "solid_material_storage",
+            "reason": "selected_research_chain_not_assumed_complete"
+          }
+        ],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 2
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "assumptions_not_satisfied",
+        "plans": [],
+        "enumerated": 0
+      }
+    },
+    {
+      "id": "iron_site_missing",
+      "scenario": {
+        "id": "iron_site_missing",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 2,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [
+          {
+            "id": "steel_factory",
+            "reason": "site_not_assumed"
+          }
+        ],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 2
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "assumptions_not_satisfied",
+        "plans": [],
+        "enumerated": 0
+      }
+    },
+    {
+      "id": "budget_one_short",
+      "scenario": {
+        "id": "budget_one_short",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "variant": "research_00",
+        "assumeCommonAdditiveEnergyTokens": true,
+        "core": [
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "completed": [
+          "gui/menu/research/name/buildings_handling",
+          "gui/menu/research/name/basic_energy_production",
+          "gui/menu/research/name/basic_structures"
+        ],
+        "hqTokens": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "carbon_vein",
+          "iron_vein"
+        ],
+        "inputs": [
+          "carbon_vein",
+          "iron_vein",
+          "biomass_plant"
+        ],
+        "placement": [
+          "wind_turbine",
+          "solar_panels",
+          "carbonium_powerplant",
+          "plant_biomass_powerplant",
+          "carbonium_factory",
+          "steel_factory",
+          "communications_hub",
+          "energy_storage",
+          "solid_material_storage",
+          "energy_connector"
+        ],
+        "caps": {
+          "wind_turbine": 8,
+          "solar_panels": 8,
+          "carbonium_powerplant": 2,
+          "plant_biomass_powerplant": 2
+        },
+        "budget": {
+          "carbonium": 754,
+          "steel": 2000
+        }
+      },
+      "result": {
+        "coreCost": {
+          "carbonium": 655,
+          "steel": 600
+        },
+        "demand": 90,
+        "coreOutput": 0,
+        "coreOutputs": [
+          {
+            "id": "carbonium_factory",
+            "resource": "carbonium",
+            "value": "1"
+          },
+          {
+            "id": "steel_factory",
+            "resource": "steel",
+            "value": "1"
+          },
+          {
+            "id": "communications_hub",
+            "resource": "download",
+            "value": "1"
+          }
+        ],
+        "storage": [
+          {
+            "id": "energy_storage",
+            "max": "10000",
+            "resource": "energy"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "500"
+          },
+          {
+            "id": "solid_material_storage",
+            "max": "0",
+            "resource": "energy"
+          },
+          {
+            "id": "energy_connector",
+            "resource": "energy"
+          }
+        ],
+        "blocks": [],
+        "eligibility": [
+          {
+            "id": "wind_turbine",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "solar_panels",
+            "reasons": [],
+            "cap": 8
+          },
+          {
+            "id": "carbonium_powerplant",
+            "reasons": [],
+            "cap": 2
+          },
+          {
+            "id": "plant_biomass_powerplant",
+            "reasons": [],
+            "cap": 2
+          }
+        ],
+        "resultKind": "not_found_in_model",
+        "plans": [],
+        "enumerated": 729
+      }
+    }
+  ],
+  "checks": {
+    "tenExactActions": true,
+    "exactAward": true,
+    "knownCoreCosts": true,
+    "energyDemand": true,
+    "arithmeticOracle": true,
+    "blockedHQ": true,
+    "blockedResearch": true,
+    "blockedSite": true,
+    "shortBudget": true,
+    "preserveMissing": true
+  },
+  "verification": "Independent hand-calculated arithmetic expectations for five bounded scenarios, not independent AI or native read."
+}
