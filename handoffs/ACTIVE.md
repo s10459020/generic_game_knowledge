@@ -1,10 +1,10 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20/T21 RESOURCE-ACQUISITION-R10; game knowledge research)
-- Fixed REQUEST `handoffs/T20/RESOURCE-ACQUISITION-R10/REQUEST.md` @ `47efdc805d7322d8050aef11979adfd357bee71e`, blob `fe41bc8d49c77d76e43008509d936eb91bc1309a`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-ACQUISITION-R10/return/INDEX.json`.
-- R9 received and bounded review @ `d30ac9c13e881bd3ac857fb0a66810d1d007ae91`. Prioritize native resource acquisition/collection/loot mechanisms and related format roles, particularly producer paths missing in converter-only models. Reuse prior evidence; no repeated closed engine-boundary searches. GPT retains framework inference and maintenance research.
-- GGK planning R5 / AI-Native R3 / TWINMOD v2.6; released Codex capacity assigned only to valuable native work. User-triggered only, existing lawful static local read-only source scope. No runtime/gameplay, modification, restricted original publication, formal closure or product release.
-
+## Current — idle (T20/T21 RESOURCE-ACQUISITION-R10 bounded return)
+- Return commit [0533c6d51031b8182ed5e24d92106ceb8c4cba88](https://github.com/s10459020/generic_game_knowledge/commit/0533c6d51031b8182ed5e24d92106ceb8c4cba88), parent fixed REQUEST `47efdc805d7322d8050aef11979adfd357bee71e`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-ACQUISITION-R10/return/INDEX.json`.
+- Native acquisition research returned bounded item-credit, vegetation/vein harvester, loot-table, loot spawn/collection and resource-spawner projections across 25 allowlisted members; exact hashes and locators are preserved without native-original publication.
+- Independent static verification 43/43 PASS; package verification 32/32 PASS; JSON serialization and raw first-failure/repair outputs preserved. No runtime/gameplay, modification, restricted original publication, formal closure or product release.
+- Do not rerun this completed delivery; await a new ACTIVE entry. Preserve engine-side unknowns, source-only qualifications and the explicit five-archive search scope.
 ## Previous ACTIVE history (R9 bounded return reviewed)
 # GGK｜ACTIVE handoff update
 
