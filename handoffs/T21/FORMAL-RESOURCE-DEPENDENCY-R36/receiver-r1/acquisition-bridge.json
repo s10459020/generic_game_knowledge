@@ -1,0 +1,115 @@
+{
+  "schema": "ggk.receiver.r36.acquisition-bridge",
+  "pins": {
+    "formal": "750ab78aa7b12a5f0a0c3d3cd5b8920b83eafd4d",
+    "frontier": "316db7ff49ab7c6985ab4ee96fe2eaf260693a01",
+    "acquisition": "771220346044b5d345525e900f17bdd28010013c",
+    "loot": "827c485d511974616bdf7daa57956937ed798180"
+  },
+  "evidence": [
+    {
+      "stage": "loot",
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/blueprint_tables/loot_table.dat",
+      "sha256": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+      "parent": "props/bush/bush_furry_big_01",
+      "target": "items/loot/resources/biomass_plant_item",
+      "lines": [
+        651,
+        660
+      ],
+      "qualification": "candidate declaration; not drop event/probability"
+    },
+    {
+      "stage": "item",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/loot/resources/biomass_plant.ent",
+      "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+      "name": "items/loot/resources/biomass_plant_item",
+      "token": "biomass_plant",
+      "lines": [
+        12,
+        34
+      ],
+      "qualification": "candidate declaration; not collected or credited"
+    },
+    {
+      "stage": "credit",
+      "native": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 77,
+        "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+      },
+      "qualification": "script call projection; effective credit unknown"
+    }
+  ],
+  "joins": [
+    {
+      "alias": "P00",
+      "formalRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "hash": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "exactMemberHash": true,
+      "archive": "00_win_data.zip",
+      "sourceCandidateRole": "same literal resource token and selected member hash"
+    },
+    {
+      "alias": "P02",
+      "formalRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P02",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+      "occurrence": 1,
+      "hash": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+      "exactMemberHash": true,
+      "archive": "00_win_data.zip",
+      "sourceCandidateRole": "same literal resource token and selected member hash"
+    },
+    {
+      "alias": "P03",
+      "formalRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P03",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+      "occurrence": 1,
+      "hash": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+      "exactMemberHash": true,
+      "archive": "00_win_data.zip",
+      "sourceCandidateRole": "same literal resource token and selected member hash"
+    }
+  ],
+  "tests": {
+    "sameItemMemberHash": true,
+    "lootTargetExact": true,
+    "resourceTokenExact": true,
+    "formalConsumerParity": true,
+    "noCrossArchiveJoin": true,
+    "noCarboniumSeedProof": true
+  },
+  "proofBoundary": {
+    "formal": "Three selected admitted biomass powerplant converter declarations; energy→carbonium dependency only under installed/available-token assumptions.",
+    "candidate": "00 bush loot declaration→plant biomass item declaration→credit call projection→three formal converter input tokens",
+    "unknown": [
+      "world loot eligibility and collection",
+      "actual credited resource",
+      "initial carbonium source or existing structures",
+      "carbon_vein availability and site meaning",
+      "construction payment/activation and conversion units/timing/effects"
+    ],
+    "negative": "03 loot table held separate; no claim of a 03 item or loader selection. No carbonium acquisition conclusion from absence in selected projection.",
+    "next": "Seek evidence of initial carbonium acquisition distinct from factory production and carbon vein site availability; do not repeat plant biomass chain or arithmetic."
+  },
+  "limits": "No new native reads, no new formal Game records, no formal Guide, no independent AI. Exact archived member/hash agreement is correspondence, not new snapshot/occurrence admission."
+}
