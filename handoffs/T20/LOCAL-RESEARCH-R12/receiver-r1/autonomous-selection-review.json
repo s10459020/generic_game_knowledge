@@ -1,0 +1,363 @@
+{
+  "schema": "ggk.framework.autonomous-question-selection.r1",
+  "status": "research_candidate",
+  "inputs": {
+    "returnCommit": "7b2b5099f9313ad0ba89a00bc69bf8861875cf47",
+    "blobs": {
+      "INDEX.json": "ace0ea8693b46e317315cebea73e1ce995fa0f73",
+      "KNOWLEDGE_RESULT.json": "7ba49e5ffead51968be6751853bb69c39be1c66d",
+      "SOURCE_EVIDENCE.json": "2317f18480ea8c113862c5fc5cd4becb0f293a34",
+      "REFERENCE_GRAPH.json": "dfd69f5bd22139601c32d941824c4b63fdaa2fb1",
+      "RESEARCH_LOG.json": "cf918652761b08b54e825243f01971ecaa1ee6a7",
+      "EXECUTION.json": "c0710086a294914c384daaa9606e63628c2dd7f9",
+      "INDEPENDENT_CHECK.json": "7ba9c075e98f2ec41cdfc6b0d50afdd12865dfad",
+      "PACKAGE_CHECK.json": "0f9625c6939bfaea8674225c76a42a66892b7a6d"
+    },
+    "network": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    }
+  },
+  "checks": {
+    "request": true,
+    "mode": true,
+    "scope": true,
+    "windowCount": true,
+    "uniqueSources": true,
+    "reportedChecks": true,
+    "terrainAll": true,
+    "omittedTerrain": true,
+    "awards": true,
+    "newCandidate": true,
+    "zeroCost": true,
+    "reuse": true,
+    "static": true
+  },
+  "observation": {
+    "projectionRows": 8,
+    "uniqueNativeIdentities": 6,
+    "existingExactIdentityMatches": [
+      {
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+      },
+      {
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+        "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48"
+      }
+    ],
+    "reportedIndependentChecks": 16,
+    "reportedPackageChecks": 21,
+    "reportedManualIntervention": false,
+    "coreSeconds": 0.784,
+    "context": "same Codex as R11, no independent AI acceptance",
+    "selection": "question is closely aligned with REQUEST example; not evidence of unrestricted goal-level selection",
+    "repair": [
+      {
+        "operation": "package-prep self-copy",
+        "failure": "PowerShell Copy-Item attempted to overwrite two RAW_RUN files with themselves",
+        "repair": "removed the self-copy step and reran package validation; no artifact changed",
+        "evidence": "RAW_RUN/package_copy_warning.txt",
+        "origin": "direct_observation"
+      }
+    ]
+  },
+  "discovery": {
+    "terrain": [
+      {
+        "value": "magma_hot_ground,magma_very_hot_ground",
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "line": 16
+      },
+      {
+        "value": "magma_hot_ground,magma_very_hot_ground",
+        "archive": "00_win_data.zip",
+        "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+        "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+        "line": 19
+      },
+      {
+        "value": "magma_hot_ground,magma_very_hot_ground",
+        "archive": "03_win_data.zip",
+        "member": "entities/buildings/energy/energy_storage.ent",
+        "sha256": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+        "line": 17
+      },
+      {
+        "value": "magma_hot_ground,magma_very_hot_ground",
+        "archive": "03_win_data.zip",
+        "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+        "sha256": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+        "line": 19
+      },
+      {
+        "value": "magma_hot_ground,magma_very_hot_ground",
+        "archive": "03_win_data.zip",
+        "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+        "sha256": "66966ad6076eaf93585a7bff4b6a9cd0ebd51383e2d2f3fc103586e820f57d97",
+        "line": 18
+      }
+    ],
+    "awards": [
+      {
+        "window": [
+          2672,
+          2732
+        ],
+        "researchNames": [
+          {
+            "value": "gui/menu/research/name/buildings_handling",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2681
+          },
+          {
+            "value": "gui/menu/research/name/basic_energy_production",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2687
+          }
+        ],
+        "awards": [
+          {
+            "value": "buildings/energy/carbonium_powerplant",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2700
+          },
+          {
+            "value": "buildings/energy/energy_connector",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2706
+          },
+          {
+            "value": "buildings/energy/energy_storage",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2712
+          },
+          {
+            "value": "buildings/energy/plant_biomass_powerplant",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2718
+          },
+          {
+            "value": "buildings/energy/solar_panels",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2724
+          },
+          {
+            "value": "buildings/energy/wind_turbine",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 2730
+          }
+        ],
+        "costs": []
+      },
+      {
+        "window": [
+          5019,
+          5088
+        ],
+        "researchNames": [
+          {
+            "value": "gui/menu/research/name/biomass_energy_lvl1",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5028
+          },
+          {
+            "value": "gui/menu/research/name/energy_storage_lvl2",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5035
+          },
+          {
+            "value": "gui/menu/research/name/biomass_energy_lvl2",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5041
+          }
+        ],
+        "awards": [
+          {
+            "value": "buildings/energy/animal_biomass_powerplant_lvl_2",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5078
+          },
+          {
+            "value": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5084
+          }
+        ],
+        "costs": [
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5046
+          },
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5053
+          },
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 5060
+          }
+        ]
+      },
+      {
+        "window": [
+          4650,
+          4721
+        ],
+        "researchNames": [
+          {
+            "value": "gui/menu/research/name/biomass_energy_lvl2",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4659
+          },
+          {
+            "value": "gui/menu/research/name/energy_storage_lvl3",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4666
+          },
+          {
+            "value": "gui/menu/research/name/biomass_energy_lvl3",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4672
+          }
+        ],
+        "awards": [
+          {
+            "value": "buildings/energy/animal_biomass_powerplant_lvl_3",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4709
+          },
+          {
+            "value": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4715
+          }
+        ],
+        "costs": [
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4677
+          },
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4684
+          },
+          {
+            "value": "0",
+            "archive": "04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+            "line": 4691
+          }
+        ]
+      }
+    ],
+    "omittedBaseAwards": [
+      "buildings/energy/carbonium_powerplant",
+      "buildings/energy/energy_connector",
+      "buildings/energy/solar_panels",
+      "buildings/energy/wind_turbine"
+    ],
+    "notes": "The graph is intentionally partial; omission is not a false claim or global absence. Literal zero research costs do not prove free research. Preserve archives and effective applicability unknown."
+  },
+  "policy": {
+    "discover": "Find material omissions from actual claims vs supporting fields, unresolved references, source inventory families, competing interpretations and downstream use; also allow breadth/understanding not tied to a single Guide.",
+    "select": "Prefer consequential reusable knowledge with an available distinguishing method; reuse sufficient evidence before new reads; compare plausible alternative directions when they actually exist. No numeric score or mandatory number. Agent selects within valid Goal and delegated authority.",
+    "sufficiency": "Define intended consumption and depth; check exact supported claims, dependencies, relevant counterexamples and uncertainties. A useful bounded result can be sufficient for its limited question while broader use remains insufficient. Continue when additional evidence can materially change use; defer specific inaccessible dependencies with reopen condition; no automatic closure, no repeated engine-only search.",
+    "behavior": "Observe read set, decision/result, reuse, correction, limits and actual handoff; separate observation, self-report and inference. Compare source projection and summary after repair. No private reasoning or required exhaustive logging."
+  },
+  "decisions": [
+    {
+      "question": "Which placement restrictions were omitted from the biomass/storage route?",
+      "origin": "five explicit terrain fields omitted from answer",
+      "action": "resolve_from_existing",
+      "result": "five selected building projections declare identical magma exclusions; add qualified placement restriction, not actual effective terrain availability",
+      "sufficiency": "sufficient for literal declared restriction; runtime unresolved"
+    },
+    {
+      "question": "Which other energy paths share basic_energy_production, and which declared conditions distinguish them?",
+      "origin": "four additional awards not represented in graph",
+      "action": "prioritize_local_research_candidate",
+      "result": "carbonium_powerplant, energy_connector, solar_panels, wind_turbine share selected research award; compare actual useful alternatives using existing evidence first, not presume equivalent operation",
+      "sufficiency": "insufficient for comparison; awards alone not operating conditions"
+    },
+    {
+      "question": "Does the three-zero-cost research declaration establish free upgrade?",
+      "origin": "two research nodes with three zero amounts",
+      "action": "bounded_claim_then_follow_reference_if_accessible",
+      "result": "literal zero declarations only; do not promote free upgrade",
+      "sufficiency": "sufficient for literal field, insufficient for effective research cost"
+    },
+    {
+      "question": "What is the actual biomass rate or full world reachability?",
+      "origin": "R12 stated engine boundary",
+      "action": "defer_runtime_boundary",
+      "result": "no runtime authorization; only revisit if new lawful source-visible evidence can discriminate",
+      "sufficiency": "insufficient for actual rate/world feasibility; do not repeat closed search"
+    },
+    {
+      "question": "Can we claim autonomous goal-level research selection?",
+      "origin": "R12 question resembles provided example",
+      "action": "new_natural_trial",
+      "result": "local completion evidenced at bounded result level; need open choice within existing goal and compare other meaningful directions; no full autonomy claim",
+      "sufficiency": "insufficient for independent goal-level selection"
+    }
+  ],
+  "limits": "Receiver checks pinned returned projections, not native reread; actual Codex internal behavior and total cost unknown. Researcher-selected rules and retrospective application, not blind independent agent trial. Two prior matching identities do not prove all old windows adequate; 8 projections not 8 unique members or 8 new originals. Initial diagnostic syntax error corrected before evaluation; no data changes."
+}
