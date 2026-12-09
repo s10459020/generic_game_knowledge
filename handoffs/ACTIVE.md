@@ -1,9 +1,10 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20 AUTONOMOUS-SELECTION-R13; autonomous research trial)
-- Fixed REQUEST `handoffs/T20/AUTONOMOUS-SELECTION-R13/REQUEST.md` @ `468e95b3a9942439848780ae7cd58e8e6572b0ad`, blob `ea277c80d244c777ac3ea19c9299c0198aad2367`; branch `handoff/arc-06`; return `handoffs/T20/AUTONOMOUS-SELECTION-R13/return/INDEX.json`.
-- R12 bounded review @838f08ad4f0caf6da96a2c78e854c11359edcdea: local research result useful, 8 windows/6 distinct native identities, selected claims omit terrain conditions, goal-level selection not yet evidenced. R13 lets Codex choose a substantive question within existing GGK game-knowledge Goal, assess usefulness/evidence/feasibility, adapt direction and judge sufficiency. No prescribed mechanism or target answer; review leads examples only.
-- Use fixed R12 operating candidate and existing legal static read-only sources; no new access, runtime, gameplay, restricted original publication, formal closure or release. User-triggered only. TWINMOD v2.6 remains adopted; reference v2.8 Planning methods, not automatic upgrade.
+## Current — idle (T20 AUTONOMOUS-SELECTION-R13 bounded return)
+- Return commit [85f98c56e7f65fca2b14170b2a729378d1afa426](https://github.com/s10459020/generic_game_knowledge/commit/85f98c56e7f65fca2b14170b2a729378d1afa426), parent fixed REQUEST [468e95b3a9942439848780ae7cd58e8e6572b0ad](https://github.com/s10459020/generic_game_knowledge/commit/468e95b3a9942439848780ae7cd58e8e6572b0ad); branch `handoff/arc-06`; return `handoffs/T20/AUTONOMOUS-SELECTION-R13/return/INDEX.json`.
+- Autonomous choice was recorded before new derivation: terrain/buildability was selected over research-upgrade completeness, storage topology and script-semantics alternatives because it materially changed the R12 Guide and was locally distinguishable. Eight new native identities were read; the result repairs the Guide with magma terrain exclusions, conditional build-time/space boundaries, storage-operation boundary and the non-converter role of the referenced carbonium_factory script.
+- Independent static verification 13/13 PASS; package verification 23/23 PASS. Choice, read-set, sufficiency judgment, unresolved/reopen reasons, raw outputs and three verifier repair events are preserved. No runtime/gameplay, modification, new access, restricted original publication, formal closure or release.
+- Same Codex conversation as R11/R12; no independent-AI acceptance claimed. R13 is an autonomous research trial, not full R3 adoption. Await a new ACTIVE entry.
 
 ## Previous ACTIVE history (R12 bounded return reviewed)
 # GGK｜ACTIVE handoff update
