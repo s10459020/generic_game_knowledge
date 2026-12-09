@@ -1,0 +1,1907 @@
+{
+  "schema": "ggk.research.quantitative-demand-regression",
+  "authority": "conditional model research; not admitted Game knowledge or formal R3 conformance",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/quantity-state-guide-composition.json",
+    "ref": "2e03306531e185a2a75c29d42e108323f576f113"
+  },
+  "rules": [
+    {
+      "kind": "compare_policy",
+      "id": "token",
+      "operation": "literal numeric comparison",
+      "requires": [
+        "same declared role and context, or explicit statement only token magnitude"
+      ],
+      "onUnknown": "may report literal token without effective meaning"
+    },
+    {
+      "kind": "compare_policy",
+      "id": "net_balance",
+      "operation": "sum withdrawals and credits",
+      "requires": [
+        "same resource identity",
+        "same accessible state slot or proven transfer",
+        "same quantity unit/dimension",
+        "compatible amount/event basis",
+        "matched applicability",
+        "explicit credit/debit semantics"
+      ],
+      "onUnknown": "no effective net arithmetic; conditional only if assumptions declared"
+    },
+    {
+      "kind": "compare_policy",
+      "id": "capacity_gate",
+      "operation": "compare single action withdrawal with usable capacity",
+      "requires": [
+        "same resource/holder",
+        "compatible amount basis",
+        "accessible effective capacity",
+        "atomic start-state withdrawal assumption or evidence"
+      ],
+      "onUnknown": "capacity token alone cannot prove infeasibility"
+    },
+    {
+      "kind": "compare_policy",
+      "id": "rate_amount",
+      "operation": "convert rate to quantity",
+      "requires": [
+        "compatible time basis",
+        "actual active duration",
+        "specified integration or event frequency",
+        "resource and holder match"
+      ],
+      "onUnknown": "not convertible without new demand"
+    },
+    {
+      "kind": "compare_policy",
+      "id": "work_elapsed",
+      "operation": "convert sum of build durations to elapsed time",
+      "requires": [
+        "same duration units",
+        "dependency/order",
+        "parallelism/worker limits",
+        "initial conditions",
+        "activation scheduling"
+      ],
+      "onUnknown": "sum is work proxy, not time-to-goal"
+    }
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 8
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "small_capacity",
+      "search": {
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 4
+      },
+      "regression": {
+        "status": "necessary_condition_failed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [
+          {
+            "state": "P_A",
+            "action": "convert",
+            "needed": 100,
+            "capacity": 75
+          }
+        ],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "divisible_event",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 11
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 2,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 50,
+            "events": 2,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 6,
+            "events": 2,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 50,
+            "events": 2,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "different_holder",
+      "search": {
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 5
+      },
+      "regression": {
+        "status": "necessary_condition_failed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_B",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_B",
+            "required": 100,
+            "initial": 0,
+            "produced": 0,
+            "uncovered": 100
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 10100,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_B",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "P_B",
+            "required": 100,
+            "initial": 0,
+            "shortfall": 100
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 10100,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [
+          {
+            "state": "P_B",
+            "required": 100,
+            "initial": 0,
+            "produced": 0,
+            "uncovered": 100
+          }
+        ],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "transfer_bridge",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 7,
+        "explored": 32
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_B",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1,
+          "transfer": 4,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_B",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_B",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "transfer",
+            "state": "P_A",
+            "perEvent": 25,
+            "events": 4,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "prefilled",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 1,
+        "explored": 2
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 50,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 0,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 0,
+            "initial": 0,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 0,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 10000,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 0,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 0,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 10000,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "limited_energy",
+      "search": {
+        "status": "not_found_within_horizon",
+        "intervals": null,
+        "explored": 18
+      },
+      "regression": {
+        "status": "necessary_condition_failed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 11099,
+            "produced": 0,
+            "uncovered": 1
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 11099,
+            "shortfall": 1
+          }
+        ],
+        "gaps": [
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 11099,
+            "produced": 0,
+            "uncovered": 1
+          }
+        ],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "exact_energy",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 8
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 1,
+          "convert": 1,
+          "produce": 4
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 1,
+            "initial": 0,
+            "produced": 1,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 50,
+            "initial": 0,
+            "produced": 50,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 100,
+            "initial": 0,
+            "produced": 100,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 11100,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 1,
+            "required": 10000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 1,
+            "required": 50
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 1,
+            "required": 12
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 1,
+            "required": 100
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 4,
+            "required": 1000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 4,
+            "required": 4
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 12,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 4,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 50,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 100,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 11100,
+            "initial": 11100,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "parallel",
+      "search": {
+        "status": "conditional_found",
+        "intervals": 5,
+        "explored": 133
+      },
+      "regression": {
+        "status": "necessary_conditions_passed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 3,
+          "convert": 3,
+          "produce": 12
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 3,
+            "initial": 0,
+            "produced": 3,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 150,
+            "initial": 0,
+            "produced": 150,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 36,
+            "initial": 100,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "P_A",
+            "required": 300,
+            "initial": 0,
+            "produced": 300,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 12,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 150,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 300,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 33300,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 3,
+            "required": 30000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 3,
+            "required": 150
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 3,
+            "required": 150
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 3,
+            "required": 36
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 12,
+            "required": 3000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 12,
+            "required": 12
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 36,
+            "initial": 100,
+            "shortfall": 0
+          },
+          {
+            "state": "Pd",
+            "required": 12,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 150,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 300,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 33300,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    },
+    {
+      "id": "limited_resin",
+      "search": {
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 90
+      },
+      "regression": {
+        "status": "necessary_condition_failed",
+        "order": [
+          "G",
+          "C",
+          "R",
+          "P_A",
+          "Pd",
+          "S",
+          "W",
+          "E"
+        ],
+        "counts": {
+          "service": 3,
+          "convert": 3,
+          "produce": 12
+        },
+        "stock": [
+          {
+            "state": "G",
+            "required": 3,
+            "initial": 0,
+            "produced": 3,
+            "uncovered": 0
+          },
+          {
+            "state": "C",
+            "required": 150,
+            "initial": 0,
+            "produced": 150,
+            "uncovered": 0
+          },
+          {
+            "state": "R",
+            "required": 36,
+            "initial": 24,
+            "produced": 0,
+            "uncovered": 12
+          },
+          {
+            "state": "P_A",
+            "required": 300,
+            "initial": 0,
+            "produced": 300,
+            "uncovered": 0
+          },
+          {
+            "state": "Pd",
+            "required": 12,
+            "initial": 20,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "S",
+            "required": 150,
+            "initial": 500,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "W",
+            "required": 300,
+            "initial": 1000,
+            "produced": 0,
+            "uncovered": 0
+          },
+          {
+            "state": "E",
+            "required": 33300,
+            "initial": 50000,
+            "produced": 0,
+            "uncovered": 0
+          }
+        ],
+        "withdrawals": [
+          {
+            "consumer": "service",
+            "state": "E",
+            "perEvent": 10000,
+            "events": 3,
+            "required": 30000
+          },
+          {
+            "consumer": "service",
+            "state": "W",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "service",
+            "state": "S",
+            "perEvent": 50,
+            "events": 3,
+            "required": 150
+          },
+          {
+            "consumer": "service",
+            "state": "C",
+            "perEvent": 50,
+            "events": 3,
+            "required": 150
+          },
+          {
+            "consumer": "convert",
+            "state": "P_A",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "convert",
+            "state": "R",
+            "perEvent": 12,
+            "events": 3,
+            "required": 36
+          },
+          {
+            "consumer": "convert",
+            "state": "E",
+            "perEvent": 100,
+            "events": 3,
+            "required": 300
+          },
+          {
+            "consumer": "produce",
+            "state": "E",
+            "perEvent": 250,
+            "events": 12,
+            "required": 3000
+          },
+          {
+            "consumer": "produce",
+            "state": "Pd",
+            "perEvent": 1,
+            "events": 12,
+            "required": 12
+          }
+        ],
+        "externalStock": [
+          {
+            "state": "R",
+            "required": 36,
+            "initial": 24,
+            "shortfall": 12
+          },
+          {
+            "state": "Pd",
+            "required": 12,
+            "initial": 20,
+            "shortfall": 0
+          },
+          {
+            "state": "S",
+            "required": 150,
+            "initial": 500,
+            "shortfall": 0
+          },
+          {
+            "state": "W",
+            "required": 300,
+            "initial": 1000,
+            "shortfall": 0
+          },
+          {
+            "state": "E",
+            "required": 33300,
+            "initial": 50000,
+            "shortfall": 0
+          }
+        ],
+        "gaps": [
+          {
+            "state": "R",
+            "required": 36,
+            "initial": 24,
+            "produced": 0,
+            "uncovered": 12
+          }
+        ],
+        "capacity": [],
+        "interpretation": "Unique provider, one output, acyclic fixed event amounts. Counts and stock totals are necessary lower bounds under model; not execution schedule proof."
+      }
+    }
+  ],
+  "findings": [
+    "Previous backward traversal intentionally discovered providers only; checking individual stock thresholds does not aggregate multiple consumers or repeated events. Model regression accumulates demand before processing each provider; same holder/resource state key deduplicates knowledge lookup but preserves summed withdrawals.",
+    "Case limited_energy: finite-horizon search found no route; regression supplies a stronger necessary-condition failure under the model, without claiming actual game impossibility.",
+    "Passing balance lower bounds is not proof of executable route. Atomic capacity, holder connectivity, ordering, concurrent withdrawals and external resources may block it.",
+    "Prefilled initial stock bypasses upstream mechanisms when adequate; only relevant downstream evidence needed for this demand.",
+    "R3 kinds suffice for these examples; operational details should be candidate Definition valueOrRoleSpec/comparison policy, Mechanism evaluationSupport and App branch assumptions. Cross-role amount normalization explicit; do not silently override existing same-role comparison policy. Any actual common-policy change requires review."
+  ],
+  "limitations": "Single producer per state, one output per action, acyclic graph, integer event counts and monotonic resource availability apart from explicit consumption. Multiple alternatives/co-products/cycles require a different regression algorithm; never use this to prove global unreachability. All units, effects, capacities and event assumptions inherited from previous model only."
+}
