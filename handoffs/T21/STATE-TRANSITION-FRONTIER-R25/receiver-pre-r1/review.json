@@ -1,0 +1,1580 @@
+{
+  "schema": "ggk.experimental.state-transition-frontier.r1",
+  "status": "candidate_not_canonical",
+  "pins": {
+    "index": "d628ad6acf9c2f6090ce48216a3fb8148503a5a1",
+    "payload": "64641769f054adedf68cf66e38645188f06d39e4",
+    "contribution": "3a23c4f0e3ae69fe354006233cd4d42a970103e8",
+    "structure": "74af9d8fb1c811fa54a13f56a7093f64461b57b8",
+    "prior": "a408eac9f46f6c75ab2904f2b1cc3b8f1c9e676a"
+  },
+  "reception": {
+    "oldUnreadable": "974009e18972806f6e3fd01c15d91a7383d44e38",
+    "newReadable": "3a23c4f0e3ae69fe354006233cd4d42a970103e8",
+    "records": 55,
+    "observations": 45,
+    "independentAI": false
+  },
+  "groups": {
+    "gas_energy_lvl3": {
+      "requires": [
+        "gas_energy_lvl2",
+        "resource_handling_liquid_lvl3"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "20000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "2000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "5000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "steel",
+          "count": "8000.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_3",
+          "ref": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3"
+        },
+        {
+          "bp": "buildings/resources/bio_composter_lvl_3",
+          "ref": "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3"
+        },
+        {
+          "bp": "buildings/resources/gas_filtering_plant_lvl_3",
+          "ref": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3"
+      ]
+    },
+    "gas_energy_lvl2": {
+      "requires": [
+        "gas_energy_lvl1",
+        "resource_handling_liquid_lvl2"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "10000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "1000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "1500.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "steel",
+          "count": "5000.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/energy/gas_powerplant_lvl_2",
+          "ref": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2"
+        },
+        {
+          "bp": "buildings/resources/bio_composter_lvl_2",
+          "ref": "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2"
+        },
+        {
+          "bp": "buildings/resources/gas_filtering_plant_lvl_2",
+          "ref": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2"
+      ]
+    },
+    "gas_energy_lvl1": {
+      "requires": [
+        "resource_handling_liquid_lvl1"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "5000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "600.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "steel",
+          "count": "2500.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/energy/gas_powerplant",
+          "ref": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant"
+        },
+        {
+          "bp": "buildings/resources/bio_composter",
+          "ref": "riftbreaker:r19:observation:00-bio_composter-bio_composter"
+        },
+        {
+          "bp": "buildings/resources/gas_filtering_plant",
+          "ref": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant"
+      ]
+    },
+    "gas_extractor_lvl1": {
+      "requires": [
+        "gas_energy_lvl1"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "3000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "400.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "steel",
+          "count": "1500.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/gas_extractor",
+          "ref": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor"
+      ]
+    },
+    "gas_extractor_lvl2": {
+      "requires": [
+        "gas_energy_lvl2",
+        "gas_extractor_lvl1"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "6000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "800.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "1500.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_2",
+          "ref": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2"
+      ]
+    },
+    "gas_extractor_lvl3": {
+      "requires": [
+        "gas_energy_lvl3",
+        "gas_extractor_lvl2"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "10000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "1600.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "3000.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/gas_extractor_lvl_3",
+          "ref": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3"
+      ]
+    },
+    "bio_condenser_lvl1": {
+      "requires": [
+        "gas_energy_lvl1"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "3000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "400.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "steel",
+          "count": "1500.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/bio_condenser",
+          "ref": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser"
+      ]
+    },
+    "bio_condenser_lvl2": {
+      "requires": [
+        "bio_condenser_lvl1",
+        "gas_energy_lvl2"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "5000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "800.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "1000.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/bio_condenser_lvl_2",
+          "ref": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_2"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_2"
+      ]
+    },
+    "bio_condenser_lvl3": {
+      "requires": [
+        "bio_condenser_lvl2",
+        "gas_energy_lvl3"
+      ],
+      "costs": [
+        {
+          "amount": "0.000",
+          "resource": "carbonium",
+          "count": "8000.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "download",
+          "count": "1600.000"
+        },
+        {
+          "amount": "0.000",
+          "resource": "palladium",
+          "count": "2500.000"
+        }
+      ],
+      "awards": [
+        {
+          "bp": "buildings/resources/bio_condenser_lvl_3",
+          "ref": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_3"
+        }
+      ],
+      "refs": [
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_3"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "bio_composter",
+      "bp": "buildings/resources/bio_composter",
+      "requires": "headquarters",
+      "site": null,
+      "in": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "out": [
+        "flammable_gas"
+      ],
+      "buildCost": {
+        "carbonium": 100,
+        "steel": 100
+      }
+    },
+    {
+      "id": "bio_condenser",
+      "bp": "buildings/resources/bio_condenser",
+      "requires": "headquarters",
+      "site": "mud_vein",
+      "in": [
+        "mud_vein"
+      ],
+      "out": [
+        "sludge"
+      ],
+      "buildCost": {
+        "carbonium": 150,
+        "steel": 150
+      }
+    },
+    {
+      "id": "gas_extractor",
+      "bp": "buildings/resources/gas_extractor",
+      "requires": "headquarters",
+      "site": "flammable_gas_vent",
+      "in": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "out": [
+        "flammable_gas"
+      ],
+      "buildCost": {
+        "carbonium": 400,
+        "steel": 200
+      }
+    },
+    {
+      "id": "gas_filtering_plant",
+      "bp": "buildings/resources/gas_filtering_plant",
+      "requires": "headquarters",
+      "site": null,
+      "in": [
+        "sludge",
+        "energy"
+      ],
+      "out": [
+        "flammable_gas"
+      ],
+      "buildCost": {
+        "carbonium": 200,
+        "steel": 200
+      }
+    },
+    {
+      "id": "gas_powerplant",
+      "bp": "buildings/energy/gas_powerplant",
+      "requires": "headquarters",
+      "site": null,
+      "in": [
+        "flammable_gas"
+      ],
+      "out": [
+        "energy"
+      ],
+      "buildCost": {
+        "carbonium": 400,
+        "steel": 300
+      }
+    },
+    {
+      "id": "plant_biomass_powerplant",
+      "bp": "buildings/energy/plant_biomass_powerplant",
+      "requires": "headquarters",
+      "site": null,
+      "in": [
+        "biomass_plant"
+      ],
+      "out": [
+        "energy"
+      ],
+      "buildCost": {
+        "carbonium": 100,
+        "steel": 20
+      }
+    },
+    {
+      "id": "communications_hub",
+      "bp": "buildings/main/communications_hub",
+      "requires": "headquarters_lvl_2",
+      "site": null,
+      "in": [
+        "energy"
+      ],
+      "out": [
+        "download"
+      ],
+      "buildCost": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "bootstrap",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "no_biomass",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "communications_hub",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "carbonium",
+          "flammable_gas_vent",
+          "mud_vein",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ]
+        ],
+        "gasPower": false,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "no_hq2",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ]
+        ],
+        "gasPower": false,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "no_liquid",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures"
+        ],
+        "built": [
+          "communications_hub",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ]
+        ],
+        "gasPower": false,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "initial_download",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent",
+          "download"
+        ],
+        "external": [
+          "headquarters"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ],
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "initial_energy",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent",
+          "energy"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "production_type_reachable",
+            "gas_extractor",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "prebuilt_comm",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "built": [
+          "communications_hub"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "withdraw_gas_award",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "withdraw": [
+          "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ]
+        ],
+        "gasPower": false,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "no_steel",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "resources": [
+          "carbonium",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1"
+        ],
+        "built": [],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "flammable_gas_vent",
+          "mud_vein",
+          "water"
+        ],
+        "events": [],
+        "gasPower": false,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "no_palladium",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1",
+          "resource_handling_liquid_lvl2",
+          "resource_handling_liquid_lvl3"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "gas_energy_lvl1",
+          "gas_extractor_lvl1",
+          "resource_handling_liquid_lvl1",
+          "resource_handling_liquid_lvl2",
+          "resource_handling_liquid_lvl3"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    },
+    {
+      "name": "with_palladium",
+      "input": {
+        "completed": [
+          "basic_energy_production",
+          "basic_structures",
+          "resource_handling_liquid_lvl1",
+          "resource_handling_liquid_lvl2",
+          "resource_handling_liquid_lvl3"
+        ],
+        "resources": [
+          "carbonium",
+          "steel",
+          "biomass_plant",
+          "water",
+          "mud_vein",
+          "flammable_gas_vent",
+          "palladium"
+        ],
+        "external": [
+          "headquarters",
+          "headquarters_lvl_2"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ]
+      },
+      "result": {
+        "tech": [
+          "basic_energy_production",
+          "basic_structures",
+          "bio_condenser_lvl1",
+          "bio_condenser_lvl2",
+          "bio_condenser_lvl3",
+          "gas_energy_lvl1",
+          "gas_energy_lvl2",
+          "gas_energy_lvl3",
+          "gas_extractor_lvl1",
+          "gas_extractor_lvl2",
+          "gas_extractor_lvl3",
+          "resource_handling_liquid_lvl1",
+          "resource_handling_liquid_lvl2",
+          "resource_handling_liquid_lvl3"
+        ],
+        "built": [
+          "bio_composter",
+          "bio_condenser",
+          "communications_hub",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "resources": [
+          "biomass_plant",
+          "carbonium",
+          "download",
+          "energy",
+          "flammable_gas",
+          "flammable_gas_vent",
+          "mud_vein",
+          "palladium",
+          "sludge",
+          "steel",
+          "water"
+        ],
+        "events": [
+          [
+            "construction_type_ready",
+            "plant_biomass_powerplant"
+          ],
+          [
+            "production_type_reachable",
+            "plant_biomass_powerplant",
+            "energy"
+          ],
+          [
+            "construction_type_ready",
+            "communications_hub"
+          ],
+          [
+            "production_type_reachable",
+            "communications_hub",
+            "download"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl1"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl1"
+          ],
+          [
+            "construction_type_ready",
+            "bio_composter"
+          ],
+          [
+            "production_type_reachable",
+            "bio_composter",
+            "flammable_gas"
+          ],
+          [
+            "construction_type_ready",
+            "bio_condenser"
+          ],
+          [
+            "production_type_reachable",
+            "bio_condenser",
+            "sludge"
+          ],
+          [
+            "construction_type_ready",
+            "gas_extractor"
+          ],
+          [
+            "construction_type_ready",
+            "gas_filtering_plant"
+          ],
+          [
+            "construction_type_ready",
+            "gas_powerplant"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl2"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl2"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl2"
+          ],
+          [
+            "research_type_ready",
+            "gas_energy_lvl3"
+          ],
+          [
+            "research_type_ready",
+            "gas_extractor_lvl3"
+          ],
+          [
+            "research_type_ready",
+            "bio_condenser_lvl3"
+          ]
+        ],
+        "gasPower": true,
+        "effectiveWorld": "unknown"
+      }
+    }
+  ],
+  "checks": {
+    "recordCount": true,
+    "uniqueRecords": true,
+    "observationCount": true,
+    "projectionAgreement": true,
+    "observationInputLinks": true,
+    "nodes": true,
+    "bootstrap": true,
+    "noEnergyCycle": true,
+    "noDownloadCycle": true,
+    "liquidBoundary": true,
+    "initialDownloadBypasses": true,
+    "initialEnergyBypasses": true,
+    "prebuiltBypasses": true,
+    "selectiveAwardWithdrawal": true,
+    "constructionResourceBoundary": true,
+    "palladiumBoundary": true
+  },
+  "model": "monotonic type reachability with explicit supplied research, HQ, site and existing building states; research/construction type demands and award links; no actual resource debits, quantities, activation, rates, timing, placement, or effective unlock. Prebuilt facts supplied not inferred.",
+  "limits": [
+    "Reference closure only for observation inputs and exact selected snapshot; no full R3 validation or effective loader proof.",
+    "Research completion events are modeled type-ready, not actual game actions. Positive count means type required by model; unknown amounts ignored; no feasibility conclusion.",
+    "Construction and operation separated; construction possible with type requirements, operation output only with input types; no consumption or resource rate.",
+    "Only 00 candidate and explicit selected base facilities; no inference of other routes or global impossibility.",
+    "Same GPT, static projections not native re-read; no independent AI."
+  ]
+}
