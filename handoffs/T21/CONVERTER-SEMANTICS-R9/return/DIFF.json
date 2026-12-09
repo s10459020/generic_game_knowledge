@@ -1,0 +1,30 @@
+{
+  "different_line_count": 5,
+  "left": {
+    "archive": "packs/00_win_data.zip",
+    "member": "entities/buildings/resources/rare_element_mine.ent",
+    "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c"
+  },
+  "right": {
+    "archive": "packs/03_win_data.zip",
+    "member": "entities/buildings/resources/rare_element_mine.ent",
+    "sha256": "9fca7fb6d52de80f989ab1cb0b271ec9705e6cd2bd15d311036ce1e0ba05bd66"
+  },
+  "schema": "ggk.t21.converter_semantics_r9.diff",
+  "semantic_note": "only observed difference is a ResistanceComponent quicksand=0 block in 03; converter block is textually unchanged in this comparison",
+  "unified_diff": [
+    "--- packs/00_win_data.zip::rare_element_mine.ent\n",
+    "+++ packs/03_win_data.zip::rare_element_mine.ent\n",
+    "@@ -187,4 +187,9 @@\n",
+    " \t\t}",
+    " \t}",
+    "+\t",
+    "+\tResistanceComponent",
+    "+\t{",
+    "+\t\tquicksand\t\t\"0\"",
+    "+\t}\t",
+    " ",
+    " \tMeshDesc"
+  ]
+}
+

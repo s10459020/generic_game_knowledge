@@ -1,0 +1,70 @@
+{
+  "answer": "Rare mine text provides a one-vein/alternative candidate through explicit fields, but does not prove OR semantics or input-output mapping. Group-based compressor/decompressor roles are dynamic and resource-specific identity is engine/item driven.",
+  "no_runtime": true,
+  "positive": {
+    "crystal_collector": [
+      {
+        "detail": "energy input 15; hazenite and tanzanite outputs declared value 0",
+        "from": "crystal_collector.ent:35-62",
+        "to": "ResourceConverterDesc"
+      },
+      {
+        "detail": "energy values rise 30/60 while both output tokens remain value 0",
+        "from": "crystal_collector_lvl_2/3",
+        "to": "same output tokens"
+      }
+    ],
+    "group_converter": [
+      {
+        "detail": "converter has no concrete resource token for local channel; energy is explicit",
+        "from": "liquid_compressor.ent:35-68",
+        "to": "group local/local_compressed"
+      },
+      {
+        "detail": "converter has no concrete resource token for local channel; energy is explicit",
+        "from": "liquid_decompressor.ent:36-68",
+        "to": "group local_compressed/local"
+      },
+      {
+        "detail": "script reads converter runtime field for material presentation",
+        "from": "compressor.lua:20-35",
+        "to": "last_ore_produced"
+      },
+      {
+        "detail": "script uses equipped item and dynamic lastResource at engine boundary",
+        "from": "liquid_decompressor.lua:57-69",
+        "to": "ReplaceProductionByCompressedItem"
+      }
+    ],
+    "rare_mine": [
+      {
+        "detail": "pipe-delimited uranium/titanium/palladium/cobalt vein tokens",
+        "from": "rare_element_mine.ent:40",
+        "to": "resource_requirement"
+      },
+      {
+        "detail": "energy plus four family=rare inputs, four family=rare outputs, one_vein_mode=1",
+        "from": "rare_element_mine.ent:50-117",
+        "to": "ResourceConverterDesc"
+      },
+      {
+        "detail": "energy 85; output values 1.5; same four input tokens and one_vein_mode",
+        "from": "rare_element_mine_lvl_2.ent:42-112",
+        "to": "same converter shape"
+      },
+      {
+        "detail": "energy 125; output values 2; same four input tokens and one_vein_mode",
+        "from": "rare_element_mine_lvl_3.ent:42-112",
+        "to": "same converter shape"
+      }
+    ]
+  },
+  "schema": "ggk.t21.converter_semantics_r9.guide_result",
+  "scope": "bounded source-only converter Guide seed",
+  "unknown": [
+    "Whether | is OR/alternative syntax or another engine grammar is not proven by the text alone.",
+    "Whether one_vein_mode selects exactly one input and how output mapping is chosen is external/unknown.",
+    "No effective rates, net energy, world state, or gameplay observation claimed."
+  ]
+}
+

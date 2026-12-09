@@ -1,0 +1,488 @@
+{
+  "crystal_collector_levels": [
+    {
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "15"
+          }
+        ],
+        "out": [
+          {
+            "resource": "hazenite",
+            "value": "0"
+          },
+          {
+            "resource": "tanzanite",
+            "value": "0"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/crystal_collector.ent"
+    },
+    {
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "30"
+          }
+        ],
+        "out": [
+          {
+            "resource": "hazenite",
+            "value": "0"
+          },
+          {
+            "resource": "tanzanite",
+            "value": "0"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_2.ent"
+    },
+    {
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "60"
+          }
+        ],
+        "out": [
+          {
+            "resource": "hazenite",
+            "value": "0"
+          },
+          {
+            "resource": "tanzanite",
+            "value": "0"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/crystal_collector_lvl_3.ent"
+    }
+  ],
+  "group_converters": [
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "attachment": "att_in_1",
+            "family": "production",
+            "group": "local",
+            "value": "100"
+          },
+          {
+            "resource": "energy",
+            "value": "500"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "100"
+          }
+        ],
+        "priority": "5",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_compressor.ent"
+    },
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "attachment": "att_in_1",
+            "family": "production",
+            "group": "local",
+            "value": "150"
+          },
+          {
+            "resource": "energy",
+            "value": "750"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "150"
+          }
+        ],
+        "priority": "5",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_compressor_lvl_2.ent"
+    },
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "attachment": "att_in_1",
+            "family": "production",
+            "group": "local",
+            "value": "200"
+          },
+          {
+            "resource": "energy",
+            "value": "1000"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "200"
+          }
+        ],
+        "priority": "5",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_compressor_lvl_3.ent"
+    },
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "100"
+          },
+          {
+            "resource": "energy",
+            "value": "50"
+          }
+        ],
+        "out": [
+          {
+            "attachment": "att_out_1",
+            "family": "production",
+            "group": "local",
+            "value": "100"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_decompressor.ent"
+    },
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "150"
+          },
+          {
+            "resource": "energy",
+            "value": "75"
+          }
+        ],
+        "out": [
+          {
+            "attachment": "att_out_1",
+            "family": "production",
+            "group": "local",
+            "value": "150"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_decompressor_lvl_2.ent"
+    },
+    {
+      "converter": {
+        "continous_local_production": "1",
+        "in": [
+          {
+            "family": "production",
+            "group": "local_compressed",
+            "value": "200"
+          },
+          {
+            "resource": "energy",
+            "value": "100"
+          }
+        ],
+        "out": [
+          {
+            "attachment": "att_out_1",
+            "family": "production",
+            "group": "local",
+            "value": "200"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": []
+      },
+      "member": "entities/buildings/resources/liquid_decompressor_lvl_3.ent"
+    },
+    {
+      "converter": null,
+      "member": "lua/buildings/resources/compressor.lua"
+    },
+    {
+      "converter": null,
+      "member": "lua/buildings/resources/liquid_decompressor.lua"
+    }
+  ],
+  "rare_element_mine_levels": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "50"
+          },
+          {
+            "family": "rare",
+            "resource": "uranium_ore_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt_vein",
+            "value": "1"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "rare",
+            "resource": "uranium_ore",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt",
+            "value": "1"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": [
+          "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        ]
+      },
+      "member": "entities/buildings/resources/rare_element_mine.ent"
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "85"
+          },
+          {
+            "family": "rare",
+            "resource": "uranium_ore_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt_vein",
+            "value": "1"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "rare",
+            "resource": "uranium_ore",
+            "value": "1.5"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium",
+            "value": "1.5"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium",
+            "value": "1.5"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt",
+            "value": "1.5"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": [
+          "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        ]
+      },
+      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent"
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "125"
+          },
+          {
+            "family": "rare",
+            "resource": "uranium_ore_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt_vein",
+            "value": "1"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "rare",
+            "resource": "uranium_ore",
+            "value": "2"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium",
+            "value": "2"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium",
+            "value": "2"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt",
+            "value": "2"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": [
+          "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        ]
+      },
+      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent"
+    },
+    {
+      "archive": "packs/03_win_data.zip",
+      "converter": {
+        "in": [
+          {
+            "resource": "energy",
+            "value": "50"
+          },
+          {
+            "family": "rare",
+            "resource": "uranium_ore_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium_vein",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt_vein",
+            "value": "1"
+          }
+        ],
+        "one_vein_mode": "1",
+        "out": [
+          {
+            "family": "rare",
+            "resource": "uranium_ore",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "palladium",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "titanium",
+            "value": "1"
+          },
+          {
+            "family": "rare",
+            "resource": "cobalt",
+            "value": "1"
+          }
+        ],
+        "priority": "4",
+        "resource_requirement": [
+          "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        ]
+      },
+      "member": "entities/buildings/resources/rare_element_mine.ent"
+    }
+  ],
+  "schema": "ggk.t21.converter_semantics_r9.converter_table"
+}
+
