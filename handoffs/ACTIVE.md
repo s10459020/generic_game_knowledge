@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 RESOURCE-ACQUISITION-R10; game knowledge research)
+- Fixed REQUEST `handoffs/T20/RESOURCE-ACQUISITION-R10/REQUEST.md` @ `47efdc805d7322d8050aef11979adfd357bee71e`, blob `fe41bc8d49c77d76e43008509d936eb91bc1309a`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-ACQUISITION-R10/return/INDEX.json`.
+- R9 received and bounded review @ `d30ac9c13e881bd3ac857fb0a66810d1d007ae91`. Prioritize native resource acquisition/collection/loot mechanisms and related format roles, particularly producer paths missing in converter-only models. Reuse prior evidence; no repeated closed engine-boundary searches. GPT retains framework inference and maintenance research.
+- GGK planning R5 / AI-Native R3 / TWINMOD v2.6; released Codex capacity assigned only to valuable native work. User-triggered only, existing lawful static local read-only source scope. No runtime/gameplay, modification, restricted original publication, formal closure or product release.
+
+## Previous ACTIVE history (R9 bounded return reviewed)
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T21 CONVERTER-SEMANTICS-R9 bounded return)
 - Return commit [aae8ac43e7f597fb63191874fb21ff122adba172](https://github.com/s10459020/generic_game_knowledge/commit/aae8ac43e7f597fb63191874fb21ff122adba172), parent fixed REQUEST 86a50edf03c299ee07b64b1360baaf93c3a55103; branch `handoff/arc-06`; return `handoffs/T21/CONVERTER-SEMANTICS-R9/return/INDEX.json`.
 - Native converter research returned: rare_element_mine level/variant projections, group-based compressor/decompressor roles, crystal collector zero-output declarations, script consumers, and exact 00/03 diff. Independent verification 37/37 PASS; package verification 27/27 PASS; raw repair outputs preserved.
