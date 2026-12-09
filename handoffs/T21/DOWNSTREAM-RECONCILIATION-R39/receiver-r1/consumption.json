@@ -1,0 +1,148 @@
+{
+  "schema": "ggk.receiver.r39.overlay-consumption",
+  "input": {
+    "path": "handoffs/T21/DOWNSTREAM-RECONCILIATION-R39/receiver-r1/award-overlay.json",
+    "revision": "69c2a5408a8eb9f181747e8b90ced9064137bd85",
+    "blob": "774e618e33ff9f56c9de015613f883f14719ef24"
+  },
+  "method": "function findAwards(data,{archive,member,target,parent,withdraw=[]}){if(!archive||!member)return {status:\"scope_required\",rows:[]};const rows=data.rows.filter(r=>r.source.archive===archive&&r.source.member===member&&(!target||r.target===target));const known=rows.filter(r=>r.status===\"reconciled\"&&r.sourceObservation&&!withdraw.includes(r.sourceObservation.id));const uncertain=rows.filter(r=>!known.includes(r));return {status:known.filter(r=>!parent||r.parent===parent).length?(uncertain.length?\"partial_selected_declaration\":\"supported_selected_declaration\"):\"insufficient_evidence\",rows:known.filter(r=>!parent||r.parent===parent).map(r=>({parent:r.parent,target:r.target,visibility:r.visibility,source:r.source,ref:r.sourceObservation})),unresolved:uncertain.length,effectiveUnlock:\"unknown\"}}",
+  "checks": {
+    "solar": true,
+    "hq": true,
+    "pylon": true,
+    "oldParentRejected": true,
+    "correctParent": true,
+    "modeIsolation": true,
+    "scopeRequired": true,
+    "archiveIsolation": true,
+    "withdrawal": true,
+    "shard": true,
+    "repeat": true,
+    "noEffective": true
+  },
+  "queries": {
+    "solar": {
+      "status": "supported_selected_declaration",
+      "rows": [
+        {
+          "parent": "gui/menu/research/name/basic_energy_production",
+          "target": "buildings/energy/solar_panels",
+          "visibility": "1",
+          "source": {
+            "archive": "packs/00_win_data.zip",
+            "line": 2672,
+            "member": "scripts/research/research_tree.rt"
+          },
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:research:research_00:basic_energy_production",
+            "revision": "rb-r3-research-path-pilot-1"
+          }
+        }
+      ],
+      "unresolved": 0,
+      "effectiveUnlock": "unknown"
+    },
+    "hq": {
+      "status": "supported_selected_declaration",
+      "rows": [
+        {
+          "parent": "gui/menu/research/name/basic_structures",
+          "target": "buildings/main/headquarters",
+          "visibility": "0",
+          "source": {
+            "archive": "packs/00_win_data.zip",
+            "line": 2745,
+            "member": "scripts/research/research_tree.rt"
+          },
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:research:research_00:basic_structures",
+            "revision": "rb-r3-research-path-pilot-1"
+          }
+        }
+      ],
+      "unresolved": 0,
+      "effectiveUnlock": "unknown"
+    },
+    "pylon": {
+      "status": "insufficient_evidence",
+      "rows": [],
+      "unresolved": 1,
+      "effectiveUnlock": "unknown"
+    },
+    "wrongParent": {
+      "status": "insufficient_evidence",
+      "rows": [],
+      "unresolved": 0,
+      "effectiveUnlock": "unknown"
+    },
+    "correctParent": {
+      "status": "supported_selected_declaration",
+      "rows": [
+        {
+          "parent": "gui/menu/research/name/basic_energy_production",
+          "target": "buildings/energy/solar_panels",
+          "visibility": "1",
+          "source": {
+            "archive": "packs/00_win_data.zip",
+            "line": 2672,
+            "member": "scripts/research/research_tree.rt"
+          },
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:research:research_00:basic_energy_production",
+            "revision": "rb-r3-research-path-pilot-1"
+          }
+        }
+      ],
+      "unresolved": 0,
+      "effectiveUnlock": "unknown"
+    },
+    "survival": {
+      "status": "insufficient_evidence",
+      "rows": [],
+      "unresolved": 1,
+      "effectiveUnlock": "unknown"
+    },
+    "missingScope": {
+      "status": "scope_required",
+      "rows": []
+    },
+    "otherArchive": {
+      "status": "insufficient_evidence",
+      "rows": [],
+      "unresolved": 1,
+      "effectiveUnlock": "unknown"
+    },
+    "withdrawal": {
+      "status": "insufficient_evidence",
+      "rows": [],
+      "unresolved": 1,
+      "effectiveUnlock": "unknown"
+    },
+    "shard": {
+      "status": "supported_selected_declaration",
+      "rows": [
+        {
+          "parent": "gui/menu/research/name/buildings_handling",
+          "target": "items/loot/resources/shard_carbonium_item",
+          "visibility": "0",
+          "source": {
+            "archive": "packs/00_win_data.zip",
+            "line": 3370,
+            "member": "scripts/research/research_tree.rt"
+          },
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:research:research_00:buildings_handling",
+            "revision": "rb-r3-research-path-pilot-1"
+          }
+        }
+      ],
+      "unresolved": 0,
+      "effectiveUnlock": "unknown"
+    }
+  },
+  "limits": "Separate same-GPT readback query, not replacement of historical Python program or independent AI. Unknown effective unlock."
+}
