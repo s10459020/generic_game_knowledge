@@ -1,5 +1,11 @@
 # GGK｜ACTIVE handoff update
 
+## Current — idle (T20 AUTHORITY-RESUME-R15 bounded return)
+- Return commit [775a8078dc90759afdca1bb4ec55083621699319](https://github.com/s10459020/generic_game_knowledge/commit/775a8078dc90759afdca1bb4ec55083621699319), payload commit [af3b96897997f61909784dfc8063e3bf1bcf2d93](https://github.com/s10459020/generic_game_knowledge/commit/af3b96897997f61909784dfc8063e3bf1bcf2d93); parent fixed REQUEST [7e62840f6d474dca6cb4dc8f30e0191a92caefa9](https://github.com/s10459020/generic_game_knowledge/commit/7e62840f6d474dca6cb4dc8f30e0191a92caefa9); branch `handoff/arc-06`; return `handoffs/T20/AUTHORITY-RESUME-R15/return/INDEX.json`.
+- Recovered the exact case-sensitive R3 manifest (`AI-NATIVE-FRAMEWORK-R3`), verified authority audit 15/15 assets, 71/71 declared counts and 8/8 definitions, and used admitted literal definition roles without canonical rewrite. Produced a new four-family energy declaration matrix consuming candidate energy alternatives and the prior biomass Guide.
+- Independent substantive PowerShell check 10/10 PASS; package check 14/14 PASS. Candidate-only maintenance: no native reread, runtime/gameplay, new access, canonical promotion, formal closure, release or restricted original publication. Same Codex conversation; no independent-AI acceptance claimed.
+- Await a new ACTIVE entry.
+
 ## Current — ready (T20 AUTHORITY-RESUME-R15)
 - Fixed REQUEST `handoffs/T20/AUTHORITY-RESUME-R15/REQUEST.md` @ `7e62840f6d474dca6cb4dc8f30e0191a92caefa9`, blob `52df5ad374a21ba6b4ce7ce7ad3bd5897141d9cb`; branch `handoff/arc-06`; return `handoffs/T20/AUTHORITY-RESUME-R15/return/INDEX.json`.
 - R14 bounded return reviewed. Canonical authority path recovered: exact uppercase AI-NATIVE-FRAMEWORK-R3, not AI-Native-FRAMEWORK-R3. Authority entry @a4d0452ed242ff92166a913fd04e36225aa11d41; fixed audit @9638b531490797b25ce7932898923e55938982fb. 15/15 assets, 73 direct selectors, 2 bounded legacy mappings, 71/71 declared counts and 8/8 definition refs. No canonical rewrite.
