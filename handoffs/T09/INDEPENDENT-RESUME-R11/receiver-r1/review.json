@@ -1,0 +1,217 @@
+{
+  "schema": "ggk.r5.r11-receiver-review.r1",
+  "returnCommit": "6310766273bf1cc4560ca6597093921122fc2ccf",
+  "pins": {
+    "INDEX": "70445003b1304dfd3bd495044a517c5a7dd41102",
+    "QUESTION_RESULT": "3c35f39a024d75e31efdcf1ee9904f51951e51a7",
+    "SOURCE_EVIDENCE": "827c485d511974616bdf7daa57956937ed798180",
+    "VERSION_TEST": "a2293595ab14a608caadc8842889315f18ed1187",
+    "INDEPENDENT_CHECK": "fb51e63a085fb618d2f324a7cbb024b8098de39b",
+    "EXECUTION": "6195ef5c242ca49dae84aad02b1b1114586f802a"
+  },
+  "checks": {
+    "request": true,
+    "entry": true,
+    "source": true,
+    "plant": true,
+    "loot": true,
+    "variants": true,
+    "version": true,
+    "native": true,
+    "unknown": true,
+    "contextNotSeparate": true,
+    "static": true,
+    "consumerJoin": true
+  },
+  "accepted": {
+    "localLoop": "Codex selected a question, located index gap, obtained native evidence and qualified answer within one delivery; same context, not independent AI acceptance.",
+    "newSource": "props/bush/bush_furry_big_01 -> biomass_plant_item declaration in both selected archives, same literal chance/min/max/gather_amount/package_size. Item exact member/hash joins previous plant credit and six converter definitions. No effective probability, drop trigger, actual collection/credit or legal Guide.",
+    "version": "16 detailed passing checks; INDEX lists 15 controlled cases, distinct count not reconciled to case definitions. Do not conflate check and case counts."
+  },
+  "sourceProjection": {
+    "plant": {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/loot/resources/biomass_plant.ent",
+      "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe"
+    },
+    "loot": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+        "range": [
+          651,
+          660
+        ],
+        "fields": [
+          "LootItems \"props/bush/bush_furry_big_01\"",
+          "LootItem \"items/loot/resources/biomass_plant_item\"",
+          "chance \"0.6600\"",
+          "min \"2\"",
+          "max \"3\"",
+          "gather_amount \"6\"",
+          "package_size \"1\""
+        ]
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "081bc5f883858b40c486eb69c60709136f7a852719993ac280f0f479f958feb4",
+        "range": [
+          666,
+          675
+        ],
+        "fields": [
+          "LootItems \"props/bush/bush_furry_big_01\"",
+          "LootItem \"items/loot/resources/biomass_plant_item\"",
+          "chance \"0.6600\"",
+          "min \"2\"",
+          "max \"3\"",
+          "gather_amount \"6\"",
+          "package_size \"1\""
+        ]
+      }
+    ],
+    "consumerRefs": [
+      {
+        "id": "buildings/energy/plant_biomass_powerplant",
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "inputs": [
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "id": "buildings/energy/plant_biomass_powerplant_lvl_2",
+        "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+        "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+        "inputs": [
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "150"
+          }
+        ]
+      },
+      {
+        "id": "buildings/energy/plant_biomass_powerplant_lvl_3",
+        "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+        "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+        "inputs": [
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "energy",
+            "value": "200"
+          }
+        ]
+      },
+      {
+        "id": "buildings/resources/bio_composter",
+        "member": "entities/buildings/resources/bio_composter.ent",
+        "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "10"
+          },
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          },
+          {
+            "resource": "water",
+            "value": "10"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "flammable_gas",
+            "value": "25"
+          }
+        ]
+      },
+      {
+        "id": "buildings/resources/bio_composter_lvl_2",
+        "member": "entities/buildings/resources/bio_composter_lvl_2.ent",
+        "sha256": "3f8cfd91cee274a484992bfa7e83851f46ebf0e61544be72a5bc8fcd9495f423",
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "20"
+          },
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          },
+          {
+            "resource": "water",
+            "value": "10"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "flammable_gas",
+            "value": "50"
+          }
+        ]
+      },
+      {
+        "id": "buildings/resources/bio_composter_lvl_3",
+        "member": "entities/buildings/resources/bio_composter_lvl_3.ent",
+        "sha256": "0ca50a26cc5c7d8ab93caee7128c2991b47a29963f108e5de49fb7bd9c5370b4",
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "40"
+          },
+          {
+            "resource": "biomass_plant",
+            "value": "1"
+          },
+          {
+            "resource": "water",
+            "value": "10"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "flammable_gas",
+            "value": "75"
+          }
+        ]
+      }
+    ],
+    "credit": {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/items/misc/resource_giver.lua",
+      "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+      "line": 77,
+      "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+    }
+  },
+  "limits": [
+    "R3 formal specification unavailable at attempted repo path; same Codex context; CK078 not satisfied. Raw package output read separately; no native reread by GPT. Core 0.814s not total local work.",
+    "LootItem block and parent identity returned, not entire LootItems parent or engine selection. Animal loot cited R10 still not resolved. No source admission or formal closure."
+  ],
+  "decision": "Use R11 as bounded local research evidence; test larger end-to-end local work with compact accessible operational contract, on-demand source access, tool-assisted reasoning and independent check. GPT not mandatory intermediate derivation. User asked reduce segmented work."
+}
