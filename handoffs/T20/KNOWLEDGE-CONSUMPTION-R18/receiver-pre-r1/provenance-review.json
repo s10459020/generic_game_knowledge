@@ -1,0 +1,135 @@
+{
+  "schema": "ggk.experimental.cross-consumption-provenance-review.r1",
+  "status": "bounded_candidate_verification",
+  "entry": {
+    "path": "handoffs/T20/KNOWLEDGE-CONSUMPTION-R18/receiver-pre-r1/ENTRY.json",
+    "ref": "3b624479e13ab7e25382904cb745d75988e03fce",
+    "blob": "20f14015d8de257e51dfd0f133830f453a0407da"
+  },
+  "result": {
+    "path": "handoffs/T20/KNOWLEDGE-CONSUMPTION-R18/receiver-pre-r1/cross-consumption.json",
+    "ref": "b57d75f4548680b5ae429ddc5810a38398dc8b25",
+    "blob": "8f85ffa43152d60c7fde76df45e4079bdee9bf6c"
+  },
+  "inputs": {
+    "network": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    },
+    "roles": {
+      "path": "handoffs/T21/CONVERTER-SEMANTICS-R9/return/CONVERTER_TABLE.json",
+      "ref": "aae8ac43e7f597fb63191874fb21ff122adba172",
+      "blob": "d04bb39c873043c2d692b5d9b3362434b366e8a0"
+    },
+    "crafting": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/TABLES.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "81386e5d77dd729323b52e56712b0093fce832bd"
+    }
+  },
+  "sourceMatches": [
+    {
+      "id": "e025",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "projectionRef": {
+        "asset": "network",
+        "selector": {
+          "collection": "partition.rules",
+          "id": "buildings/energy/plant_biomass_powerplant"
+        }
+      },
+      "projectionMatch": true,
+      "roleEvidence": null,
+      "roleMatch": null
+    },
+    {
+      "id": "e052",
+      "member": "entities/buildings/resources/carbonium_synthesizer.ent",
+      "sha256": "972b69f97c0f63cace0de32522a2254ef69e6d551b017aa15428962c50fb9d21",
+      "projectionRef": {
+        "asset": "network",
+        "selector": {
+          "collection": "partition.rules",
+          "id": "buildings/resources/carbonium_synthesizer"
+        }
+      },
+      "projectionMatch": true,
+      "roleEvidence": null,
+      "roleMatch": null
+    },
+    {
+      "id": "e064",
+      "member": "entities/buildings/resources/ironium_synthesizer.ent",
+      "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+      "projectionRef": {
+        "asset": "network",
+        "selector": {
+          "collection": "partition.rules",
+          "id": "buildings/resources/ironium_synthesizer"
+        }
+      },
+      "projectionMatch": true,
+      "roleEvidence": null,
+      "roleMatch": null
+    },
+    {
+      "id": "e070",
+      "member": "entities/buildings/resources/rare_element_mine.ent",
+      "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+      "projectionRef": {
+        "asset": "network",
+        "selector": {
+          "collection": "partition.rules",
+          "id": "buildings/resources/rare_element_mine"
+        }
+      },
+      "projectionMatch": true,
+      "roleEvidence": {
+        "asset": "roles",
+        "selector": {
+          "collection": "rare_element_mine_levels",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/rare_element_mine.ent"
+        }
+      },
+      "roleMatch": true
+    }
+  ],
+  "costRow": {
+    "archive": "packs/00_win_data.zip",
+    "member": "scripts/blueprint_tables/crafting_table.dat",
+    "sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+    "index": 94,
+    "key": "items/skills/damage_trail_cryo_extreme_item",
+    "line": 3531,
+    "costs": [
+      {
+        "count": "10000.000",
+        "resource": "carbonium"
+      },
+      {
+        "count": "10000.000",
+        "resource": "steel"
+      },
+      {
+        "count": "4000.000",
+        "resource": "titanium"
+      },
+      {
+        "count": "2000.000",
+        "resource": "ferdonite"
+      }
+    ]
+  },
+  "checks": {
+    "allWitnessProjectionRefs": true,
+    "rareRoleSelector": true,
+    "costTableIdentity": true,
+    "exactCostRow": true,
+    "everyOutcomeHasTrace": true,
+    "modelQualifications": true
+  },
+  "limits": "Fixed projections and selectors checked, not fresh native reread or effective engine verification; role evidence presence supports hypothesis review, not role semantics; witness of target costs only, not all result rows."
+}
