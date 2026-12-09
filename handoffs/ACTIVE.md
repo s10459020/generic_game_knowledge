@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 STOCK-FLOW-SEMANTICS-R20)
+- Fixed REQUEST `handoffs/T20/STOCK-FLOW-SEMANTICS-R20/REQUEST.md` @ `d2c53fdc9e56972490bd9f26b40c17a2df1a5b6b`, blob `36fab4fdd934df9ca7cbca08c3ce30b0efcda6ad`; branch `handoff/arc-06`; return `handoffs/T20/STOCK-FLOW-SEMANTICS-R20/return/INDEX.json`.
+- R19 corrected return accepted for bounded candidate consumption in R25; R26 @61ae9aab17142940107cef0d456b91cbac02dd2a isolates quantitative, capacity and timing assumptions. Native source work now targets decisive semantic evidence and liquid-tech prerequisites, not repeated award extraction or ungrounded rate assumptions. Library R5 governs despite historical R4 header in AGENTS.
+- Existing authorized static read-only scope; user-triggered only. No gameplay/runtime, new access, canonical promotion, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 TECH-PROVIDER-R19)
 - Fixed REQUEST `handoffs/T20/TECH-PROVIDER-R19/REQUEST.md` @ `8406814e3e6094265cb139ec0946d51de35446b2`, blob `c02ef7bc8b8266f2df51a04455ef565dbdd25faf`; branch `handoff/arc-06`; return `handoffs/T20/TECH-PROVIDER-R19/return/INDEX.json`.
 - R18 receiver review @fa3ba4d09dea05e7a90b2430726c7d8b7fcc56b7; accept bounded structural source gains and improved envelopes, not independent knowledge consumption. Technology coverage @2bc64a5b3d02cd3f403d83453d0157fea590a44c; prioritize actual gas-facility award/provider and prerequisite gaps, structural extraction, claim-specific refs and distinct saved-record consumption. No prescribed positive result.
