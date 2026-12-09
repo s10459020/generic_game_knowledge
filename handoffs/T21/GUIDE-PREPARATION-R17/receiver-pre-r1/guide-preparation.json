@@ -1,0 +1,1131 @@
+{
+  "schema": "ggk.experimental.guide-preparation-input.r1",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "status": "candidate_not_canonical",
+  "pins": {
+    "manifest": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    "wiki": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    },
+    "converter": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+      "ref": "60175050d373a55430917a3d69f5dac1260e9bb9",
+      "blob": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+    },
+    "build": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    "prior": {
+      "path": "handoffs/T20/AUTHORITY-RESUME-R15/receiver-pre-r1/energy-system-bootstrap.json",
+      "ref": "a7dbbf518e924d39f7705830f53da203424bce83",
+      "blob": "8bb4827d54dc4c0b20b0015ed81650c9636f4150"
+    }
+  },
+  "actions": [
+    {
+      "id": "bio_composter",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/bio_composter.ent",
+      "occurrence": 1,
+      "centralIndex": 18928,
+      "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+      "sourceRow": 66,
+      "cost": {
+        "carbonium": 100,
+        "steel": 100
+      },
+      "input": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default",
+          "steel": "100"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "10"
+            },
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            },
+            {
+              "resource": "water",
+              "value": "10"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "25"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration"
+    },
+    {
+      "id": "bio_condenser",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/bio_condenser.ent",
+      "occurrence": 1,
+      "centralIndex": 21728,
+      "sha256": "c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+      "sourceRow": 73,
+      "cost": {
+        "carbonium": 150,
+        "steel": 150
+      },
+      "input": [
+        "mud_vein"
+      ],
+      "output": [
+        "sludge"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "30",
+          "carbonium": "150",
+          "name": "default",
+          "steel": "150"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "mud_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "sludge",
+              "value": "50"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": "mud_vein",
+      "terrain": null,
+      "require": "headquarters",
+      "qualification": "candidate selected declaration"
+    },
+    {
+      "id": "gas_extractor",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/gas_extractor.ent",
+      "occurrence": 1,
+      "centralIndex": 38215,
+      "sha256": "180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98",
+      "sourceRow": 97,
+      "cost": {
+        "carbonium": 400,
+        "steel": 200
+      },
+      "input": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "60",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "200"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "10"
+            },
+            {
+              "resource": "flammable_gas_vent",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "75"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": "flammable_gas_vent",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration"
+    },
+    {
+      "id": "gas_filtering_plant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/gas_filtering_plant.ent",
+      "occurrence": 1,
+      "centralIndex": 3680,
+      "sha256": "07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+      "sourceRow": 51,
+      "cost": {
+        "carbonium": 200,
+        "steel": 200
+      },
+      "input": [
+        "sludge",
+        "energy"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "60",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "200"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "sludge",
+              "value": "100"
+            },
+            {
+              "resource": "energy",
+              "value": "5"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "25"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration"
+    },
+    {
+      "id": "gas_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/gas_powerplant.ent",
+      "occurrence": 1,
+      "centralIndex": 6407,
+      "sha256": "311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+      "sourceRow": 7,
+      "cost": {
+        "carbonium": 400,
+        "steel": 300
+      },
+      "input": [
+        "flammable_gas"
+      ],
+      "output": [
+        "energy"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "120",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "300"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "50"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "500"
+            }
+          ],
+          "priority": {
+            "priority": "9",
+            "reset_interval": "0.5"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration"
+    },
+    {
+      "id": "plant_biomass_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "centralIndex": 58520,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "sourceRow": 35,
+      "cost": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "input": [
+        "biomass_plant"
+      ],
+      "output": [
+        "energy"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default",
+          "steel": "20"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "100"
+            }
+          ],
+          "priority": {
+            "priority": "9",
+            "reset_interval": "0.5"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "literal admitted historical P00 roles used; matching fingerprint/occurrence in separate historical projection; no snapshot or effective identity equivalence",
+      "admittedRefs": [
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:object:building:P00",
+          "revision": "rb-r3-native-converter-registry-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:P00",
+          "revision": "rb-r3-native-converter-registry-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:property:default-build-entry-projection:P00",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        }
+      ]
+    }
+  ],
+  "admitted": [
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:object:building:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "definitionRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:building-native-ref",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:P00",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "definitionRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:converter-declaration",
+        "revision": "rb-r3-native-converter-registry-1"
+      },
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:property:default-build-entry-projection:P00",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "definitionRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:default-build-entry-projection",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "definitionRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:research-award-declaration",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "definitionRef": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:definition:research-prerequisite-declaration",
+        "revision": "rb-r3-wiki-adoption-receiving-1"
+      },
+      "sourceSnapshot": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:source:snapshot",
+        "revision": "rb-r3-energy-pilot-1"
+      }
+    }
+  ],
+  "limits": [
+    "Selected six 00 archive base facilities only; no actual unlock, operation, quantity, rates, network, payment, time or world feasibility.",
+    "Hypothesis: sum two observed construction tokens as nonreplenished budget, all relevant placement/unlock/HQ assumptions explicit, resource input types remain available, facility construction and positive declared production abstracted as one transition.",
+    "Resource type and site evidence separate; site token must also be available as converter input type if declared. Unknown exclusions are not permission; caller explicitly assumes placement.",
+    "No free inputless rules, no target output used to bootstrap itself, no cross-variant effective merge. Model does not claim global optimality."
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "scenario": {
+        "id": "A",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 750,
+              "steel": 650
+            },
+            "remaining": {
+              "carbonium": 250,
+              "steel": 350
+            },
+            "preparedTypes": [
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein",
+              "sludge"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          },
+          {
+            "steps": [
+              "gas_extractor",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 800,
+              "steel": 500
+            },
+            "remaining": {
+              "carbonium": 200,
+              "steel": 500
+            },
+            "preparedTypes": [
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "750,650",
+        "800,500"
+      ]
+    },
+    {
+      "id": "B",
+      "scenario": {
+        "id": "B",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 790,
+          "steel": 700
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 750,
+              "steel": 650
+            },
+            "remaining": {
+              "carbonium": 40,
+              "steel": 50
+            },
+            "preparedTypes": [
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein",
+              "sludge"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "750,650"
+      ]
+    },
+    {
+      "id": "C",
+      "scenario": {
+        "id": "C",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 850,
+          "steel": 550
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "gas_extractor",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 800,
+              "steel": 500
+            },
+            "remaining": {
+              "carbonium": 50,
+              "steel": 50
+            },
+            "preparedTypes": [
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "800,500"
+      ]
+    },
+    {
+      "id": "D",
+      "scenario": {
+        "id": "D",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "not_found",
+        "plans": [],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": []
+    },
+    {
+      "id": "E",
+      "scenario": {
+        "id": "E",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "biomass_plant",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "plant_biomass_powerplant",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 850,
+              "steel": 670
+            },
+            "remaining": {
+              "carbonium": 150,
+              "steel": 330
+            },
+            "preparedTypes": [
+              "biomass_plant",
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein",
+              "sludge"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          },
+          {
+            "steps": [
+              "plant_biomass_powerplant",
+              "gas_extractor",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 900,
+              "steel": 520
+            },
+            "remaining": {
+              "carbonium": 100,
+              "steel": 480
+            },
+            "preparedTypes": [
+              "biomass_plant",
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "850,670",
+        "900,520"
+      ]
+    },
+    {
+      "id": "F",
+      "scenario": {
+        "id": "F",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "biomass_plant",
+          "water"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_composter",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 500,
+              "steel": 400
+            },
+            "remaining": {
+              "carbonium": 500,
+              "steel": 600
+            },
+            "preparedTypes": [
+              "biomass_plant",
+              "energy",
+              "flammable_gas",
+              "water"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 32,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "500,400"
+      ]
+    },
+    {
+      "id": "G",
+      "scenario": {
+        "id": "G",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "magma_hot_ground",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "not_found",
+        "plans": [],
+        "examinedSubsets": 2,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": []
+    },
+    {
+      "id": "H",
+      "scenario": {
+        "id": "H",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 800,
+          "steel": 700
+        }
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "total": {
+              "carbonium": 750,
+              "steel": 650
+            },
+            "remaining": {
+              "carbonium": 50,
+              "steel": 50
+            },
+            "preparedTypes": [
+              "energy",
+              "flammable_gas",
+              "flammable_gas_vent",
+              "mud_vein",
+              "sludge"
+            ],
+            "targetInput": [
+              "flammable_gas"
+            ]
+          }
+        ],
+        "examinedSubsets": 16,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": [
+        "750,650"
+      ]
+    },
+    {
+      "id": "I",
+      "scenario": {
+        "id": "I",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "target": "gas_powerplant",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "terrain": "assumed_nonexcluded_terrain",
+        "sites": [],
+        "seed": [
+          "energy",
+          "flammable_gas_vent",
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 1000,
+          "steel": 1000
+        }
+      },
+      "result": {
+        "resultKind": "not_found",
+        "plans": [],
+        "examinedSubsets": 8,
+        "qualified": "model only: observed build-token sum under assumed debit, type availability not quantity; not runtime feasibility"
+      },
+      "oracle": []
+    }
+  ],
+  "checks": {
+    "sixActions": true,
+    "exactAccepted": true,
+    "allSameArchive": true,
+    "oracleAgreement": true,
+    "budgetAlternatives": true,
+    "carbonLimit": true,
+    "steelLimit": true,
+    "bootstrapNoSelf": true,
+    "biomassBoot": true,
+    "compost": true,
+    "terrainExcluded": true,
+    "siteMissing": true,
+    "unknownRejected": true
+  }
+}
