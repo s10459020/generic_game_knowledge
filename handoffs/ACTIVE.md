@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T09 INDEPENDENT-RESUME-R11; framework validation)
+- Fixed REQUEST `handoffs/T09/INDEPENDENT-RESUME-R11/REQUEST.md` @ `d38ff6a32b49c24e04c8e5c0787f433cb6d007ae`, blob `1b93c407814504a8d2d1cc345470ca4dbe66ce45`; branch `handoff/arc-06`; return `handoffs/T09/INDEPENDENT-RESUME-R11/return/INDEX.json`.
+- R10 bounded return reviewed @ `59d1416759ab06b45901719c8421457e6fd8a86f`; use released Codex capacity for genuinely independent knowledge use from a fresh context if possible, exact evidence-version validation and bounded native loot-context repair after freezing initial independent result.
+- Independent continuation not yet verified. Candidate resume entry and version-maintenance prototype are not canonical; do not read previous answer before fixing a new question/result. State actual context and specification access limits. No runtime/gameplay, modification, new access, restricted original publication, product release or formal closure. User-triggered only.
+
+## Previous ACTIVE history (R10 bounded return reviewed)
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20/T21 RESOURCE-ACQUISITION-R10 bounded return)
 - Return commit [0533c6d51031b8182ed5e24d92106ceb8c4cba88](https://github.com/s10459020/generic_game_knowledge/commit/0533c6d51031b8182ed5e24d92106ceb8c4cba88), parent fixed REQUEST `47efdc805d7322d8050aef11979adfd357bee71e`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-ACQUISITION-R10/return/INDEX.json`.
 - Native acquisition research returned bounded item-credit, vegetation/vein harvester, loot-table, loot spawn/collection and resource-spawner projections across 25 allowlisted members; exact hashes and locators are preserved without native-original publication.
