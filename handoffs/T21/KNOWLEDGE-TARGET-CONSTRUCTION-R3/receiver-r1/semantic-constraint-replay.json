@@ -1,0 +1,465 @@
+{
+  "schema": "ggk.research.ktc.r3.semantic-constraint-replay",
+  "authority": "research candidate, not formal adoption",
+  "pins": [
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/UNITS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0"
+    }
+  ],
+  "sourceSnapshot": {
+    "appid": "780310",
+    "buildid": "22623738"
+  },
+  "counts": {
+    "total": 321,
+    "healthObserved": 266,
+    "healthUnobserved": 55,
+    "regenObserved": 138,
+    "regenExplicitZero": 138
+  },
+  "variant": {
+    "other": {
+      "archive": "packs/03_win_data.zip",
+      "member": "entities/units/ground/egg_mushbit.ent",
+      "occurrence": 1,
+      "central_index": 24,
+      "source_line": 1,
+      "sha256": "425c410e577f6684657cf1e272b2b55eeeec1e7d59633b8f1ff752b822c0d0b1",
+      "name": "units/ground/egg_mushbit"
+    },
+    "otherHealth": {
+      "health": "10",
+      "max_health": "10"
+    },
+    "base": [
+      {
+        "identity": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/units/ground/egg_mushbit.ent",
+          "occurrence": 1,
+          "central_index": 45701,
+          "source_line": 1,
+          "sha256": "2a2948db0301f913e8363fc4a85040499228b5658abb8834f58d4b946215c9cb",
+          "name": "units/ground/egg_mushbit"
+        },
+        "health": {
+          "health": "3",
+          "max_health": "3"
+        }
+      }
+    ]
+  },
+  "plans": [
+    {
+      "id": "H1",
+      "kind": "property",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/drexolian.ent",
+        "occurrence": 1,
+        "central_index": 1995,
+        "source_line": 413,
+        "sha256": "b2497201b755ab719ef55c3615a5a6172ab337fff11f4c35421675c5eef14f89",
+        "name": "units/ground/drexolian_base"
+      },
+      "selector": "native health group",
+      "qualification": "native_declaration",
+      "observation": {
+        "presence": "unobserved",
+        "value": null
+      },
+      "status": "unresolved",
+      "reason": "group not observed in projection; cannot infer absent/zero",
+      "next": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/drexolian.ent",
+        "occurrence": 1,
+        "neededContext": "complete exact definition parent, inherited reference if declared, health group and coverage",
+        "stop": "complete parent and qualified scope, or documented access limit"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "property",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/shegret_ultra.ent",
+        "occurrence": 1,
+        "central_index": 1069,
+        "source_line": 1,
+        "sha256": "f390892c6214108fe77328de364316431e76806f66c96dc2ced8729632a9be04",
+        "name": "units/ground/shegret_ultra"
+      },
+      "selector": "native regeneration token",
+      "qualification": "native_declaration",
+      "observation": {
+        "presence": "present",
+        "value": "0"
+      },
+      "status": "projection_supported",
+      "reason": "explicit literal zero; no effective regeneration conclusion"
+    },
+    {
+      "id": "H3",
+      "kind": "mechanism",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/shegret_ultra.ent",
+        "occurrence": 1,
+        "central_index": 1069,
+        "source_line": 1,
+        "sha256": "f390892c6214108fe77328de364316431e76806f66c96dc2ced8729632a9be04",
+        "name": "units/ground/shegret_ultra"
+      },
+      "selector": "effective regeneration",
+      "qualification": "effective",
+      "status": "unresolved",
+      "next": {
+        "domain": "Analyze",
+        "need": "consumer, effective inheritance/override, units, timing, applicable state, exception and effect"
+      }
+    },
+    {
+      "id": "S1",
+      "kind": "relationship",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/mudroner_spawner.ent",
+        "occurrence": 1,
+        "central_index": 99,
+        "source_line": 1,
+        "sha256": "6343fb0277a85ef337853af98b63af4fed52c84df2e7112b127019b1d2bba2eb",
+        "name": "units/ground/mudroner_spawner"
+      },
+      "selector": "declared spawner blueprint reference",
+      "qualification": "native_declaration",
+      "observation": {
+        "amount_on_single_spawn": "1",
+        "blueprint": "units/ground/mudroner",
+        "defend_radius": "40",
+        "max_spawn": "10",
+        "spawn_type": "normal",
+        "time_to_spawn": "20"
+      },
+      "participant": {
+        "status": "unique_native_candidate",
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/mudroner.ent",
+            "occurrence": 1,
+            "central_index": 13285,
+            "source_line": 1,
+            "sha256": "b211cd11511a80add4735e67dae35d9d474526ea96390f7e21496ccc969b8a12",
+            "name": "units/ground/mudroner"
+          }
+        ]
+      },
+      "status": "projection_supported",
+      "reason": "exact native token and unique selected same-archive candidate; no semantic runtime identity"
+    },
+    {
+      "id": "S2",
+      "kind": "mechanism",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/mudroner_spawner.ent",
+        "occurrence": 1,
+        "central_index": 99,
+        "source_line": 1,
+        "sha256": "6343fb0277a85ef337853af98b63af4fed52c84df2e7112b127019b1d2bba2eb",
+        "name": "units/ground/mudroner_spawner"
+      },
+      "selector": "effective spawn",
+      "qualification": "effective",
+      "status": "unresolved",
+      "next": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "requested": "consumer control flow, registration, parameter reads, timing/counter meaning and spawn API; include native parent and context",
+        "coverage": "unsearched_in_selected_shards",
+        "evidence": [],
+        "status": "unresolved",
+        "next": "search authorized local archive for exact member and occurrences; return bounded windows, context, hash and search limits",
+        "stop": "qualified control flow or named engine boundary"
+      }
+    },
+    {
+      "id": "C1",
+      "kind": "relationship",
+      "subject": {
+        "resource": "tanzanite",
+        "archive": "packs/00_win_data.zip"
+      },
+      "selector": "positive output declaration within selected crystal collectors",
+      "qualification": "native_declaration",
+      "status": "refuted_in_named_projection",
+      "observation": [
+        {
+          "subject": {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/buildings/resources/crystal_collector.ent",
+            "occurrence": 1,
+            "central_index": 45344,
+            "source_line": 1,
+            "sha256": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+            "name": "buildings/resources/crystal_collector"
+          },
+          "output": [
+            {
+              "resource": "tanzanite",
+              "value": "0"
+            }
+          ],
+          "consumer": [
+            {
+              "key": "script",
+              "line": 84,
+              "value": "lua/buildings/drone_spawner_building.lua"
+            }
+          ]
+        },
+        {
+          "subject": {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+            "occurrence": 1,
+            "central_index": 65983,
+            "source_line": 1,
+            "sha256": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0",
+            "name": "buildings/resources/crystal_collector_lvl_2"
+          },
+          "output": [
+            {
+              "resource": "tanzanite",
+              "value": "0"
+            }
+          ],
+          "consumer": [
+            {
+              "key": "script",
+              "line": 69,
+              "value": "lua/buildings/drone_spawner_building.lua"
+            }
+          ]
+        },
+        {
+          "subject": {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+            "occurrence": 1,
+            "central_index": 66640,
+            "source_line": 1,
+            "sha256": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2",
+            "name": "buildings/resources/crystal_collector_lvl_3"
+          },
+          "output": [
+            {
+              "resource": "tanzanite",
+              "value": "0"
+            }
+          ],
+          "consumer": [
+            {
+              "key": "script",
+              "line": 68,
+              "value": "lua/buildings/drone_spawner_building.lua"
+            }
+          ]
+        }
+      ],
+      "reason": "all selected three declare literal zero, not global absence"
+    },
+    {
+      "id": "C2",
+      "kind": "mechanism",
+      "subject": {
+        "resource": "tanzanite",
+        "archive": "packs/00_win_data.zip"
+      },
+      "selector": "effective collector acquisition",
+      "qualification": "effective",
+      "status": "unresolved",
+      "next": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/buildings/drone_spawner_building.lua",
+        "requested": "collector dispatch, spawned blueprint, resource selection and accounting consumer",
+        "coverage": "unsearched_in_selected_shards",
+        "evidence": [],
+        "status": "unresolved",
+        "next": "search authorized local archive for exact member and occurrences; return bounded windows, context, hash and search limits",
+        "stop": "named evidence sufficient or boundary"
+      }
+    },
+    {
+      "id": "C3",
+      "kind": "mechanism",
+      "subject": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua"
+      },
+      "selector": "related harvester consumer",
+      "qualification": "source_visible",
+      "status": "partial",
+      "next": {
+        "domain": "Source",
+        "operation": "AcquireRequest",
+        "snapshot": {
+          "appid": "780310",
+          "buildid": "22623738"
+        },
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "requested": "consumer registration and resource/credit branch",
+        "coverage": "bounded_windows",
+        "evidence": [
+          {
+            "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+            "line_count": 484,
+            "windows": [
+              [
+                11,
+                15
+              ],
+              [
+                26,
+                30
+              ],
+              [
+                34,
+                38
+              ],
+              [
+                133,
+                137
+              ],
+              [
+                170,
+                174
+              ],
+              [
+                187,
+                191
+              ],
+              [
+                205,
+                209
+              ],
+              [
+                218,
+                222
+              ],
+              [
+                237,
+                241
+              ],
+              [
+                279,
+                283
+              ],
+              [
+                328,
+                332
+              ],
+              [
+                342,
+                346
+              ],
+              [
+                359,
+                363
+              ],
+              [
+                370,
+                374
+              ],
+              [
+                384,
+                388
+              ],
+              [
+                443,
+                447
+              ],
+              [
+                449,
+                453
+              ],
+              [
+                457,
+                461
+              ],
+              [
+                463,
+                467
+              ]
+            ]
+          }
+        ],
+        "status": "partial",
+        "next": "retrieve missing parent and consumer context only if required",
+        "stop": "complete necessary control-flow context and actual collector binding; do not infer link by name"
+      }
+    }
+  ],
+  "tests": {
+    "healthCount": true,
+    "missingNotZero": true,
+    "explicitZero": true,
+    "literalNotEffective": true,
+    "spawnIdentity": true,
+    "scriptNotGame": true,
+    "selectedNegativeOnly": true,
+    "scriptGap": true,
+    "relatedWindowNotComplete": true,
+    "withdrawal": true,
+    "wrongArchive": true,
+    "variantIsolation": true,
+    "zeroNotPositive": true
+  },
+  "limits": [
+    "Selected projection only; no original game file read, no formal Game admission, no runtime proof.",
+    "Rule and subjects chosen by researcher with previous data knowledge; not blind or independent AI.",
+    "Source requests are proposed, not dispatched; existing bounded source windows consumed."
+  ],
+  "summary": {
+    "checks": 13,
+    "total": 13,
+    "planStates": {
+      "unresolved": 4,
+      "projection_supported": 2,
+      "refuted_in_named_projection": 1,
+      "partial": 1
+    }
+  }
+}
