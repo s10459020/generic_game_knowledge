@@ -1,0 +1,3019 @@
+{
+  "schema": "ggk.r5.energy-system-bootstrap.r1",
+  "status": "candidate_analysis_not_canonical",
+  "inputs": {
+    "build": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    "network": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    },
+    "roles": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/rare-mine-role-sensitivity.json",
+      "ref": "658a95c74ede71c84862d3bca70806cca4c90855",
+      "blob": "9cfe77d20cdc4f500c81c31c689e122cf22f991a"
+    },
+    "prior": {
+      "path": "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-pre-r1/energy-alternatives.json",
+      "ref": "e06b0d83987437235ad45c9aad545489f2fbc997",
+      "blob": "f387f617a9f6c0f37a0c7407ccb1345a0ec483ec"
+    }
+  },
+  "coverage": {
+    "buildings": 382,
+    "converters": 162,
+    "energyOutputOccurrences": 49,
+    "energyFamilyCount": 13,
+    "scope": "selected historical projection; model restricted to R8 00 archive",
+    "excluded": {
+      "inputless": 14,
+      "outputless": 31,
+      "unresolved": 12
+    }
+  },
+  "catalog": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+      "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+      "occurrence": 1,
+      "central_index": 921,
+      "family": "buildings/energy/plant_biomass_powerplant",
+      "name": "buildings/energy/plant_biomass_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "biomass_plant",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "200"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "300",
+          "name": "default",
+          "steel": "80"
+        }
+      ],
+      "storage": [
+        {
+          "max": "200",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/geothermal_powerplant.ent",
+      "sha256": "62fef9cafbd3a1d4d6926fcd7e65fcf7c661a0b60a91d1deae0841e882cac89b",
+      "occurrence": 1,
+      "central_index": 1437,
+      "family": "buildings/energy/geothermal_powerplant",
+      "name": "buildings/energy/geothermal_powerplant",
+      "input": [
+        {
+          "resource": "geothermal_vent",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "200"
+        },
+        {
+          "resource": "mud",
+          "value": "100"
+        }
+      ],
+      "require": "headquarters",
+      "site": "geothermal_vent",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "45",
+          "carbonium": "600",
+          "name": "default",
+          "steel": "400"
+        }
+      ],
+      "storage": [
+        {
+          "max": "200",
+          "resource": "energy"
+        },
+        {
+          "max": "400",
+          "resource": "mud"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/wind_turbine.ent",
+      "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+      "occurrence": 1,
+      "central_index": 3122,
+      "family": "buildings/energy/wind_turbine",
+      "name": "buildings/energy/wind_turbine",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "12"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "40",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "12",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/fusion_powerplant_lvl_3.ent",
+      "sha256": "f5d012cc5e25f7452c8d4b60322d1694a1371760edc8449565f948e725c69119",
+      "occurrence": 1,
+      "central_index": 4496,
+      "family": "buildings/energy/fusion_powerplant",
+      "name": "buildings/energy/fusion_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "water",
+          "value": "100"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "7000"
+        },
+        {
+          "resource": "plasma",
+          "value": "200"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "10000",
+          "cobalt": "2000",
+          "name": "default",
+          "palladium": "2000",
+          "steel": "10000",
+          "titanium": "2000",
+          "uranium": "2000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "2500",
+          "cobalt": "500",
+          "name": "survival",
+          "palladium": "100",
+          "steel": "5000"
+        }
+      ],
+      "storage": [
+        {
+          "max": "7000",
+          "resource": "energy"
+        },
+        {
+          "max": "800",
+          "resource": "plasma"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/wind_turbine_lvl_2.ent",
+      "sha256": "1006a4ef119ecefac0221a98a5bd3bf7e1312aa7e74d37ef8c1bca34b517f001",
+      "occurrence": 1,
+      "central_index": 4552,
+      "family": "buildings/energy/wind_turbine",
+      "name": "buildings/energy/wind_turbine_lvl_2",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "24"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "80",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "24",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/wind_turbine_lvl_3.ent",
+      "sha256": "9b338471a28f755317418832ca9a8dc9eafcc84a74fdd9888c3cc902c48b3ab3",
+      "occurrence": 1,
+      "central_index": 5201,
+      "family": "buildings/energy/wind_turbine",
+      "name": "buildings/energy/wind_turbine_lvl_3",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "48"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "160",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "48",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/animal_biomass_powerplant.ent",
+      "sha256": "529d56ca8ab26419a78ffa064a107521f76ea0626693458ea6752bfed4d87464",
+      "occurrence": 1,
+      "central_index": 5549,
+      "family": "buildings/energy/animal_biomass_powerplant",
+      "name": "buildings/energy/animal_biomass_powerplant",
+      "input": [
+        {
+          "resource": "biomass_animal",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "200"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "200",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/gas_powerplant.ent",
+      "sha256": "311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+      "occurrence": 1,
+      "central_index": 6407,
+      "family": "buildings/energy/gas_powerplant",
+      "name": "buildings/energy/gas_powerplant",
+      "input": [
+        {
+          "resource": "flammable_gas",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "500"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "300"
+        }
+      ],
+      "storage": [
+        {
+          "max": "500",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/fusion_powerplant.ent",
+      "sha256": "3f43c7ae524f7e845b62b39819531ac099d574052e02743c7e84a1d9cc72373d",
+      "occurrence": 1,
+      "central_index": 11979,
+      "family": "buildings/energy/fusion_powerplant",
+      "name": "buildings/energy/fusion_powerplant",
+      "input": [
+        {
+          "resource": "water",
+          "value": "100"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "3500"
+        },
+        {
+          "resource": "plasma",
+          "value": "100"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "10000",
+          "cobalt": "2000",
+          "name": "default",
+          "palladium": "2000",
+          "steel": "20000",
+          "titanium": "2000",
+          "uranium": "2000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "2500",
+          "cobalt": "500",
+          "name": "survival",
+          "palladium": "100",
+          "steel": "5000"
+        }
+      ],
+      "storage": [
+        {
+          "max": "3500",
+          "resource": "energy"
+        },
+        {
+          "max": "400",
+          "resource": "plasma"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/carbonium_powerplant.ent",
+      "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+      "occurrence": 1,
+      "central_index": 14058,
+      "family": "buildings/energy/carbonium_powerplant",
+      "name": "buildings/energy/carbonium_powerplant",
+      "input": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "60"
+        }
+      ],
+      "require": "headquarters",
+      "site": "carbon_vein",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "50",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "60",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/nuclear_powerplant.ent",
+      "sha256": "af166743e6272da625a96f83f0b0d27fe1c104bec1d0dd5d3d28cb70a3a8e170",
+      "occurrence": 1,
+      "central_index": 16001,
+      "family": "buildings/energy/nuclear_powerplant",
+      "name": "buildings/energy/nuclear_powerplant",
+      "input": [
+        {
+          "resource": "water",
+          "value": "50"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "25"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1500"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "3000",
+          "name": "default",
+          "steel": "1500",
+          "uranium": "1000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "1500",
+          "name": "survival",
+          "steel": "750",
+          "uranium": "500"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1500",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/fusion_powerplant_lvl_2.ent",
+      "sha256": "54be642a4c5c0bb0e8b5d29bfa8cc4caca233978b54a360361ec0335b1cf9811",
+      "occurrence": 1,
+      "central_index": 17908,
+      "family": "buildings/energy/fusion_powerplant",
+      "name": "buildings/energy/fusion_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "water",
+          "value": "100"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "5000"
+        },
+        {
+          "resource": "plasma",
+          "value": "150"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "10000",
+          "cobalt": "2000",
+          "name": "default",
+          "palladium": "2000",
+          "steel": "20000",
+          "titanium": "2000",
+          "uranium": "2000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "2500",
+          "cobalt": "500",
+          "name": "survival",
+          "palladium": "100",
+          "steel": "5000"
+        }
+      ],
+      "storage": [
+        {
+          "max": "5000",
+          "resource": "energy"
+        },
+        {
+          "max": "600",
+          "resource": "plasma"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/solar_panels_lvl_3.ent",
+      "sha256": "2f07091ee5e581ccad22bc02fcc7d0898c015bbba59923c453de9671ffc3b480",
+      "occurrence": 1,
+      "central_index": 24423,
+      "family": "buildings/energy/solar_panels",
+      "name": "buildings/energy/solar_panels_lvl_3",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "80"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "2.5",
+          "carbonium": "120",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "80",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/morphium_powerplant_lvl_3.ent",
+      "sha256": "89a2f4df15f08f22afef798193637bcc951801343f13b9ca428aa32254a944b8",
+      "occurrence": 1,
+      "central_index": 27721,
+      "family": "buildings/energy/morphium_powerplant",
+      "name": "buildings/energy/morphium_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "morphium",
+          "value": "200"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1000"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "350",
+          "cobalt": "150",
+          "name": "default",
+          "steel": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/morphium_powerplant_lvl_2.ent",
+      "sha256": "8acef1b46df70009b93811e12a9531780a9bbf8d3b7b636d585c51d264054e07",
+      "occurrence": 1,
+      "central_index": 28394,
+      "family": "buildings/energy/morphium_powerplant",
+      "name": "buildings/energy/morphium_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "morphium",
+          "value": "200"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "750"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "350",
+          "cobalt": "50",
+          "name": "default",
+          "steel": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "750",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/magma_powerplant_lvl_3.ent",
+      "sha256": "69e38e1bf87f7314b0539ac6327771d6a02d76050e95237806a4638b8786a0a4",
+      "occurrence": 1,
+      "central_index": 32639,
+      "family": "buildings/energy/magma_powerplant",
+      "name": "buildings/energy/magma_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "magma",
+          "value": "300"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1000"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "500",
+          "name": "default",
+          "steel": "500",
+          "titanium": "250"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/magma_powerplant.ent",
+      "sha256": "fc0d73f5fe28cbe2e5467a4e44839488b5612d224506f9c01b58433d55732999",
+      "occurrence": 1,
+      "central_index": 34123,
+      "family": "buildings/energy/magma_powerplant",
+      "name": "buildings/energy/magma_powerplant",
+      "input": [
+        {
+          "resource": "magma",
+          "value": "300"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "500"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "500",
+          "name": "default",
+          "steel": "500",
+          "titanium": "250"
+        }
+      ],
+      "storage": [
+        {
+          "max": "500",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/geothermal_powerplant_lvl_2.ent",
+      "sha256": "c50b94084172b2b5d92dc87158190911a0af75bc2e3069c05381c5b4f060383f",
+      "occurrence": 1,
+      "central_index": 36196,
+      "family": "buildings/energy/geothermal_powerplant",
+      "name": "buildings/energy/geothermal_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "geothermal_vent",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "400"
+        },
+        {
+          "resource": "mud",
+          "value": "150"
+        }
+      ],
+      "require": "headquarters",
+      "site": "geothermal_vent",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "45",
+          "carbonium": "600",
+          "name": "default",
+          "steel": "400",
+          "titanium": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "400",
+          "resource": "energy"
+        },
+        {
+          "max": "600",
+          "resource": "mud"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/gas_powerplant_lvl_2.ent",
+      "sha256": "6d219bad46402742d870da95971499e0c05a38771b71ac5c5b38e15303d76584",
+      "occurrence": 1,
+      "central_index": 38070,
+      "family": "buildings/energy/gas_powerplant",
+      "name": "buildings/energy/gas_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "flammable_gas",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "750"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "400",
+          "name": "default",
+          "palladium": "100",
+          "steel": "300"
+        }
+      ],
+      "storage": [
+        {
+          "max": "750",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/carbonium_powerplant_lvl_2.ent",
+      "sha256": "81299a8181a33749f2f20a235465b88d427ffd393fffebc6f9cc772d5dc6af55",
+      "occurrence": 1,
+      "central_index": 42527,
+      "family": "buildings/energy/carbonium_powerplant",
+      "name": "buildings/energy/carbonium_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "120"
+        }
+      ],
+      "require": "headquarters",
+      "site": "carbon_vein",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "120",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/solar_panels_lvl_2.ent",
+      "sha256": "5ab28b876b572de405869b989ed94f272bddbbe99d585f5d80a79d4f88e2997d",
+      "occurrence": 1,
+      "central_index": 42564,
+      "family": "buildings/energy/solar_panels",
+      "name": "buildings/energy/solar_panels_lvl_2",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "40"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "2.5",
+          "carbonium": "60",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "40",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/carbonium_powerplant_lvl_3.ent",
+      "sha256": "c9715b6dea4acb93d62f95bb348b70ab8182ade91fc26f22aa51f017d9ccf6e2",
+      "occurrence": 1,
+      "central_index": 43186,
+      "family": "buildings/energy/carbonium_powerplant",
+      "name": "buildings/energy/carbonium_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "180"
+        }
+      ],
+      "require": "headquarters",
+      "site": "carbon_vein",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "180",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/solar_panels.ent",
+      "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+      "occurrence": 1,
+      "central_index": 48160,
+      "family": "buildings/energy/solar_panels",
+      "name": "buildings/energy/solar_panels",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "2.5",
+          "carbonium": "30",
+          "name": "default"
+        }
+      ],
+      "storage": [
+        {
+          "max": "20",
+          "resource": "energy"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/morphium_powerplant.ent",
+      "sha256": "5c3711b7e14d397c34fb9b6147df42d1a97f292e5aacf6e8f7c4cef7fa539532",
+      "occurrence": 1,
+      "central_index": 48717,
+      "family": "buildings/energy/morphium_powerplant",
+      "name": "buildings/energy/morphium_powerplant",
+      "input": [
+        {
+          "resource": "morphium",
+          "value": "200"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "500"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "350",
+          "name": "default",
+          "steel": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "500",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/geothermal_powerplant_lvl_3.ent",
+      "sha256": "eed70503dcbd74b916d138e5ca8dc4ee4f8a2c8eebcc226bcd16eb23b5a62873",
+      "occurrence": 1,
+      "central_index": 49682,
+      "family": "buildings/energy/geothermal_powerplant",
+      "name": "buildings/energy/geothermal_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "geothermal_vent",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "800"
+        },
+        {
+          "resource": "mud",
+          "value": "200"
+        }
+      ],
+      "require": "headquarters",
+      "site": "geothermal_vent",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "45",
+          "carbonium": "600",
+          "name": "default",
+          "steel": "400",
+          "titanium": "100"
+        }
+      ],
+      "storage": [
+        {
+          "max": "800",
+          "resource": "energy"
+        },
+        {
+          "max": "800",
+          "resource": "mud"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/magma_powerplant_lvl_2.ent",
+      "sha256": "04ace96196d633042e0f43cb877ccf528caa08e4cc93d3ce403017ccfa6e3024",
+      "occurrence": 1,
+      "central_index": 50855,
+      "family": "buildings/energy/magma_powerplant",
+      "name": "buildings/energy/magma_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "magma",
+          "value": "300"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "750"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "unobserved",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "500",
+          "name": "default",
+          "steel": "500",
+          "titanium": "250"
+        }
+      ],
+      "storage": [
+        {
+          "max": "750",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "10"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/nuclear_powerplant_lvl_2.ent",
+      "sha256": "c34e1267e3c99a24211c9d85ad2c871e93ceb95685c2948a8df3d28de993a840",
+      "occurrence": 1,
+      "central_index": 52232,
+      "family": "buildings/energy/nuclear_powerplant",
+      "name": "buildings/energy/nuclear_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "water",
+          "value": "50"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "25"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "2250"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "3000",
+          "name": "default",
+          "steel": "1500",
+          "uranium": "1000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "1500",
+          "name": "survival",
+          "steel": "750",
+          "uranium": "500"
+        }
+      ],
+      "storage": [
+        {
+          "max": "2250",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/animal_biomass_powerplant_lvl_2.ent",
+      "sha256": "25bc3dae8a457b3ca2995f5f36cc5f0e315fb838bb04f47f13d39d17a40e76d0",
+      "occurrence": 1,
+      "central_index": 52438,
+      "family": "buildings/energy/animal_biomass_powerplant",
+      "name": "buildings/energy/animal_biomass_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "biomass_animal",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "300"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "200"
+        }
+      ],
+      "storage": [
+        {
+          "max": "300",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/animal_biomass_powerplant_lvl_3.ent",
+      "sha256": "81d34c81b07b2450edae6f764daadf6c6cf0f9a10cd341510698758d5f64030f",
+      "occurrence": 1,
+      "central_index": 53063,
+      "family": "buildings/energy/animal_biomass_powerplant",
+      "name": "buildings/energy/animal_biomass_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "biomass_animal",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "400"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "800",
+          "name": "default",
+          "steel": "400"
+        }
+      ],
+      "storage": [
+        {
+          "max": "400",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+      "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+      "occurrence": 1,
+      "central_index": 55143,
+      "family": "buildings/energy/plant_biomass_powerplant",
+      "name": "buildings/energy/plant_biomass_powerplant_lvl_2",
+      "input": [
+        {
+          "resource": "biomass_plant",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "150"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "40"
+        }
+      ],
+      "storage": [
+        {
+          "max": "150",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "occurrence": 1,
+      "central_index": 58520,
+      "family": "buildings/energy/plant_biomass_powerplant",
+      "name": "buildings/energy/plant_biomass_powerplant",
+      "input": [
+        {
+          "resource": "biomass_plant",
+          "value": "1"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "100"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default",
+          "steel": "20"
+        }
+      ],
+      "storage": [
+        {
+          "max": "100",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/nuclear_powerplant_lvl_3.ent",
+      "sha256": "f32ef462a7729a037ad2e132de9245949c5d046887ab680face5a04505ea2aba",
+      "occurrence": 1,
+      "central_index": 65558,
+      "family": "buildings/energy/nuclear_powerplant",
+      "name": "buildings/energy/nuclear_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "water",
+          "value": "50"
+        },
+        {
+          "resource": "supercoolant",
+          "value": "25"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "3000"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "300",
+          "carbonium": "3000",
+          "name": "default",
+          "steel": "1500",
+          "uranium": "1000"
+        },
+        {
+          "building_time": "150",
+          "carbonium": "1500",
+          "name": "survival",
+          "steel": "750",
+          "uranium": "500"
+        }
+      ],
+      "storage": [
+        {
+          "max": "3000",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/gas_powerplant_lvl_3.ent",
+      "sha256": "299a62da33c51fa28a80327f1f8f6af4a436d882cb093cc58bc81eb8cfd8b05a",
+      "occurrence": 1,
+      "central_index": 66074,
+      "family": "buildings/energy/gas_powerplant",
+      "name": "buildings/energy/gas_powerplant_lvl_3",
+      "input": [
+        {
+          "resource": "flammable_gas",
+          "value": "50"
+        }
+      ],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1000"
+        }
+      ],
+      "require": "headquarters",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "400",
+          "name": "default",
+          "palladium": "100",
+          "steel": "300"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        }
+      ],
+      "priority": {
+        "priority": "9",
+        "reset_interval": "0.5"
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_2.ent",
+      "sha256": "a2a95667545a9d88ca6a1b99ae916baa87dc97e3f6560cb4f17570b5d1b57399",
+      "occurrence": 1,
+      "central_index": 17980,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_2",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "40"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "500",
+          "name": "default",
+          "steel": "500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters.ent",
+      "sha256": "c4fefc517d05d21751153d042c087be67001880b6b997726ada09943d47e80e7",
+      "occurrence": 1,
+      "central_index": 18263,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "200"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        },
+        {
+          "max": "50"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_explosive"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_liquid"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_low_caliber"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_high_caliber"
+        },
+        {
+          "max": "4",
+          "resource": "ai"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_5.ent",
+      "sha256": "a78ce837377ee7ca4c353b423a37c6b96ddca9d7be424c9e8404a91c94017439",
+      "occurrence": 1,
+      "central_index": 22978,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_5",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "320"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "10000",
+          "name": "default",
+          "steel": "10000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_4.ent",
+      "sha256": "feef0305c308665440237c049ec4a5ba9057ed71fcca4c3ee2b0cf59b4011b7f",
+      "occurrence": 1,
+      "central_index": 23592,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_4",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "160"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "3500",
+          "name": "default",
+          "steel": "3500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_3.ent",
+      "sha256": "c866207add0c7eeaa09c6fab76c295d2cdf27f2bfd8c2245bac6ca144be89b70",
+      "occurrence": 1,
+      "central_index": 31276,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_3",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "80"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "1500",
+          "name": "default",
+          "steel": "1500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/outpost.ent",
+      "sha256": "d6a2afa18598be8c2ac2ddf33a65ee58fdf58fbf2ebb91bf7823a217b9421ca5",
+      "occurrence": 1,
+      "central_index": 31522,
+      "family": "buildings/main/outpost",
+      "name": "buildings/main/outpost",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "30",
+          "carbonium": "1000",
+          "name": "default",
+          "steel": "1000"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        },
+        {
+          "max": "50"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_explosive"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_liquid"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_low_caliber"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_high_caliber"
+        },
+        {
+          "max": "4",
+          "resource": "ai"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_7.ent",
+      "sha256": "24eed1ef32c02c0ae5a0cd3db0ef8e4d5be64bf854b20f4c58bded26f98bbcb0",
+      "occurrence": 1,
+      "central_index": 37238,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_7",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1280"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "25000",
+          "name": "default",
+          "steel": "25000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_6.ent",
+      "sha256": "caef00ce46050353520127b66c6c582385718f103d22bf3aa0692c295864d02e",
+      "occurrence": 1,
+      "central_index": 37909,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_6",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "640"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "15000",
+          "name": "default",
+          "steel": "15000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_2.ent",
+      "sha256": "c6619361cc17b33254a9131fa34fdd160bebc87e60accfc8c3831255048b016a",
+      "occurrence": 1,
+      "central_index": 2,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_2",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "40"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "500",
+          "name": "default",
+          "steel": "500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters.ent",
+      "sha256": "c0c3df7044b5b207ad4258f29238d5f8266ede2dd0c44cb9c9149e9d59591714",
+      "occurrence": 1,
+      "central_index": 11,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "200"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        },
+        {
+          "max": "50"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_explosive"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_liquid"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_low_caliber"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_high_caliber"
+        },
+        {
+          "max": "4",
+          "resource": "ai"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_7.ent",
+      "sha256": "f59371e2dab52580af9aea543a3da2c56082c05bffebc6952597bbe5674d633e",
+      "occurrence": 1,
+      "central_index": 41,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_7",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "1280"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "25000",
+          "name": "default",
+          "steel": "25000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_4.ent",
+      "sha256": "96aa1467d35f10c47261b065a0941be8f3aacc1da176ef4c45283ddec69ea6f2",
+      "occurrence": 1,
+      "central_index": 182,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_4",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "160"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "3500",
+          "name": "default",
+          "steel": "3500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/outpost.ent",
+      "sha256": "c51fa4d26609185c46798ac16066541fd3f3c60b25a33e36e1c3c36c4a3e3ca5",
+      "occurrence": 1,
+      "central_index": 235,
+      "family": "buildings/main/outpost",
+      "name": "buildings/main/outpost",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "20"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "30",
+          "carbonium": "1000",
+          "name": "default",
+          "steel": "1000"
+        }
+      ],
+      "storage": [
+        {
+          "max": "1000",
+          "resource": "energy"
+        },
+        {
+          "max": "50"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_explosive"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_liquid"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_low_caliber"
+        },
+        {
+          "max": "1",
+          "resource": "ammo_tower_high_caliber"
+        },
+        {
+          "max": "4",
+          "resource": "ai"
+        }
+      ],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_5.ent",
+      "sha256": "2eb9c730d472b460e936ae22d2e055a16883f79479071b1d1f05d4a76c561500",
+      "occurrence": 1,
+      "central_index": 240,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_5",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "320"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "10000",
+          "name": "default",
+          "steel": "10000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_3.ent",
+      "sha256": "ab5fe3eddf4dfcaebd8ab2c554dec67fea0255d562b939c965a2395b7fb70cab",
+      "occurrence": 1,
+      "central_index": 340,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_3",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "80"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "1500",
+          "name": "default",
+          "steel": "1500"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    },
+    {
+      "archive": "packs/02_win_data.zip",
+      "member": "entities/buildings/main/headquarters_lvl_6.ent",
+      "sha256": "2aaec9929d0203ffb1d311677f6d223b7fb7083b4f013b9164e0c31ff6eca3bb",
+      "occurrence": 1,
+      "central_index": 345,
+      "family": "buildings/main/headquarters",
+      "name": "buildings/main/headquarters_lvl_6",
+      "input": [],
+      "output": [
+        {
+          "resource": "energy",
+          "value": "640"
+        }
+      ],
+      "require": "unobserved",
+      "site": "unobserved",
+      "terrain": "magma_hot_ground,magma_very_hot_ground",
+      "cost": [
+        {
+          "building_time": "120",
+          "carbonium": "15000",
+          "name": "default",
+          "steel": "15000"
+        }
+      ],
+      "storage": [],
+      "priority": {}
+    }
+  ],
+  "targets": [
+    {
+      "family": "buildings/energy/animal_biomass_powerplant",
+      "inputs": [
+        "biomass_animal"
+      ]
+    },
+    {
+      "family": "buildings/energy/carbonium_powerplant",
+      "inputs": [
+        "carbon_vein"
+      ]
+    },
+    {
+      "family": "buildings/energy/fusion_powerplant",
+      "inputs": [
+        "water",
+        "supercoolant"
+      ]
+    },
+    {
+      "family": "buildings/energy/gas_powerplant",
+      "inputs": [
+        "flammable_gas"
+      ]
+    },
+    {
+      "family": "buildings/energy/geothermal_powerplant",
+      "inputs": [
+        "geothermal_vent"
+      ]
+    },
+    {
+      "family": "buildings/energy/magma_powerplant",
+      "inputs": [
+        "magma"
+      ]
+    },
+    {
+      "family": "buildings/energy/morphium_powerplant",
+      "inputs": [
+        "morphium"
+      ]
+    },
+    {
+      "family": "buildings/energy/nuclear_powerplant",
+      "inputs": [
+        "water",
+        "supercoolant"
+      ]
+    },
+    {
+      "family": "buildings/energy/plant_biomass_powerplant",
+      "inputs": [
+        "biomass_plant"
+      ]
+    }
+  ],
+  "frontier": [
+    "biomass_animal",
+    "biomass_plant",
+    "carbon_vein",
+    "cobalt_vein",
+    "flammable_gas_vent",
+    "geothermal_vent",
+    "iron_vein",
+    "magma",
+    "morphium",
+    "mud_vein",
+    "palladium_vein",
+    "resin",
+    "titanium_vein",
+    "uranium_ore_vein"
+  ],
+  "models": [
+    {
+      "model": "all_inputs",
+      "initialEnergyAssumed": false,
+      "enumerated": 16384,
+      "results": [
+        {
+          "family": "buildings/energy/animal_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_animal"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/carbonium_powerplant",
+          "minimal": [
+            [
+              "carbon_vein"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/fusion_powerplant",
+          "minimal": [
+            [
+              "cobalt_vein",
+              "geothermal_vent",
+              "mud_vein",
+              "palladium_vein",
+              "titanium_vein",
+              "uranium_ore_vein"
+            ]
+          ],
+          "count": 256
+        },
+        {
+          "family": "buildings/energy/gas_powerplant",
+          "minimal": [
+            [
+              "biomass_animal",
+              "flammable_gas_vent"
+            ],
+            [
+              "biomass_plant",
+              "flammable_gas_vent"
+            ],
+            [
+              "carbon_vein",
+              "flammable_gas_vent"
+            ],
+            [
+              "flammable_gas_vent",
+              "geothermal_vent"
+            ],
+            [
+              "flammable_gas_vent",
+              "magma"
+            ],
+            [
+              "flammable_gas_vent",
+              "morphium"
+            ],
+            [
+              "biomass_animal",
+              "mud_vein"
+            ],
+            [
+              "biomass_plant",
+              "mud_vein"
+            ],
+            [
+              "carbon_vein",
+              "mud_vein"
+            ],
+            [
+              "geothermal_vent",
+              "mud_vein"
+            ],
+            [
+              "magma",
+              "mud_vein"
+            ],
+            [
+              "morphium",
+              "mud_vein"
+            ]
+          ],
+          "count": 12096
+        },
+        {
+          "family": "buildings/energy/geothermal_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/magma_powerplant",
+          "minimal": [
+            [
+              "magma"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/morphium_powerplant",
+          "minimal": [
+            [
+              "morphium"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/nuclear_powerplant",
+          "minimal": [
+            [
+              "cobalt_vein",
+              "geothermal_vent",
+              "mud_vein",
+              "palladium_vein",
+              "titanium_vein",
+              "uranium_ore_vein"
+            ]
+          ],
+          "count": 256
+        },
+        {
+          "family": "buildings/energy/plant_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_plant"
+            ]
+          ],
+          "count": 8192
+        }
+      ]
+    },
+    {
+      "model": "all_inputs",
+      "initialEnergyAssumed": true,
+      "enumerated": 16384,
+      "results": [
+        {
+          "family": "buildings/energy/animal_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_animal"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/carbonium_powerplant",
+          "minimal": [
+            [
+              "carbon_vein"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/fusion_powerplant",
+          "minimal": [
+            [
+              "cobalt_vein",
+              "geothermal_vent",
+              "mud_vein",
+              "palladium_vein",
+              "titanium_vein",
+              "uranium_ore_vein"
+            ]
+          ],
+          "count": 256
+        },
+        {
+          "family": "buildings/energy/gas_powerplant",
+          "minimal": [
+            [
+              "flammable_gas_vent"
+            ],
+            [
+              "mud_vein"
+            ]
+          ],
+          "count": 12288
+        },
+        {
+          "family": "buildings/energy/geothermal_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/magma_powerplant",
+          "minimal": [
+            [
+              "magma"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/morphium_powerplant",
+          "minimal": [
+            [
+              "morphium"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/nuclear_powerplant",
+          "minimal": [
+            [
+              "cobalt_vein",
+              "geothermal_vent",
+              "mud_vein",
+              "palladium_vein",
+              "titanium_vein",
+              "uranium_ore_vein"
+            ]
+          ],
+          "count": 256
+        },
+        {
+          "family": "buildings/energy/plant_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_plant"
+            ]
+          ],
+          "count": 8192
+        }
+      ]
+    },
+    {
+      "model": "per_vein_hypothesis",
+      "initialEnergyAssumed": false,
+      "enumerated": 16384,
+      "results": [
+        {
+          "family": "buildings/energy/animal_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_animal"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/carbonium_powerplant",
+          "minimal": [
+            [
+              "carbon_vein"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/fusion_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent",
+              "mud_vein",
+              "titanium_vein"
+            ]
+          ],
+          "count": 2048
+        },
+        {
+          "family": "buildings/energy/gas_powerplant",
+          "minimal": [
+            [
+              "biomass_animal",
+              "flammable_gas_vent"
+            ],
+            [
+              "biomass_plant",
+              "flammable_gas_vent"
+            ],
+            [
+              "carbon_vein",
+              "flammable_gas_vent"
+            ],
+            [
+              "flammable_gas_vent",
+              "geothermal_vent"
+            ],
+            [
+              "flammable_gas_vent",
+              "magma"
+            ],
+            [
+              "flammable_gas_vent",
+              "morphium"
+            ],
+            [
+              "biomass_animal",
+              "mud_vein"
+            ],
+            [
+              "biomass_plant",
+              "mud_vein"
+            ],
+            [
+              "carbon_vein",
+              "mud_vein"
+            ],
+            [
+              "geothermal_vent",
+              "mud_vein"
+            ],
+            [
+              "magma",
+              "mud_vein"
+            ],
+            [
+              "morphium",
+              "mud_vein"
+            ]
+          ],
+          "count": 12096
+        },
+        {
+          "family": "buildings/energy/geothermal_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/magma_powerplant",
+          "minimal": [
+            [
+              "magma"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/morphium_powerplant",
+          "minimal": [
+            [
+              "morphium"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/nuclear_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent",
+              "mud_vein",
+              "titanium_vein"
+            ]
+          ],
+          "count": 2048
+        },
+        {
+          "family": "buildings/energy/plant_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_plant"
+            ]
+          ],
+          "count": 8192
+        }
+      ]
+    },
+    {
+      "model": "per_vein_hypothesis",
+      "initialEnergyAssumed": true,
+      "enumerated": 16384,
+      "results": [
+        {
+          "family": "buildings/energy/animal_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_animal"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/carbonium_powerplant",
+          "minimal": [
+            [
+              "carbon_vein"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/fusion_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent",
+              "mud_vein",
+              "titanium_vein"
+            ]
+          ],
+          "count": 2048
+        },
+        {
+          "family": "buildings/energy/gas_powerplant",
+          "minimal": [
+            [
+              "flammable_gas_vent"
+            ],
+            [
+              "mud_vein"
+            ]
+          ],
+          "count": 12288
+        },
+        {
+          "family": "buildings/energy/geothermal_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/magma_powerplant",
+          "minimal": [
+            [
+              "magma"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/morphium_powerplant",
+          "minimal": [
+            [
+              "morphium"
+            ]
+          ],
+          "count": 8192
+        },
+        {
+          "family": "buildings/energy/nuclear_powerplant",
+          "minimal": [
+            [
+              "geothermal_vent",
+              "mud_vein",
+              "titanium_vein"
+            ]
+          ],
+          "count": 2048
+        },
+        {
+          "family": "buildings/energy/plant_biomass_powerplant",
+          "minimal": [
+            [
+              "biomass_plant"
+            ]
+          ],
+          "count": 8192
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "name": "gas_vent_without_initial_energy",
+      "model": "all_inputs",
+      "initial": [
+        "flammable_gas_vent"
+      ],
+      "target": {
+        "family": "buildings/energy/gas_powerplant",
+        "inputs": [
+          "flammable_gas"
+        ]
+      },
+      "ready": false,
+      "proof": [],
+      "missing": [
+        "flammable_gas"
+      ]
+    },
+    {
+      "name": "gas_vent_with_initial_energy",
+      "model": "all_inputs",
+      "initial": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "target": {
+        "family": "buildings/energy/gas_powerplant",
+        "inputs": [
+          "flammable_gas"
+        ]
+      },
+      "ready": true,
+      "proof": [
+        {
+          "rule": "buildings/main/communications_hub",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "download"
+          ]
+        },
+        {
+          "rule": "buildings/resources/carbonium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "carbonium"
+          ]
+        },
+        {
+          "rule": "buildings/resources/gas_extractor",
+          "requires": [
+            "energy",
+            "flammable_gas_vent"
+          ],
+          "added": [
+            "flammable_gas"
+          ]
+        },
+        {
+          "rule": "buildings/resources/ironium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "steel"
+          ]
+        },
+        {
+          "rule": "buildings/resources/tower_ammunition_factory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "ammo_manufacturing"
+          ]
+        },
+        {
+          "rule": "buildings/main/armory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "consumables_manufacturing",
+            "player_ammo_manufacturing"
+          ]
+        }
+      ],
+      "missing": []
+    },
+    {
+      "name": "geothermal_sludge_titanium_without_initial_energy",
+      "model": "per_vein_hypothesis",
+      "initial": [
+        "geothermal_vent",
+        "mud_vein",
+        "titanium_vein"
+      ],
+      "target": {
+        "family": "buildings/energy/fusion_powerplant",
+        "inputs": [
+          "water",
+          "supercoolant"
+        ]
+      },
+      "ready": true,
+      "proof": [
+        {
+          "rule": "buildings/energy/geothermal_powerplant",
+          "requires": [
+            "geothermal_vent"
+          ],
+          "added": [
+            "energy",
+            "mud"
+          ]
+        },
+        {
+          "rule": "buildings/main/communications_hub",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "download"
+          ]
+        },
+        {
+          "rule": "buildings/resources/bio_condenser",
+          "requires": [
+            "mud_vein"
+          ],
+          "added": [
+            "sludge"
+          ]
+        },
+        {
+          "rule": "buildings/resources/carbonium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "carbonium"
+          ]
+        },
+        {
+          "rule": "buildings/resources/gas_filtering_plant",
+          "requires": [
+            "sludge",
+            "energy"
+          ],
+          "added": [
+            "flammable_gas"
+          ]
+        },
+        {
+          "rule": "buildings/resources/ironium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "steel"
+          ]
+        },
+        {
+          "rule": "buildings/resources/rare_element_mine#hypothesis:titanium_vein",
+          "requires": [
+            "energy",
+            "titanium_vein"
+          ],
+          "added": [
+            "titanium"
+          ]
+        },
+        {
+          "rule": "buildings/resources/supercoolant_refinery",
+          "requires": [
+            "energy",
+            "titanium"
+          ],
+          "added": [
+            "supercoolant"
+          ]
+        },
+        {
+          "rule": "buildings/resources/tower_ammunition_factory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "ammo_manufacturing"
+          ]
+        },
+        {
+          "rule": "buildings/resources/water_filtering_plant",
+          "requires": [
+            "energy",
+            "mud",
+            "sludge"
+          ],
+          "added": [
+            "water"
+          ]
+        },
+        {
+          "rule": "buildings/main/armory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "consumables_manufacturing",
+            "player_ammo_manufacturing"
+          ]
+        },
+        {
+          "rule": "buildings/main/laboratory",
+          "requires": [
+            "energy",
+            "water"
+          ],
+          "added": [
+            "analysis"
+          ]
+        }
+      ],
+      "missing": []
+    },
+    {
+      "name": "same_seeds_all_inputs",
+      "model": "all_inputs",
+      "initial": [
+        "geothermal_vent",
+        "mud_vein",
+        "titanium_vein"
+      ],
+      "target": {
+        "family": "buildings/energy/fusion_powerplant",
+        "inputs": [
+          "water",
+          "supercoolant"
+        ]
+      },
+      "ready": false,
+      "proof": [
+        {
+          "rule": "buildings/energy/geothermal_powerplant",
+          "requires": [
+            "geothermal_vent"
+          ],
+          "added": [
+            "energy",
+            "mud"
+          ]
+        },
+        {
+          "rule": "buildings/main/communications_hub",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "download"
+          ]
+        },
+        {
+          "rule": "buildings/resources/bio_condenser",
+          "requires": [
+            "mud_vein"
+          ],
+          "added": [
+            "sludge"
+          ]
+        },
+        {
+          "rule": "buildings/resources/carbonium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "carbonium"
+          ]
+        },
+        {
+          "rule": "buildings/resources/gas_filtering_plant",
+          "requires": [
+            "sludge",
+            "energy"
+          ],
+          "added": [
+            "flammable_gas"
+          ]
+        },
+        {
+          "rule": "buildings/resources/ironium_synthesizer",
+          "requires": [
+            "energy"
+          ],
+          "added": [
+            "steel"
+          ]
+        },
+        {
+          "rule": "buildings/resources/tower_ammunition_factory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "ammo_manufacturing"
+          ]
+        },
+        {
+          "rule": "buildings/resources/water_filtering_plant",
+          "requires": [
+            "energy",
+            "mud",
+            "sludge"
+          ],
+          "added": [
+            "water"
+          ]
+        },
+        {
+          "rule": "buildings/main/armory",
+          "requires": [
+            "energy",
+            "carbonium",
+            "steel"
+          ],
+          "added": [
+            "consumables_manufacturing",
+            "player_ammo_manufacturing"
+          ]
+        },
+        {
+          "rule": "buildings/main/laboratory",
+          "requires": [
+            "energy",
+            "water"
+          ],
+          "added": [
+            "analysis"
+          ]
+        }
+      ],
+      "missing": [
+        "supercoolant"
+      ]
+    }
+  ],
+  "checks": {
+    "allRows": true,
+    "energyRows": true,
+    "archive00Target": true,
+    "ruleCount": true,
+    "positiveModelChecks": true,
+    "allFourModels": true,
+    "gasLoop": true,
+    "roleSensitivity": true,
+    "priorBasicCoverage": true,
+    "targetPreactivation": true
+  },
+  "independentChecks": {
+    "method": "direct Set closure with target family excluded verifies each minimal set and every immediate deletion, distinct from optimized exhaustive bitset closure",
+    "positive": 60,
+    "negative": 112
+  },
+  "limits": [
+    "All resource role tokens are declarations; no actual consumption, rate, quantity, placement, build cost, research or world state proof.",
+    "All-input rule abstraction, alternative per-vein hypothesis from R9 research; both only conditional models. Water filtering mud and sludge treated jointly, not established effective semantics.",
+    "Initial energy is an explicit assumption, not free wind, solar, HQ or outpost. Inputless outputs excluded as unconditional rules. No claim actual grid self-start or net surplus.",
+    "Target readiness means listed input resource types reachable without requiring the target family's own output, under assumed availability of included facilities, not operation, actual build or Guide feasibility.",
+    "Archive variants preserved; no new native reading, no entire game scope, no independent AI, no formal canonical adoption. Minimality limited to 14 frontier tokens and model."
+  ],
+  "decisions": [
+    "Retain prior seed study; distinct goal is generator preactivation rather than availability of energy/plasma atoms.",
+    "Gas vent alone cannot bootstrap gas plant in the modeled network; an energy seed or another modeled energy producer is required for gas extraction.",
+    "Geothermal->energy+mud and mud_vein->sludge form inputs for water filtering; titanium acquisition role ambiguity changes conditional fusion/nuclear preparations.",
+    "Keep dynamic liquid pump/compressor/decompressor and crystal collector unresolved; do not claim no alternate actual sources."
+  ]
+}
