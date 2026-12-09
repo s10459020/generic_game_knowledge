@@ -1,0 +1,30 @@
+{
+  "schema": "ggk.t20.structural_exchange_r18.execution",
+  "delivery": "T20 STRUCTURAL-EXCHANGE-R18",
+  "status": "completed",
+  "main_head": "c604dce0dacf4de2b63214c141dbdc6db50699e9",
+  "agents_blob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+  "active_blob": "873843efb03622242cbca765a51def78bbda0681",
+  "request_commit": "ff393431650c8a180dfedc960c150b3b3f09cae1",
+  "request_blob": "3339134a71a041b35e11b31974d7646356accfdb",
+  "fixed_inputs": {
+    "candidate_entry": "2fdadef1a2fe5cb97eb71a6f96c77a47dc57d695",
+    "exchange_lint": "e0c7f7ed47f132f33e94788bfcf9f1babcd48430",
+    "receiver_review": "b4b32ce95169bb088866577a60887adc0bcf0f78",
+    "manifest": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3"
+  },
+  "commands": [
+    {"id":"native-structural-read","command":"python tools/r18_structural_exchange.py --game-root <AUTHORIZED_GAME_ROOT> --out core_out --prior-return <R17_RETURN>","exit_code":0,"reported":"PASS; 3 archives; 4 exact ResearchCost rows per target block; 3 exact LootItems parents","stdout":"RAW_RUN/core.stdout.txt","stderr":"RAW_RUN/core.stderr.txt"},
+    {"id":"saved-increment-consumption","command":"python tools/consume_r18.py --candidate core_out/CONTRIBUTION.json --evidence core_out/STRUCTURAL_EVIDENCE.json --before-after core_out/BEFORE_AFTER.json --out consumed_out","exit_code":0,"reported":"PASS; loaded candidate and produced distinct Guide result","stdout":"RAW_RUN/consumer.stdout.txt","stderr":"RAW_RUN/consumer.stderr.txt"},
+    {"id":"independent-static-check","command":"powershell -NoProfile -ExecutionPolicy Bypass -File tools/independent_check.ps1 -GameRoot <AUTHORIZED_GAME_ROOT> -ReturnRoot <RETURN_ROOT>","exit_code":0,"reported":"PASS; 15/15 checks","stdout":"RAW_RUN/independent.stdout.txt","stderr":"RAW_RUN/independent.stderr.txt"},
+    {"id":"fixed-exchange-lint","command":"node run_lint.js <RETURN_ROOT> manifest_subset.json","exit_code":0,"reported":"PASS; fixed lint returned ok=true and recordCount=8","stdout":"RAW_RUN/lint.stdout.txt","stderr":"RAW_RUN/lint.stderr.txt"},
+    {"id":"reference-finalization","command":"python tools/finalize_contribution.py","exit_code":0,"reported":"PASS; verificationRefs and executionRecordRef updated with actual SHA-256 values","stdout":"RAW_RUN/finalize.stdout.txt","stderr":"RAW_RUN/finalize.stderr.txt"}
+  ],
+  "tool_versions": {"python":"3.10.7","node":"v24.15.0","powershell":"5.1.19041.6456","zip_reader":".NET System.IO.Compression.ZipFile"},
+  "repair_events": [
+    {"phase":"core","outcome":"initial Python syntax failure in draft record list; repaired list construction before successful run","origin":"direct_observation","raw_preserved":false,"evidence":"successful replacement run in RAW_RUN/core.stdout.txt"},
+    {"phase":"independent","outcome":"first check could not read return evidence before copy; second check exposed target-line lookup/ID formatting issue; repaired trim-based lookup and formatted IDs; final 15/15 PASS","origin":"direct_observation","raw_preserved":false,"evidence":"RAW_RUN/independent.stdout.txt and INDEPENDENT_CHECK.json"}
+  ],
+  "limits": ["static source only", "no runtime/gameplay", "no new access", "no source modification", "no restricted originals/private paths", "lint is bounded exchange validation, not semantic acceptance"]
+}
+

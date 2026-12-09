@@ -1,0 +1,851 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:r18-structural-exchange",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "digest": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "definitionRevisionRefs": [],
+  "changes": {
+    "source": {
+      "source.locator": [
+        {
+          "id": "riftbreaker:r18:locator:target-cost-block",
+          "schema": "ggk.record.r3",
+          "kind": "source.locator",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "snapshotRef": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "nativeAddress": {
+              "archive": "packs/00_win_data.zip",
+              "member": "scripts/blueprint_tables/crafting_table.dat",
+              "lineScope": {
+                "line_start": 3531,
+                "line_end": 3566,
+                "sha256": "7f9b2107aa01d8c80e8a56d279813af5ef5a14db1597b5cd792caa0831d3c8e9"
+              }
+            },
+            "identityEvidence": "balanced target item block contains four nested ResearchCost blocks; fer donite row is inside target block",
+            "ambiguity": "archive formatting differs (decimal suffix in pack 00 versus integer token in packs 02/03); semantic payment remains unknown"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ],
+      "source.acquisition": [
+        {
+          "id": "riftbreaker:r18:acquisition:exact-context",
+          "schema": "ggk.record.r3",
+          "kind": "source.acquisition",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "snapshotRef": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "locatorRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:locator:target-cost-block",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "operation": "read exact balanced target and LootItems/LootItem blocks from authorized ZIP members",
+            "resultRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:locator:loot-parent-block",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "nativeContext": "target-specific ResearchCost and named LootItems parent are structurally nested, not nearest-line associations",
+            "integrityEvidence": "member SHA-256 and block SHA-256 retained",
+            "diagnostics": {
+              "noRuntime": true,
+              "noNewAccess": true
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "sufficient_for_named_demand",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.observation": [
+        {
+          "id": "riftbreaker:r18:observation:balanced-scope",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "acquisitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:acquisition:exact-context",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "nativeLocator": {
+              "crafting": {
+                "packs/00_win_data.zip": {
+                  "archive": "packs/00_win_data.zip",
+                  "member": "scripts/blueprint_tables/crafting_table.dat",
+                  "member_sha256": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+                  "target_block": {
+                    "line_start": 3531,
+                    "line_end": 3566,
+                    "sha256": "7f9b2107aa01d8c80e8a56d279813af5ef5a14db1597b5cd792caa0831d3c8e9"
+                  },
+                  "target_costs": [
+                    {
+                      "line_start": 3537,
+                      "line_end": 3541,
+                      "resource": "carbonium",
+                      "count": "10000.000",
+                      "role": "ResearchCost",
+                      "block_sha256": "e59860c76a3723b0c0584e66e1c8a1f476e827a25b5b9a57d4170f6de76d8718"
+                    },
+                    {
+                      "line_start": 3543,
+                      "line_end": 3547,
+                      "resource": "steel",
+                      "count": "10000.000",
+                      "role": "ResearchCost",
+                      "block_sha256": "9a697887ed8292615e357f4d0c8199b0d90b371016ef5879d6e56e7342d67850"
+                    },
+                    {
+                      "line_start": 3549,
+                      "line_end": 3553,
+                      "resource": "titanium",
+                      "count": "4000.000",
+                      "role": "ResearchCost",
+                      "block_sha256": "95c6c6bc3c81b8d9f12799ffd9f82d47ec5e01707125b684754c33da1e239de6"
+                    },
+                    {
+                      "line_start": 3555,
+                      "line_end": 3559,
+                      "resource": "ferdonite",
+                      "count": "2000.000",
+                      "role": "ResearchCost",
+                      "block_sha256": "e7958c234c92f4df470b178b82f42028ea1ee8e47dc581af43fd3b3453fc2ad8"
+                    }
+                  ],
+                  "parse_method": "balanced brace block; no line-proximity inference"
+                },
+                "packs/02_win_data.zip": {
+                  "archive": "packs/02_win_data.zip",
+                  "member": "scripts/blueprint_tables/crafting_table.dat",
+                  "member_sha256": "b90543075921780ebae79fadc17c355e270031c8840aacd129af7294b710dd01",
+                  "target_block": {
+                    "line_start": 3531,
+                    "line_end": 3566,
+                    "sha256": "fb953cddf37f0992eebbea3d2d338c241b494bcfc1f7a142367456579b3782d8"
+                  },
+                  "target_costs": [
+                    {
+                      "line_start": 3537,
+                      "line_end": 3541,
+                      "resource": "carbonium",
+                      "count": "10000",
+                      "role": "ResearchCost",
+                      "block_sha256": "87127db7e3ec83c5c892840160c9a8b8870031f17ad2ab8cd4d97882a27771aa"
+                    },
+                    {
+                      "line_start": 3543,
+                      "line_end": 3547,
+                      "resource": "steel",
+                      "count": "10000",
+                      "role": "ResearchCost",
+                      "block_sha256": "5c5ff9247bf5d30b419afc96d00846db4ada15123df9dc54ed2b54531e4b2d99"
+                    },
+                    {
+                      "line_start": 3549,
+                      "line_end": 3553,
+                      "resource": "titanium",
+                      "count": "4000",
+                      "role": "ResearchCost",
+                      "block_sha256": "6633aaf5709783f4a5f5cfd6b0791690017779c02ecc00e751df3f5e32998f41"
+                    },
+                    {
+                      "line_start": 3555,
+                      "line_end": 3559,
+                      "resource": "ferdonite",
+                      "count": "2000",
+                      "role": "ResearchCost",
+                      "block_sha256": "68c1c8af9cda9c5b9dccfd2f554b55ec3e49be55678752bd0d06cc922b3c5d85"
+                    }
+                  ],
+                  "parse_method": "balanced brace block; no line-proximity inference"
+                },
+                "packs/03_win_data.zip": {
+                  "archive": "packs/03_win_data.zip",
+                  "member": "scripts/blueprint_tables/crafting_table.dat",
+                  "member_sha256": "3e95558941e4604ed41ddcc7f3f4fe48f3d30be68a445dfe4a342505cdeaa641",
+                  "target_block": {
+                    "line_start": 3389,
+                    "line_end": 3424,
+                    "sha256": "fb953cddf37f0992eebbea3d2d338c241b494bcfc1f7a142367456579b3782d8"
+                  },
+                  "target_costs": [
+                    {
+                      "line_start": 3395,
+                      "line_end": 3399,
+                      "resource": "carbonium",
+                      "count": "10000",
+                      "role": "ResearchCost",
+                      "block_sha256": "87127db7e3ec83c5c892840160c9a8b8870031f17ad2ab8cd4d97882a27771aa"
+                    },
+                    {
+                      "line_start": 3401,
+                      "line_end": 3405,
+                      "resource": "steel",
+                      "count": "10000",
+                      "role": "ResearchCost",
+                      "block_sha256": "5c5ff9247bf5d30b419afc96d00846db4ada15123df9dc54ed2b54531e4b2d99"
+                    },
+                    {
+                      "line_start": 3407,
+                      "line_end": 3411,
+                      "resource": "titanium",
+                      "count": "4000",
+                      "role": "ResearchCost",
+                      "block_sha256": "6633aaf5709783f4a5f5cfd6b0791690017779c02ecc00e751df3f5e32998f41"
+                    },
+                    {
+                      "line_start": 3413,
+                      "line_end": 3417,
+                      "resource": "ferdonite",
+                      "count": "2000",
+                      "role": "ResearchCost",
+                      "block_sha256": "68c1c8af9cda9c5b9dccfd2f554b55ec3e49be55678752bd0d06cc922b3c5d85"
+                    }
+                  ],
+                  "parse_method": "balanced brace block; no line-proximity inference"
+                }
+              },
+              "loot": {
+                "packs/00_win_data.zip": {
+                  "archive": "packs/00_win_data.zip",
+                  "member": "scripts/blueprint_tables/loot_table.dat",
+                  "member_sha256": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+                  "parent_block": {
+                    "name": "props/cactus/anemone_big_01_skin2",
+                    "line_start": 6207,
+                    "line_end": 6249,
+                    "sha256": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c"
+                  },
+                  "item_block": {
+                    "line_start": 6218,
+                    "line_end": 6227,
+                    "sha256": "694fc96408eff2891734afa4b5d2d249903d867b66fc51c2a3a91e144eb851a5",
+                    "item": "items/loot/resources/shard_ferdonite_item",
+                    "fields": {
+                      "chance": "0.2000",
+                      "min": "2",
+                      "max": "3",
+                      "gather_amount": "2",
+                      "package_size": "3",
+                      "condition": "has_research",
+                      "condition_value": "gui/menu/research/name/resource_handling_ferdonite"
+                    }
+                  },
+                  "parse_method": "balanced LootItems then nested LootItem block; fields read only inside nested block"
+                },
+                "packs/02_win_data.zip": {
+                  "archive": "packs/02_win_data.zip",
+                  "member": "scripts/blueprint_tables/loot_table.dat",
+                  "member_sha256": "d24d42010ef118a7c6c9a5fa36c1e6a5ae8f5c734adb2dfe266918f60cc39cc7",
+                  "parent_block": {
+                    "name": "props/cactus/anemone_big_01_skin2",
+                    "line_start": 6207,
+                    "line_end": 6249,
+                    "sha256": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c"
+                  },
+                  "item_block": {
+                    "line_start": 6218,
+                    "line_end": 6227,
+                    "sha256": "694fc96408eff2891734afa4b5d2d249903d867b66fc51c2a3a91e144eb851a5",
+                    "item": "items/loot/resources/shard_ferdonite_item",
+                    "fields": {
+                      "chance": "0.2000",
+                      "min": "2",
+                      "max": "3",
+                      "gather_amount": "2",
+                      "package_size": "3",
+                      "condition": "has_research",
+                      "condition_value": "gui/menu/research/name/resource_handling_ferdonite"
+                    }
+                  },
+                  "parse_method": "balanced LootItems then nested LootItem block; fields read only inside nested block"
+                },
+                "packs/03_win_data.zip": {
+                  "archive": "packs/03_win_data.zip",
+                  "member": "scripts/blueprint_tables/loot_table.dat",
+                  "member_sha256": "081bc5f883858b40c486eb69c60709136f7a852719993ac280f0f479f958feb4",
+                  "parent_block": {
+                    "name": "props/cactus/anemone_big_01_skin2",
+                    "line_start": 7177,
+                    "line_end": 7219,
+                    "sha256": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c"
+                  },
+                  "item_block": {
+                    "line_start": 7188,
+                    "line_end": 7197,
+                    "sha256": "694fc96408eff2891734afa4b5d2d249903d867b66fc51c2a3a91e144eb851a5",
+                    "item": "items/loot/resources/shard_ferdonite_item",
+                    "fields": {
+                      "chance": "0.2000",
+                      "min": "2",
+                      "max": "3",
+                      "gather_amount": "2",
+                      "package_size": "3",
+                      "condition": "has_research",
+                      "condition_value": "gui/menu/research/name/resource_handling_ferdonite"
+                    }
+                  },
+                  "parse_method": "balanced LootItems then nested LootItem block; fields read only inside nested block"
+                }
+              }
+            },
+            "nativeKey": "items/skills/damage_trail_cryo_extreme_item",
+            "nativeToken": {
+              "resource": "ferdonite",
+              "countByArchive": {
+                "packs/00_win_data.zip": "2000.000",
+                "packs/02_win_data.zip": "2000",
+                "packs/03_win_data.zip": "2000"
+              }
+            },
+            "sequenceOrOccurrence": "four ResearchCost blocks in target item; fer donite is the fourth row in each exact target block",
+            "parentContext": "ferdonite LootItem fields are within nested LootItem under LootItems parent props/cactus/anemone_big_01_skin2",
+            "observationLimits": [
+              "block association is established",
+              "effective selection, unlock, drop, payment and collection are not established"
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        },
+        {
+          "id": "riftbreaker:r18:observation:archive-variant",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "acquisitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:acquisition:exact-context",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "nativeLocator": {
+              "archives": [
+                "packs/00_win_data.zip",
+                "packs/02_win_data.zip",
+                "packs/03_win_data.zip"
+              ]
+            },
+            "nativeKey": "items/skills/damage_trail_cryo_extreme_item",
+            "nativeToken": {
+              "targetBlockSha256": {
+                "packs/00_win_data.zip": "7f9b2107aa01d8c80e8a56d279813af5ef5a14db1597b5cd792caa0831d3c8e9",
+                "packs/02_win_data.zip": "fb953cddf37f0992eebbea3d2d338c241b494bcfc1f7a142367456579b3782d8",
+                "packs/03_win_data.zip": "fb953cddf37f0992eebbea3d2d338c241b494bcfc1f7a142367456579b3782d8"
+              },
+              "lootParentSha256": {
+                "packs/00_win_data.zip": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c",
+                "packs/02_win_data.zip": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c",
+                "packs/03_win_data.zip": "5ac27a6f5adfdf9ffbccd68bb68ba85ff1d599b214c487499ac4381b2d9ef92c"
+              }
+            },
+            "sequenceOrOccurrence": "one exact target block and one exact named parent block per archive",
+            "parentContext": "same block relation checked independently with a balanced-brace parser",
+            "observationLimits": [
+              "variant identity is preserved",
+              "same structure does not prove same runtime semantics"
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ],
+      "analyze.gap": [
+        {
+          "id": "riftbreaker:r18:gap:effective-route",
+          "schema": "ggk.record.r3",
+          "kind": "analyze.gap",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "unknown",
+          "content": {
+            "missingKnowledgeOrSource": "effective producer/selection/unlock/payment/collection semantics",
+            "attemptedMethods": [
+              "balanced native block extraction",
+              "independent PowerShell block/field recheck",
+              "archive variant comparison"
+            ],
+            "reason": "authorized static files expose declarations and nesting but not engine execution",
+            "nextEvidenceOrStopCondition": "stop for this request; reopen only with authorized non-runtime evidence or a new fixed request"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ]
+    },
+    "app": {
+      "app.question": [
+        {
+          "id": "riftbreaker:r18:question:guide-attribution",
+          "schema": "ggk.record.r3",
+          "kind": "app.question",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "userRequest": "Can a Guide attribute the fer donite research cost and named loot parent to the selected item using exact source block scope, and what must remain unknown?",
+            "goalRefs": [],
+            "initialStateRef": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "constraints": [
+              "candidate-only",
+              "no runtime",
+              "no effective acquisition claim"
+            ],
+            "gameScope": "Riftbreaker AppID 780310 BuildID 22623738",
+            "requiredEvidence": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:target-cost-block",
+                "revision": "rb-r18-exact-blocks-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:loot-parent-block",
+                "revision": "rb-r18-exact-blocks-1"
+              }
+            ],
+            "successCriteria": "exact parent/child and role association plus independent verification"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ],
+      "app.demand": [
+        {
+          "id": "riftbreaker:r18:demand:guide-block-attribution",
+          "schema": "ggk.record.r3",
+          "kind": "app.demand",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "observed",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:question:guide-attribution",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "goalRefs": [],
+            "requiredKnowledge": [
+              "target-specific ResearchCost block",
+              "nested LootItems/LootItem block",
+              "archive variant identity"
+            ],
+            "reason": "R17 nearest-line and broad-regex evidence was insufficient for structural attribution",
+            "knownRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:target-cost-block",
+                "revision": "rb-r18-exact-blocks-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:loot-parent-block",
+                "revision": "rb-r18-exact-blocks-1"
+              }
+            ],
+            "missing": [
+              "effective availability and acquisition semantics"
+            ],
+            "sufficiencyCondition": "balanced block association verified independently",
+            "statusDetail": "new R18 evidence is sufficient for a conditional Guide statement, not effective truth"
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "partial",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ],
+      "app.result": [
+        {
+          "id": "riftbreaker:r18:result:guide-block-attribution",
+          "schema": "ggk.record.r3",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "context": {
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1"
+          },
+          "status": "ok",
+          "qualification": "candidate",
+          "content": {
+            "questionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:r18:question:guide-attribution",
+              "revision": "rb-r18-exact-blocks-1"
+            },
+            "knowledgeRevision": "rb-r18-exact-blocks-1",
+            "usedKnowledgeRefs": [
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:target-cost-block",
+                "revision": "rb-r18-exact-blocks-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:locator:loot-parent-block",
+                "revision": "rb-r18-exact-blocks-1"
+              },
+              {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:r18:observation:balanced-scope",
+                "revision": "rb-r18-exact-blocks-1"
+              }
+            ],
+            "assumptions": [
+              "source snapshot is the authorized static snapshot",
+              "Guide uses conditional wording",
+              "research/loot state is not observed runtime state"
+            ],
+            "goalEvaluation": "answerable conditionally with exact block scope; effective acquisition remains unknown",
+            "resultKind": "conditional_source_result",
+            "answer": "The selected item's fer donite ResearchCost row is structurally inside its own target item block, and the named fer donite LootItem fields are structurally inside the named LootItems parent. A Guide may attribute these as source-visible declarations while preserving archive variants and must not claim unlock, selection, drop success, payment or collection.",
+            "unresolvedDemandRefs": [],
+            "verificationRefs": [
+              {
+                "location": "handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEPENDENT_CHECK.json",
+                "revision": "r18-final",
+                "digest": "470b76000ac2d6627b01e0b9c8f399b5cfcc3903af168ed5989ca1dd9d88dca7",
+                "selector": "exact block and variant checks"
+              }
+            ],
+            "limits": [
+              "candidate only",
+              "no runtime/effective semantics"
+            ]
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "0604d01540b698914305c6c33f04ca81990e3e2e0337178c41e78d5a84700bee",
+              "selector": "target exact balanced block"
+            },
+            {
+              "location": "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37",
+              "digest": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+              "selector": "parent and nested fer donite item block"
+            }
+          ],
+          "coverage": {
+            "state": "sufficient_for_named_demand",
+            "demandRefs": [],
+            "limits": [
+              "static source projection only",
+              "no effective game semantics"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:r18:gap:effective-route",
+      "revision": "rb-r18-exact-blocks-1"
+    }
+  ],
+  "verificationRefs": [
+    {
+      "location": "handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/INDEPENDENT_CHECK.json",
+      "revision": "r18-final",
+      "digest": "470b76000ac2d6627b01e0b9c8f399b5cfcc3903af168ed5989ca1dd9d88dca7",
+      "selector": "exact block and variant checks"
+    }
+  ],
+  "executionRecordRef": {
+    "location": "handoffs/T20/STRUCTURAL-EXCHANGE-R18/return/EXECUTION.json",
+    "revision": "r18-final",
+    "digest": "0e631e166fbf7884971777e88affc43a6c47ae34d31ed1c9b6b7f4fcfb7461ed",
+    "selector": "execution record"
+  }
+}
+
