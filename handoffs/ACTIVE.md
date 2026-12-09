@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 GUIDE-FORMALIZATION-R21)
+- Fixed REQUEST `handoffs/T20/GUIDE-FORMALIZATION-R21/REQUEST.md` @ `c9f878ddb29c58c9db27eef76a3336b2f49d5b9f`, blob `3365ede40184b8202be960b071d66d9e310e3cbe`; branch `handoff/arc-06`; return `handoffs/T20/GUIDE-FORMALIZATION-R21/return/INDEX.json`.
+- R20 candidate return available (payload df5e9a3fff3e98bbd1558288c5e1352ad4a3260f); do not rerun. R33 review @36d8d9cc6ae66589397849f1987656559f924c99 establishes remaining structural vs effective proof boundary. Produce admission-ready bounded R3 facts and actual saved-record consumption; follow decisive native Guide gaps, no assumed positive outcome.
+- Library R5 governs; AI-Native R3 and TWINMOD v2.6 unchanged. Existing authorized static read-only scope, user-triggered only. No gameplay/runtime, new access, canonical mutation, formal closure or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T20 STOCK-FLOW-SEMANTICS-R20)
 - Fixed REQUEST `handoffs/T20/STOCK-FLOW-SEMANTICS-R20/REQUEST.md` @ `d2c53fdc9e56972490bd9f26b40c17a2df1a5b6b`, blob `36fab4fdd934df9ca7cbca08c3ce30b0efcda6ad`; branch `handoff/arc-06`; return `handoffs/T20/STOCK-FLOW-SEMANTICS-R20/return/INDEX.json`.
 - R19 corrected return accepted for bounded candidate consumption in R25; R26 @61ae9aab17142940107cef0d456b91cbac02dd2a isolates quantitative, capacity and timing assumptions. Native source work now targets decisive semantic evidence and liquid-tech prerequisites, not repeated award extraction or ungrounded rate assumptions. Library R5 governs despite historical R4 header in AGENTS.
