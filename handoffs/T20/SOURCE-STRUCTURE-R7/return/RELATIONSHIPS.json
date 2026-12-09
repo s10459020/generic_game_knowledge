@@ -1,0 +1,67 @@
+{
+  "locators": {
+    "poogret_food": {
+      "archive": "packs/00_win_data.zip",
+      "lines": [
+        16,
+        19
+      ],
+      "member": "lua/items/consumables/poogret_food.lua"
+    },
+    "poogret_plant": {
+      "archive": "packs/00_win_data.zip",
+      "lines": [
+        13,
+        17,
+        25
+      ],
+      "member": "entities/props/special/interactive/poogret_plant.ent"
+    },
+    "powerplant": {
+      "archive": "packs/00_win_data.zip",
+      "lines": [
+        14,
+        40,
+        49
+      ],
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent"
+    },
+    "sapling": {
+      "archive": "packs/00_win_data.zip",
+      "lines": [
+        3,
+        16,
+        35,
+        55,
+        75,
+        95,
+        115
+      ],
+      "member": "entities/items/saplings/biomass_sapling.ent"
+    },
+    "vegetation_00": {
+      "archive": "packs/00_win_data.zip",
+      "line": 3436,
+      "member": "scripts/blueprint_tables/vegetation_lifecycle.dat"
+    },
+    "vegetation_03": {
+      "archive": "packs/03_win_data.zip",
+      "line": 3607,
+      "member": "scripts/blueprint_tables/vegetation_lifecycle.dat"
+    }
+  },
+  "negative_or_unknown": [
+    "vegetation_lifecycle.dat has zero biomass and zero sapling token matches in both inspected archive variants; no direct table-to-sapling link was found.",
+    "The inspected static files do not prove that Poogret fruit, biomass saplings, biomass_plant, or powerplant production are connected at runtime.",
+    "Loader selection, item production, units, rates, engine event routing and world effects remain unknown."
+  ],
+  "positive": [
+    "00/03 vegetation_lifecycle.dat contain VegetationChain props/special/interactive/poogret_plant_01 with small, medium and big members.",
+    "poogret_plant.ent has LuaDesc lift_interactive.lua, emits PoogretPlantActivated, and its InteractiveComponent item is poogret_food_item.",
+    "poogret_food.lua queues FruitHarvestedEvent to its parent on interaction; these are source-visible references, not runtime observations.",
+    "biomass_sapling.ent declares six plant_prefab values, with biome requirements on five variants; biomass plant resource and plant biomass powerplant both explicitly name biomass_plant."
+  ],
+  "qualification": "source declarations and explicit references only; no semantics inferred from names or absence",
+  "question": "Do the source-visible vegetation/interactive path and the biomass sapling/resource/powerplant path form a direct cross-family reference chain?"
+}
+

@@ -1,0 +1,102 @@
+{
+    "schema":  "ggk.t20_t21.source_structure_r7.independent_verify",
+    "method":  "PowerShell System.IO.Compression.ZipFile + SHA-256 + direct token checks",
+    "status":  "PASS",
+    "checks":  [
+                   {
+                       "name":  "hash:packs/00_win_data.zip::lua/items/interactive/lift_interactive.lua",
+                       "passed":  true,
+                       "detail":  "actual=79083ddb460c0fffc6b6127e93f0a157e7119acf4581af1e84870328c98bf304"
+                   },
+                   {
+                       "name":  "hash:packs/00_win_data.zip::scripts/blueprint_tables/vegetation_lifecycle.dat",
+                       "passed":  true,
+                       "detail":  "actual=fa98bd4144d6b04e49f44f6a814e0f3c0909158815e476b445a5706fb0b55d2c"
+                   },
+                   {
+                       "name":  "hash:packs/00_win_data.zip::entities/items/saplings/biomass_sapling.ent",
+                       "passed":  true,
+                       "detail":  "actual=39c68c5a386200cacd44455944fdb37a1b53d2356afd4b7e06c724b44b3492f2"
+                   },
+                   {
+                       "name":  "hash:packs/03_win_data.zip::scripts/blueprint_tables/vegetation_lifecycle.dat",
+                       "passed":  true,
+                       "detail":  "actual=18e796eb754c27243d229f2135611d7a447751f16d1775193d4ad298312b53da"
+                   },
+                   {
+                       "name":  "hash:packs/00_win_data.zip::lua/items/consumables/poogret_food.lua",
+                       "passed":  true,
+                       "detail":  "actual=df4a3eb972e9d74945e7e7abc84e5d4b9e0833cc09fff977ff493978f04a1684"
+                   },
+                   {
+                       "name":  "hash:packs/00_win_data.zip::entities/buildings/energy/plant_biomass_powerplant.ent",
+                       "passed":  true,
+                       "detail":  "actual=a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7"
+                   },
+                   {
+                       "name":  "hash:packs/00_win_data.zip::entities/props/special/interactive/poogret_plant.ent",
+                       "passed":  true,
+                       "detail":  "actual=9742087442e72bab09fbdde8eb66243100268f14ad70a0fa2ec8911e3aae2f17"
+                   },
+                   {
+                       "name":  "vegetation:poogret-chain-both-archives",
+                       "passed":  true,
+                       "detail":  "both selected bodies contain the explicit chain"
+                   },
+                   {
+                       "name":  "vegetation:no-biomass-token",
+                       "passed":  true,
+                       "detail":  "zero biomass tokens in both selected lifecycle bodies"
+                   },
+                   {
+                       "name":  "vegetation:no-sapling-token",
+                       "passed":  true,
+                       "detail":  "zero sapling tokens in both selected lifecycle bodies"
+                   },
+                   {
+                       "name":  "sapling:prefab-count",
+                       "passed":  true,
+                       "detail":  "six plant_prefab declarations"
+                   },
+                   {
+                       "name":  "interactive:plant-to-food",
+                       "passed":  true,
+                       "detail":  "explicit InteractiveComponent item"
+                   },
+                   {
+                       "name":  "interactive:lift-event",
+                       "passed":  true,
+                       "detail":  "lift script forwards configured event"
+                   },
+                   {
+                       "name":  "interactive:fruit-event",
+                       "passed":  true,
+                       "detail":  "food script queues FruitHarvestedEvent"
+                   },
+                   {
+                       "name":  "biomass:resource-input",
+                       "passed":  true,
+                       "detail":  "powerplant declares biomass_plant input"
+                   },
+                   {
+                       "name":  "biomass:energy-output",
+                       "passed":  true,
+                       "detail":  "powerplant declares energy output"
+                   },
+                   {
+                       "name":  "query:wrong-member-rejected",
+                       "passed":  true,
+                       "detail":  "missing member returns null"
+                   },
+                   {
+                       "name":  "query:archive-qualified-lookup",
+                       "passed":  true,
+                       "detail":  "archive-qualified lookup resolves"
+                   }
+               ],
+    "passed":  18,
+    "failed":  0,
+    "manual_intervention":  false,
+    "runtime_execution":  false
+}
+

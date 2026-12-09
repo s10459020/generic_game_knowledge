@@ -1,0 +1,24 @@
+{
+  "answer": "The two paths can be documented as separate source-visible chains with one explicit negative cross-link result; no end-to-end gameplay chain is established.",
+  "initial_state_difference": "same BuildID, packs 00 and 03 lifecycle variants; archive must remain explicit",
+  "negative_unknown": [
+    "vegetation_lifecycle.dat has zero biomass and zero sapling token matches in both inspected archive variants; no direct table-to-sapling link was found.",
+    "The inspected static files do not prove that Poogret fruit, biomass saplings, biomass_plant, or powerplant production are connected at runtime.",
+    "Loader selection, item production, units, rates, engine event routing and world effects remain unknown."
+  ],
+  "next_evidence": [
+    "resolve loader/consumer for plant_prefab",
+    "trace actual biomass_plant producer",
+    "independently verify engine event routing if an authorized static source exists"
+  ],
+  "no_gameplay": true,
+  "positive": [
+    "00/03 vegetation_lifecycle.dat contain VegetationChain props/special/interactive/poogret_plant_01 with small, medium and big members.",
+    "poogret_plant.ent has LuaDesc lift_interactive.lua, emits PoogretPlantActivated, and its InteractiveComponent item is poogret_food_item.",
+    "poogret_food.lua queues FruitHarvestedEvent to its parent on interaction; these are source-visible references, not runtime observations.",
+    "biomass_sapling.ent declares six plant_prefab values, with biome requirements on five variants; biomass plant resource and plant biomass powerplant both explicitly name biomass_plant."
+  ],
+  "schema": "ggk.t20_t21.source_structure_r7.guide_result",
+  "scope": "source-only Guide seed"
+}
+

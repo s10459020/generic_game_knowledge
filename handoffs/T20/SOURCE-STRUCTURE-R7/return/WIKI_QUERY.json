@@ -1,0 +1,17 @@
+{
+  "not_observed_or_unknown": [
+    "vegetation_lifecycle.dat has zero biomass and zero sapling token matches in both inspected archive variants; no direct table-to-sapling link was found.",
+    "The inspected static files do not prove that Poogret fruit, biomass saplings, biomass_plant, or powerplant production are connected at runtime.",
+    "Loader selection, item production, units, rates, engine event routing and world effects remain unknown."
+  ],
+  "observed": [
+    "00/03 vegetation_lifecycle.dat contain VegetationChain props/special/interactive/poogret_plant_01 with small, medium and big members.",
+    "poogret_plant.ent has LuaDesc lift_interactive.lua, emits PoogretPlantActivated, and its InteractiveComponent item is poogret_food_item.",
+    "poogret_food.lua queues FruitHarvestedEvent to its parent on interaction; these are source-visible references, not runtime observations.",
+    "biomass_sapling.ent declares six plant_prefab values, with biome requirements on five variants; biomass plant resource and plant biomass powerplant both explicitly name biomass_plant."
+  ],
+  "question": "Do the source-visible vegetation/interactive path and the biomass sapling/resource/powerplant path form a direct cross-family reference chain?",
+  "reuse": "Use as a bounded source locator page for future native questions; do not present it as gameplay truth.",
+  "schema": "ggk.t20_t21.source_structure_r7.wiki_query"
+}
+
