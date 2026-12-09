@@ -1,0 +1,23 @@
+{
+  "schema": "ggk.t20.authority_resume_r15.execution",
+  "delivery": "T20 AUTHORITY-RESUME-R15",
+  "finished_at": "2026-12-09T03:46:12Z",
+  "commands": [
+    "python t20_authority_resume_r15.py",
+    "powershell -File t20_authority_resume_r15_independent.ps1",
+    "python t20_authority_resume_r15_package.py"
+  ],
+  "tool_versions": {
+    "python": "3.10.7",
+    "powershell": "PowerShell host"
+  },
+  "native_source": "existing authorized static read-only source was not reread; existing candidate projections consumed",
+  "failures": [
+    {
+      "stage": "R14_manifest_pointer",
+      "result": "wrong-case 404 reproduced in prior fixed review; exact-case pointer succeeded in R15",
+      "handling": "used exact pinned path and recorded diagnosis"
+    }
+  ],
+  "status": "completed"
+}

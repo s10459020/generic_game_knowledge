@@ -1,0 +1,193 @@
+{
+  "schema": "ggk.t20.authority_resume_r15.comparison",
+  "status": "candidate_maintenance_not_canonical",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "authority_used": {
+    "manifest": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530",
+      "status": "partially_accepted",
+      "activeCanonicalR3Content": true
+    },
+    "authority_entry": {
+      "path": "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-r1/AUTHORITY-ENTRY.json",
+      "ref": "a4d0452ed242ff92166a913fd04e36225aa11d41",
+      "blob": "dbe9ff55ce6c9ba50d98f1e535650248e939d1ec"
+    },
+    "audit": {
+      "path": "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-r1/authority-reference-audit.json",
+      "ref": "9638b531490797b25ce7932898923e55938982fb",
+      "blob": "59d98f7d6acd6c66599e41bb546d46748a71339b",
+      "assets": "15/15",
+      "direct_selectors": "73/75",
+      "declared_counts": "71/71",
+      "definitions": "8/8",
+      "legacy_composites": 2
+    },
+    "accepted_definitions": [
+      {
+        "id": "riftbreaker:definition:resource-native-ref",
+        "revision": "rb-r3-energy-pilot-3-native-registry",
+        "role": "literal token/reference only"
+      },
+      {
+        "id": "riftbreaker:definition:building-native-ref",
+        "revision": "rb-r3-native-converter-registry-1",
+        "role": "native building reference, effective identity unknown"
+      },
+      {
+        "id": "riftbreaker:definition:converter-declaration",
+        "revision": "rb-r3-native-converter-registry-1",
+        "role": "literal converter declaration, runtime semantics unknown"
+      },
+      {
+        "id": "riftbreaker:definition:default-build-entry-projection",
+        "revision": "rb-r3-wiki-adoption-receiving-1",
+        "role": "bounded native declaration"
+      },
+      {
+        "id": "riftbreaker:definition:storage-max-declaration-projection",
+        "revision": "rb-r3-wiki-adoption-receiving-1",
+        "role": "bounded native declaration"
+      }
+    ]
+  },
+  "choice_ref": "t20_r15_work/CHOICE.json",
+  "question": "Within the fixed snapshot, which energy-family declaration differences can be used in a Guide comparison without claiming effective runtime behavior?",
+  "rows": [
+    {
+      "family": "wind_turbine",
+      "levels": 3,
+      "declared_input": [],
+      "declared_output": {
+        "energy": "12"
+      },
+      "build_literal": {
+        "time": "10",
+        "carbonium": "40",
+        "steel": null
+      },
+      "require": "headquarters",
+      "terrain_exclusion": "magma_hot_ground,magma_very_hot_ground",
+      "storage_max_literal": "12",
+      "qualification": "candidate projection cross-checked only against admitted literal definition roles; no runtime/availability claim"
+    },
+    {
+      "family": "solar_panels",
+      "levels": 3,
+      "declared_input": [],
+      "declared_output": {
+        "energy": "20"
+      },
+      "build_literal": {
+        "time": "2.5",
+        "carbonium": "30",
+        "steel": null
+      },
+      "require": "headquarters",
+      "terrain_exclusion": "magma_hot_ground,magma_very_hot_ground",
+      "storage_max_literal": "20",
+      "qualification": "candidate projection cross-checked only against admitted literal definition roles; no runtime/availability claim"
+    },
+    {
+      "family": "carbonium_powerplant",
+      "levels": 3,
+      "declared_input": [
+        {
+          "resource": "carbon_vein",
+          "value": "1"
+        }
+      ],
+      "declared_output": {
+        "energy": "60"
+      },
+      "build_literal": {
+        "time": "10",
+        "carbonium": "50",
+        "steel": null
+      },
+      "require": "headquarters",
+      "terrain_exclusion": "magma_hot_ground,magma_very_hot_ground",
+      "storage_max_literal": "60",
+      "qualification": "candidate projection cross-checked only against admitted literal definition roles; no runtime/availability claim"
+    },
+    {
+      "family": "plant_biomass_powerplant",
+      "levels": 3,
+      "declared_input": [
+        {
+          "resource": "biomass_plant",
+          "value": "1"
+        }
+      ],
+      "declared_output": {
+        "energy": "100"
+      },
+      "build_literal": {
+        "time": "10",
+        "carbonium": "100",
+        "steel": "20"
+      },
+      "require": "headquarters",
+      "terrain_exclusion": "magma_hot_ground,magma_very_hot_ground",
+      "storage_max_literal": "100",
+      "qualification": "candidate projection cross-checked only against admitted literal definition roles; no runtime/availability claim"
+    }
+  ],
+  "support": {
+    "energy_storage": {
+      "variants": 6,
+      "base_storage_max": "10000",
+      "converter": null
+    },
+    "energy_connector": {
+      "variants": 1,
+      "storage_token": "energy",
+      "max": "unknown",
+      "converter": null
+    }
+  },
+  "literal_conclusions": [
+    "Carbonium and biomass rows carry explicit declared input tokens, while wind and solar have empty selected input arrays; the latter remains an unresolved operational condition, not free production.",
+    "Biomass and carbonium can be compared as distinct declared-input branches: biomass_plant versus carbon_vein; accepted resource-native-ref permits literal token/reference use only.",
+    "All four production families share the selected headquarters and magma exclusion literals in the candidate projection; effective placement acceptance remains unknown.",
+    "The candidate values expose a declaration comparison, not a ranking: no rate, uptime, network, availability or efficiency claim is derived.",
+    "Energy storage and connector are support declarations; connector has an energy token but unknown max and no converter declaration in the projection."
+  ],
+  "guide_outcome": {
+    "reusable_now": [
+      "show biomass as the declared biomass_plant-input branch with 100 energy output literal, 100 carbonium + 20 steel cost literals and HQ/magma qualifiers",
+      "show carbonium as the separate carbon_vein-input branch with 60 energy output literal and 50 carbonium cost literal",
+      "show wind/solar as declared alternative rows while explicitly marking selected empty-input arrays and scripts unresolved"
+    ],
+    "not_reusable_as_truth": [
+      "best energy source",
+      "free wind/solar",
+      "effective placement success",
+      "wall-clock build time",
+      "energy network capacity/rate",
+      "unlock availability"
+    ],
+    "relation_to_prior": "extends the R12/R13 biomass Guide from a single conditional path to a qualified family comparison; it does not replace the prior path or canonicalize candidate rows"
+  },
+  "candidate_refs": [
+    "handoffs/T20/LOCAL-INTEGRATION-R14/receiver-pre-r1/energy-alternatives.json@e06b0d83987437235ad45c9aad545489f2fbc997",
+    "handoffs/T20/LOCAL-INTEGRATION-R14/return/INTEGRATION_RESULT.json@5d538e2d3a661ca51a58af712a82806b8b4f6d1c"
+  ],
+  "admitted_refs": [
+    "riftbreaker:definition:resource-native-ref@rb-r3-energy-pilot-3-native-registry",
+    "riftbreaker:definition:building-native-ref@rb-r3-native-converter-registry-1",
+    "riftbreaker:definition:converter-declaration@rb-r3-native-converter-registry-1",
+    "riftbreaker:definition:default-build-entry-projection@rb-r3-wiki-adoption-receiving-1",
+    "riftbreaker:definition:storage-max-declaration-projection@rb-r3-wiki-adoption-receiving-1"
+  ],
+  "unknowns": [
+    "effective runtime identity",
+    "input availability/production scheduling",
+    "terrain service semantics",
+    "converter/network semantics",
+    "research execution/unlock behavior"
+  ]
+}

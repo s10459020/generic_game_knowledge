@@ -1,0 +1,26 @@
+{
+  "schema": "ggk.t20.authority_resume_r15.consumption",
+  "input": "COMPARISON_RESULT.json",
+  "prior": [
+    "t20_r12_return/KNOWLEDGE_RESULT.json",
+    "t20_r13_return/KNOWLEDGE_RESULT.json"
+  ],
+  "question": "How should the prior biomass energy Guide change when the admitted literal registry and candidate energy family projections are consumed together?",
+  "answer": {
+    "reusable_now": [
+      "show biomass as the declared biomass_plant-input branch with 100 energy output literal, 100 carbonium + 20 steel cost literals and HQ/magma qualifiers",
+      "show carbonium as the separate carbon_vein-input branch with 60 energy output literal and 50 carbonium cost literal",
+      "show wind/solar as declared alternative rows while explicitly marking selected empty-input arrays and scripts unresolved"
+    ],
+    "not_reusable_as_truth": [
+      "best energy source",
+      "free wind/solar",
+      "effective placement success",
+      "wall-clock build time",
+      "energy network capacity/rate",
+      "unlock availability"
+    ],
+    "relation_to_prior": "extends the R12/R13 biomass Guide from a single conditional path to a qualified family comparison; it does not replace the prior path or canonicalize candidate rows"
+  },
+  "follow_up": "Acquire only if a new lawful source/runtime authority can resolve empty-input operational conditions or energy network behavior."
+}
