@@ -1,0 +1,2752 @@
+{
+  "schema": "ggk.research.quantity-state-guide-composition",
+  "authority": "research only; R3 content-shape examples and generic conditional interpreter, not R3 contribution or canonical Game records",
+  "source": {
+    "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+    "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "archive": "packs/00_win_data.zip",
+    "rows": {
+      "ionizer": {
+        "member": "entities/buildings/resources/ionizer.ent",
+        "occurrence": 1,
+        "sha": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "250"
+          },
+          {
+            "resource": "palladium",
+            "value": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "plasma",
+            "value": "25"
+          }
+        ],
+        "storage": [
+          {
+            "max": "100",
+            "resource": "plasma"
+          }
+        ],
+        "buildCosts": [
+          {
+            "building_time": "180",
+            "carbonium": "500",
+            "name": "default",
+            "palladium": "1000",
+            "steel": "2000"
+          }
+        ]
+      },
+      "plasma_converter_lvl_2": {
+        "member": "entities/buildings/resources/plasma_converter_lvl_2.ent",
+        "occurrence": 1,
+        "sha": "c280bc5bbc27adb5c30f1c8baa58e2b42db648fcebd3893c0a0936249953c1a6",
+        "inputs": [
+          {
+            "resource": "plasma",
+            "value": "100"
+          },
+          {
+            "resource": "resin",
+            "value": "12"
+          },
+          {
+            "resource": "energy",
+            "value": "100"
+          }
+        ],
+        "outputs": [
+          {
+            "resource": "plasma_charged",
+            "value": "50"
+          }
+        ],
+        "storage": [
+          {
+            "max": "200",
+            "resource": "plasma_charged"
+          }
+        ],
+        "buildCosts": [
+          {
+            "building_time": "120",
+            "carbonium": "2000",
+            "name": "default",
+            "palladium": "1000",
+            "steel": "4000"
+          },
+          {
+            "building_time": "30",
+            "carbonium": "500",
+            "name": "survival",
+            "palladium": "250",
+            "steel": "1000"
+          }
+        ]
+      },
+      "rift_station": {
+        "member": "entities/buildings/main/rift_station.ent",
+        "occurrence": 1,
+        "sha": "7fd3581047a6f88401693f0a514052644373a43dddbea25cd6a5d93ff3047f18",
+        "inputs": [
+          {
+            "resource": "energy",
+            "value": "10000"
+          },
+          {
+            "resource": "water",
+            "value": "100"
+          },
+          {
+            "resource": "supercoolant",
+            "value": "50"
+          },
+          {
+            "resource": "plasma_charged",
+            "value": "50"
+          }
+        ],
+        "outputs": [],
+        "storage": [],
+        "buildCosts": [
+          {
+            "building_time": "180",
+            "carbonium": "1000",
+            "name": "default",
+            "steel": "1000"
+          }
+        ]
+      }
+    }
+  },
+  "literalRows": [
+    {
+      "id": "ionizer:input:0",
+      "subject": "ionizer",
+      "role": "input",
+      "quantity": {
+        "token": "250",
+        "numeric": "250",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "energy",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "ionizer:input:1",
+      "subject": "ionizer",
+      "role": "input",
+      "quantity": {
+        "token": "1",
+        "numeric": "1",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "palladium",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "ionizer:output:0",
+      "subject": "ionizer",
+      "role": "output",
+      "quantity": {
+        "token": "25",
+        "numeric": "25",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "ionizer:storage:0",
+      "subject": "ionizer",
+      "role": "storage_max",
+      "quantity": {
+        "token": "100",
+        "numeric": "100",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "plasma_converter_lvl_2:input:0",
+      "subject": "plasma_converter_lvl_2",
+      "role": "input",
+      "quantity": {
+        "token": "100",
+        "numeric": "100",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "plasma_converter_lvl_2:input:1",
+      "subject": "plasma_converter_lvl_2",
+      "role": "input",
+      "quantity": {
+        "token": "12",
+        "numeric": "12",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "resin",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "plasma_converter_lvl_2:input:2",
+      "subject": "plasma_converter_lvl_2",
+      "role": "input",
+      "quantity": {
+        "token": "100",
+        "numeric": "100",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "energy",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "plasma_converter_lvl_2:output:0",
+      "subject": "plasma_converter_lvl_2",
+      "role": "output",
+      "quantity": {
+        "token": "50",
+        "numeric": "50",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma_charged",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "plasma_converter_lvl_2:storage:0",
+      "subject": "plasma_converter_lvl_2",
+      "role": "storage_max",
+      "quantity": {
+        "token": "200",
+        "numeric": "200",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma_charged",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "rift_station:input:0",
+      "subject": "rift_station",
+      "role": "input",
+      "quantity": {
+        "token": "10000",
+        "numeric": "10000",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "energy",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "rift_station:input:1",
+      "subject": "rift_station",
+      "role": "input",
+      "quantity": {
+        "token": "100",
+        "numeric": "100",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "water",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "rift_station:input:2",
+      "subject": "rift_station",
+      "role": "input",
+      "quantity": {
+        "token": "50",
+        "numeric": "50",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "supercoolant",
+        "resourceRef": null
+      }
+    },
+    {
+      "id": "rift_station:input:3",
+      "subject": "rift_station",
+      "role": "input",
+      "quantity": {
+        "token": "50",
+        "numeric": "50",
+        "quantityKind": "declared_token",
+        "dimension": "unknown",
+        "unit": "unknown",
+        "basis": "unknown",
+        "resourceSelector": "plasma_charged",
+        "resourceRef": null
+      }
+    }
+  ],
+  "definitionContentShapes": [
+    {
+      "kind": "game.definition",
+      "name": "quantity-effect-binding",
+      "knowledgeKind": "mechanism",
+      "meaning": "Bind a declared input/output token to an identified state variable and an effective event amount only with applicable evidence or explicitly isolated App assumption.",
+      "valueOrRoleSpec": {
+        "participants": [
+          "actor",
+          "state holder",
+          "resource"
+        ],
+        "roles": [
+          "input",
+          "output"
+        ],
+        "requiredCompatibility": [
+          "resource identity",
+          "holder access",
+          "quantity kind",
+          "dimension",
+          "unit",
+          "event basis",
+          "context"
+        ],
+        "conversionPolicy": "explicit normalization to a common state-delta quantity; no automatic declared_token promotion"
+      },
+      "uncertaintyPolicy": "unresolved binding remains Analyze gap; hypothetical bindings only in App branch"
+    },
+    {
+      "kind": "game.state_definition",
+      "name": "resource-stock",
+      "variableId": "holder/resource/state-role",
+      "ownerScope": "resolved holder instance or qualified pool",
+      "valueSpec": {
+        "quantityKind": "amount",
+        "unit": "model unit or evidenced unit",
+        "basis": "snapshot",
+        "lower": 0
+      },
+      "initialization": "explicit App value or unknown",
+      "allowedTransitions": "qualified resource mechanisms",
+      "invariants": [
+        "nonnegative under model",
+        "upper bound only if effective accessible capacity known",
+        "non-additive counters distinct"
+      ]
+    },
+    {
+      "kind": "game.mechanism",
+      "name": "resource event",
+      "parameters": [
+        "actor instance",
+        "qualified slot"
+      ],
+      "conditions": "start-state eligibility and aggregate withdrawals",
+      "behavior": "explicit operation order, not inferred from resource row",
+      "effects": "signed deltas on qualified slots",
+      "timing": "event start/end and duration basis",
+      "constraints": "shared stock, capacity and execution limits",
+      "evaluationSupport": "candidate abstract operation; not effective game claim"
+    }
+  ],
+  "strictApp": {
+    "resultKind": "insufficient_evidence",
+    "reason": "No effective quantity, capacity, holder and transition semantics established; literal rows only.",
+    "demands": [
+      {
+        "consumer": "ionizer:input:0",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "ionizer",
+          "role": "input",
+          "resourceSelector": "energy",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "ionizer:input:1",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "ionizer",
+          "role": "input",
+          "resourceSelector": "palladium",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "ionizer:output:0",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "ionizer",
+          "role": "output",
+          "resourceSelector": "plasma",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "plasma_converter_lvl_2:input:0",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "plasma_converter_lvl_2",
+          "role": "input",
+          "resourceSelector": "plasma",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "plasma_converter_lvl_2:input:1",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "plasma_converter_lvl_2",
+          "role": "input",
+          "resourceSelector": "resin",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "plasma_converter_lvl_2:input:2",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "plasma_converter_lvl_2",
+          "role": "input",
+          "resourceSelector": "energy",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "plasma_converter_lvl_2:output:0",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "plasma_converter_lvl_2",
+          "role": "output",
+          "resourceSelector": "plasma_charged",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "rift_station:input:0",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "rift_station",
+          "role": "input",
+          "resourceSelector": "energy",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "rift_station:input:1",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "rift_station",
+          "role": "input",
+          "resourceSelector": "water",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "rift_station:input:2",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "rift_station",
+          "role": "input",
+          "resourceSelector": "supercoolant",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      },
+      {
+        "consumer": "rift_station:input:3",
+        "kind": "app.demand",
+        "requiredKnowledge": {
+          "definitionSelector": "quantity effect binding",
+          "subject": "rift_station",
+          "role": "input",
+          "resourceSelector": "plasma_charged",
+          "qualification": "supported effective event semantics"
+        },
+        "missing": [
+          "resourceRef resolution",
+          "dimension/unit/basis",
+          "holder/access binding",
+          "effective effect",
+          "trigger/order"
+        ],
+        "sufficiencyCondition": "qualified effective action or explicit isolated App assumption for conditional question"
+      }
+    ]
+  },
+  "conditionalApp": {
+    "assumptions": [
+      "Finite integer event-state model. Quantity tokens interpreted only inside App as exact same-resource amounts per abstract event. One interval per operation, at most configured copies, preconditions and aggregate withdrawals checked at start, outputs end; no reuse of same-interval produced resource; capacity enforced on end stock. All actions optional, no idle needed in time-homogeneous search. All other permissions, material access, infrastructure and activation assumed. No construction time or actual game outcome inferred.",
+      "Station G counter is synthetic user objective; service is an assumed consumption event, not native proof of portal opening or game progress. Storage pools and transfer action are hypotheses, half event is counterhypothesis of divisible operation. E, Pd, R, W, S are finite assumed supplies.",
+      "R3 currently requires role compatibility and unknown-aware quantities. Shapes use selectors in research instead of inventing resolved registry Refs. Need policy for compatible cross-role normalization (input demand vs output supply) and execution semantics; no proposed new top-level kind."
+    ],
+    "scenarios": [
+      {
+        "spec": {
+          "id": "baseline",
+          "goal": 1
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 8,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49750,
+              "Pd": 19,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 2,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 50,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49500,
+              "Pd": 18,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 3,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 75,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49250,
+              "Pd": 17,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 4,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 100,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49000,
+              "Pd": 16,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 5,
+            "actions": {
+              "convert": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 50,
+              "G": 0,
+              "E": 48900,
+              "Pd": 16,
+              "R": 88,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 6,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 1,
+              "E": 38900,
+              "Pd": 16,
+              "R": 88,
+              "W": 900,
+              "S": 450
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 1,
+          "E": 38900,
+          "Pd": 16,
+          "R": 88,
+          "W": 900,
+          "S": 450
+        }
+      },
+      {
+        "spec": {
+          "id": "small_capacity",
+          "goal": 1,
+          "cap": {
+            "P_A": 75
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 75
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 4
+      },
+      {
+        "spec": {
+          "id": "divisible_event",
+          "goal": 1,
+          "cap": {
+            "P_A": 75
+          },
+          "half": true
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 75
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 50,
+                "R": 6,
+                "E": 50
+              },
+              "produces": {
+                "C": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 11,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49750,
+              "Pd": 19,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 2,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 50,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49500,
+              "Pd": 18,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 3,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 75,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49250,
+              "Pd": 17,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 4,
+            "actions": {
+              "produce": 1,
+              "convert": 1
+            },
+            "after": {
+              "P_A": 50,
+              "P_B": 0,
+              "C": 25,
+              "G": 0,
+              "E": 48950,
+              "Pd": 16,
+              "R": 94,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 5,
+            "actions": {
+              "convert": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 50,
+              "G": 0,
+              "E": 48900,
+              "Pd": 16,
+              "R": 88,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 6,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 1,
+              "E": 38900,
+              "Pd": 16,
+              "R": 88,
+              "W": 900,
+              "S": 450
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 1,
+          "E": 38900,
+          "Pd": 16,
+          "R": 88,
+          "W": 900,
+          "S": 450
+        }
+      },
+      {
+        "spec": {
+          "id": "different_holder",
+          "goal": 1,
+          "split": true
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_B": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 5
+      },
+      {
+        "spec": {
+          "id": "transfer_bridge",
+          "goal": 1,
+          "split": true,
+          "transfer": true
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_B": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            },
+            {
+              "id": "transfer",
+              "source": null,
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 25
+              },
+              "produces": {
+                "P_B": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic alternative connection, not native evidence"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 7,
+        "explored": 32,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49750,
+              "Pd": 19,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 2,
+            "actions": {
+              "produce": 1,
+              "transfer": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 25,
+              "C": 0,
+              "G": 0,
+              "E": 49500,
+              "Pd": 18,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 3,
+            "actions": {
+              "produce": 1,
+              "transfer": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 50,
+              "C": 0,
+              "G": 0,
+              "E": 49250,
+              "Pd": 17,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 4,
+            "actions": {
+              "produce": 1,
+              "transfer": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 75,
+              "C": 0,
+              "G": 0,
+              "E": 49000,
+              "Pd": 16,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 5,
+            "actions": {
+              "transfer": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 100,
+              "C": 0,
+              "G": 0,
+              "E": 49000,
+              "Pd": 16,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 6,
+            "actions": {
+              "convert": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 50,
+              "G": 0,
+              "E": 48900,
+              "Pd": 16,
+              "R": 88,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 7,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 1,
+              "E": 38900,
+              "Pd": 16,
+              "R": 88,
+              "W": 900,
+              "S": 450
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 1,
+          "E": 38900,
+          "Pd": 16,
+          "R": 88,
+          "W": 900,
+          "S": 450
+        }
+      },
+      {
+        "spec": {
+          "id": "prefilled",
+          "goal": 1,
+          "initial": {
+            "C": 50
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 50,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 1,
+        "explored": 2,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 1,
+              "E": 40000,
+              "Pd": 20,
+              "R": 100,
+              "W": 900,
+              "S": 450
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 1,
+          "E": 40000,
+          "Pd": 20,
+          "R": 100,
+          "W": 900,
+          "S": 450
+        }
+      },
+      {
+        "spec": {
+          "id": "limited_energy",
+          "goal": 1,
+          "initial": {
+            "E": 11099
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 11099,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "not_found_within_horizon",
+        "intervals": null,
+        "explored": 18,
+        "horizon": 14
+      },
+      {
+        "spec": {
+          "id": "exact_energy",
+          "goal": 1,
+          "initial": {
+            "E": 11100
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 100
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 11100,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 6,
+        "explored": 8,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 25,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 10850,
+              "Pd": 19,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 2,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 50,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 10600,
+              "Pd": 18,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 3,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 75,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 10350,
+              "Pd": 17,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 4,
+            "actions": {
+              "produce": 1
+            },
+            "after": {
+              "P_A": 100,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 10100,
+              "Pd": 16,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 5,
+            "actions": {
+              "convert": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 50,
+              "G": 0,
+              "E": 10000,
+              "Pd": 16,
+              "R": 88,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 6,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 1,
+              "E": 0,
+              "Pd": 16,
+              "R": 88,
+              "W": 900,
+              "S": 450
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 1,
+          "E": 0,
+          "Pd": 16,
+          "R": 88,
+          "W": 900,
+          "S": 450
+        }
+      },
+      {
+        "spec": {
+          "id": "parallel",
+          "goal": 3,
+          "ion": 4,
+          "cap": {
+            "P_A": 400,
+            "C": 200
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 400
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 4,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 100,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "conditional_found",
+        "intervals": 5,
+        "explored": 133,
+        "path": [
+          {
+            "interval": 1,
+            "actions": {
+              "produce": 4
+            },
+            "after": {
+              "P_A": 100,
+              "P_B": 0,
+              "C": 0,
+              "G": 0,
+              "E": 49000,
+              "Pd": 16,
+              "R": 100,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 2,
+            "actions": {
+              "produce": 4,
+              "convert": 1
+            },
+            "after": {
+              "P_A": 100,
+              "P_B": 0,
+              "C": 50,
+              "G": 0,
+              "E": 47900,
+              "Pd": 12,
+              "R": 88,
+              "W": 1000,
+              "S": 500
+            }
+          },
+          {
+            "interval": 3,
+            "actions": {
+              "produce": 4,
+              "convert": 1,
+              "service": 1
+            },
+            "after": {
+              "P_A": 100,
+              "P_B": 0,
+              "C": 50,
+              "G": 1,
+              "E": 36800,
+              "Pd": 8,
+              "R": 76,
+              "W": 900,
+              "S": 450
+            }
+          },
+          {
+            "interval": 4,
+            "actions": {
+              "convert": 1,
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 50,
+              "G": 2,
+              "E": 26700,
+              "Pd": 8,
+              "R": 64,
+              "W": 800,
+              "S": 400
+            }
+          },
+          {
+            "interval": 5,
+            "actions": {
+              "service": 1
+            },
+            "after": {
+              "P_A": 0,
+              "P_B": 0,
+              "C": 0,
+              "G": 3,
+              "E": 16700,
+              "Pd": 8,
+              "R": 64,
+              "W": 700,
+              "S": 350
+            }
+          }
+        ],
+        "final": {
+          "P_A": 0,
+          "P_B": 0,
+          "C": 0,
+          "G": 3,
+          "E": 16700,
+          "Pd": 8,
+          "R": 64,
+          "W": 700,
+          "S": 350
+        }
+      },
+      {
+        "spec": {
+          "id": "limited_resin",
+          "goal": 3,
+          "ion": 4,
+          "cap": {
+            "P_A": 400,
+            "C": 200
+          },
+          "initial": {
+            "R": 24
+          }
+        },
+        "model": {
+          "states": [
+            {
+              "id": "P_A",
+              "resource": "plasma",
+              "holder": "pool-A",
+              "capacity": 400
+            },
+            {
+              "id": "P_B",
+              "resource": "plasma",
+              "holder": "pool-B",
+              "capacity": 100
+            },
+            {
+              "id": "C",
+              "resource": "plasma_charged",
+              "holder": "station-accessible-pool",
+              "capacity": 200
+            },
+            {
+              "id": "G",
+              "resource": "synthetic_service_count",
+              "holder": "app",
+              "capacity": 3
+            },
+            {
+              "id": "E",
+              "resource": "energy",
+              "holder": "shared-energy",
+              "capacity": 100000
+            },
+            {
+              "id": "Pd",
+              "resource": "palladium",
+              "holder": "shared-materials",
+              "capacity": 20
+            },
+            {
+              "id": "R",
+              "resource": "resin",
+              "holder": "shared-materials",
+              "capacity": 100
+            },
+            {
+              "id": "W",
+              "resource": "water",
+              "holder": "station-input-pool",
+              "capacity": 1000
+            },
+            {
+              "id": "S",
+              "resource": "supercoolant",
+              "holder": "station-input-pool",
+              "capacity": 500
+            }
+          ],
+          "actions": [
+            {
+              "id": "produce",
+              "source": "ionizer",
+              "maxPerInterval": 4,
+              "consumes": {
+                "E": 250,
+                "Pd": 1
+              },
+              "produces": {
+                "P_A": 25
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "convert",
+              "source": "plasma_converter_lvl_2",
+              "maxPerInterval": 1,
+              "consumes": {
+                "P_A": 100,
+                "R": 12,
+                "E": 100
+              },
+              "produces": {
+                "C": 50
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": null
+            },
+            {
+              "id": "service",
+              "source": "rift_station",
+              "maxPerInterval": 1,
+              "consumes": {
+                "E": 10000,
+                "W": 100,
+                "S": 50,
+                "C": 50
+              },
+              "produces": {
+                "G": 1
+              },
+              "duration": 1,
+              "quantityInterpretation": "synthetic event amount",
+              "goalEffect": "App service counted by assumption; native outputs absent"
+            }
+          ],
+          "initial": {
+            "P_A": 0,
+            "P_B": 0,
+            "C": 0,
+            "G": 0,
+            "E": 50000,
+            "Pd": 20,
+            "R": 24,
+            "W": 1000,
+            "S": 500
+          }
+        },
+        "status": "infeasible_in_finite_model",
+        "intervals": null,
+        "explored": 90
+      }
+    ],
+    "backwardDemands": [
+      {
+        "scenario": "baseline",
+        "edges": [
+          {
+            "slot": "G",
+            "target": 1,
+            "provider": "service",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "E",
+            "target": 10000,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "W",
+            "target": 100,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "S",
+            "target": 50,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "C",
+            "target": 50,
+            "provider": "convert",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "P_A",
+            "target": 100,
+            "provider": "produce",
+            "qualification": "conditional",
+            "neededEvents": 4
+          },
+          {
+            "slot": "Pd",
+            "target": 1,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "R",
+            "target": 12,
+            "provider": "initial assumed stock"
+          }
+        ],
+        "unresolved": [],
+        "limits": "backward discovery only; not quantitative proof, shared amounts and repetitions resolved by state search"
+      },
+      {
+        "scenario": "different_holder",
+        "edges": [
+          {
+            "slot": "G",
+            "target": 1,
+            "provider": "service",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "E",
+            "target": 10000,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "W",
+            "target": 100,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "S",
+            "target": 50,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "C",
+            "target": 50,
+            "provider": "convert",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "R",
+            "target": 12,
+            "provider": "initial assumed stock"
+          }
+        ],
+        "unresolved": [
+          {
+            "slot": "P_B",
+            "target": 100,
+            "reason": "no selected provider"
+          }
+        ],
+        "limits": "backward discovery only; not quantitative proof, shared amounts and repetitions resolved by state search"
+      },
+      {
+        "scenario": "transfer_bridge",
+        "edges": [
+          {
+            "slot": "G",
+            "target": 1,
+            "provider": "service",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "E",
+            "target": 10000,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "W",
+            "target": 100,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "S",
+            "target": 50,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "C",
+            "target": 50,
+            "provider": "convert",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "P_B",
+            "target": 100,
+            "provider": "transfer",
+            "qualification": "conditional",
+            "neededEvents": 4
+          },
+          {
+            "slot": "P_A",
+            "target": 25,
+            "provider": "produce",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "Pd",
+            "target": 1,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "R",
+            "target": 12,
+            "provider": "initial assumed stock"
+          }
+        ],
+        "unresolved": [],
+        "limits": "backward discovery only; not quantitative proof, shared amounts and repetitions resolved by state search"
+      },
+      {
+        "scenario": "prefilled",
+        "edges": [
+          {
+            "slot": "G",
+            "target": 1,
+            "provider": "service",
+            "qualification": "conditional",
+            "neededEvents": 1
+          },
+          {
+            "slot": "E",
+            "target": 10000,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "W",
+            "target": 100,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "S",
+            "target": 50,
+            "provider": "initial assumed stock"
+          },
+          {
+            "slot": "C",
+            "target": 50,
+            "provider": "initial assumed stock"
+          }
+        ],
+        "unresolved": [],
+        "limits": "backward discovery only; not quantitative proof, shared amounts and repetitions resolved by state search"
+      }
+    ]
+  },
+  "conclusion": [
+    "Separate declared token, interpretation, state delta and actual application result; a numeric token alone cannot authorize arithmetic with stock.",
+    "Holder identity and aggregate precondition distinguish same-name resources and competing withdrawals.",
+    "Capacity failure depends on atomicity and direct transfer semantics, not storage max alone. Demand should distinguish indivisible vs divisible operation.",
+    "One-time goal and continuous rate goals require different evidence. A finite model result cannot be promoted to actual infeasible_proven or feasible without coverage and evidence."
+  ]
+}
