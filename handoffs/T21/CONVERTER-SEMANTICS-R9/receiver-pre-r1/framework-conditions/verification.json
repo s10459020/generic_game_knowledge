@@ -1,0 +1,1647 @@
+{
+  "schema": "ggk.framework.conditional-inference.prototype.r1",
+  "inputs": [
+    {
+      "key": "network",
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    },
+    {
+      "key": "sensitivity",
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/rare-mine-role-sensitivity.json",
+      "ref": "658a95c74ede71c84862d3bca70806cca4c90855",
+      "blob": "9cfe77d20cdc4f500c81c31c689e122cf22f991a"
+    },
+    {
+      "key": "gate",
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r2/version-use-gate-context.json",
+      "ref": "6eccbcfc012c53881da66200c9838cf8dd7fe317",
+      "blob": "ced633e243fae7ada14af78bb6db9c84a36a7f83"
+    },
+    {
+      "key": "support",
+      "path": "handoffs/T21/STATE-TRANSITION-R4/return/SUPPORT_SCRIPTS.json",
+      "ref": "handoff/arc-06",
+      "blob": "6efb55c33fdc86ae30bab4073644b00ac45832d4"
+    }
+  ],
+  "resourceResults": [
+    {
+      "seed": [
+        "energy",
+        "titanium_vein"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "model_sensitive"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:titanium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine#titanium_vein",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network",
+                "hypothesis": "sensitivity"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium_vein"
+              ]
+            },
+            "res:supercoolant": {
+              "kind": "derived",
+              "rule": "buildings/resources/supercoolant_refinery",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/supercoolant_refinery.ent",
+                "sha256": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": [
+        "energy",
+        "palladium_vein"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "model_sensitive"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:palladium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine#palladium_vein",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network",
+                "hypothesis": "sensitivity"
+              },
+              "inputs": [
+                "res:energy",
+                "res:palladium_vein"
+              ]
+            },
+            "res:plasma": {
+              "kind": "derived",
+              "rule": "buildings/resources/ionizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ionizer.ent",
+                "sha256": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:palladium"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": [
+        "geothermal_vent",
+        "mud_vein",
+        "titanium_vein"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "model_sensitive"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "model_sensitive"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:energy": {
+              "kind": "derived",
+              "rule": "buildings/energy/geothermal_powerplant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/energy/geothermal_powerplant.ent",
+                "sha256": "62fef9cafbd3a1d4d6926fcd7e65fcf7c661a0b60a91d1deae0841e882cac89b",
+                "source": "network"
+              },
+              "inputs": [
+                "res:geothermal_vent"
+              ]
+            },
+            "res:flammable_gas": {
+              "kind": "derived",
+              "rule": "buildings/resources/gas_filtering_plant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/gas_filtering_plant.ent",
+                "sha256": "07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+                "source": "network"
+              },
+              "inputs": [
+                "res:sludge",
+                "res:energy"
+              ]
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:water": {
+              "kind": "derived",
+              "rule": "buildings/resources/water_filtering_plant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/water_filtering_plant.ent",
+                "sha256": "13b6e9f60802455bfe530c8d19a04e3042779542ed190a5d7e92d6c6c73e4d3f",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:mud",
+                "res:sludge"
+              ]
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:energy": {
+              "kind": "derived",
+              "rule": "buildings/energy/geothermal_powerplant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/energy/geothermal_powerplant.ent",
+                "sha256": "62fef9cafbd3a1d4d6926fcd7e65fcf7c661a0b60a91d1deae0841e882cac89b",
+                "source": "network"
+              },
+              "inputs": [
+                "res:geothermal_vent"
+              ]
+            },
+            "res:flammable_gas": {
+              "kind": "derived",
+              "rule": "buildings/resources/gas_filtering_plant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/gas_filtering_plant.ent",
+                "sha256": "07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+                "source": "network"
+              },
+              "inputs": [
+                "res:sludge",
+                "res:energy"
+              ]
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:water": {
+              "kind": "derived",
+              "rule": "buildings/resources/water_filtering_plant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/water_filtering_plant.ent",
+                "sha256": "13b6e9f60802455bfe530c8d19a04e3042779542ed190a5d7e92d6c6c73e4d3f",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:mud",
+                "res:sludge"
+              ]
+            },
+            "res:titanium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine#titanium_vein",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network",
+                "hypothesis": "sensitivity"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium_vein"
+              ]
+            },
+            "res:supercoolant": {
+              "kind": "derived",
+              "rule": "buildings/resources/supercoolant_refinery",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/supercoolant_refinery.ent",
+                "sha256": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium"
+              ]
+            },
+            "res:plasma": {
+              "kind": "derived",
+              "rule": "buildings/energy/fusion_powerplant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/energy/fusion_powerplant.ent",
+                "sha256": "3f43c7ae524f7e845b62b39819531ac099d574052e02743c7e84a1d9cc72373d",
+                "source": "network"
+              },
+              "inputs": [
+                "res:water",
+                "res:supercoolant"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": [
+        "energy",
+        "cobalt_vein",
+        "palladium_vein",
+        "titanium_vein",
+        "uranium_ore_vein"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:palladium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:uranium_ore_vein",
+                "res:titanium_vein",
+                "res:palladium_vein",
+                "res:cobalt_vein"
+              ]
+            },
+            "res:titanium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:uranium_ore_vein",
+                "res:titanium_vein",
+                "res:palladium_vein",
+                "res:cobalt_vein"
+              ]
+            },
+            "res:supercoolant": {
+              "kind": "derived",
+              "rule": "buildings/resources/supercoolant_refinery",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/supercoolant_refinery.ent",
+                "sha256": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium"
+              ]
+            },
+            "res:plasma": {
+              "kind": "derived",
+              "rule": "buildings/resources/ionizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ionizer.ent",
+                "sha256": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:palladium"
+              ]
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:energy": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            },
+            "res:titanium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine#titanium_vein",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network",
+                "hypothesis": "sensitivity"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium_vein"
+              ]
+            },
+            "res:palladium": {
+              "kind": "derived",
+              "rule": "buildings/resources/rare_element_mine#palladium_vein",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/rare_element_mine.ent",
+                "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                "source": "network",
+                "hypothesis": "sensitivity"
+              },
+              "inputs": [
+                "res:energy",
+                "res:palladium_vein"
+              ]
+            },
+            "res:plasma": {
+              "kind": "derived",
+              "rule": "buildings/resources/ionizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ionizer.ent",
+                "sha256": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:palladium"
+              ]
+            },
+            "res:supercoolant": {
+              "kind": "derived",
+              "rule": "buildings/resources/supercoolant_refinery",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/supercoolant_refinery.ent",
+                "sha256": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:titanium"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": [
+        "water"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:water": {
+              "kind": "assumption",
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:water": {
+              "kind": "assumption",
+              "value": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": [
+        "biomass_plant",
+        "water"
+      ],
+      "summary": [
+        {
+          "query": "res:energy",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:steel",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        },
+        {
+          "query": "res:supercoolant",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:plasma",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": null
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": null
+            }
+          ],
+          "classification": "all_unresolved"
+        },
+        {
+          "query": "res:flammable_gas",
+          "values": [
+            {
+              "world": "all_inputs",
+              "value": true
+            },
+            {
+              "world": "per_vein_hypothesis",
+              "value": true
+            }
+          ],
+          "classification": "all_selected_models_true"
+        }
+      ],
+      "selectedProof": [
+        {
+          "id": "all_inputs",
+          "proof": {
+            "res:water": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:energy": {
+              "kind": "derived",
+              "rule": "buildings/energy/plant_biomass_powerplant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+                "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+                "source": "network"
+              },
+              "inputs": [
+                "res:biomass_plant"
+              ]
+            },
+            "res:flammable_gas": {
+              "kind": "derived",
+              "rule": "buildings/resources/bio_composter",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/bio_composter.ent",
+                "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:biomass_plant",
+                "res:water"
+              ]
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            }
+          }
+        },
+        {
+          "id": "per_vein_hypothesis",
+          "proof": {
+            "res:water": {
+              "kind": "assumption",
+              "value": true
+            },
+            "res:energy": {
+              "kind": "derived",
+              "rule": "buildings/energy/plant_biomass_powerplant",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+                "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+                "source": "network"
+              },
+              "inputs": [
+                "res:biomass_plant"
+              ]
+            },
+            "res:flammable_gas": {
+              "kind": "derived",
+              "rule": "buildings/resources/bio_composter",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/bio_composter.ent",
+                "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy",
+                "res:biomass_plant",
+                "res:water"
+              ]
+            },
+            "res:steel": {
+              "kind": "derived",
+              "rule": "buildings/resources/ironium_synthesizer",
+              "qualification": "model_assumption",
+              "evidence": {
+                "member": "entities/buildings/resources/ironium_synthesizer.ent",
+                "sha256": "41d71431d7274faa94c6f56dad88bc9fce8ff8968bd3139c11dd96a55f0bcdcb",
+                "source": "network"
+              },
+              "inputs": [
+                "res:energy"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "gateResults": [
+    {
+      "context": "awards_only",
+      "rows": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:alien_research",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:alien_research": null,
+            "service:buildings/main/headquarters_lvl_3": null
+          },
+          "expected": "unknown",
+          "value": null
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl4",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl4": null,
+            "service:buildings/main/headquarters_lvl_3": null
+          },
+          "expected": "unknown",
+          "value": null
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl5",
+              "service:buildings/main/headquarters_lvl_4"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl5": null,
+            "service:buildings/main/headquarters_lvl_4": null
+          },
+          "expected": "unknown",
+          "value": null
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl6",
+              "service:buildings/main/headquarters_lvl_5"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl6": null,
+            "service:buildings/main/headquarters_lvl_5": null
+          },
+          "expected": "unknown",
+          "value": null
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl7",
+              "service:buildings/main/headquarters_lvl_6"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl7": null,
+            "service:buildings/main/headquarters_lvl_6": null
+          },
+          "expected": "unknown",
+          "value": null
+        }
+      ]
+    },
+    {
+      "context": "fresh_predicates_false",
+      "rows": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:alien_research",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:alien_research": false,
+            "service:buildings/main/headquarters_lvl_3": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl4",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl4": false,
+            "service:buildings/main/headquarters_lvl_3": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl5",
+              "service:buildings/main/headquarters_lvl_4"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl5": false,
+            "service:buildings/main/headquarters_lvl_4": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl6",
+              "service:buildings/main/headquarters_lvl_5"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl6": false,
+            "service:buildings/main/headquarters_lvl_5": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl7",
+              "service:buildings/main/headquarters_lvl_6"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl7": false,
+            "service:buildings/main/headquarters_lvl_6": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        }
+      ]
+    },
+    {
+      "context": "cached_hq3_alien_only",
+      "rows": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:alien_research",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:alien_research": true,
+            "service:buildings/main/headquarters_lvl_3": false
+          },
+          "expected": "conditional_true",
+          "value": true
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl4",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl4": false,
+            "service:buildings/main/headquarters_lvl_3": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl5",
+              "service:buildings/main/headquarters_lvl_4"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl5": false,
+            "service:buildings/main/headquarters_lvl_4": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl6",
+              "service:buildings/main/headquarters_lvl_5"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl6": false,
+            "service:buildings/main/headquarters_lvl_5": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl7",
+              "service:buildings/main/headquarters_lvl_6"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl7": false,
+            "service:buildings/main/headquarters_lvl_6": false
+          },
+          "expected": "conditional_false",
+          "value": false
+        }
+      ]
+    },
+    {
+      "context": "all_predicates_true",
+      "rows": [
+        {
+          "node": "alien_research",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:alien_research",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:alien_research": false,
+            "service:buildings/main/headquarters_lvl_3": true
+          },
+          "expected": "conditional_true",
+          "value": true
+        },
+        {
+          "node": "headquarters_lvl4",
+          "blueprint": "buildings/main/headquarters_lvl_3",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl4",
+              "service:buildings/main/headquarters_lvl_3"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl4": false,
+            "service:buildings/main/headquarters_lvl_3": true
+          },
+          "expected": "conditional_true",
+          "value": true
+        },
+        {
+          "node": "headquarters_lvl5",
+          "blueprint": "buildings/main/headquarters_lvl_4",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl5",
+              "service:buildings/main/headquarters_lvl_4"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl5": false,
+            "service:buildings/main/headquarters_lvl_4": true
+          },
+          "expected": "conditional_true",
+          "value": true
+        },
+        {
+          "node": "headquarters_lvl6",
+          "blueprint": "buildings/main/headquarters_lvl_5",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl6",
+              "service:buildings/main/headquarters_lvl_5"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl6": false,
+            "service:buildings/main/headquarters_lvl_5": true
+          },
+          "expected": "conditional_true",
+          "value": true
+        },
+        {
+          "node": "headquarters_lvl7",
+          "blueprint": "buildings/main/headquarters_lvl_6",
+          "expr": {
+            "any": [
+              "cache:headquarters_lvl7",
+              "service:buildings/main/headquarters_lvl_6"
+            ]
+          },
+          "context": {
+            "cache:headquarters_lvl7": false,
+            "service:buildings/main/headquarters_lvl_6": true
+          },
+          "expected": "conditional_true",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "atoms": [
+      "res:ammo_manufacturing",
+      "res:analysis",
+      "res:carbonium",
+      "res:cobalt",
+      "res:consumables_manufacturing",
+      "res:download",
+      "res:energy",
+      "res:flammable_gas",
+      "res:palladium",
+      "res:plasma",
+      "res:plasma_charged",
+      "res:player_ammo_manufacturing",
+      "res:steel",
+      "res:supercoolant",
+      "res:titanium",
+      "res:titanium_vein",
+      "res:uranium",
+      "res:uranium_ore",
+      "res:water"
+    ],
+    "rules": [
+      "all::buildings/energy/fusion_powerplant",
+      "all::buildings/energy/fusion_powerplant_lvl_2",
+      "all::buildings/energy/fusion_powerplant_lvl_3",
+      "all::buildings/energy/gas_powerplant",
+      "all::buildings/energy/gas_powerplant_lvl_2",
+      "all::buildings/energy/gas_powerplant_lvl_3",
+      "all::buildings/energy/nuclear_powerplant",
+      "all::buildings/energy/nuclear_powerplant_lvl_2",
+      "all::buildings/energy/nuclear_powerplant_lvl_3",
+      "all::buildings/main/armory",
+      "all::buildings/main/armory_lvl_2",
+      "all::buildings/main/armory_lvl_3",
+      "all::buildings/main/armory_lvl_4",
+      "all::buildings/main/armory_lvl_5",
+      "all::buildings/main/communications_hub",
+      "all::buildings/main/communications_hub_lvl_2",
+      "all::buildings/main/communications_hub_lvl_3",
+      "all::buildings/main/communications_hub_lvl_4",
+      "all::buildings/main/communications_hub_lvl_5",
+      "all::buildings/main/laboratory",
+      "all::buildings/main/laboratory_lvl_2",
+      "all::buildings/main/laboratory_lvl_3",
+      "all::buildings/main/laboratory_lvl_4",
+      "all::buildings/main/laboratory_lvl_5",
+      "all::buildings/resources/bio_composter",
+      "all::buildings/resources/bio_composter_lvl_2",
+      "all::buildings/resources/bio_composter_lvl_3",
+      "all::buildings/resources/carbonium_factory",
+      "all::buildings/resources/carbonium_factory_lvl_2",
+      "all::buildings/resources/carbonium_factory_lvl_3",
+      "all::buildings/resources/carbonium_synthesizer",
+      "all::buildings/resources/carbonium_synthesizer_lvl_2",
+      "all::buildings/resources/carbonium_synthesizer_lvl_3",
+      "all::buildings/resources/gas_extractor",
+      "all::buildings/resources/gas_extractor_lvl_2",
+      "all::buildings/resources/gas_extractor_lvl_3",
+      "all::buildings/resources/gas_filtering_plant",
+      "all::buildings/resources/gas_filtering_plant_lvl_2",
+      "all::buildings/resources/gas_filtering_plant_lvl_3",
+      "all::buildings/resources/ionizer",
+      "all::buildings/resources/ionizer_lvl_2",
+      "all::buildings/resources/ionizer_lvl_3",
+      "all::buildings/resources/ironium_synthesizer",
+      "all::buildings/resources/ironium_synthesizer_lvl_2",
+      "all::buildings/resources/ironium_synthesizer_lvl_3",
+      "all::buildings/resources/plasma_converter",
+      "all::buildings/resources/plasma_converter_lvl_2",
+      "all::buildings/resources/plasma_converter_lvl_3",
+      "all::buildings/resources/rare_element_mine",
+      "all::buildings/resources/rare_element_mine_lvl_2",
+      "all::buildings/resources/rare_element_mine_lvl_3",
+      "all::buildings/resources/steel_factory",
+      "all::buildings/resources/steel_factory_lvl_2",
+      "all::buildings/resources/steel_factory_lvl_3",
+      "all::buildings/resources/supercoolant_refinery",
+      "all::buildings/resources/supercoolant_refinery_lvl_2",
+      "all::buildings/resources/supercoolant_refinery_lvl_3",
+      "all::buildings/resources/tower_ammunition_factory",
+      "all::buildings/resources/tower_ammunition_factory_lvl_2",
+      "all::buildings/resources/tower_ammunition_factory_lvl_3",
+      "all::buildings/resources/uranium_centrifuge",
+      "all::buildings/resources/uranium_centrifuge_lvl_2",
+      "all::buildings/resources/uranium_centrifuge_lvl_3",
+      "all::buildings/resources/water_filtering_plant",
+      "all::buildings/resources/water_filtering_plant_lvl_2",
+      "all::buildings/resources/water_filtering_plant_lvl_3",
+      "split::buildings/energy/fusion_powerplant",
+      "split::buildings/energy/fusion_powerplant_lvl_2",
+      "split::buildings/energy/fusion_powerplant_lvl_3",
+      "split::buildings/energy/gas_powerplant",
+      "split::buildings/energy/gas_powerplant_lvl_2",
+      "split::buildings/energy/gas_powerplant_lvl_3",
+      "split::buildings/energy/nuclear_powerplant",
+      "split::buildings/energy/nuclear_powerplant_lvl_2",
+      "split::buildings/energy/nuclear_powerplant_lvl_3",
+      "split::buildings/main/armory",
+      "split::buildings/main/armory_lvl_2",
+      "split::buildings/main/armory_lvl_3",
+      "split::buildings/main/armory_lvl_4",
+      "split::buildings/main/armory_lvl_5",
+      "split::buildings/main/communications_hub",
+      "split::buildings/main/communications_hub_lvl_2",
+      "split::buildings/main/communications_hub_lvl_3",
+      "split::buildings/main/communications_hub_lvl_4",
+      "split::buildings/main/communications_hub_lvl_5",
+      "split::buildings/main/laboratory",
+      "split::buildings/main/laboratory_lvl_2",
+      "split::buildings/main/laboratory_lvl_3",
+      "split::buildings/main/laboratory_lvl_4",
+      "split::buildings/main/laboratory_lvl_5",
+      "split::buildings/resources/bio_composter",
+      "split::buildings/resources/bio_composter_lvl_2",
+      "split::buildings/resources/bio_composter_lvl_3",
+      "split::buildings/resources/carbonium_factory",
+      "split::buildings/resources/carbonium_factory_lvl_2",
+      "split::buildings/resources/carbonium_factory_lvl_3",
+      "split::buildings/resources/carbonium_synthesizer",
+      "split::buildings/resources/carbonium_synthesizer_lvl_2",
+      "split::buildings/resources/carbonium_synthesizer_lvl_3",
+      "split::buildings/resources/gas_extractor",
+      "split::buildings/resources/gas_extractor_lvl_2",
+      "split::buildings/resources/gas_extractor_lvl_3",
+      "split::buildings/resources/gas_filtering_plant",
+      "split::buildings/resources/gas_filtering_plant_lvl_2",
+      "split::buildings/resources/gas_filtering_plant_lvl_3",
+      "split::buildings/resources/ionizer",
+      "split::buildings/resources/ionizer_lvl_2",
+      "split::buildings/resources/ionizer_lvl_3",
+      "split::buildings/resources/ironium_synthesizer",
+      "split::buildings/resources/ironium_synthesizer_lvl_2",
+      "split::buildings/resources/ironium_synthesizer_lvl_3",
+      "split::buildings/resources/plasma_converter",
+      "split::buildings/resources/plasma_converter_lvl_2",
+      "split::buildings/resources/plasma_converter_lvl_3",
+      "split::buildings/resources/rare_element_mine#cobalt_vein",
+      "split::buildings/resources/rare_element_mine#palladium_vein",
+      "split::buildings/resources/rare_element_mine#titanium_vein",
+      "split::buildings/resources/rare_element_mine#uranium_ore_vein",
+      "split::buildings/resources/rare_element_mine_lvl_2#cobalt_vein",
+      "split::buildings/resources/rare_element_mine_lvl_2#palladium_vein",
+      "split::buildings/resources/rare_element_mine_lvl_2#titanium_vein",
+      "split::buildings/resources/rare_element_mine_lvl_2#uranium_ore_vein",
+      "split::buildings/resources/rare_element_mine_lvl_3#cobalt_vein",
+      "split::buildings/resources/rare_element_mine_lvl_3#palladium_vein",
+      "split::buildings/resources/rare_element_mine_lvl_3#titanium_vein",
+      "split::buildings/resources/rare_element_mine_lvl_3#uranium_ore_vein",
+      "split::buildings/resources/steel_factory",
+      "split::buildings/resources/steel_factory_lvl_2",
+      "split::buildings/resources/steel_factory_lvl_3",
+      "split::buildings/resources/supercoolant_refinery",
+      "split::buildings/resources/supercoolant_refinery_lvl_2",
+      "split::buildings/resources/supercoolant_refinery_lvl_3",
+      "split::buildings/resources/tower_ammunition_factory",
+      "split::buildings/resources/tower_ammunition_factory_lvl_2",
+      "split::buildings/resources/tower_ammunition_factory_lvl_3",
+      "split::buildings/resources/uranium_centrifuge",
+      "split::buildings/resources/uranium_centrifuge_lvl_2",
+      "split::buildings/resources/uranium_centrifuge_lvl_3",
+      "split::buildings/resources/water_filtering_plant",
+      "split::buildings/resources/water_filtering_plant_lvl_2",
+      "split::buildings/resources/water_filtering_plant_lvl_3"
+    ],
+    "qualification": "conservative forward dependency candidates across selected rule sets; not actual invalidation"
+  },
+  "checks": {
+    "sourceGate": true,
+    "resourceRules": true,
+    "gateReplay": true,
+    "alternativeCoolant": true,
+    "alternativePlasma": true,
+    "alternativeFusion": true,
+    "commonPositive": true,
+    "unknownNoNegative": true,
+    "normalBiomass": true,
+    "impact": true,
+    "nestedCondition": true,
+    "explicitFalse": true,
+    "emptyRejected": true,
+    "conflictRejected": true,
+    "cycleNoSeed": true
+  },
+  "repair": "Initial script failed to parse a computed object key. Corrected bracket syntax and reran; no source changes.",
+  "limits": [
+    "Finite explicitly enumerated alternative models; no probability, exhaustive universe of interpretations, physical effect, actual game eligibility, numeric consumption, time, negation-as-failure, or general logic solver. All resource rules remain model assumptions even where sourced. Missing derivation is null, not false. False only explicit assumption or condition evaluation. Gate false is predicate, not full eligibility.",
+    "Nested ALL/ANY evaluator and positive fixed point shared across two real historical cases. Proof inputs are true referenced atoms, not minimal proof sets or complete original evidence. Impact conservative forward candidate only; no invalidation or persisted dependency system. No independent native reread or separate AI; no end-to-end cost measured.",
+    "Synthetic malformed expression/conflict/cycle tests separate from game evidence. No canonical R3 admission or framework release. R9 not returned at start."
+  ],
+  "artifacts": {
+    "conditional.js": {
+      "commit": "e3437914972854297069795bf3afdc3f7e663cbf",
+      "blob": "ab626a254eeac7849ce5f629b8249a6f6beb5a67"
+    },
+    "fixture.json": {
+      "commit": "4286c1ebc3cb07aa38f3b60d14258674a414131f",
+      "blob": "041831d80aca3172da4df2c9349e0cdc0fe13d53"
+    }
+  }
+}
