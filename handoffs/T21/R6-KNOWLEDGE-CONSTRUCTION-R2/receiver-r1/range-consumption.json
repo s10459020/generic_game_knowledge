@@ -1,0 +1,131 @@
+{
+  "schema": "ggk.research.r6.range-consumption.r1",
+  "authority": "fixed candidate index and bounded range reads; no canonical or effective conclusions",
+  "index": {
+    "path": "handoffs/T21/R6-KNOWLEDGE-CONSTRUCTION-R2/receiver-r1/candidate-index.json",
+    "ref": "3d1d27ae75879c968f6353b928a722bed29b7cb5",
+    "blob": "04c8af0f888023846cb06d7ea7a822ab8b036936"
+  },
+  "question": "Compare selected level-2 liquid stages' storage max declaration; distinguish literal zero from missing candidate record, and trace observed values.",
+  "output": [
+    {
+      "name": "buildings/resources/liquid_pump_lvl_2",
+      "presence": "present_literal",
+      "value": "600",
+      "exact": true,
+      "locator": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/liquid_pump_lvl_2.ent",
+        "occurrence": "unique",
+        "startLine": 66,
+        "endLine": 77
+      },
+      "refs": [
+        "r6r2:game:liquid_pump_lvl_2:storage",
+        "r6r2:claim:liquid_pump_lvl_2:storage",
+        "r6r2:map:liquid_pump_lvl_2:storage",
+        "r6r2:obs:liquid_pump_lvl_2:storage",
+        "r6r2:loc:liquid_pump_lvl_2:storage"
+      ]
+    },
+    {
+      "name": "buildings/resources/liquid_compressor_lvl_2",
+      "presence": "not_in_selected_index",
+      "value": null
+    },
+    {
+      "name": "buildings/resources/liquid_decompressor_lvl_2",
+      "presence": "present_literal",
+      "value": "0",
+      "exact": true,
+      "locator": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/liquid_decompressor_lvl_2.ent",
+        "occurrence": "unique",
+        "startLine": 74,
+        "endLine": 85
+      },
+      "refs": [
+        "r6r2:game:liquid_decompressor_lvl_2:storage",
+        "r6r2:claim:liquid_decompressor_lvl_2:storage",
+        "r6r2:map:liquid_decompressor_lvl_2:storage",
+        "r6r2:obs:liquid_decompressor_lvl_2:storage",
+        "r6r2:loc:liquid_decompressor_lvl_2:storage"
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "id": "r6r2:game:liquid_pump_lvl_2:storage",
+      "start": 10298,
+      "end": 10386,
+      "chars": 2752
+    },
+    {
+      "id": "r6r2:claim:liquid_pump_lvl_2:storage",
+      "start": 10183,
+      "end": 10297,
+      "chars": 3730
+    },
+    {
+      "id": "r6r2:map:liquid_pump_lvl_2:storage",
+      "start": 10090,
+      "end": 10182,
+      "chars": 2981
+    },
+    {
+      "id": "r6r2:obs:liquid_pump_lvl_2:storage",
+      "start": 10010,
+      "end": 10089,
+      "chars": 2583
+    },
+    {
+      "id": "r6r2:loc:liquid_pump_lvl_2:storage",
+      "start": 9883,
+      "end": 9939,
+      "chars": 1909
+    },
+    {
+      "id": "r6r2:game:liquid_decompressor_lvl_2:storage",
+      "start": 18946,
+      "end": 19034,
+      "chars": 2806
+    },
+    {
+      "id": "r6r2:claim:liquid_decompressor_lvl_2:storage",
+      "start": 18831,
+      "end": 18945,
+      "chars": 3792
+    },
+    {
+      "id": "r6r2:map:liquid_decompressor_lvl_2:storage",
+      "start": 18738,
+      "end": 18830,
+      "chars": 3027
+    },
+    {
+      "id": "r6r2:obs:liquid_decompressor_lvl_2:storage",
+      "start": 18658,
+      "end": 18737,
+      "chars": 2629
+    },
+    {
+      "id": "r6r2:loc:liquid_decompressor_lvl_2:storage",
+      "start": 18531,
+      "end": 18587,
+      "chars": 1933
+    }
+  ],
+  "usedChars": 75878,
+  "fullBundleChars": 694315,
+  "checks": {
+    "positiveStorage": true,
+    "missingNotZero": true,
+    "zeroPresent": true,
+    "allRangePins": true,
+    "lowLoad": true
+  },
+  "limits": [
+    "Partial retrieval only. A missing property in the candidate index does not prove no storage exists in the game. Character count is tool text content, not measured token or model runtime cost. This is same-assistant consumption, not fresh AI."
+  ]
+}
