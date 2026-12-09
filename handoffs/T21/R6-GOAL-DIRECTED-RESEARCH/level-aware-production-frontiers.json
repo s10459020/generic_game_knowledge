@@ -1,0 +1,2997 @@
+{
+  "schema": "ggk.research.level-aware-production-frontiers",
+  "authority": "conditional declaration arithmetic only",
+  "source": {
+    "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+    "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "rows": {
+      "ionizer": [
+        {
+          "level": 1,
+          "member": "entities/buildings/resources/ionizer.ent",
+          "sha": "02e77aa8de4bdd5d02f04018a2e598afd90f64d570ec692e51dd5b2ccf6cb8e4",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/ionizer_lvl_2",
+          "cost": {
+            "carbonium": 500,
+            "palladium": 1000,
+            "steel": 2000
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 250,
+            "palladium": 1
+          },
+          "output": 25,
+          "allOutput": {
+            "plasma": 25
+          },
+          "storage": 100
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/resources/ionizer_lvl_2.ent",
+          "sha": "cab45b08e99668c47215025cf845bc400217b3dcf9e3104fdaf40e6b1bae787f",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/ionizer_lvl_3",
+          "cost": {
+            "carbonium": 1000,
+            "palladium": 1500,
+            "steel": 3000
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 500,
+            "palladium": 1
+          },
+          "output": 50,
+          "allOutput": {
+            "plasma": 50
+          },
+          "storage": 100
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/resources/ionizer_lvl_3.ent",
+          "sha": "68f343ad3dbc63cb28a9e3f4f9a07fc223bb80d83ef503bfcf3f2ef7a19d82c0",
+          "occurrence": 1,
+          "require": "headquarters",
+          "cost": {
+            "carbonium": 1500,
+            "palladium": 2000,
+            "steel": 4000
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 1000,
+            "palladium": 1
+          },
+          "output": 75,
+          "allOutput": {
+            "plasma": 75
+          },
+          "storage": 100
+        }
+      ],
+      "plasma_converter": [
+        {
+          "level": 1,
+          "member": "entities/buildings/resources/plasma_converter.ent",
+          "sha": "028e7ab117a24f1266348e72872c0f57385e73fc1fcb0417a9963a5bf7cc7aa6",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/plasma_converter_lvl_2",
+          "cost": {
+            "carbonium": 1000,
+            "palladium": 500,
+            "steel": 2000
+          },
+          "buildTime": 120,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 50
+          },
+          "output": 25,
+          "allOutput": {
+            "plasma_charged": 25
+          },
+          "storage": 100
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/resources/plasma_converter_lvl_2.ent",
+          "sha": "c280bc5bbc27adb5c30f1c8baa58e2b42db648fcebd3893c0a0936249953c1a6",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/plasma_converter_lvl_3",
+          "cost": {
+            "carbonium": 2000,
+            "palladium": 1000,
+            "steel": 4000
+          },
+          "buildTime": 120,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "output": 50,
+          "allOutput": {
+            "plasma_charged": 50
+          },
+          "storage": 200
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/resources/plasma_converter_lvl_3.ent",
+          "sha": "9fd3f9fe8b97f3b59a33e715f2bbca4921020e72234533b5aeacca08cba944ea",
+          "occurrence": 1,
+          "require": "headquarters",
+          "cost": {
+            "carbonium": 4000,
+            "palladium": 2000,
+            "steel": 8000
+          },
+          "buildTime": 120,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 200
+          },
+          "output": 75,
+          "allOutput": {
+            "plasma_charged": 75
+          },
+          "storage": 300
+        }
+      ],
+      "water_filtering_plant": [
+        {
+          "level": 1,
+          "member": "entities/buildings/resources/water_filtering_plant.ent",
+          "sha": "13b6e9f60802455bfe530c8d19a04e3042779542ed190a5d7e92d6c6c73e4d3f",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/water_filtering_plant_lvl_2",
+          "cost": {
+            "carbonium": 300,
+            "steel": 200
+          },
+          "buildTime": 10,
+          "input": {
+            "energy": 50,
+            "mud": 100,
+            "sludge": 200
+          },
+          "output": 50,
+          "allOutput": {
+            "water": 50
+          },
+          "storage": 200
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/resources/water_filtering_plant_lvl_2.ent",
+          "sha": "e510378d75e53ca3b2b7e55c0833afa6079d9de4922e815e964d95db3648661f",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/water_filtering_plant_lvl_3",
+          "cost": {
+            "carbonium": 400,
+            "steel": 300
+          },
+          "buildTime": 10,
+          "input": {
+            "energy": 75,
+            "mud": 100,
+            "sludge": 200
+          },
+          "output": 75,
+          "allOutput": {
+            "water": 75
+          },
+          "storage": 300
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/resources/water_filtering_plant_lvl_3.ent",
+          "sha": "4856db7d622bd2c129e6d034f253e522bb3499b4a116da37d61f3f3d261d0082",
+          "occurrence": 1,
+          "require": "headquarters",
+          "cost": {
+            "carbonium": 600,
+            "steel": 400
+          },
+          "buildTime": 10,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "output": 100,
+          "allOutput": {
+            "water": 100
+          },
+          "storage": 400
+        }
+      ],
+      "supercoolant_refinery": [
+        {
+          "level": 1,
+          "member": "entities/buildings/resources/supercoolant_refinery.ent",
+          "sha": "a47f09360ae3ecf6dec8e4e0241c221de8c38aae62ed5f3fe997b192e465bb03",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/supercoolant_refinery_lvl_2",
+          "cost": {
+            "carbonium": 500,
+            "steel": 2000,
+            "titanium": 1000
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 250,
+            "titanium": 1
+          },
+          "output": 25,
+          "allOutput": {
+            "supercoolant": 25
+          },
+          "storage": 100
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/resources/supercoolant_refinery_lvl_2.ent",
+          "sha": "9ac6cdfa4d63c01e7a248e9afce49b0ba05bf44c6080e374aa1846787a247c68",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/resources/supercoolant_refinery_lvl_3",
+          "cost": {
+            "carbonium": 1000,
+            "steel": 3000,
+            "titanium": 1500
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "output": 50,
+          "allOutput": {
+            "supercoolant": 50
+          },
+          "storage": 100
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/resources/supercoolant_refinery_lvl_3.ent",
+          "sha": "38917cbfc95550cc9adaeab9374e36c6a2f3603e2e6fbb9d6ff5225715bec541",
+          "occurrence": 1,
+          "require": "headquarters",
+          "cost": {
+            "carbonium": 1500,
+            "steel": 4000,
+            "titanium": 2000
+          },
+          "buildTime": 180,
+          "input": {
+            "energy": 1000,
+            "titanium": 1
+          },
+          "output": 75,
+          "allOutput": {
+            "supercoolant": 75
+          },
+          "storage": 100
+        }
+      ],
+      "fusion_powerplant": [
+        {
+          "level": 1,
+          "member": "entities/buildings/energy/fusion_powerplant.ent",
+          "sha": "3f43c7ae524f7e845b62b39819531ac099d574052e02743c7e84a1d9cc72373d",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/energy/fusion_powerplant_lvl_2",
+          "cost": {
+            "carbonium": 10000,
+            "cobalt": 2000,
+            "palladium": 2000,
+            "steel": 20000,
+            "titanium": 2000,
+            "uranium": 2000
+          },
+          "buildTime": 300,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "output": 100,
+          "allOutput": {
+            "energy": 3500,
+            "plasma": 100
+          },
+          "storage": 400
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/energy/fusion_powerplant_lvl_2.ent",
+          "sha": "54be642a4c5c0bb0e8b5d29bfa8cc4caca233978b54a360361ec0335b1cf9811",
+          "occurrence": 1,
+          "require": "headquarters",
+          "upgrade": "buildings/energy/fusion_powerplant_lvl_3",
+          "cost": {
+            "carbonium": 10000,
+            "cobalt": 2000,
+            "palladium": 2000,
+            "steel": 20000,
+            "titanium": 2000,
+            "uranium": 2000
+          },
+          "buildTime": 300,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "output": 150,
+          "allOutput": {
+            "energy": 5000,
+            "plasma": 150
+          },
+          "storage": 600
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/energy/fusion_powerplant_lvl_3.ent",
+          "sha": "f5d012cc5e25f7452c8d4b60322d1694a1371760edc8449565f948e725c69119",
+          "occurrence": 1,
+          "require": "headquarters",
+          "cost": {
+            "carbonium": 10000,
+            "cobalt": 2000,
+            "palladium": 2000,
+            "steel": 10000,
+            "titanium": 2000,
+            "uranium": 2000
+          },
+          "buildTime": 300,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "output": 200,
+          "allOutput": {
+            "energy": 7000,
+            "plasma": 200
+          },
+          "storage": 800
+        }
+      ]
+    }
+  },
+  "assumptions": [
+    "Same compatible value basis per resource, full duty and additive copies, sufficient input, output transport, stock, building availability and build permission. No actual rate or upgrade cost semantics asserted.",
+    "Entry-only treats selected level cost entry as whole acquisition cost. Cumulative-levels adds each predecessor default entry once per acquired final building. These are alternative accounting assumptions, not actual upgrade payment. BuildWork is sum of literal building_time under same accounting, not seconds or elapsed completion time.",
+    "Restrict to output-minimal integer configurations meeting target; discard a configuration if any one of its buildings can be removed while still meeting target. Surplus output and buffer capacity are not rewards in this specific optimization. Storage recorded but not used as optimization objective; actual pooled usability unproved. Pareto minimize every listed material cost, input, building count, serial build-work; maximize energy byproduct for fusion."
+  ],
+  "analyses": [
+    {
+      "family": "ionizer",
+      "resource": "plasma",
+      "target": 200,
+      "mode": "entry-only",
+      "candidateCount": 12,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            0,
+            4,
+            0
+          ],
+          "buildings": 4,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 4
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 6000,
+                "steel": 12000
+              },
+              "buildWork": 720
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 6000,
+                "palladium": 10000,
+                "steel": 20000
+              },
+              "buildWork": 1440
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            4,
+            0
+          ],
+          "buildings": 4,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 4
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 6000,
+                "steel": 12000
+              },
+              "buildWork": 720
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 6000,
+                "palladium": 10000,
+                "steel": 20000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "ionizer",
+      "resource": "plasma",
+      "target": 200,
+      "mode": "cumulative-levels",
+      "candidateCount": 12,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            0,
+            4,
+            0
+          ],
+          "buildings": 4,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 4
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 6000,
+                "steel": 12000
+              },
+              "buildWork": 720
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 6000,
+                "palladium": 10000,
+                "steel": 20000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            2,
+            3,
+            0
+          ],
+          "buildings": 5,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 5
+          },
+          "energyOut": 0,
+          "storage": 500,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 6500,
+                "steel": 13000
+              },
+              "buildWork": 900
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 5500,
+                "palladium": 9500,
+                "steel": 19000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            4,
+            2,
+            0
+          ],
+          "buildings": 6,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 6
+          },
+          "energyOut": 0,
+          "storage": 600,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 7000,
+                "steel": 14000
+              },
+              "buildWork": 1080
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 5000,
+                "palladium": 9000,
+                "steel": 18000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            6,
+            1,
+            0
+          ],
+          "buildings": 7,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 7
+          },
+          "energyOut": 0,
+          "storage": 700,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 7500,
+                "steel": 15000
+              },
+              "buildWork": 1260
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 4500,
+                "palladium": 8500,
+                "steel": 17000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        {
+          "counts": [
+            8,
+            0,
+            0
+          ],
+          "buildings": 8,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 8
+          },
+          "energyOut": 0,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 8000,
+                "steel": 16000
+              },
+              "buildWork": 1440
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 8000,
+                "steel": 16000
+              },
+              "buildWork": 1440
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            4,
+            0
+          ],
+          "buildings": 4,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 4
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 6000,
+                "steel": 12000
+              },
+              "buildWork": 720
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 6000,
+                "palladium": 10000,
+                "steel": 20000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            8,
+            0,
+            0
+          ],
+          "buildings": 8,
+          "output": 200,
+          "input": {
+            "energy": 2000,
+            "palladium": 8
+          },
+          "energyOut": 0,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 8000,
+                "steel": 16000
+              },
+              "buildWork": 1440
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 8000,
+                "steel": 16000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            2
+          ],
+          "buildings": 3,
+          "output": 200,
+          "input": {
+            "energy": 2500,
+            "palladium": 3
+          },
+          "energyOut": 0,
+          "storage": 300,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 4000,
+                "palladium": 5500,
+                "steel": 11000
+              },
+              "buildWork": 540
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 7500,
+                "palladium": 11500,
+                "steel": 23000
+              },
+              "buildWork": 1440
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "plasma_converter",
+      "resource": "plasma_charged",
+      "target": 50,
+      "mode": "entry-only",
+      "candidateCount": 3,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "plasma_converter",
+      "resource": "plasma_charged",
+      "target": 50,
+      "mode": "cumulative-levels",
+      "candidateCount": 3,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 50,
+          "input": {
+            "plasma": 200,
+            "resin": 24,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 240
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 240
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 50,
+          "input": {
+            "plasma": 200,
+            "resin": 24,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 240
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "plasma": 100,
+            "resin": 12,
+            "energy": 100
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 2000,
+                "palladium": 1000,
+                "steel": 4000
+              },
+              "buildWork": 120
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 3000,
+                "palladium": 1500,
+                "steel": 6000
+              },
+              "buildWork": 240
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "water_filtering_plant",
+      "resource": "water",
+      "target": 100,
+      "mode": "entry-only",
+      "candidateCount": 4,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "water_filtering_plant",
+      "resource": "water",
+      "target": 100,
+      "mode": "cumulative-levels",
+      "candidateCount": 4,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 200,
+            "sludge": 400
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 200,
+            "sludge": 400
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 200,
+            "sludge": 400
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 20
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 100,
+          "input": {
+            "energy": 100,
+            "mud": 100,
+            "sludge": 200
+          },
+          "energyOut": 0,
+          "storage": 400,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 600,
+                "steel": 400
+              },
+              "buildWork": 10
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1300,
+                "steel": 900
+              },
+              "buildWork": 30
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "supercoolant_refinery",
+      "resource": "supercoolant",
+      "target": 50,
+      "mode": "entry-only",
+      "candidateCount": 3,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "supercoolant_refinery",
+      "resource": "supercoolant",
+      "target": 50,
+      "mode": "cumulative-levels",
+      "candidateCount": 3,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 2
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 4000,
+                "titanium": 2000
+              },
+              "buildWork": 360
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 4000,
+                "titanium": 2000
+              },
+              "buildWork": 360
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 2
+          },
+          "energyOut": 0,
+          "storage": 200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 4000,
+                "titanium": 2000
+              },
+              "buildWork": 360
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 4000,
+                "titanium": 2000
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "buildings": 1,
+          "output": 50,
+          "input": {
+            "energy": 500,
+            "titanium": 1
+          },
+          "energyOut": 0,
+          "storage": 100,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 1000,
+                "steel": 3000,
+                "titanium": 1500
+              },
+              "buildWork": 180
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 1500,
+                "steel": 5000,
+                "titanium": 2500
+              },
+              "buildWork": 360
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "fusion_powerplant",
+      "resource": "plasma",
+      "target": 200,
+      "mode": "entry-only",
+      "candidateCount": 4,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0
+          ],
+          "buildings": 2,
+          "output": 300,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 10000,
+          "storage": 1200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 40000,
+                "cobalt": 8000,
+                "palladium": 8000,
+                "steel": 80000,
+                "titanium": 8000,
+                "uranium": 8000
+              },
+              "buildWork": 1200
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        }
+      }
+    },
+    {
+      "family": "fusion_powerplant",
+      "resource": "plasma",
+      "target": 200,
+      "mode": "cumulative-levels",
+      "candidateCount": 4,
+      "frontier": [
+        {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0
+          ],
+          "buildings": 2,
+          "output": 300,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 10000,
+          "storage": 1200,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 40000,
+                "cobalt": 8000,
+                "palladium": 8000,
+                "steel": 80000,
+                "titanium": 8000,
+                "uranium": 8000
+              },
+              "buildWork": 1200
+            }
+          }
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "buildings": 2,
+          "output": 250,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 8500,
+          "storage": 1000,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 60000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 200,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            }
+          }
+        }
+      ],
+      "choices": {
+        "fewestBuildings": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minEnergyInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        },
+        "minCarbonium": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 200,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            }
+          }
+        },
+        "minSerialBuildWork": {
+          "counts": [
+            2,
+            0,
+            0
+          ],
+          "buildings": 2,
+          "output": 200,
+          "input": {
+            "water": 200,
+            "supercoolant": 100
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 20000,
+                "cobalt": 4000,
+                "palladium": 4000,
+                "steel": 40000,
+                "titanium": 4000,
+                "uranium": 4000
+              },
+              "buildWork": 600
+            }
+          }
+        },
+        "minScarceInput": {
+          "counts": [
+            0,
+            0,
+            1
+          ],
+          "buildings": 1,
+          "output": 200,
+          "input": {
+            "water": 100,
+            "supercoolant": 50
+          },
+          "energyOut": 7000,
+          "storage": 800,
+          "configurations": {
+            "entry-only": {
+              "cost": {
+                "carbonium": 10000,
+                "cobalt": 2000,
+                "palladium": 2000,
+                "steel": 10000,
+                "titanium": 2000,
+                "uranium": 2000
+              },
+              "buildWork": 300
+            },
+            "cumulative-levels": {
+              "cost": {
+                "carbonium": 30000,
+                "cobalt": 6000,
+                "palladium": 6000,
+                "steel": 50000,
+                "titanium": 6000,
+                "uranium": 6000
+              },
+              "buildWork": 900
+            }
+          }
+        }
+      }
+    }
+  ]
+}
