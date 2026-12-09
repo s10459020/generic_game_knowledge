@@ -1,0 +1,1842 @@
+{
+  "schema": "ggk.research.knowledge-target-contract-candidate.r1",
+  "authority": "not adopted; proposal under existing T05/T09/T21; no new Game record kinds",
+  "pins": [
+    {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R1/receiver-r1/replay.json",
+      "ref": "93af5ae403b48f0b4ed17135506cea9b686bdd63",
+      "blob": "ecbcdd3a963071b9547937c10e42e28a986ba490"
+    },
+    {
+      "path": "handoffs/T21/COVERAGE-CRAFTING-R39/receiver-r1/crafting-variants.json",
+      "ref": "652899831548d01ade0ee787336b81eab4208fea",
+      "blob": "59e008f71598bdb53282803d193ae060a9930bc8"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "KTC-01",
+      "owner": "Game/Specification + Structure",
+      "change": "Separate accepted game.definition and target definition selector. A selector may name knowledge kind, semantic intent, subject and context before identity/definition exists; no invented Ref. Any actual new definition still follows R3 candidate/admission.",
+      "reason": "C2 and C3 cannot satisfy existing registered converter/research definitions despite shape resemblance."
+    },
+    {
+      "id": "KTC-02",
+      "owner": "Game/Processing + Interface",
+      "change": "Describe reusable target expansion from Definition applicability and role specs, Object property/relationship opportunities, Relationship role/group completeness, Mechanism conditions/effects and StateDefinition dependencies. Explicit optional existence probes, no universal property set.",
+      "reason": "R3 validates actual records but no target expansion/closure semantics for unexplored elements."
+    },
+    {
+      "id": "KTC-03",
+      "owner": "App/Structure + Interface",
+      "change": "Use existing app.question/goal/demand for named research/application needs. Standardize requiredKnowledge selector shape and requirement logic (all/any, conditional applicability, open/closed bound), required qualification, and stable target dedupe/merge with demand origins. No new Game truth record.",
+      "reason": "Structured target can be represented as R3 demand but interoperable selector, grouping and alternative semantics not fixed."
+    },
+    {
+      "id": "KTC-04",
+      "owner": "Analyze/Processing + Interface",
+      "change": "Translate target qualification to evidence obligations and mapping/claim/gap; distinguish prospective research plan from actual observation/rule/claim. Split source-declared and effective qualification along dependency edge; partial effective evidence must not block supported literal record.",
+      "reason": "C1 supported literal targets with shared S/A partial; unconditional dependency edges are wrong."
+    },
+    {
+      "id": "KTC-05",
+      "owner": "Source/Processing + Interface",
+      "change": "Derive bounded AcquireRequest and actual search obligations with snapshot, scope, selector, needed context and completeness. Distinguish unsearched, partial, bounded no-hit, proved absence, access restriction; do not create source.search or acquisition until executed.",
+      "reason": "A plan is not an observation; source coverage cannot prove game absence."
+    },
+    {
+      "id": "KTC-06",
+      "owner": "WE + cross-domain workflow",
+      "change": "Persist prospective target graph separately as working research state, with origin, version, target status, dependencies, completion criterion and result refs. Reevaluate on new evidence, dedupe by semantic target not path, stop cycles without proof, preserve open denominator. M00–M15 become regression views rather than authoritative knowledge types.",
+      "reason": "Need autonomous planning and resumable target construction without adding a fifth domain."
+    },
+    {
+      "id": "KTC-07",
+      "owner": "Game/Specification",
+      "change": "Correct ambiguous R3 §6.2 text '非空 effects 即無效果' to explicit '未知或未覆蓋的 effects 不得推定為無效果；只有有據證明無效果才能作該裁決'; clarify empty list vs unknown.",
+      "reason": "Literal wording contradicts R3 App snapshot unknown-effect policy."
+    },
+    {
+      "id": "KTC-08",
+      "owner": "App/Specification + Structure",
+      "change": "Clarify §2 Constraint as inline field/type unless deliberately defined as separate record; include app.transition in summary table, and distinguish KnowledgeDemand name from app.demand record kind.",
+      "reason": "§2 and §7 inventory not fully aligned; no need for new kind unless evidence demands."
+    }
+  ],
+  "prototype": {
+    "revision": "ktc-r1-demand-prototype",
+    "records": [
+      {
+        "id": "riftbreaker:question:ktc:C1",
+        "schema": "ggk.record.r3",
+        "kind": "app.question",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "userRequest": "Researcher-derived test under user request to validate GGK knowledge target construction, not direct user gameplay question: actual guide sufficiency",
+          "goalRefs": [],
+          "initialStateRef": "unknown",
+          "constraints": [
+            "authorized static evidence only",
+            "prospective target; not game truth"
+          ],
+          "gameScope": {
+            "scope": "riftbreaker",
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "requiredEvidence": "scope-specific native or effective qualification per demand",
+          "successCriteria": "satisfy or explicitly retain each named knowledge obligation"
+        },
+        "inputs": [],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:question:ktc:C2",
+        "schema": "ggk.record.r3",
+        "kind": "app.question",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "userRequest": "Researcher-derived test under user request to validate GGK knowledge target construction, not direct user gameplay question: actual guide sufficiency",
+          "goalRefs": [],
+          "initialStateRef": "unknown",
+          "constraints": [
+            "authorized static evidence only",
+            "prospective target; not game truth"
+          ],
+          "gameScope": {
+            "scope": "riftbreaker",
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "requiredEvidence": "scope-specific native or effective qualification per demand",
+          "successCriteria": "satisfy or explicitly retain each named knowledge obligation"
+        },
+        "inputs": [],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:question:ktc:C3",
+        "schema": "ggk.record.r3",
+        "kind": "app.question",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "userRequest": "Researcher-derived test under user request to validate GGK knowledge target construction, not direct user gameplay question: actual guide sufficiency",
+          "goalRefs": [],
+          "initialStateRef": "unknown",
+          "constraints": [
+            "authorized static evidence only",
+            "prospective target; not game truth"
+          ],
+          "gameScope": {
+            "scope": "riftbreaker",
+            "appid": "780310",
+            "buildid": "22623738"
+          },
+          "requiredEvidence": "scope-specific native or effective qualification per demand",
+          "successCriteria": "satisfy or explicitly retain each named knowledge obligation"
+        },
+        "inputs": [],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.D",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "native grouped resource input/output declaration",
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:converter-declaration",
+                "revision": "rb-r3-native-converter-registry-1"
+              }
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable definition; not a universal definition"
+          },
+          "reason": "registered applicable definition for the selected relationship",
+          "knownRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:converter-declaration",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          ],
+          "missing": [],
+          "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+          "statusDetail": "satisfied",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.D",
+              "prerequisites": [],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:converter-declaration",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+            "revision": "60175050d373a55430917a3d69f5dac1260e9bb9",
+            "digest": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4",
+            "selector": "/changes/game/game.definition"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.O",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "object",
+              "meaning": "exact native identity",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported literal native occurrence; not effective entity"
+          },
+          "reason": "exact native subject identity",
+          "knownRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:object:building:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          ],
+          "missing": [],
+          "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+          "statusDetail": "satisfied",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.O",
+              "prerequisites": [
+                "C1.S",
+                "C1.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:object:building:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+            "revision": "60175050d373a55430917a3d69f5dac1260e9bb9",
+            "digest": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4",
+            "selector": "/changes/game/game.object"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.P",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "property",
+              "meaning": "native default construction entry",
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:default-build-entry-projection",
+                "revision": "rb-r3-wiki-adoption-receiving-1"
+              }
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration"
+          },
+          "reason": "selected subject property declaration",
+          "knownRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:property:default-build-entry-projection:K00",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          ],
+          "missing": [],
+          "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+          "statusDetail": "satisfied",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.P",
+              "prerequisites": [
+                "C1.O",
+                "C1.S",
+                "C1.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:property:default-build-entry-projection:K00",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+            "revision": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+            "digest": "b8b268481bea58693d5046c20eb586ccae563608",
+            "selector": "/changes/game/game.property"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.R",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "native grouped resource input/output declaration",
+              "definitionRef": {
+                "scope": "riftbreaker",
+                "id": "riftbreaker:definition:converter-declaration",
+                "revision": "rb-r3-native-converter-registry-1"
+              }
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration, not effective relation"
+          },
+          "reason": "selected grouped participant relation",
+          "knownRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:relationship:K00",
+              "revision": "rb-r3-native-converter-registry-1"
+            }
+          ],
+          "missing": [],
+          "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+          "statusDetail": "satisfied",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.R",
+              "prerequisites": [
+                "C1.D",
+                "C1.O",
+                "C1.S",
+                "C1.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:K00",
+            "revision": "rb-r3-native-converter-registry-1"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+            "revision": "60175050d373a55430917a3d69f5dac1260e9bb9",
+            "digest": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4",
+            "selector": "/changes/game/game.relationship"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.M",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "mechanism",
+              "meaning": "effective operation of the declared resource conversion",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported effective mechanism"
+          },
+          "reason": "effective condition-behavior-effect rule",
+          "knownRefs": [],
+          "missing": [
+            "no accepted effective mechanism in fixed manifest; literal declaration cannot satisfy conditions, behavior/effects, timing and constraints"
+          ],
+          "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.M",
+              "prerequisites": [
+                "C1.R",
+                "C1.V",
+                "C1.S",
+                "C1.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": true
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C1.V",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "state",
+              "meaning": "stock or amount of involved resource under appropriate owner and context",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "alias": "K00",
+                "archive": "packs/00_win_data.zip",
+                "member": "entities/buildings/resources/carbonium_factory.ent"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable state definition"
+          },
+          "reason": "state variables for evaluating effect",
+          "knownRefs": [],
+          "missing": [
+            "no accepted state definition in fixed manifest; variable scope, initialization and invariant not verified"
+          ],
+          "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C1.V",
+              "prerequisites": [
+                "C1.S",
+                "C1.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C1",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.D",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "declared manufacturing cost group associated with item",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable definition; not a universal definition"
+          },
+          "reason": "registered applicable definition for the selected relationship",
+          "knownRefs": [],
+          "missing": [
+            "accepted definition index has no manufacturing-cost-group definition; scope cannot extend converter declaration by shape"
+          ],
+          "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.D",
+              "prerequisites": [],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.O",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "object",
+              "meaning": "exact native identity",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported literal native occurrence; not effective entity"
+          },
+          "reason": "exact native subject identity",
+          "knownRefs": [],
+          "missing": [
+            "one exact selected native definition, not accepted Game record"
+          ],
+          "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.O",
+              "prerequisites": [
+                "C2.S",
+                "C2.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+            "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+            "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+            "selector": "rows: exact archive and definition.name"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.P",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "property",
+              "meaning": "native inventory item classification declaration",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration"
+          },
+          "reason": "selected subject property declaration",
+          "knownRefs": [],
+          "missing": [
+            "native inventory declaration; game-specific applicable property definition needed"
+          ],
+          "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.P",
+              "prerequisites": [
+                "C2.O",
+                "C2.S",
+                "C2.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+            "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+            "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+            "selector": "rows: exact archive and definition.name"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.R",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "declared manufacturing cost group associated with item",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration, not effective relation"
+          },
+          "reason": "selected grouped participant relation",
+          "knownRefs": [],
+          "missing": [
+            "one same-pack literal recipe/definition join; no registered relationship or effective recipe"
+          ],
+          "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.R",
+              "prerequisites": [
+                "C2.D",
+                "C2.O",
+                "C2.S",
+                "C2.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T21/COVERAGE-CRAFTING-R39/receiver-r1/crafting.json",
+            "revision": "50a79b7070a0f853393dae60a88a1acebd90ac18",
+            "digest": "bd052903979f0b2559edc58449d0469f8d23847f",
+            "selector": "crafting.records: exact archive and key"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.M",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "mechanism",
+              "meaning": "effective acquisition via manufacture if applicable",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported effective mechanism"
+          },
+          "reason": "effective condition-behavior-effect rule",
+          "knownRefs": [],
+          "missing": [
+            "no accepted effective mechanism in fixed manifest; literal declaration cannot satisfy conditions, behavior/effects, timing and constraints"
+          ],
+          "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.M",
+              "prerequisites": [
+                "C2.R",
+                "C2.V",
+                "C2.S",
+                "C2.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": true
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C2.V",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "state",
+              "meaning": "inventory ownership/count under player scope if applicable",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "items/consumables/barricade_advanced_item",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable state definition"
+          },
+          "reason": "state variables for evaluating effect",
+          "knownRefs": [],
+          "missing": [
+            "no accepted state definition in fixed manifest; variable scope, initialization and invariant not verified"
+          ],
+          "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C2.V",
+              "prerequisites": [
+                "C2.S",
+                "C2.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C2",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.D",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "declared spawner target reference",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable definition; not a universal definition"
+          },
+          "reason": "registered applicable definition for the selected relationship",
+          "knownRefs": [],
+          "missing": [
+            "accepted definition index has no spawner relation"
+          ],
+          "sufficiencyCondition": "registered definition with applicable subject/context/roles and validation; new candidate remains open",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.D",
+              "prerequisites": [],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.O",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "object",
+              "meaning": "exact native identity",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported literal native occurrence; not effective entity"
+          },
+          "reason": "exact native subject identity",
+          "knownRefs": [],
+          "missing": [
+            "one exact selected native definition, not accepted Game record"
+          ],
+          "sufficiencyCondition": "unique exact identity in stated snapshot, or bounded conflict/unknown",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.O",
+              "prerequisites": [
+                "C3.S",
+                "C3.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T20/CROSS-FAMILY-WIKI-R1/return/UNITS_01.json",
+            "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+            "digest": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+            "selector": "rows: exact archive and definition.name"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.P",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "property",
+              "meaning": "declared spawn parameter group (amount, timing, limit)",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration"
+          },
+          "reason": "selected subject property declaration",
+          "knownRefs": [],
+          "missing": [
+            "native parameters only; units/effective role not proven"
+          ],
+          "sufficiencyCondition": "typed role and value/group, presence and context; missing not zero",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.P",
+              "prerequisites": [
+                "C3.O",
+                "C3.S",
+                "C3.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T20/CROSS-FAMILY-WIKI-R1/return/UNITS_01.json",
+            "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+            "digest": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+            "selector": "rows: exact archive and definition.name"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.R",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "relationship",
+              "meaning": "declared spawner target reference",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported native declaration, not effective relation"
+          },
+          "reason": "selected grouped participant relation",
+          "knownRefs": [],
+          "missing": [
+            "same-pack exact target name match, not effective spawning"
+          ],
+          "sufficiencyCondition": "all required role bindings and group boundaries, resolved references, applicable registered definition",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.R",
+              "prerequisites": [
+                "C3.D",
+                "C3.O",
+                "C3.S",
+                "C3.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [
+          {
+            "location": "github:s10459020/generic_game_knowledge/handoffs/T20/CROSS-FAMILY-WIKI-R1/return/UNITS_01.json",
+            "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+            "digest": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+            "selector": "rows: exact archive and definition.name and target"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.M",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "mechanism",
+              "meaning": "effective unit creation by generator if applicable",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported effective mechanism"
+          },
+          "reason": "effective condition-behavior-effect rule",
+          "knownRefs": [],
+          "missing": [
+            "no accepted effective mechanism in fixed manifest; literal declaration cannot satisfy conditions, behavior/effects, timing and constraints"
+          ],
+          "sufficiencyCondition": "conditions/effects/timing/constraints including failure branches and state semantics sufficient for named question; declaration alone fails",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.M",
+              "prerequisites": [
+                "C3.R",
+                "C3.V",
+                "C3.S",
+                "C3.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": true
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      },
+      {
+        "id": "riftbreaker:demand:ktc:C3.V",
+        "schema": "ggk.record.r3",
+        "kind": "app.demand",
+        "scope": "riftbreaker",
+        "context": {
+          "sourceSnapshot": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:source:snapshot",
+            "revision": "rb-r3-energy-pilot-1"
+          },
+          "knowledgeRevision": "rb-r3-source-discovery-reconciled-1"
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          },
+          "goalRefs": [],
+          "requiredKnowledge": {
+            "definition": {
+              "kind": "state",
+              "meaning": "live spawned-unit count or other applicable limit variable",
+              "definitionRef": null
+            },
+            "subject": {
+              "scope": "riftbreaker",
+              "kind": "game.object",
+              "selector": {
+                "name": "units/ground/mudroner_spawner",
+                "archive": "packs/00_win_data.zip"
+              }
+            },
+            "context": {
+              "appid": "780310",
+              "buildid": "22623738",
+              "archive": "packs/00_win_data.zip"
+            },
+            "qualification": "supported applicable state definition"
+          },
+          "reason": "state variables for evaluating effect",
+          "knownRefs": [],
+          "missing": [
+            "no accepted state definition in fixed manifest; variable scope, initialization and invariant not verified"
+          ],
+          "sufficiencyCondition": "owner, valueSpec, initialization, transitions, invariants; no assumed actual state",
+          "statusDetail": "open",
+          "extensions": {
+            "ggk.ktc.candidate": {
+              "targetId": "C3.V",
+              "prerequisites": [
+                "C3.S",
+                "C3.A"
+              ],
+              "applicability": "verify; no assertion of existence or universal applicability",
+              "obligation": "resolve_for_named_test",
+              "openEnumeration": false
+            }
+          }
+        },
+        "inputs": [
+          {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:question:ktc:C3",
+            "revision": "ktc-r1-demand-prototype"
+          }
+        ],
+        "evidence": [],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Research planning candidate only; no assertion of game truth. Empty evidence refers to prospective requirement, not observed fact."
+          ]
+        }
+      }
+    ],
+    "qualification": "field-presence and internal question-link test only; selector and extensions are proposed interoperability convention, not proof of full R3 validator or independent AI compatibility; no actual Game records"
+  },
+  "controls": {
+    "checks": {
+      "sameTargetDedup": true,
+      "distinctArchive": true,
+      "distinctQualification": true,
+      "distinctDefinitionSelector": true,
+      "unknownDefNoDanglingRef": true,
+      "optionalExistenceDoesNotRequireManufacture": true,
+      "allUnknownNotSatisfied": true,
+      "alternativeWithProof": true,
+      "closedAllRefuted": true,
+      "cycleNoSelfSupport": true,
+      "cycleAnchored": true,
+      "actualCrossPackConflict": true,
+      "actualEmptyNotFree": true,
+      "zeroNotAbsent": true,
+      "noFalseGuide": true,
+      "openSetNotWholeGame": true,
+      "r3EnvelopeFields": true,
+      "r3DemandFields": true,
+      "questionLinks": true,
+      "noGameTruthRecords": true,
+      "roundtrip": true
+    },
+    "cycle": {
+      "reached": [],
+      "iterations": 1
+    },
+    "anchoredAlternative": {
+      "reached": [
+        "A",
+        "B",
+        "C"
+      ],
+      "iterations": 2
+    },
+    "actualTeleport": {
+      "archive": "packs/02_win_data.zip",
+      "key": "items/skills/teleport_item",
+      "line": 6457,
+      "baseLine": 6302,
+      "status": "numeric_cost_multiset_diff",
+      "costs": [
+        {
+          "count": "500",
+          "resource": "carbonium"
+        },
+        {
+          "count": "500",
+          "resource": "steel"
+        }
+      ],
+      "baseCosts": [
+        {
+          "count": "500.000",
+          "resource": "carbonium"
+        },
+        {
+          "count": "500.000",
+          "resource": "steel"
+        },
+        {
+          "count": "1000.000",
+          "resource": "uranium"
+        },
+        {
+          "count": "500.000",
+          "resource": "tanzanite"
+        }
+      ],
+      "definitionStatus": "unique_definition_candidate"
+    },
+    "actualEmpty": {
+      "archive": "packs/03_win_data.zip",
+      "key": "items/consumables/defensive_dome_advanced_item",
+      "line": 219,
+      "baseLine": 219,
+      "status": "numeric_cost_multiset_diff",
+      "costs": [],
+      "baseCosts": [
+        {
+          "count": "125.000",
+          "resource": "consumables_manufacturing"
+        }
+      ],
+      "definitionStatus": "missing_definition_in_selected_projection"
+    }
+  },
+  "decision": "Prefer existing R3 vocabulary plus minimal normative target selector/composition/qualification/sufficiency contracts; keep WE planning separate. Need independent AI and second game, plus comparison to manual map and plain R3 demand, before formal adoption.",
+  "limits": [
+    "No benchmark of autonomous generation: case-specific seeds and templates written by researcher; author aware of evidence.",
+    "Logic tests run on synthetic controls, not gameplay or engine state. Closed all-refuted check only applicable after alternative set is proven closed; for open sets retain unknown.",
+    "Target key prototype includes questionScope, so cross-question merge requires separate semantic identity and provenance union test; not a final dedupe contract.",
+    "Record refs inside prototype are local candidate revision, not canonical manifest; no full reference validator or independent AI."
+  ]
+}
