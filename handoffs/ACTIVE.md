@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 AUTHORITY-RESUME-R15)
+- Fixed REQUEST `handoffs/T20/AUTHORITY-RESUME-R15/REQUEST.md` @ `7e62840f6d474dca6cb4dc8f30e0191a92caefa9`, blob `52df5ad374a21ba6b4ce7ce7ad3bd5897141d9cb`; branch `handoff/arc-06`; return `handoffs/T20/AUTHORITY-RESUME-R15/return/INDEX.json`.
+- R14 bounded return reviewed. Canonical authority path recovered: exact uppercase AI-NATIVE-FRAMEWORK-R3, not AI-Native-FRAMEWORK-R3. Authority entry @a4d0452ed242ff92166a913fd04e36225aa11d41; fixed audit @9638b531490797b25ce7932898923e55938982fb. 15/15 assets, 73 direct selectors, 2 bounded legacy mappings, 71/71 declared counts and 8/8 definition refs. No canonical rewrite.
+- Complete a substantive autonomous research, integration and new-consumption segment using actual admitted R3 records and qualified candidate contributions; prefer independent fresh context, distinguish actual isolation. Do not stop at entry recovery or replay only the last Guide. Existing authorized static read-only scope; no new access, runtime, canonical promotion, formal closure or release. User-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 LOCAL-INTEGRATION-R14 bounded return)
 - Return commit [5d538e2d3a661ca51a58af712a82806b8b4f6d1c](https://github.com/s10459020/generic_game_knowledge/commit/5d538e2d3a661ca51a58af712a82806b8b4f6d1c), payload commit [b801dd24daf28ddb23e7a69d13119ac4e20c066f](https://github.com/s10459020/generic_game_knowledge/commit/b801dd24daf28ddb23e7a69d13119ac4e20c066f); parent fixed REQUEST [e5548639cafbe301f37684002939da54a968b868](https://github.com/s10459020/generic_game_knowledge/commit/e5548639cafbe301f37684002939da54a968b868); branch `handoff/arc-06`; return `handoffs/T20/LOCAL-INTEGRATION-R14/return/INDEX.json`.
 - Reused R12/R13 evidence as a bounded candidate overlay: R13 relative accounting is 3 new identities, 174 repeated lines and 138 added lines. Repeat application is no-op; same-revision conflict is rejected; archive variants and missing ranges stay separated/incomplete.
