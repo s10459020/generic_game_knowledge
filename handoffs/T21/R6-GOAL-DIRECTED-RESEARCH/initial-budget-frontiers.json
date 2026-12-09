@@ -1,0 +1,977 @@
+{
+  "research": "Conditional initial material budget frontiers for first carbonium and steel production",
+  "source": {
+    "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R9/receiver-r1/construction-bootstrap-capability.json",
+    "ref": "04ec862f9005df069ae822747274e03db8065de0"
+  },
+  "assumptions": [
+    "Bounded root (no upgrade prerequisite) declared producers whose construction costs use only carbonium/steel, whose require is absent or resolved HQ, and whose outputs include energy/carbonium/steel. No other initial stock, alternative pickup/harvest or unmodeled resource source; site tokens treated as environmental availability.",
+    "Budget model treats literal positive construction tokens as additive spendable stock amounts, with no payment proof. No rates, capacity, network, technology, construction time or engine effects inferred. HQ scenarios: preplaced with energy capability, preplaced without energy capability (alternative producer may add it), or first construct HQ for 200 carbonium and 200 steel with energy capability. Energy is a boolean, not sufficient supply.",
+    "Credit=true assumes after first modeled productive capability its material can be replenished without bound before later construction (not immediate actual credit); false allows no material replenishment before both capabilities established. Candidate actions only when they add a target capability. Frontier is minimal under this restricted model, not actual game starting requirements."
+  ],
+  "candidates": [
+    {
+      "name": "buildings/energy/geothermal_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "600"
+        },
+        {
+          "resource": "steel",
+          "value": "400"
+        }
+      ],
+      "inputs": [
+        "geothermal_vent"
+      ],
+      "outputs": [
+        "energy",
+        "mud"
+      ],
+      "site": [
+        "geothermal_vent"
+      ]
+    },
+    {
+      "name": "buildings/energy/wind_turbine",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "40"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/energy/animal_biomass_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "200"
+        },
+        {
+          "resource": "steel",
+          "value": "100"
+        }
+      ],
+      "inputs": [
+        "biomass_animal"
+      ],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/energy/gas_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "400"
+        },
+        {
+          "resource": "steel",
+          "value": "300"
+        }
+      ],
+      "inputs": [
+        "flammable_gas"
+      ],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/energy/carbonium_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "50"
+        }
+      ],
+      "inputs": [
+        "carbon_vein"
+      ],
+      "outputs": [
+        "energy"
+      ],
+      "site": [
+        "carbon_vein"
+      ]
+    },
+    {
+      "name": "buildings/energy/solar_panels",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "30"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/energy/morphium_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "350"
+        },
+        {
+          "resource": "steel",
+          "value": "100"
+        }
+      ],
+      "inputs": [
+        "morphium"
+      ],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/energy/plant_biomass_powerplant",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "100"
+        },
+        {
+          "resource": "steel",
+          "value": "20"
+        }
+      ],
+      "inputs": [
+        "biomass_plant"
+      ],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/resources/carbonium_synthesizer",
+      "costs": [
+        {
+          "resource": "steel",
+          "value": "500"
+        }
+      ],
+      "inputs": [
+        "energy"
+      ],
+      "outputs": [
+        "carbonium"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/resources/ironium_synthesizer",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "500"
+        }
+      ],
+      "inputs": [
+        "energy"
+      ],
+      "outputs": [
+        "steel"
+      ],
+      "site": []
+    },
+    {
+      "name": "buildings/resources/steel_factory",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "50"
+        }
+      ],
+      "inputs": [
+        "energy",
+        "iron_vein"
+      ],
+      "outputs": [
+        "steel"
+      ],
+      "site": [
+        "iron_vein"
+      ]
+    },
+    {
+      "name": "buildings/resources/carbonium_factory",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "50"
+        }
+      ],
+      "inputs": [
+        "energy",
+        "carbon_vein"
+      ],
+      "outputs": [
+        "carbonium"
+      ],
+      "site": [
+        "carbon_vein"
+      ]
+    },
+    {
+      "name": "buildings/main/outpost",
+      "costs": [
+        {
+          "resource": "carbonium",
+          "value": "1000"
+        },
+        {
+          "resource": "steel",
+          "value": "1000"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        "energy"
+      ],
+      "site": []
+    }
+  ],
+  "scenarios": [
+    {
+      "env": [],
+      "hqState": "preplaced-energy",
+      "credit": true,
+      "candidateRoutes": 2,
+      "frontier": [
+        {
+          "initial": [
+            0,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            500,
+            0
+          ],
+          "path": [
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [],
+      "hqState": "preplaced-energy",
+      "credit": false,
+      "candidateRoutes": 2,
+      "frontier": [
+        {
+          "initial": [
+            500,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [],
+      "hqState": "preplaced-no-energy",
+      "credit": true,
+      "candidateRoutes": 6,
+      "frontier": [
+        {
+          "initial": [
+            30,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            530,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [],
+      "hqState": "preplaced-no-energy",
+      "credit": false,
+      "candidateRoutes": 6,
+      "frontier": [
+        {
+          "initial": [
+            530,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [],
+      "hqState": "build-hq",
+      "credit": true,
+      "candidateRoutes": 2,
+      "frontier": [
+        {
+          "initial": [
+            200,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            700,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [],
+      "hqState": "build-hq",
+      "credit": false,
+      "candidateRoutes": 2,
+      "frontier": [
+        {
+          "initial": [
+            700,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": true,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            0,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            50,
+            0
+          ],
+          "path": [
+            "buildings/resources/carbonium_factory",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": false,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            500,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            550,
+            0
+          ],
+          "path": [
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": true,
+      "candidateRoutes": 16,
+      "frontier": [
+        {
+          "initial": [
+            30,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            80,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_factory",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": false,
+      "candidateRoutes": 16,
+      "frontier": [
+        {
+          "initial": [
+            530,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            580,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": true,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            200,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        },
+        {
+          "initial": [
+            250,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_factory",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": false,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            700,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            750,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/ironium_synthesizer",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": true,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            0,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            50,
+            0
+          ],
+          "path": [
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": false,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            50,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": true,
+      "candidateRoutes": 12,
+      "frontier": [
+        {
+          "initial": [
+            30,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            80,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": false,
+      "candidateRoutes": 12,
+      "frontier": [
+        {
+          "initial": [
+            80,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": true,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            200,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            250,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 1
+        }
+      ]
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": false,
+      "candidateRoutes": 4,
+      "frontier": [
+        {
+          "initial": [
+            250,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": true,
+      "candidateRoutes": 8,
+      "frontier": [
+        {
+          "initial": [
+            0,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            50,
+            0
+          ],
+          "path": [
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 3
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "preplaced-energy",
+      "credit": false,
+      "candidateRoutes": 8,
+      "frontier": [
+        {
+          "initial": [
+            50,
+            500
+          ],
+          "path": [
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            100,
+            0
+          ],
+          "path": [
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": true,
+      "candidateRoutes": 32,
+      "frontier": [
+        {
+          "initial": [
+            30,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            80,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 3
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "preplaced-no-energy",
+      "credit": false,
+      "candidateRoutes": 32,
+      "frontier": [
+        {
+          "initial": [
+            80,
+            500
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            130,
+            0
+          ],
+          "path": [
+            "buildings/energy/solar_panels",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": true,
+      "candidateRoutes": 8,
+      "frontier": [
+        {
+          "initial": [
+            200,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/ironium_synthesizer"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            250,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_synthesizer"
+          ],
+          "routeCount": 3
+        }
+      ]
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "hqState": "build-hq",
+      "credit": false,
+      "candidateRoutes": 8,
+      "frontier": [
+        {
+          "initial": [
+            250,
+            700
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/carbonium_synthesizer",
+            "buildings/resources/steel_factory"
+          ],
+          "routeCount": 2
+        },
+        {
+          "initial": [
+            300,
+            200
+          ],
+          "path": [
+            "buildings/main/headquarters",
+            "buildings/resources/steel_factory",
+            "buildings/resources/carbonium_factory"
+          ],
+          "routeCount": 2
+        }
+      ]
+    }
+  ]
+}
