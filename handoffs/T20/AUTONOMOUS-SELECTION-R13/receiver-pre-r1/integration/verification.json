@@ -1,0 +1,340 @@
+{
+  "schema": "ggk.experimental.integration-verification.r1",
+  "pins": {
+    "manifest": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    "contribution": {
+      "path": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-pre-r1/integration/CONTRIBUTION-reconciled.json",
+      "ref": "82b0ee623cb7f15a3002eda492956a101491bc66",
+      "blob": "8d09485ca2fc32faec5a956ac2e1b817de0b96e2"
+    },
+    "wiki": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    },
+    "converter": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+      "ref": "60175050d373a55430917a3d69f5dac1260e9bb9",
+      "blob": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+    },
+    "priorResume": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/ENTRY.json",
+      "ref": "e2e20249b1eb9387bad1a075f0f8151a02d94895",
+      "blob": "e093f605eb66055a9ae4a187aac700189ea4c343"
+    }
+  },
+  "tool": {
+    "path": "handoffs/T20/AUTONOMOUS-SELECTION-R13/receiver-pre-r1/integration/integration.js",
+    "ref": "5c7ca4664b55bde6b52209a92e876bec5b4dbcad",
+    "blob": "16256b29b25becd0546c47c8249fdab438896236"
+  },
+  "checks": {
+    "reusedReferences": true,
+    "firstApply": true,
+    "repeatNoOp": true,
+    "conflictRejected": true,
+    "wrongScopeRejected": true,
+    "danglingRejected": true,
+    "gameWriteRejected": true,
+    "storageTokens": true,
+    "terrainTokens": true,
+    "awardRetained": true,
+    "withdrawalBounded": true,
+    "priorUnchanged": true
+  },
+  "query": {
+    "question": "Which base energy research awards are retained from admitted knowledge, and which energy storage maximum/terrain declarations can be inspected from the new candidate increment?",
+    "admitted": {
+      "awards": [
+        {
+          "token": "buildings/energy/carbonium_powerplant",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/carbonium_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "buildings/energy/energy_connector",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_connector",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "buildings/energy/energy_storage",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/energy_storage",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "buildings/energy/plant_biomass_powerplant",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "buildings/energy/solar_panels",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/solar_panels",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "buildings/energy/wind_turbine",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/wind_turbine",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        },
+        {
+          "token": "items/loot/resources/biomass_plant_item",
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:relationship:research:award:basic_energy_production:items/loot/resources/biomass_plant_item",
+            "revision": "rb-r3-wiki-adoption-receiving-1"
+          }
+        }
+      ],
+      "scope": "selected historical registry, literal awards not effective unlock"
+    },
+    "candidate": {
+      "storage": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:2:storage-max",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "key": "storage-max",
+          "token": {
+            "resource": "\t\t\t\tresource \"energy\"",
+            "max": "\t\t\t\tmax \t \"10000\"",
+            "declaredToken": "10000"
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:2",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:3:storage-max",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "key": "storage-max",
+          "token": {
+            "resource": "\t\t\t\tresource \"energy\"",
+            "max": "\t\t\t\tmax \t \"20000\"",
+            "declaredToken": "20000"
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:3",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:4:storage-max",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "key": "storage-max",
+          "token": {
+            "resource": "\t\t\t\tresource \"energy\"",
+            "max": "\t\t\t\tmax \t \"40000\"",
+            "declaredToken": "40000"
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:4",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        }
+      ],
+      "terrain": [
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:0:exclude_terrain_types",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "key": "exclude_terrain_types",
+          "token": {
+            "raw": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\"",
+            "values": [
+              "magma_hot_ground",
+              "magma_very_hot_ground"
+            ]
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:0",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:1:exclude_terrain_types",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "key": "exclude_terrain_types",
+          "token": {
+            "raw": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\"",
+            "values": [
+              "magma_hot_ground",
+              "magma_very_hot_ground"
+            ]
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:1",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:2:exclude_terrain_types",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "key": "exclude_terrain_types",
+          "token": {
+            "raw": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\"",
+            "values": [
+              "magma_hot_ground",
+              "magma_very_hot_ground"
+            ]
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:2",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:3:exclude_terrain_types",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "key": "exclude_terrain_types",
+          "token": {
+            "raw": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\"",
+            "values": [
+              "magma_hot_ground",
+              "magma_very_hot_ground"
+            ]
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:3",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        },
+        {
+          "ref": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:observation:r12:4:exclude_terrain_types",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          },
+          "archive": "03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "key": "exclude_terrain_types",
+          "token": {
+            "raw": "\t\texclude_terrain_types \"magma_hot_ground,magma_very_hot_ground\"",
+            "values": [
+              "magma_hot_ground",
+              "magma_very_hot_ground"
+            ]
+          },
+          "qualification": "observed_candidate_projection_not_admitted_game",
+          "acquisitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:acquisition:r12-window:4",
+            "revision": "rb-r3-r12-integration-candidate-1"
+          }
+        }
+      ],
+      "scope": "observed candidate projections only; no effective Game inference"
+    },
+    "before": {
+      "candidateObservations": 0
+    },
+    "after": {
+      "candidateObservations": 10
+    },
+    "withdrawal": {
+      "withdrawnAcquisition": {
+        "scope": "riftbreaker",
+        "id": "riftbreaker:acquisition:r12-window:3",
+        "revision": "rb-r3-r12-integration-candidate-1"
+      },
+      "removed": [
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:observation:r12:3:exclude_terrain_types",
+          "revision": "rb-r3-r12-integration-candidate-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:observation:r12:3:storage-max",
+          "revision": "rb-r3-r12-integration-candidate-1"
+        }
+      ],
+      "retainedStorage": [
+        {
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "token": "10000"
+        },
+        {
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "token": "40000"
+        }
+      ],
+      "admittedAwardsUnchanged": 7
+    }
+  },
+  "limitations": [
+    "Same GPT separate retrieval from fixed artifacts; no fresh AI or local native reread. Only selected R3 registry and candidate increment validated; no full canonical graph or full schema validation.",
+    "Candidate overlay applied in memory; not production transactional storage or formal adoption. Withdrawal simulated, not actual source change; no canonical mutation. No generalized definition applicability expansion or effective gameplay.",
+    "Counts are observed records and selected references, not new native files, fully admitted claims or cost reduction. Historical snapshot and Steam snapshot remain distinct."
+  ],
+  "repair": "Initial candidate execution reference corrected in reconciled contribution; original preserved."
+}
