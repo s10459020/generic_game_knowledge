@@ -1,0 +1,121 @@
+{
+  "schema": "ggk.research.ktc.r2.composition-candidate",
+  "authority": "candidate, not R3 amendment",
+  "inputs": {
+    "generatedMap": {
+      "path": "handoffs/T21/KNOWLEDGE-TARGET-CONSTRUCTION-R2/receiver-r1/generated-map.json",
+      "ref": "1ad3114ea90ab2bc64dc34235887115976c9a8eb",
+      "blob": "9bfe84fa02dc8e4a6c452fcad42118c26976e494"
+    },
+    "tables": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/TABLES.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "81386e5d77dd729323b52e56712b0093fce832bd"
+    }
+  },
+  "composition": [
+    {
+      "from": "object",
+      "obligations": [
+        [
+          "property",
+          "applicable-property-definitions"
+        ],
+        [
+          "relationship",
+          "incoming-participant-roles"
+        ],
+        [
+          "relationship",
+          "outgoing-participant-roles"
+        ],
+        [
+          "mechanism",
+          "participating-mechanism-definitions"
+        ]
+      ]
+    },
+    {
+      "from": "property",
+      "obligations": [
+        [
+          "object",
+          "subject-identity"
+        ],
+        [
+          "definition",
+          "value-type-dimension-and-applicability"
+        ],
+        [
+          "mechanism",
+          "property-change-existence"
+        ]
+      ]
+    },
+    {
+      "from": "relationship",
+      "obligations": [
+        [
+          "object",
+          "participant-identity-and-type"
+        ],
+        [
+          "definition",
+          "role-cardinality-and-group"
+        ],
+        [
+          "mechanism",
+          "relation-creation-or-removal-existence"
+        ]
+      ]
+    },
+    {
+      "from": "mechanism",
+      "obligations": [
+        [
+          "object",
+          "parameter-and-participant-identity"
+        ],
+        [
+          "property",
+          "condition-and-constraint-values"
+        ],
+        [
+          "relationship",
+          "participant-role-bindings"
+        ],
+        [
+          "state",
+          "effect-variable-owner-and-type"
+        ]
+      ]
+    },
+    {
+      "from": "state",
+      "obligations": [
+        [
+          "definition",
+          "owner-value-invariants"
+        ],
+        [
+          "mechanism",
+          "initialization-and-transition-existence"
+        ]
+      ]
+    }
+  ],
+  "semantics": "Every generated obligation is a question/selector, not a required game feature. Unknown applicability remains open; finite closure for a specific verified subject/context or named app demand, not all possible game facts. Expand each existing seed once for this experiment; do not recursively expand speculative child into infinite guesses. Use new evidence or actual demand to justify next step. Mark typed parent relation as exploration, not hard prerequisite. Existing definition kind 'state' maps to game.state_definition. 'definition' means game.definition selector, not sixth knowledgeKind.",
+  "tableAdapter": {
+    "identity": "Observed table container path, archive, row key, source_line; no effective identity.",
+    "fieldRule": "Use all non-null top-level row field groups excluding key/source_line. Preserve nested group shape and exact field count; empty group remains present but semantics unknown.",
+    "relationshipProbe": "If a table row declares a nonempty array of role-like records, propose grouped relationship Definition, participants and cardinality to verify; never infer AND/OR or actual effect. For every row key, investigate same-pack subject identity only, no cross-pack borrowing. Do not claim all map/dictionary properties are relations.",
+    "mechanismProbe": "For any table-declared attribute group or association, propose conditional investigation of consumer, applicability, state effect; do not assert actual action. Existing evidence may close static target only.",
+    "sourceNeed": "Native table parent/key, full row order, exact occurrence and schema, consumer references and applicability; if no native context held, issue bounded request not fabricate source.search."
+  },
+  "dedup": "semantic target key excludes origin question; includes scope,snapshot,archive,kind,subjectSelector,definitionSelector,requiredQualification,context. Merge provenance as sorted set and preserve different contexts, qualifications and alternative group semantics. A shared target can serve multiple demands; satisfaction assessed per demand's required evidence and logic. Scope/proof changes create new target revision or distinct identity.",
+  "test": "Extend generated entity map using table source adapter and type-level composition only. Compare prospective group targets with actual table field inventory; count candidate groups, not new accepted knowledge. Test provenance union and evidence qualification isolation on two actual crafting-resource queries from R40.",
+  "limits": [
+    "Table adapter and role probes researcher-authored based on previously known source grammar, not a general parser or blinded discovery.",
+    "No independent AI, second game, runtime or formal adoption."
+  ]
+}
