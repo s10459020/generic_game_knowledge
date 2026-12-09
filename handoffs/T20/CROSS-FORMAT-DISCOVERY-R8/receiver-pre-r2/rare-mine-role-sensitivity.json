@@ -1,0 +1,289 @@
+{
+  "schema": "ggk.r5.r8.rare-mine-role-sensitivity.r1",
+  "input": {
+    "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+    "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+    "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+  },
+  "hypothesis": "Replace only three rare element mine rules in positive abstract reachability with one energy + one distinct named vein → corresponding output per alternative. This is a researcher-selected counterfactual, not evidence of engine behavior, field pairing or alternative semantics.",
+  "sourceRules": [
+    {
+      "id": "buildings/resources/rare_element_mine",
+      "i": [
+        "energy",
+        "uranium_ore_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "cobalt_vein"
+      ],
+      "o": [
+        "uranium_ore",
+        "palladium",
+        "titanium",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "buildings/resources/rare_element_mine_lvl_2",
+      "i": [
+        "energy",
+        "uranium_ore_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "cobalt_vein"
+      ],
+      "o": [
+        "uranium_ore",
+        "palladium",
+        "titanium",
+        "cobalt"
+      ]
+    },
+    {
+      "id": "buildings/resources/rare_element_mine_lvl_3",
+      "i": [
+        "energy",
+        "uranium_ore_vein",
+        "titanium_vein",
+        "palladium_vein",
+        "cobalt_vein"
+      ],
+      "o": [
+        "uranium_ore",
+        "palladium",
+        "titanium",
+        "cobalt"
+      ]
+    }
+  ],
+  "hypotheticalMapping": {
+    "uranium_ore_vein": "uranium_ore",
+    "titanium_vein": "titanium",
+    "palladium_vein": "palladium",
+    "cobalt_vein": "cobalt"
+  },
+  "enumerated": 32768,
+  "results": [
+    {
+      "goal": "supercoolant",
+      "minimal": [
+        [
+          "biomass_animal",
+          "titanium_vein"
+        ],
+        [
+          "biomass_plant",
+          "titanium_vein"
+        ],
+        [
+          "carbon_vein",
+          "titanium_vein"
+        ],
+        [
+          "energy",
+          "titanium_vein"
+        ],
+        [
+          "geothermal_vent",
+          "titanium_vein"
+        ],
+        [
+          "magma",
+          "titanium_vein"
+        ],
+        [
+          "morphium",
+          "titanium_vein"
+        ]
+      ]
+    },
+    {
+      "goal": "plasma",
+      "minimal": [
+        [
+          "biomass_animal",
+          "palladium_vein"
+        ],
+        [
+          "biomass_plant",
+          "palladium_vein"
+        ],
+        [
+          "carbon_vein",
+          "palladium_vein"
+        ],
+        [
+          "energy",
+          "palladium_vein"
+        ],
+        [
+          "geothermal_vent",
+          "mud_vein",
+          "titanium_vein"
+        ],
+        [
+          "geothermal_vent",
+          "palladium_vein"
+        ],
+        [
+          "magma",
+          "palladium_vein"
+        ],
+        [
+          "morphium",
+          "palladium_vein"
+        ]
+      ]
+    }
+  ],
+  "additionalFusionWitness": {
+    "seed": [
+      "geothermal_vent",
+      "mud_vein",
+      "titanium_vein"
+    ],
+    "witness": [
+      {
+        "rule": "buildings/energy/geothermal_powerplant",
+        "requires": [
+          "geothermal_vent"
+        ],
+        "added": [
+          "energy",
+          "mud"
+        ]
+      },
+      {
+        "rule": "buildings/main/communications_hub",
+        "requires": [
+          "energy"
+        ],
+        "added": [
+          "download"
+        ]
+      },
+      {
+        "rule": "buildings/resources/bio_condenser",
+        "requires": [
+          "mud_vein"
+        ],
+        "added": [
+          "sludge"
+        ]
+      },
+      {
+        "rule": "buildings/resources/carbonium_synthesizer",
+        "requires": [
+          "energy"
+        ],
+        "added": [
+          "carbonium"
+        ]
+      },
+      {
+        "rule": "buildings/resources/gas_filtering_plant",
+        "requires": [
+          "sludge",
+          "energy"
+        ],
+        "added": [
+          "flammable_gas"
+        ]
+      },
+      {
+        "rule": "buildings/resources/ironium_synthesizer",
+        "requires": [
+          "energy"
+        ],
+        "added": [
+          "steel"
+        ]
+      },
+      {
+        "rule": "buildings/resources/tower_ammunition_factory",
+        "requires": [
+          "energy",
+          "carbonium",
+          "steel"
+        ],
+        "added": [
+          "ammo_manufacturing"
+        ]
+      },
+      {
+        "rule": "buildings/resources/water_filtering_plant",
+        "requires": [
+          "energy",
+          "mud",
+          "sludge"
+        ],
+        "added": [
+          "water"
+        ]
+      },
+      {
+        "rule": "buildings/resources/rare_element_mine#hypothesis:titanium_vein",
+        "requires": [
+          "energy",
+          "titanium_vein"
+        ],
+        "added": [
+          "titanium"
+        ]
+      },
+      {
+        "rule": "buildings/main/armory",
+        "requires": [
+          "energy",
+          "carbonium",
+          "steel"
+        ],
+        "added": [
+          "consumables_manufacturing",
+          "player_ammo_manufacturing"
+        ]
+      },
+      {
+        "rule": "buildings/main/laboratory",
+        "requires": [
+          "energy",
+          "water"
+        ],
+        "added": [
+          "analysis"
+        ]
+      },
+      {
+        "rule": "buildings/resources/supercoolant_refinery",
+        "requires": [
+          "energy",
+          "titanium"
+        ],
+        "added": [
+          "supercoolant"
+        ]
+      },
+      {
+        "rule": "buildings/energy/fusion_powerplant",
+        "requires": [
+          "water",
+          "supercoolant"
+        ],
+        "added": [
+          "plasma"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "threeFamily": true,
+    "explicitAlternative": true,
+    "enumeration": true,
+    "supercoolant": true,
+    "plasma": true,
+    "fusionWitness": true,
+    "minimalWitness": true
+  },
+  "repair": "Initial expectation assumed 7 plasma alternatives; actual full enumeration yielded an eighth via fusion. Inspected witness and tested deletion of each seed. Corrected expectation; no input source changes.",
+  "decision": "Source role ambiguity materially changes five-token minimal seed sets to two-token sets and a separate three-token fusion alternative in model. Do not promote all-AND or split-OR result to actual gameplay; inspect native grouping, script consumers, building placement/resource requirements and source-visible selection. Reuse existing evidence first; no new dispatch while R8 pending. Keep raw source role tokens."
+}
