@@ -1,0 +1,857 @@
+{
+  "schema": "ggk.research.joint-output-and-overflow-policy",
+  "authority": "bounded conditional research, not R3 contribution",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/cyclic-multioutput-guide.json",
+    "ref": "753e3451633c4423be0ca62cb999b7bdb79fa1fe"
+  },
+  "assumptions": [
+    "Inherited synthetic event quantities, existing active equipment, holder and access assumptions. Serial events, finite stocks and caps; reject overflow vs explicitly discard overflow in named pools are counter-hypotheses, not actual game behavior. Each event applies all declared outputs. No actual operating time or unit proof.",
+    "Goals are terminal stock constraints, not invariants along path. Allowed mechanisms and horizon explicit. Breadth-first state search minimizes event count; no claim on resource-optimal paths beyond comparisons. If finite state search exhausts all reachable states, infeasible in that model only. State dedup ignores loss history for earliest reachability, so loss shown only for witness, not minimized."
+  ],
+  "policies": [
+    {
+      "scenario": {
+        "id": "fusion-cooutput-energy",
+        "start": {
+          "energy": 0,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 3000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100
+        },
+        "horizon": 2
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "infeasible_in_finite_model",
+      "steps": null,
+      "explored": 1
+    },
+    {
+      "scenario": {
+        "id": "fusion-cooutput-energy",
+        "start": {
+          "energy": 0,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 3000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100
+        },
+        "horizon": 2
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 2,
+      "witness": {
+        "s": {
+          "energy": 3000,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {
+          "energy": 500
+        },
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "geothermal-cooutput-mud",
+        "start": {
+          "energy": 0,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 0,
+          "mud": 0,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 3
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 99,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "geothermal_powerplant"
+        ],
+        "goal": {
+          "energy": 600
+        },
+        "horizon": 3
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "infeasible_in_finite_model",
+      "steps": null,
+      "explored": 1
+    },
+    {
+      "scenario": {
+        "id": "geothermal-cooutput-mud",
+        "start": {
+          "energy": 0,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 0,
+          "mud": 0,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 3
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 99,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "geothermal_powerplant"
+        ],
+        "goal": {
+          "energy": 600
+        },
+        "horizon": 3
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "conditional_found",
+      "steps": 3,
+      "explored": 4,
+      "witness": {
+        "s": {
+          "energy": 600,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 0,
+          "mud": 99,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {
+          "mud": 201
+        },
+        "trace": [
+          "geothermal_powerplant",
+          "geothermal_powerplant",
+          "geothermal_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "joint-output",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "joint-output",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "preserve-liquids",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "water": 100,
+          "supercoolant": 50
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "conditional_found",
+      "steps": 4,
+      "explored": 9,
+      "witness": {
+        "s": {
+          "energy": 1000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 6,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "ionizer",
+          "ionizer",
+          "ionizer",
+          "ionizer"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "preserve-liquids",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "water": 100,
+          "supercoolant": 50
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "conditional_found",
+      "steps": 4,
+      "explored": 9,
+      "witness": {
+        "s": {
+          "energy": 1000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 6,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "ionizer",
+          "ionizer",
+          "ionizer",
+          "ionizer"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "preserve-palladium",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "palladium": 10
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "preserve-palladium",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "palladium": 10
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "scenario": {
+        "id": "both-preserved",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "water": 100,
+          "supercoolant": 50,
+          "palladium": 10
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "reject-overflow",
+        "discard": []
+      },
+      "status": "not_found_within_horizon",
+      "steps": null,
+      "explored": 9,
+      "horizon": 4
+    },
+    {
+      "scenario": {
+        "id": "both-preserved",
+        "start": {
+          "energy": 2000,
+          "water": 100,
+          "supercoolant": 50,
+          "plasma": 0,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "cap": {
+          "energy": 10000,
+          "water": 400,
+          "supercoolant": 200,
+          "plasma": 400,
+          "mud": 2000,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 20
+        },
+        "allowed": [
+          "fusion_powerplant",
+          "ionizer"
+        ],
+        "goal": {
+          "energy": 1000,
+          "plasma": 100,
+          "water": 100,
+          "supercoolant": 50,
+          "palladium": 10
+        },
+        "horizon": 4
+      },
+      "policy": {
+        "id": "discard-mud-energy",
+        "discard": [
+          "mud",
+          "energy"
+        ]
+      },
+      "status": "not_found_within_horizon",
+      "steps": null,
+      "explored": 9,
+      "horizon": 4
+    }
+  ],
+  "jointGoals": [
+    {
+      "id": "energy",
+      "goal": {
+        "energy": 3000
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "id": "plasma",
+      "goal": {
+        "plasma": 100
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    },
+    {
+      "id": "joint",
+      "goal": {
+        "energy": 3000,
+        "plasma": 100
+      },
+      "status": "conditional_found",
+      "steps": 1,
+      "explored": 3,
+      "witness": {
+        "s": {
+          "energy": 5500,
+          "water": 0,
+          "supercoolant": 0,
+          "plasma": 100,
+          "mud": 400,
+          "sludge": 800,
+          "titanium": 10,
+          "palladium": 10,
+          "geothermal_vent": 0
+        },
+        "lost": {},
+        "trace": [
+          "fusion_powerplant"
+        ]
+      },
+      "minimalStepResults": 1
+    }
+  ],
+  "demands": [
+    {
+      "id": "cooutput_group",
+      "kind": "game.relationship",
+      "selector": "same converter occurrence, ordered jointly declared outputs",
+      "requiredQualification": "literal",
+      "consumers": [
+        "energy",
+        "plasma"
+      ],
+      "decision": "do not split a single producer declaration into unrelated mechanisms"
+    },
+    {
+      "id": "cooutput_effect",
+      "kind": "game.mechanism",
+      "selector": "actual joint output behavior, trigger, atomicity and per-output delivery",
+      "requiredQualification": "effective",
+      "consumers": [
+        "joint-goal",
+        "overflow"
+      ],
+      "decision": "one event may satisfy two goals only if both effects supported"
+    },
+    {
+      "id": "overflow_policy",
+      "kind": "game.mechanism",
+      "selector": "actual output overflow/discard/blocking and accessible holder",
+      "requiredQualification": "effective",
+      "consumers": [
+        "small-mud-buffer",
+        "energy-buffer"
+      ],
+      "decision": "required if co-output can fill its sink"
+    },
+    {
+      "id": "bootstrap",
+      "kind": "app.demand",
+      "selector": "initial accessible energy/liquid state, or independently executable producer",
+      "requiredQualification": "context-specific",
+      "consumers": [
+        "fusion-cycle"
+      ],
+      "decision": "separate net operating surplus from activation seed"
+    },
+    {
+      "id": "goal_retention",
+      "kind": "app.constraint",
+      "selector": "preserve named resource stock at goal state; distinguish final stock from throughout-route constraint",
+      "requiredQualification": "user-specified or explicit hypothesis",
+      "consumers": [
+        "alternative-selection"
+      ],
+      "decision": "different preferences change admissible providers"
+    }
+  ],
+  "conclusions": [
+    "One fusion event may cover two goal constraints; merge obligations by state effect and event identity, not only by resource or building name. Independent subgoal witnesses cannot be concatenated blindly; recompute aggregate withdrawals and state trajectory.",
+    "Protecting water/coolant favors ionizer; protecting palladium favors fusion. Both restrictions together eliminate both selected routes for the chosen initial state. Additional permitted mechanisms or altered initial stock can change answer.",
+    "An unwanted co-output may be a binding constraint for a desired output. Need effective output routing/overflow semantics when applicable, not simply a production ratio.",
+    "For loops, reason in strongly connected groups, identify an executable boundary seed, then use state search with simultaneous effect groups. Do not recursively consume its own future output as initial stock."
+  ]
+}
