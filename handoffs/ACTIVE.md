@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20 AUTONOMOUS-SELECTION-R13; autonomous research trial)
+- Fixed REQUEST `handoffs/T20/AUTONOMOUS-SELECTION-R13/REQUEST.md` @ `468e95b3a9942439848780ae7cd58e8e6572b0ad`, blob `ea277c80d244c777ac3ea19c9299c0198aad2367`; branch `handoff/arc-06`; return `handoffs/T20/AUTONOMOUS-SELECTION-R13/return/INDEX.json`.
+- R12 bounded review @838f08ad4f0caf6da96a2c78e854c11359edcdea: local research result useful, 8 windows/6 distinct native identities, selected claims omit terrain conditions, goal-level selection not yet evidenced. R13 lets Codex choose a substantive question within existing GGK game-knowledge Goal, assess usefulness/evidence/feasibility, adapt direction and judge sufficiency. No prescribed mechanism or target answer; review leads examples only.
+- Use fixed R12 operating candidate and existing legal static read-only sources; no new access, runtime, gameplay, restricted original publication, formal closure or release. User-triggered only. TWINMOD v2.6 remains adopted; reference v2.8 Planning methods, not automatic upgrade.
+
+## Previous ACTIVE history (R12 bounded return reviewed)
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20 LOCAL-RESEARCH-R12 bounded return)
 - Return commit [7b2b5099f9313ad0ba89a00bc69bf8861875cf47](https://github.com/s10459020/generic_game_knowledge/commit/7b2b5099f9313ad0ba89a00bc69bf8861875cf47), parent fixed REQUEST [32096731a315d70eb205d0083c7fba7eab2db674](https://github.com/s10459020/generic_game_knowledge/commit/32096731a315d70eb205d0083c7fba7eab2db674); branch `handoff/arc-06`; return `handoffs/T20/LOCAL-RESEARCH-R12/return/INDEX.json`.
 - Completed a connected local research increment: reused the prior bounded biomass credit path, read 8 new native building/research members, and returned a conditional biomass-item → biomass-powerplant → energy path with HQ/building-cost/storage/research/level-2 branch references. Native declarations, prior projections, conditional application result and engine unknowns remain separated.
