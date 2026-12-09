@@ -1,0 +1,437 @@
+{
+  "schema": "ggk.framework.grounded-witness-incremental.r1",
+  "inputs": {
+    "fixture": {
+      "commit": "4286c1ebc3cb07aa38f3b60d14258674a414131f",
+      "blob": "041831d80aca3172da4df2c9349e0cdc0fe13d53"
+    },
+    "prior": {
+      "commit": "dc4bad8edcf7bf9998fb9c19177edec9358cb364",
+      "blob": "e0bad5077f347f98542c15b0001b73d78f6a414f"
+    }
+  },
+  "results": [
+    {
+      "id": "add_titanium",
+      "oldFacts": 10,
+      "newFacts": 18,
+      "invalidated": [],
+      "retained": 10,
+      "proofChanges": [
+        "res:cobalt",
+        "res:palladium",
+        "res:plasma",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 104,
+      "incrementalScans": 21,
+      "initialRules": 3,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:cobalt",
+        "res:cobalt_vein",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:palladium",
+        "res:palladium_vein",
+        "res:plasma",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore",
+        "res:uranium_ore_vein"
+      ]
+    },
+    {
+      "id": "remove_titanium",
+      "oldFacts": 18,
+      "newFacts": 10,
+      "invalidated": [
+        "res:cobalt",
+        "res:palladium",
+        "res:plasma",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore"
+      ],
+      "retained": 10,
+      "proofChanges": [
+        "res:cobalt",
+        "res:palladium",
+        "res:plasma",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein",
+        "res:uranium",
+        "res:uranium_ore"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 92,
+      "incrementalScans": 15,
+      "initialRules": 15,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:cobalt_vein",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:palladium_vein",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:uranium_ore_vein"
+      ]
+    },
+    {
+      "id": "replace_semantics",
+      "oldFacts": 8,
+      "newFacts": 10,
+      "invalidated": [],
+      "retained": 8,
+      "proofChanges": [
+        "res:supercoolant",
+        "res:titanium"
+      ],
+      "semanticChanges": 15,
+      "evidenceRevisions": 0,
+      "fullScans": 110,
+      "incrementalScans": 21,
+      "initialRules": 12,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:supercoolant",
+        "res:titanium",
+        "res:titanium_vein"
+      ]
+    },
+    {
+      "id": "retract_hypothesis",
+      "oldFacts": 10,
+      "newFacts": 8,
+      "invalidated": [
+        "res:supercoolant",
+        "res:titanium"
+      ],
+      "retained": 8,
+      "proofChanges": [
+        "res:supercoolant",
+        "res:titanium"
+      ],
+      "semanticChanges": 15,
+      "evidenceRevisions": 0,
+      "fullScans": 92,
+      "incrementalScans": 6,
+      "initialRules": 6,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:titanium_vein"
+      ]
+    },
+    {
+      "id": "remove_single_producer",
+      "oldFacts": 11,
+      "newFacts": 11,
+      "invalidated": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:player_ammo_manufacturing",
+        "res:steel"
+      ],
+      "retained": 2,
+      "proofChanges": [
+        "res:energy"
+      ],
+      "semanticChanges": 1,
+      "evidenceRevisions": 0,
+      "fullScans": 94,
+      "incrementalScans": 86,
+      "initialRules": 65,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:biomass_plant",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:water"
+      ]
+    },
+    {
+      "id": "remove_family",
+      "oldFacts": 11,
+      "newFacts": 2,
+      "invalidated": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:player_ammo_manufacturing",
+        "res:steel"
+      ],
+      "retained": 2,
+      "proofChanges": [
+        "res:ammo_manufacturing",
+        "res:analysis",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:flammable_gas",
+        "res:player_ammo_manufacturing",
+        "res:steel"
+      ],
+      "semanticChanges": 3,
+      "evidenceRevisions": 0,
+      "fullScans": 84,
+      "incrementalScans": 63,
+      "initialRules": 63,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:biomass_plant",
+        "res:water"
+      ]
+    },
+    {
+      "id": "unrelated_seed",
+      "oldFacts": 7,
+      "newFacts": 8,
+      "invalidated": [],
+      "retained": 7,
+      "proofChanges": [
+        "res:unindexed_probe"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 92,
+      "incrementalScans": 0,
+      "initialRules": 0,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:unindexed_probe"
+      ]
+    },
+    {
+      "id": "evidence_revision",
+      "oldFacts": 8,
+      "newFacts": 8,
+      "invalidated": [],
+      "retained": 8,
+      "proofChanges": [],
+      "semanticChanges": 0,
+      "evidenceRevisions": 3,
+      "fullScans": 92,
+      "incrementalScans": 0,
+      "initialRules": 0,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "res:ammo_manufacturing",
+        "res:carbonium",
+        "res:consumables_manufacturing",
+        "res:download",
+        "res:energy",
+        "res:player_ammo_manufacturing",
+        "res:steel",
+        "res:titanium_vein"
+      ]
+    }
+  ],
+  "synthetic": [
+    {
+      "id": "cycle_unsupported",
+      "oldFacts": 3,
+      "newFacts": 0,
+      "invalidated": [
+        "a",
+        "b",
+        "s"
+      ],
+      "retained": 0,
+      "proofChanges": [
+        "a",
+        "b",
+        "s"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 4,
+      "incrementalScans": 4,
+      "initialRules": 4,
+      "match": true,
+      "grounded": true,
+      "truth": []
+    },
+    {
+      "id": "cycle_alternative",
+      "oldFacts": 4,
+      "newFacts": 3,
+      "invalidated": [
+        "a",
+        "b",
+        "s"
+      ],
+      "retained": 1,
+      "proofChanges": [
+        "a",
+        "b",
+        "s"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 6,
+      "incrementalScans": 6,
+      "initialRules": 4,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "a",
+        "b",
+        "t"
+      ]
+    },
+    {
+      "id": "any_alternative",
+      "oldFacts": 6,
+      "newFacts": 5,
+      "invalidated": [
+        "a",
+        "b",
+        "c",
+        "x"
+      ],
+      "retained": 2,
+      "proofChanges": [
+        "a",
+        "x"
+      ],
+      "semanticChanges": 0,
+      "evidenceRevisions": 0,
+      "fullScans": 2,
+      "incrementalScans": 2,
+      "initialRules": 2,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "a",
+        "b",
+        "c",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "id": "multi_output_remove",
+      "oldFacts": 5,
+      "newFacts": 3,
+      "invalidated": [
+        "b",
+        "c"
+      ],
+      "retained": 3,
+      "proofChanges": [
+        "b",
+        "c"
+      ],
+      "semanticChanges": 1,
+      "evidenceRevisions": 0,
+      "fullScans": 1,
+      "incrementalScans": 0,
+      "initialRules": 0,
+      "match": true,
+      "grounded": true,
+      "truth": [
+        "a",
+        "x",
+        "z"
+      ]
+    }
+  ],
+  "stress": {
+    "count": 96,
+    "match": 96,
+    "seed": 1729,
+    "fullScans": 9581,
+    "incrementalScans": 1297
+  },
+  "cost": {
+    "full": 760,
+    "incremental": 212
+  },
+  "checks": {
+    "eightMatch": true,
+    "grounded": true,
+    "singleProducerRetained": true,
+    "familyRemoved": true,
+    "metadataOnlyNoRecompute": true,
+    "unrelatedNoRecompute": true,
+    "synthetic": true,
+    "cycleNoSupport": true,
+    "cycleGrounded": true,
+    "stress": true
+  },
+  "limits": [
+    "Positive finite rules and TRUE seeds only; explicit false conflicts rejected by propagation, unknown omitted, no temporal/numeric/negation or complete alternatives enumeration. One grounded witness per derived atom, rederive through alternative producer index; not all evidence supports persisted. Metadata-only changes are safe for truth ONLY when qualification changes do not change admissibility in the supplied rule set. Evidence references resolve via current rule ID; consumer provenance review still required.",
+    "Rule condition evaluations counted; full/index construction, reverse proof traversal, validation, sorting, storage and transfer costs excluded. Full and incremental share witness evaluator; reference sweep is independent scheduling only. Controlled model edits and synthetic cases, no actual game changes/native reread. Stress deterministic generated cases not proof for all graphs. No canonical adoption."
+  ],
+  "tool": {
+    "commit": "6f91862148278684e1d2cb94fe51a72725693b3e",
+    "blob": "32be4dbb2f5b55b2aa00261a4fa894fdde466b49"
+  }
+}
