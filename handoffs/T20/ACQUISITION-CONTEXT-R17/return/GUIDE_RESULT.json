@@ -1,0 +1,28 @@
+{
+  "schema": "ggk.t20.acquisition_context_r17.guide_result",
+  "status": "conditional_source_result_not_effective_game_truth",
+  "question": "Given the selected target item and an explicit assumption that the source-visible ferdonite research/selection context is active, what can the Guide say about its route?",
+  "assumptions": [
+    "snapshot steam:780310:22623738",
+    "target item is the selected crafting-table item",
+    "research/selection state is an explicit assumption, not observed runtime state",
+    "a named loot or treasure parent is a candidate source context"
+  ],
+  "answer": {
+    "demand": {
+      "resource": "ferdonite",
+      "role": "ResearchCost",
+      "count": "2000.000",
+      "source": "packs/00_win_data.zip::scripts/blueprint_tables/crafting_table.dat target parent"
+    },
+    "candidate_routes": [
+      "loot-table parent props/cactus/anemone_big_01_skin2 contains shard_ferdonite_item with source-visible fields and condition has_research resource_handling_ferdonite",
+      "treasure definitions contain shard_ferdonite_item with named medium/small lvl1 min/max/package declarations",
+      "research_tree contains resource_handling_ferdonite and a ResearchAward blueprint shard_ferdonite_item"
+    ],
+    "credit_boundary": "shard ResourceComponent points to resource_name/ferdonite, item_bp shard_ferdonite and resource_giver.lua; PlayerService credit remains an engine/player-service boundary"
+  },
+  "result": "The Guide may present a conditional source route and explicit demand/context fields; it must not claim obtainability, unlock, parent selection, chance success, payment, or collection.",
+  "distinct_from_r16": "R16 named resource entry points and counts; R17 resolves one selected item's parent roles and conditional context."
+}
+

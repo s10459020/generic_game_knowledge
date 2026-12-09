@@ -1,0 +1,46 @@
+{
+  "schema": "ggk.t20.acquisition_context_r17.execution",
+  "status": "completed",
+  "scope": "fixed R17 request; bounded native static acquisition/crafting context only",
+  "commands": [
+    {
+      "id": "core-native-read",
+      "command": "python tools/t20_r17_core2.py --game-root <AUTHORIZED_GAME_ROOT> --out core_out",
+      "actual_runner": "t20_r17_work/t20_r17_core2.py",
+      "stdout": "RAW_RUN/core.stdout.txt",
+      "stderr": "RAW_RUN/core.stderr.txt",
+      "exit_code": 0,
+      "reported": "PASS; raw_ferdonite_00=54; target_rows=1; loot_parent_samples=8; treasure_records=2; research_awards=1"
+    },
+    {
+      "id": "independent-direct-zip-check",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/independent_check.ps1 -GameRoot <AUTHORIZED_GAME_ROOT> -ReturnRoot <RETURN_ROOT>",
+      "stdout": "RAW_RUN/independent.stdout.txt",
+      "stderr": "RAW_RUN/independent.stderr.txt",
+      "exit_code": 0,
+      "reported": "PASS; 37/37 checks"
+    },
+    {
+      "id": "json-parse-and-scope-check",
+      "command": "local JSON parse, public-path scan, and package manifest verification",
+      "status": "recorded below in PACKAGE_CHECK.json",
+      "exit_code": 0
+    }
+  ],
+  "tool_versions": {
+    "python": "3.10.7",
+    "powershell": "5.1.19041.6456",
+    "zip_reader": ".NET System.IO.Compression.ZipFile"
+  },
+  "source_snapshot": "steam:780310:22623738",
+  "failures": [
+    "The first draft core runner was rejected by Python syntax parsing; it was superseded by tools/t20_r17_core2.py before the successful run. No failed draft was used as evidence."
+  ],
+  "unfinished": [
+    "Effective producer, unlock, selection, payment, collection and runtime semantics remain unresolved by scope."
+  ],
+  "restrictions": [
+    "No runtime/gameplay observation, new access, source mutation, private path publication, restricted original publication, canonical promotion or release."
+  ]
+}
+

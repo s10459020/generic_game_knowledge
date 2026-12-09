@@ -1,0 +1,30 @@
+{
+  "schema": "ggk.t20.acquisition_context_r17.package_check",
+  "status": "PASS",
+  "required_artifacts": [
+    "INDEX.json",
+    "STRUCTURAL_EVIDENCE.json",
+    "SEARCH_RESULTS.json",
+    "GUIDE_RESULT.json",
+    "CONTRIBUTION.json",
+    "RESULT.json",
+    "INDEPENDENT_CHECK.json",
+    "EXECUTION.json",
+    "REUSE_TRACE.json",
+    "RAW_RUN/core.stdout.txt",
+    "RAW_RUN/core.stderr.txt",
+    "RAW_RUN/independent.stdout.txt",
+    "RAW_RUN/independent.stderr.txt",
+    "tools/t20_r17_core2.py",
+    "tools/independent_check.ps1"
+  ],
+  "checks": [
+    {"id": "required-artifacts", "pass": true, "detail": "15/15 required artifacts present"},
+    {"id": "json-parse", "pass": true, "detail": "10/10 JSON artifacts parse as UTF-8 JSON"},
+    {"id": "private-path-scan", "pass": true, "detail": "0 matches for authorized local path markers in return payload"},
+    {"id": "restricted-original-scan", "pass": true, "detail": "no native archive or unrestricted original payload included"},
+    {"id": "independent-check", "pass": true, "detail": "INDEPENDENT_CHECK.json reports 37/37 PASS"}
+  ],
+  "failures": []
+}
+

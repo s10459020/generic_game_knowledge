@@ -1,0 +1,226 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:r17-acquisition-context-candidate",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "digest": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "frameworkRevision": "AI-Native-R3",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "status": "candidate_not_canonical",
+  "changes": {
+    "source": {
+      "source.locator": [
+        {
+          "id": "riftbreaker:locator:r17:ferdonite:crafting-target",
+          "kind": "source.locator",
+          "scope": "riftbreaker",
+          "status": "ok",
+          "qualification": "native structural projection",
+          "content": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/blueprint_tables/crafting_table.dat",
+            "selector": "target item and ResearchCost parent",
+            "line_role": "resource=ferdonite; count=2000.000"
+          }
+        },
+        {
+          "id": "riftbreaker:locator:r17:ferdonite:loot-parent",
+          "kind": "source.locator",
+          "scope": "riftbreaker",
+          "status": "ok",
+          "qualification": "candidate parent context",
+          "content": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/blueprint_tables/loot_table.dat",
+            "parent": "props/cactus/anemone_big_01_skin2",
+            "item": "items/loot/resources/shard_ferdonite_item"
+          }
+        },
+        {
+          "id": "riftbreaker:locator:r17:ferdonite:treasure",
+          "kind": "source.locator",
+          "scope": "riftbreaker",
+          "status": "ok",
+          "qualification": "candidate treasure declaration",
+          "content": {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/items/loot/treasures/treasure_ferdonite.ent",
+            "item": "items/loot/resources/shard_ferdonite_item"
+          }
+        },
+        {
+          "id": "riftbreaker:locator:r17:ferdonite:research",
+          "kind": "source.locator",
+          "scope": "riftbreaker",
+          "status": "ok",
+          "qualification": "research award declaration",
+          "content": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "research_name": "gui/menu/research/name/resource_handling_ferdonite",
+            "award": "items/loot/resources/shard_ferdonite_item"
+          }
+        }
+      ],
+      "source.acquisition": [
+        {
+          "id": "riftbreaker:acquisition:r17:ferdonite-context",
+          "kind": "source.acquisition",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "conditional source route; not effective acquisition",
+          "content": {
+            "target": "items/skills/damage_trail_cryo_extreme_item",
+            "routes": [
+              "loot_parent",
+              "treasure_component",
+              "research_award"
+            ],
+            "boundary": "producer/selection/unlock/collection unknown"
+          }
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.observation": [
+        {
+          "id": "riftbreaker:observation:r17:raw-vs-selected",
+          "kind": "analyze.observation",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "role-classified structural observation",
+          "content": {
+            "raw_occurrences": "ResearchCost occurrences",
+            "prior_selected_cost_rows": {
+              "ferdonite": {
+                "packs/00_win_data.zip": 20,
+                "packs/02_win_data.zip": 20,
+                "packs/03_win_data.zip": 22
+              },
+              "hazenite": {
+                "packs/00_win_data.zip": 28,
+                "packs/02_win_data.zip": 30,
+                "packs/03_win_data.zip": 29
+              },
+              "rhodonite": {
+                "packs/00_win_data.zip": 25,
+                "packs/02_win_data.zip": 25,
+                "packs/03_win_data.zip": 23
+              },
+              "tanzanite": {
+                "packs/00_win_data.zip": 20,
+                "packs/02_win_data.zip": 20,
+                "packs/03_win_data.zip": 20
+              }
+            },
+            "policy": "do not substitute denominators"
+          }
+        }
+      ],
+      "analyze.rule": [
+        {
+          "id": "riftbreaker:rule:r17:conditional-route",
+          "kind": "analyze.rule",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "candidate rule",
+          "content": {
+            "if": [
+              "target item has ResearchCost ferdonite",
+              "named source parent/treasure/research context is explicitly assumed active"
+            ],
+            "then": "return conditional_source_route_visible",
+            "else": "insufficient_evidence",
+            "failurePolicy": "unknown; no runtime claim"
+          }
+        }
+      ],
+      "analyze.claim": [
+        {
+          "id": "riftbreaker:claim:r17:guide-boundary",
+          "kind": "analyze.claim",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "qualified",
+          "content": {
+            "claim": "R17 supplies parent/context evidence for one selected crafting demand, but not obtainable-resource truth",
+            "notClaimed": [
+              "unlock",
+              "drop success",
+              "availability",
+              "payment",
+              "collection"
+            ]
+          }
+        }
+      ]
+    },
+    "game": {
+      "game.definition": [
+        {
+          "id": "riftbreaker:definition:r17:conditional-resource-route",
+          "kind": "game.definition",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "candidate_pending_acceptance",
+          "content": {
+            "definition": "conditional source route from named loot/treasure/research context to a resource item",
+            "effectiveSemantics": "unknown",
+            "sourceRef": "R17 STRUCTURAL_EVIDENCE and GUIDE_RESULT"
+          }
+        }
+      ]
+    },
+    "app": {
+      "app.question": [
+        {
+          "id": "riftbreaker:question:r17:selected-crafting-context",
+          "kind": "app.question",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "candidate",
+          "content": {
+            "target": "items/skills/damage_trail_cryo_extreme_item",
+            "question": "What source context is required before discussing this selected crafting item's ferdonite demand?"
+          }
+        }
+      ],
+      "app.result": [
+        {
+          "id": "riftbreaker:result:r17:selected-crafting-context",
+          "kind": "app.result",
+          "scope": "riftbreaker",
+          "status": "candidate",
+          "qualification": "conditional",
+          "content": {
+            "resultRef": "GUIDE_RESULT.json",
+            "answerKind": "conditional_source_result_not_effective_game_truth"
+          }
+        }
+      ]
+    }
+  },
+  "unresolvedRefs": [
+    "effective producer/selection",
+    "research unlock execution",
+    "loot chance/amount semantics",
+    "collection/payment/runtime identity"
+  ],
+  "verificationRefs": [
+    {
+      "location": "handoffs/T20/ACQUISITION-CONTEXT-R17/return/INDEPENDENT_CHECK.json",
+      "selector": "substantive parent/role checks"
+    }
+  ],
+  "executionRecordRef": "handoffs/T20/ACQUISITION-CONTEXT-R17/return/EXECUTION.json"
+}
+
