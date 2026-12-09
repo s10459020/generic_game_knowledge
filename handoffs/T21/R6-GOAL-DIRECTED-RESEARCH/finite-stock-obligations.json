@@ -1,0 +1,973 @@
+{
+  "research": "Finite net stock replenishment obligations between first and second basic producers",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/initial-budget-frontiers.json",
+    "ref": "b06812a1d023e84af84a1d5591fc400d934286a5"
+  },
+  "assumptions": "HQ present and energy available. Literal default cost interpreted as spendable amount. First producer can deliver indicated NET stock to the relevant account; no other cost/consumption, time, unlock or operation asserted. Minimum net new stock over ordered pairs of selected root producers. No other initial acquisition route.",
+  "cases": [
+    {
+      "env": [],
+      "seed": [
+        50,
+        0
+      ],
+      "options": [],
+      "best": null
+    },
+    {
+      "env": [],
+      "seed": [
+        100,
+        0
+      ],
+      "options": [],
+      "best": null
+    },
+    {
+      "env": [],
+      "seed": [
+        500,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/ironium_synthesizer",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "producedResource": "steel",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [],
+      "seed": [
+        0,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [],
+      "seed": [
+        250,
+        250
+      ],
+      "options": [],
+      "best": null
+    },
+    {
+      "env": [],
+      "seed": [
+        500,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            0,
+            500
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          500,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        50,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        100,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 450,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 450,
+        "remainingAfterFirst": [
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        500,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 50,
+        "remainingAfterFirst": [
+          450,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        0,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        250,
+        250
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 300,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 300,
+        "remainingAfterFirst": [
+          200,
+          250
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein"
+      ],
+      "seed": [
+        500,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            0,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          500,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        50,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "producedResource": "steel",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        100,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "producedResource": "steel",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        500,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/ironium_synthesizer",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "producedResource": "steel",
+        "requiredNetNewStock": 500,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        0,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/steel_factory",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 50,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        250,
+        250
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 250,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_synthesizer",
+        "producedResource": "steel",
+        "requiredNetNewStock": 250,
+        "remainingAfterFirst": [
+          200,
+          250
+        ]
+      }
+    },
+    {
+      "env": [
+        "iron_vein"
+      ],
+      "seed": [
+        500,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            0,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          500,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        50,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_factory",
+        "second": "buildings/resources/steel_factory",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 50,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        100,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_factory",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 450,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            50,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "producedResource": "steel",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        500,
+        0
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_factory",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            450,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "producedResource": "steel",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          450,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        0,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 500,
+          "remainingAfterFirst": [
+            0,
+            0
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/steel_factory",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 50,
+        "remainingAfterFirst": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        250,
+        250
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_factory",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 250,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 300,
+          "remainingAfterFirst": [
+            200,
+            250
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/steel_factory",
+        "second": "buildings/resources/carbonium_factory",
+        "producedResource": "steel",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          200,
+          250
+        ]
+      }
+    },
+    {
+      "env": [
+        "carbon_vein",
+        "iron_vein"
+      ],
+      "seed": [
+        500,
+        500
+      ],
+      "options": [
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_synthesizer",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            500,
+            0
+          ]
+        },
+        {
+          "first": "buildings/resources/ironium_synthesizer",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            0,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_synthesizer",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/steel_factory",
+          "second": "buildings/resources/carbonium_factory",
+          "producedResource": "steel",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/steel_factory",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 0,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        },
+        {
+          "first": "buildings/resources/carbonium_factory",
+          "second": "buildings/resources/ironium_synthesizer",
+          "producedResource": "carbonium",
+          "requiredNetNewStock": 50,
+          "remainingAfterFirst": [
+            450,
+            500
+          ]
+        }
+      ],
+      "best": {
+        "first": "buildings/resources/carbonium_synthesizer",
+        "second": "buildings/resources/ironium_synthesizer",
+        "producedResource": "carbonium",
+        "requiredNetNewStock": 0,
+        "remainingAfterFirst": [
+          500,
+          0
+        ]
+      }
+    }
+  ],
+  "knowledgeImplications": [
+    "A production Relationship alone does not imply a state balance increase. To support a Guide, require a credited net stock effect on the same holder used by the construction payment, then compare actual balance with cost.",
+    "A capacity, quantity and time model is needed only if completion time or operational feasibility matters; for structural stock threshold question a bounded conditional answer is sufficient.",
+    "Distinguish resource token identity, resource holder, payment transition, producer activation, delivery/credit and cumulative net stock. A rate is unnecessary to calculate the conditional threshold itself."
+  ]
+}
