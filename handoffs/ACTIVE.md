@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 RESOURCE-GROUP-SEMANTICS-R25)
+- Fixed REQUEST `handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/REQUEST.md` @ `8ea31c85d66f7688b9ad3dee6d3780a1e9ea1964`, blob `775022ddc5a80b108db0ae28334e16c8acd57987`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/return/INDEX.json`.
+- R24 closure @81e5a905f552db7f0ef33a8e95a1cd416cf4adc1, payload @e7090f97c3b85a7d3c7517a9537a77843f0d2092 received. Receiver @edc1918f1ad65020c6b2166c7515d3f9a09da81f: 11 identities and 10 selected file fingerprints, 10 corroborated literal bodies, one reported bounded scan; non-R3 selector kind, participant and claim-content shape rejected. R24 retired as engineering delivery, no canonical admission or effective result. Narrow regression gate @80de894959f8d64c7cebdb2a105870241ba27635, replay @c711a05e72e1e40768725528e0cee93f8d55cde3 (101 accepted shapes pass, 12 R24 records rejected).
+- R25 prioritizes multi-input/output native group semantics, selected complementary new question, precise R3 shape plus separate evidence and reference validation. Parallel GPT research continues with milestone synchronization. Library GGK R5, AI-Native R3, TWINMOD v2.6; authorized static read-only, user-triggered only. No gameplay/runtime, canonical mutation, formal closure, new access or release.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20/T21 NATIVE-CONTEXT-AUTONOMY-R24 returned)
 - Fixed REQUEST: `handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/REQUEST.md` @ `4003260115fa814fec1e3554e6678bfc56bd6b48`; branch `handoff/arc-06`; return: `handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/INDEX.json`.
 - Final return readback verified at closure commit `81e5a905f552db7f0ef33a8e95a1cd416cf4adc1`, with payload commit `e7090f97c3b85a7d3c7517a9537a77843f0d2092`.
