@@ -1,0 +1,58 @@
+{
+  "context_separation": {
+    "established": false,
+    "method": "bounded independent static validation under the fixed REQUEST",
+    "reason": "This continuation is in the same Codex conversation and has prior R10 history; no independent-context acceptance is claimed."
+  },
+  "final_result": {
+    "not": "global source/game absence",
+    "producerIds_empty_means": "candidate index has no producer row",
+    "source_refs": [
+      "packs/00_win_data.zip::entities/items/loot/resources/biomass_plant.ent:16-19",
+      "packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat:652-658",
+      "packs/03_win_data.zip::scripts/blueprint_tables/loot_table.dat:667-673"
+    ],
+    "status": "unknown_not_absent"
+  },
+  "initial_conditions": {
+    "candidate_status": "candidate_read_only",
+    "indexed_consumerIds": [
+      "buildings/energy/plant_biomass_powerplant",
+      "buildings/energy/plant_biomass_powerplant_lvl_2",
+      "buildings/energy/plant_biomass_powerplant_lvl_3",
+      "buildings/resources/bio_composter",
+      "buildings/resources/bio_composter_lvl_2",
+      "buildings/resources/bio_composter_lvl_3"
+    ],
+    "indexed_producerIds": [],
+    "projection_index_atom": "res:biomass_plant"
+  },
+  "initial_result": {
+    "promote_no_producer_claim": false,
+    "qualified_observation": "The candidate index lists no producerIds for res:biomass_plant; this is not a global absence claim.",
+    "source_check_plan": [
+      "Read packs/00_win_data.zip::entities/items/loot/resources/biomass_plant.ent and verify the native resource item declaration.",
+      "Read bounded parent blocks in packs/00_win_data.zip::scripts/blueprint_tables/loot_table.dat for a concrete biomass_plant_item LootItem declaration.",
+      "Keep item declaration/loot declaration separate from effective world production, availability, rates and engine effects."
+    ],
+    "status": "unknown_not_absent"
+  },
+  "qualification": "initial independent question/result only; not canonical R3 admission and not independent-context acceptance",
+  "question": "Can projection.index producerIds=[] for res:biomass_plant be promoted to the claim that no native producer/acquisition path exists?",
+  "reason": "The indexed candidate model exposes a concrete empty producer list, while R3 explicitly requires unknown_not_absent and source evidence is available for a bounded check.",
+  "saved_before_historical_verification": true,
+  "schema": "ggk.t09.independent_resume_r11.initial_question_result",
+  "source_context": {
+    "entry": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/ENTRY.json@e2e20249b1eb9387bad1a075f0f8151a02d94895",
+    "projection": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/knowledge-projection.json@ef3c2e16bd3800357a3605074db0965bc3b22423",
+    "projection_revision": "resume-candidate-r1",
+    "scope": "riftbreaker",
+    "snapshot": "steam:780310:22623738"
+  },
+  "source_observation_after_check": {
+    "biomass_plant_item": "direct ResourceComponent declaration",
+    "claim_boundary": "these observations do not prove complete producer coverage or world effect",
+    "loot_table_00": "direct LootItem parent block",
+    "loot_table_03": "direct LootItem parent block"
+  }
+}

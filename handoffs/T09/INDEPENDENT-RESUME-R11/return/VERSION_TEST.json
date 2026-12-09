@@ -1,0 +1,149 @@
+{
+  "checks": [
+    {
+      "detail": "fixed scope/snapshot",
+      "name": "scope:snapshot",
+      "passed": true
+    },
+    {
+      "detail": "old r1 record remains historical",
+      "name": "revision:old-retained",
+      "passed": true
+    },
+    {
+      "detail": "new r2 record is qualified and keeps effective unknown",
+      "name": "revision:new-supported",
+      "passed": true
+    },
+    {
+      "detail": "two dependent active selections swap r1 -> r2",
+      "name": "active:dependency-swap",
+      "passed": true
+    },
+    {
+      "detail": "old selections absent from activeAfter",
+      "name": "active:old-withdrawn",
+      "passed": true
+    },
+    {
+      "detail": "unrelated and variant selections unchanged",
+      "name": "active:unrelated-preserved",
+      "passed": true
+    },
+    {
+      "detail": "00/03 same-name records remain separate",
+      "name": "archive:separate",
+      "passed": true
+    },
+    {
+      "detail": "unindexed selector is unknown, not false",
+      "name": "missing:unknown",
+      "passed": true
+    },
+    {
+      "detail": "wrong scope rejected",
+      "name": "wrong:scope",
+      "passed": true
+    },
+    {
+      "detail": "wrong snapshot rejected",
+      "name": "wrong:snapshot",
+      "passed": true
+    },
+    {
+      "detail": "withdrawn old revision not selected",
+      "name": "withdrawn:old-selection",
+      "passed": true
+    },
+    {
+      "detail": "zero returned lines cannot support derived claim",
+      "name": "missing:evidence",
+      "passed": true
+    },
+    {
+      "detail": "native plant member hash",
+      "name": "source:plant-hash",
+      "passed": true
+    },
+    {
+      "detail": "00/03 loot-table hashes",
+      "name": "source:loot-hashes",
+      "passed": true
+    },
+    {
+      "detail": "type_produced line located",
+      "name": "source:plant-token",
+      "passed": true
+    },
+    {
+      "detail": "bounded parent block token located",
+      "name": "source:loot-token",
+      "passed": true
+    }
+  ],
+  "control": {
+    "blob": "d9116e05222b40a445082a54f58b6494271a59a6",
+    "candidate_not_canonical": true,
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-r2/framework-evidence-version/verification.json",
+    "ref": "249a0785bd913dea358d4255d738b0d91a257c21"
+  },
+  "dependency": {
+    "new": {
+      "archive": "00",
+      "id": "harvest-interpretation",
+      "qualification": "supported",
+      "revision": "r2",
+      "value": {
+        "effective": "unknown",
+        "role": "script_default",
+        "token": "1"
+      }
+    },
+    "new_view": {
+      "archive": "00",
+      "id": "harvest-view",
+      "qualification": "supported",
+      "revision": "r2",
+      "value": {
+        "effective": "unknown",
+        "role": "script_default"
+      }
+    },
+    "old": {
+      "archive": "00",
+      "id": "harvest-interpretation",
+      "qualification": "candidate",
+      "revision": "r1",
+      "value": {
+        "role": "explicit_drone_field",
+        "token": "1"
+      }
+    },
+    "old_view": {
+      "archive": "00",
+      "id": "harvest-view",
+      "qualification": "candidate",
+      "revision": "r1",
+      "value": {
+        "role": "explicit_drone_field"
+      }
+    }
+  },
+  "failed": 0,
+  "limitations": [
+    "This is a controlled candidate copy; canonical manifests and source were not changed.",
+    "Supported is source/projection qualification only; effective gameplay remains unknown.",
+    "The same Codex conversation means no independent AI-context acceptance."
+  ],
+  "method": "fresh controlled copy; independently compared activeBefore/activeAfter, exact scope/snapshot, revision records, unrelated variant selections, unknown and missing-evidence cases",
+  "passed": 16,
+  "result": {
+    "active_change_bounded": true,
+    "missing_evidence_rejected": true,
+    "old_revision_historical": true,
+    "status": "PASS",
+    "unknown_not_absent": true,
+    "wrong_context_rejected": true
+  },
+  "schema": "ggk.t09.independent_resume_r11.version_test"
+}

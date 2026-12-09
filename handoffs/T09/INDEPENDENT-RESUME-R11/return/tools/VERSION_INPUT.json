@@ -1,0 +1,36 @@
+{
+  "schema": "ggk.t09.r11.controlled_version_input.compact",
+  "source": {
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-r2/framework-evidence-version/verification.json",
+    "ref": "249a0785bd913dea358d4255d738b0d91a257c21",
+    "blob": "d9116e05222b40a445082a54f58b6494271a59a6"
+  },
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "status": "candidate_not_canonical",
+  "activeBefore": [
+    ["drone-wiring","r1","00"], ["harvester-default","r1","00"],
+    ["harvest-interpretation","r1","00"], ["harvest-view","r1","00"],
+    ["credit-call","r1","00"], ["loot-declaration-0","r1","00"],
+    ["loot-declaration-1","r1","03"], ["carbon-base-declaration","r1","00"],
+    ["carbon-base-declaration","r1","03"]
+  ],
+  "activeAfter": [
+    ["drone-wiring","r1","00"], ["harvester-default","r1","00"],
+    ["harvest-interpretation","r2","00"], ["harvest-view","r2","00"],
+    ["credit-call","r1","00"], ["loot-declaration-0","r1","00"],
+    ["loot-declaration-1","r1","03"], ["carbon-base-declaration","r1","00"],
+    ["carbon-base-declaration","r1","03"]
+  ],
+  "records": [
+    {"id":"harvest-interpretation","revision":"r1","archive":"00","qualification":"candidate","value":{"role":"explicit_drone_field","token":"1"}},
+    {"id":"harvest-interpretation","revision":"r2","archive":"00","qualification":"supported","value":{"role":"script_default","token":"1","effective":"unknown"}},
+    {"id":"harvest-view","revision":"r1","archive":"00","qualification":"candidate","value":{"role":"explicit_drone_field"}},
+    {"id":"harvest-view","revision":"r2","archive":"00","qualification":"supported","value":{"role":"script_default","effective":"unknown"}},
+    {"id":"credit-call","revision":"r1","archive":"00","qualification":"supported","value":{"role":"source_call","effective":"unknown"}},
+    {"id":"loot-declaration-0","revision":"r1","archive":"00","qualification":"candidate","value":{"role":"executor_report","returnedLines":0},"source":{"member":"scripts/blueprint_tables/loot_table.dat","claimedRange":[652,658],"returnedLines":0}},
+    {"id":"loot-declaration-1","revision":"r1","archive":"03","qualification":"candidate","value":{"role":"executor_report","returnedLines":0},"source":{"member":"scripts/blueprint_tables/loot_table.dat","claimedRange":[667,673],"returnedLines":0}},
+    {"id":"carbon-base-declaration","revision":"r1","archive":"00","qualification":"supported","value":{"role":"source_diff","initialAmount":null,"qualification":"not asserted absent globally"}},
+    {"id":"carbon-base-declaration","revision":"r1","archive":"03","qualification":"supported","value":{"role":"source_diff","initialAmount":"750","qualification":"added block in selected 03 variant"}}
+  ]
+}
