@@ -1,0 +1,2701 @@
+{
+  "schema": "ggk.t20.tech_provider_r19.consumption",
+  "question": "Which gas-preparation provider declarations are grounded by the saved candidate records for this changed initial research set?",
+  "input": {
+    "schema": "ggk.t20.tech_provider_r19.consumption_input",
+    "scenario": "gas_bootstrap_changed",
+    "selectedVariant": "04",
+    "completedResearch": [
+      "gui/menu/research/name/buildings_handling",
+      "gui/menu/research/name/basic_energy_production",
+      "gui/menu/research/name/gas_energy_lvl1"
+    ],
+    "questionVariant": "same saved records with a changed initial completed-research set"
+  },
+  "usedKnowledgeRefs": [
+    "riftbreaker:r19:gap:effective-availability",
+    "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+    "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+    "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+    "riftbreaker:r19:observation:00-bio_condenser-bio_condenser",
+    "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_2",
+    "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_3",
+    "riftbreaker:r19:observation:00-gas_extractor-gas_extractor",
+    "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2",
+    "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3",
+    "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+    "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+    "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+    "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+    "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+    "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+    "riftbreaker:r19:observation:03-bio_composter-bio_composter",
+    "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_2",
+    "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_3",
+    "riftbreaker:r19:observation:03-bio_condenser-bio_condenser",
+    "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_2",
+    "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_3",
+    "riftbreaker:r19:observation:03-gas_extractor-gas_extractor",
+    "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_2",
+    "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_3",
+    "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant",
+    "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_2",
+    "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_3",
+    "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant",
+    "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_2",
+    "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_3",
+    "riftbreaker:r19:observation:04-bio_composter-bio_composter",
+    "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_2",
+    "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_3",
+    "riftbreaker:r19:observation:04-bio_condenser-bio_condenser",
+    "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_2",
+    "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_3",
+    "riftbreaker:r19:observation:04-gas_extractor-gas_extractor",
+    "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_2",
+    "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_3",
+    "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant",
+    "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_2",
+    "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_3",
+    "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant",
+    "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_2",
+    "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_3"
+  ],
+  "targets": {
+    "bio_composter": {
+      "status": "grounded_source_candidate",
+      "providerCandidates": [
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_3",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "20000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "2000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "8000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "9e5e6c0c51f4aa031abbc17b5abcf25858fba7564619b96014c959101fdb4f60"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_2",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "10000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "1000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "1500.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "5000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "d8a63d74fadb21ed0bb4d5a77227274690fc95700a05ab9e710e3a6fc0111900"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "600.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "2500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "bd040b30360190d1c44fbe6c3ce62d27a7d6426b08fd598d0448ceb036d1d41d"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_3",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_2",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_composter-bio_composter",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_3",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter_lvl_2",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_composter",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_composter-bio_composter",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "sourceRecordIds": [
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_3",
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter_lvl_2",
+        "riftbreaker:r19:observation:00-bio_composter-bio_composter",
+        "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_3",
+        "riftbreaker:r19:observation:03-bio_composter-bio_composter_lvl_2",
+        "riftbreaker:r19:observation:03-bio_composter-bio_composter",
+        "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_3",
+        "riftbreaker:r19:observation:04-bio_composter-bio_composter_lvl_2",
+        "riftbreaker:r19:observation:04-bio_composter-bio_composter"
+      ],
+      "selectedVariant": "04",
+      "baseProviderCandidates": [
+        {
+          "blueprint": "buildings/resources/bio_composter",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 1
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_composter-bio_composter",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "baseProviderStatus": "grounded_source_candidate",
+      "completedResearchInput": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "stateMatchLabels": [
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "effectiveAvailability": "unknown"
+    },
+    "bio_condenser": {
+      "status": "grounded_source_candidate",
+      "providerCandidates": [
+        {
+          "blueprint": "buildings/resources/bio_condenser",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "3000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "400.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "1500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8089,
+              "line_end": 8148,
+              "sha256": "cfce7adc556517cd61080e159c4ac951d9dd0a952090fe13f1673de35e7127c0"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_2",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "800.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "1000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8150,
+              "line_end": 8216,
+              "sha256": "9e39ed7bc23006055187a4e4fb47c3f55ca65561cb5baabc5cc22a93f4c4df6f"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_3",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "8000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "1600.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "2500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8218,
+              "line_end": 8284,
+              "sha256": "a2c9710a5116e5ca51760aa0f04c3e4fbc1f6f253c21783834a54a46c5ce56ea"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8089,
+              "line_end": 8148,
+              "sha256": "5d41b77dd0b50f9f970699f5cb3435b620eb06c6a5b43862e55d7b62500ea35b"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_condenser-bio_condenser",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_2",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "800"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8150,
+              "line_end": 8216,
+              "sha256": "33a568544b5ca26a7e58bb8846b53c2d48f40aa4116da96c62cc25a4210b271f"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_3",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "8000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1600"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8218,
+              "line_end": 8284,
+              "sha256": "62eaa103a6d650af8f1f24f644e745242b6997d77c8d3174f68018c5e12d5f1a"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8089,
+              "line_end": 8148,
+              "sha256": "5d41b77dd0b50f9f970699f5cb3435b620eb06c6a5b43862e55d7b62500ea35b"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_condenser-bio_condenser",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_2",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "800"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8150,
+              "line_end": 8216,
+              "sha256": "33a568544b5ca26a7e58bb8846b53c2d48f40aa4116da96c62cc25a4210b271f"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/bio_condenser_lvl_3",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/bio_condenser_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "8000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1600"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8218,
+              "line_end": 8284,
+              "sha256": "62eaa103a6d650af8f1f24f644e745242b6997d77c8d3174f68018c5e12d5f1a"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "sourceRecordIds": [
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser",
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_2",
+        "riftbreaker:r19:observation:00-bio_condenser-bio_condenser_lvl_3",
+        "riftbreaker:r19:observation:03-bio_condenser-bio_condenser",
+        "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_2",
+        "riftbreaker:r19:observation:03-bio_condenser-bio_condenser_lvl_3",
+        "riftbreaker:r19:observation:04-bio_condenser-bio_condenser",
+        "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_2",
+        "riftbreaker:r19:observation:04-bio_condenser-bio_condenser_lvl_3"
+      ],
+      "selectedVariant": "04",
+      "baseProviderCandidates": [
+        {
+          "blueprint": "buildings/resources/bio_condenser",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/bio_condenser_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8089,
+              "line_end": 8148,
+              "sha256": "5d41b77dd0b50f9f970699f5cb3435b620eb06c6a5b43862e55d7b62500ea35b"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-bio_condenser-bio_condenser",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "baseProviderStatus": "grounded_source_candidate",
+      "completedResearchInput": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "stateMatchLabels": [],
+      "effectiveAvailability": "unknown"
+    },
+    "gas_extractor": {
+      "status": "grounded_source_candidate",
+      "providerCandidates": [
+        {
+          "blueprint": "buildings/resources/gas_extractor",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "3000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "400.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "1500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7892,
+              "line_end": 7951,
+              "sha256": "896be5c48c0d162b5977e26de58df7437178e7df79a4f2f89d7f6bd47ad36397"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_2",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "6000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "800.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "1500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7953,
+              "line_end": 8019,
+              "sha256": "a1077c9ec1076a6733453737f1d2956f672571b57015447dbdfce78a4fa8a476"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_3",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "10000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "1600.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "3000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8021,
+              "line_end": 8087,
+              "sha256": "4070969b5af0231875536a24b6f078f40f48a4df492e1ccb31be74b91f1ed754"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7892,
+              "line_end": 7951,
+              "sha256": "a38864bb90e0b77f56023d16ca2f0b12a0184b331dd4c20a4cdb49a18bb53879"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_extractor-gas_extractor",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_2",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "6000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "800"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7953,
+              "line_end": 8019,
+              "sha256": "a7f6a48f94ac4ae019cf03e599085b00eb837c956834f540e2c92a01dac3209a"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_3",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1600"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "3000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8021,
+              "line_end": 8087,
+              "sha256": "1543e64292122c0d6495422d1430f76b846f70548f28077a659bcbed6bafe231"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7892,
+              "line_end": 7951,
+              "sha256": "a38864bb90e0b77f56023d16ca2f0b12a0184b331dd4c20a4cdb49a18bb53879"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_extractor-gas_extractor",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_2",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "6000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "800"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7953,
+              "line_end": 8019,
+              "sha256": "a7f6a48f94ac4ae019cf03e599085b00eb837c956834f540e2c92a01dac3209a"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_extractor_lvl_3",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_extractor_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1600"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "3000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 8021,
+              "line_end": 8087,
+              "sha256": "1543e64292122c0d6495422d1430f76b846f70548f28077a659bcbed6bafe231"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "sourceRecordIds": [
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor",
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_2",
+        "riftbreaker:r19:observation:00-gas_extractor-gas_extractor_lvl_3",
+        "riftbreaker:r19:observation:03-gas_extractor-gas_extractor",
+        "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_2",
+        "riftbreaker:r19:observation:03-gas_extractor-gas_extractor_lvl_3",
+        "riftbreaker:r19:observation:04-gas_extractor-gas_extractor",
+        "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_2",
+        "riftbreaker:r19:observation:04-gas_extractor-gas_extractor_lvl_3"
+      ],
+      "selectedVariant": "04",
+      "baseProviderCandidates": [
+        {
+          "blueprint": "buildings/resources/gas_extractor",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_extractor_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "3000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "400"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "1500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 7892,
+              "line_end": 7951,
+              "sha256": "a38864bb90e0b77f56023d16ca2f0b12a0184b331dd4c20a4cdb49a18bb53879"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_extractor-gas_extractor",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "baseProviderStatus": "grounded_source_candidate",
+      "completedResearchInput": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "stateMatchLabels": [],
+      "effectiveAvailability": "unknown"
+    },
+    "gas_filtering_plant": {
+      "status": "grounded_source_candidate",
+      "providerCandidates": [
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_3",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "20000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "2000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "8000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "9e5e6c0c51f4aa031abbc17b5abcf25858fba7564619b96014c959101fdb4f60"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_2",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "10000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "1000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "1500.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "5000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "d8a63d74fadb21ed0bb4d5a77227274690fc95700a05ab9e710e3a6fc0111900"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "600.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "2500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "bd040b30360190d1c44fbe6c3ce62d27a7d6426b08fd598d0448ceb036d1d41d"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_3",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_2",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_3",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant_lvl_2",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "sourceRecordIds": [
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_3",
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant_lvl_2",
+        "riftbreaker:r19:observation:00-gas_filtering_plant-gas_filtering_plant",
+        "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_3",
+        "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant_lvl_2",
+        "riftbreaker:r19:observation:03-gas_filtering_plant-gas_filtering_plant",
+        "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_3",
+        "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant_lvl_2",
+        "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant"
+      ],
+      "selectedVariant": "04",
+      "baseProviderCandidates": [
+        {
+          "blueprint": "buildings/resources/gas_filtering_plant",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 2
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_filtering_plant-gas_filtering_plant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "baseProviderStatus": "grounded_source_candidate",
+      "completedResearchInput": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "stateMatchLabels": [
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "effectiveAvailability": "unknown"
+    },
+    "gas_powerplant": {
+      "status": "grounded_source_candidate",
+      "providerCandidates": [
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_3",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "20000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "2000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "8000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "9e5e6c0c51f4aa031abbc17b5abcf25858fba7564619b96014c959101fdb4f60"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_2",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "10000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "1000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "palladium",
+              "count": "1500.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "5000.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "d8a63d74fadb21ed0bb4d5a77227274690fc95700a05ab9e710e3a6fc0111900"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant",
+          "variant": "00",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0.000",
+              "resource": "carbonium",
+              "count": "5000.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "download",
+              "count": "600.000"
+            },
+            {
+              "amount": "0.000",
+              "resource": "steel",
+              "count": "2500.000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/00_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "bd040b30360190d1c44fbe6c3ce62d27a7d6426b08fd598d0448ceb036d1d41d"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_3",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_2",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant",
+          "variant": "03",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/03_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_3",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl3",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl3",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "20000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "2000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "8000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 3583,
+              "line_end": 3668,
+              "sha256": "cdf87c900b33f4dee3e23616e640c0f096fe2b8a5294ea6bf8f29243cb8e827c"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_3",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant_lvl_2",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl2",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/gas_energy_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            },
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl2",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "10000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "1000"
+            },
+            {
+              "amount": "0",
+              "resource": "palladium",
+              "count": "1500"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "5000"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 4563,
+              "line_end": 4648,
+              "sha256": "6850840271ef41bad93190c263372420d1e9e6129378a7e4f886ae028c8ca890"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_2",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        },
+        {
+          "blueprint": "buildings/energy/gas_powerplant",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "sourceRecordIds": [
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_3",
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant_lvl_2",
+        "riftbreaker:r19:observation:00-gas_powerplant-gas_powerplant",
+        "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_3",
+        "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant_lvl_2",
+        "riftbreaker:r19:observation:03-gas_powerplant-gas_powerplant",
+        "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_3",
+        "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant_lvl_2",
+        "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant"
+      ],
+      "selectedVariant": "04",
+      "baseProviderCandidates": [
+        {
+          "blueprint": "buildings/energy/gas_powerplant",
+          "variant": "04",
+          "research_name": "gui/menu/research/name/gas_energy_lvl1",
+          "is_visible": "1",
+          "requirements": [
+            {
+              "research_name": "gui/menu/research/name/resource_handling_liquid_lvl1",
+              "research_category": "gui/menu/research/category_base_buildings",
+              "render_line": "1"
+            }
+          ],
+          "research_costs": [
+            {
+              "amount": "0",
+              "resource": "carbonium",
+              "count": "5000"
+            },
+            {
+              "amount": "0",
+              "resource": "download",
+              "count": "600"
+            },
+            {
+              "amount": "0",
+              "resource": "steel",
+              "count": "2500"
+            }
+          ],
+          "nativeLocator": {
+            "archive": "packs/04_win_data.zip",
+            "member": "scripts/research/research_tree.rt",
+            "lineScope": {
+              "line_start": 5773,
+              "line_end": 5844,
+              "sha256": "a182efc336eff0820c4ebfd70cc5d19dbff53b0ea6690d5745c097b0db8d2366"
+            },
+            "awardIndex": 0
+          },
+          "observationRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:r19:observation:04-gas_powerplant-gas_powerplant",
+            "revision": "rb-r19-tech-provider-1"
+          }
+        }
+      ],
+      "baseProviderStatus": "grounded_source_candidate",
+      "completedResearchInput": [
+        "gui/menu/research/name/buildings_handling",
+        "gui/menu/research/name/basic_energy_production",
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "stateMatchLabels": [
+        "gui/menu/research/name/gas_energy_lvl1"
+      ],
+      "effectiveAvailability": "unknown"
+    }
+  },
+  "limits": [
+    "source-visible candidate declarations only",
+    "completedResearch is a changed query input, not runtime evidence",
+    "effective unlock/availability remains unknown"
+  ]
+}

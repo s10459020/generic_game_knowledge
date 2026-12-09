@@ -1,0 +1,45 @@
+{
+  "schema": "ggk.t20.tech_provider_r19.before_after",
+  "before": {
+    "knownProjection": "selected model covered only one of six gas-preparation facilities",
+    "missingTargets": [
+      "bio_composter",
+      "bio_condenser",
+      "gas_extractor",
+      "gas_filtering_plant",
+      "gas_powerplant"
+    ]
+  },
+  "after": {
+    "sourceVisibleProviderCandidates": {
+      "bio_composter": [
+        "buildings/resources/bio_composter",
+        "buildings/resources/bio_composter_lvl_2",
+        "buildings/resources/bio_composter_lvl_3"
+      ],
+      "bio_condenser": [
+        "buildings/resources/bio_condenser",
+        "buildings/resources/bio_condenser_lvl_2",
+        "buildings/resources/bio_condenser_lvl_3"
+      ],
+      "gas_extractor": [
+        "buildings/resources/gas_extractor",
+        "buildings/resources/gas_extractor_lvl_2",
+        "buildings/resources/gas_extractor_lvl_3"
+      ],
+      "gas_filtering_plant": [
+        "buildings/resources/gas_filtering_plant",
+        "buildings/resources/gas_filtering_plant_lvl_2",
+        "buildings/resources/gas_filtering_plant_lvl_3"
+      ],
+      "gas_powerplant": [
+        "buildings/energy/gas_powerplant",
+        "buildings/energy/gas_powerplant_lvl_2",
+        "buildings/energy/gas_powerplant_lvl_3"
+      ]
+    },
+    "exactNodeAndPrerequisiteRecords": 45,
+    "effectiveAvailability": "unknown"
+  },
+  "change": "new target-specific provider records are now reusable without treating missing projections as absence"
+}
