@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T21 CONVERTER-SEMANTICS-R9; game knowledge research)
+- Fixed REQUEST `handoffs/T21/CONVERTER-SEMANTICS-R9/REQUEST.md` @ `86a50edf03c299ee07b64b1360baaf93c3a55103`, blob `25c62c18e09f33d3e69b92f5b223dec6694f882c`; branch `handoff/arc-06`; return `handoffs/T21/CONVERTER-SEMANTICS-R9/return/INDEX.json`.
+- R8 received and bounded review @ `e3abd0afb1aceadda94b26be8d163e6c41643400`. Next native priority: resolve consequential resource converter roles, particularly rare element mine grouping, actual source-visible alternative/condition semantics; expand only to valuable native gaps. GPT retains generic inference/framework work.
+- On released Codex capacity prioritize actual native acquisition, implementation or independent verification that cannot be efficiently performed in GPT; do not create filler or blindly follow the current GPT research direction. User-triggered only; existing legal static local read-only scope. No gameplay, runtime, modification, restricted original publication, product release or formal closure.
+
+## Previous ACTIVE history (R8 bounded return reviewed)
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20/T21 CROSS-FORMAT-DISCOVERY-R8 bounded return)
 - Return commit [4094e50e8484870a76cfc8d39b7aa88d52efa4d9](https://github.com/s10459020/generic_game_knowledge/commit/4094e50e8484870a76cfc8d39b7aa88d52efa4d9), parent fixed REQUEST bf412508003de68131087431711965f8cb95c767; branch `handoff/arc-06`; return `handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/return/INDEX.json`.
 - Five-pack central-directory denominator 70,948 entries and 13 allow-listed native body projections returned. Sapling route reaches `SpawnCultivatorSaplingsAt`; Poogret route reaches `sample_poo`; no inspected Poogret/sapling lead proves `biomass_plant` production. Independent verification 25/25 PASS; package verification 25/25 PASS; raw repair output preserved.
