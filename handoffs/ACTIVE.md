@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 LOCAL-RESEARCH-R12; game knowledge research)
+- Fixed REQUEST `handoffs/T20/LOCAL-RESEARCH-R12/REQUEST.md` @ `32096731a315d70eb205d0083c7fba7eab2db674`, blob `0d35741fc03b42b82843d51fcc6d52e48634e265`; branch `handoff/arc-06`; return `handoffs/T20/LOCAL-RESEARCH-R12/return/INDEX.json`.
+- Read fixed operational candidate `handoffs/T20/LOCAL-RESEARCH-R12/LOCAL-RESEARCH-MODE.md` @ `b3f86d756abb7e4bb59c25323b1acbe28d974824`, blob `304765196c7111d8ee909e4f5aecfba65f33661b`. User asks to reduce segmented inference and enable local AI to research, derive, verify and revise using nearby resources. Complete meaningful connected game research locally rather than extraction-only stages. GPT handles consequential adjudication and integration; no mandatory intermediate handoff.
+- R11 bounded return reviewed @ `af8246ad41400b9ef5b7c0ae8ca0cdb987089ddb`. Same context, full formal R3 unavailable at attempted path; no independent AI acceptance. R12 is a trial, not formal framework adoption. Existing read-only static scope, public compact projections only, no game/runtime/modification/new access, no formal closure or release. User-triggered only.
+
+## Previous ACTIVE history (R11 bounded return reviewed)
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T09 INDEPENDENT-RESUME-R11 bounded return)
 - Return commit [6310766273bf1cc4560ca6597093921122fc2ccf](https://github.com/s10459020/generic_game_knowledge/commit/6310766273bf1cc4560ca6597093921122fc2ccf), parent fixed REQUEST [d38ff6a32b49c24e04c8e5c0787f433cb6d007ae](https://github.com/s10459020/generic_game_knowledge/commit/d38ff6a32b49c24e04c8e5c0787f433cb6d007ae); branch `handoff/arc-06`; return `handoffs/T09/INDEPENDENT-RESUME-R11/return/INDEX.json`.
 - Saved a genuinely new question/result before historical verification; candidate `res:biomass_plant` empty `producerIds` remains `unknown_not_absent`, with bounded native item and 00/03 loot parent evidence. Controlled version tests preserve old r1 history, qualify only the supported r2 dependency swap, preserve unrelated/variant selections, and reject wrong scope/snapshot, withdrawn selection and missing evidence.
