@@ -15,6 +15,7 @@ Check 'non-ranking limit' ($x.literal_conclusions -contains 'The candidate value
 Check 'prior consumption' ($x.guide_outcome.relation_to_prior -like 'extends the R12/R13*') ''
 Check 'canonical unchanged' ($x.status -eq 'candidate_maintenance_not_canonical' -and $x.authority_used.manifest.activeCanonicalR3Content) ''
 $out = [pscustomobject]@{schema='ggk.t20.authority_resume_r15.independent'; method='PowerShell assertions over substantive comparison'; checks=$checks; pass_count=(@($checks | Where-Object pass).Count); total=$checks.Count; result=if(@($checks | Where-Object { -not $_.pass }).Count -eq 0){'PASS'}else{'FAIL'}}
-$out | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $ret 'INDEPENDENT_CHECK.json')
-$out | ConvertTo-Json -Depth 8
+$json = $out | ConvertTo-Json -Depth 8
+[IO.File]::WriteAllText((Join-Path $ret 'INDEPENDENT_CHECK.json'), $json + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false)))
+$json
 if($out.result -ne 'PASS'){ exit 1 }
