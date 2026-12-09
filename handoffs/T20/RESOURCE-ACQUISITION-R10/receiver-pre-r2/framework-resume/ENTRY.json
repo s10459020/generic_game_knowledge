@@ -52,6 +52,16 @@
       "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/knowledge-projection.json",
       "ref": "ef3c2e16bd3800357a3605074db0965bc3b22423",
       "blob": "3752a5a3815a061affb21520f7fc8cd52450f674"
+    },
+    "query": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/resume-query.js",
+      "ref": "d037121a7193d42223cd327f61174f03df99478a",
+      "blob": "5a1649a3cbc3a62345d54830397e53208148bead"
+    },
+    "verification": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/verification.json",
+      "ref": "20c7281649733341c2a434cd25bc536d5948a9b9",
+      "blob": "cefb999ffd638946aca8f93479584b96c38574ab"
     }
   },
   "entry": {
@@ -65,7 +75,8 @@
       "gate"
     ],
     "tools": [
-      "witness"
+      "witness",
+      "query"
     ],
     "selectors": {
       "wiki": "index[].atom / evidence[].member / gateRows[].id",
@@ -79,7 +90,8 @@
       "models": "separate; no promotion to world facts",
       "rules": "model assumptions; no merge across snapshots",
       "historicalCases": "fixture only for regression, not required for new queries"
-    }
+    },
+    "validation": "verification; same-context reload only"
   },
   "buildChecks": {
     "canonicalUnchanged": true,
@@ -95,5 +107,10 @@
   "limits": [
     "bounded historical models; no world effects, quantities, construction, actual game readiness, other archives or full game coverage",
     "source snapshots fixed; no cross-game proof"
-  ]
+  ],
+  "previousEntry": {
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/ENTRY.json",
+    "ref": "783059219478fab9d1ed471c6bb23cb8510d2d16",
+    "blob": "d006decf4ef65699514b26ba1307bc3fd9fe98da"
+  }
 }
