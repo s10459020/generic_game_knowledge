@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T21/T09 R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26)
+- Fixed REQUEST `handoffs/T21/R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26/REQUEST.md` @ `81c838dfc19013aa29863dd12048dc90c1ff9792`, blob `8a63d58ac6125b614f8cbba5e770225f3f25d4ed`; branch `handoff/arc-06`; return `handoffs/T21/R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26/return/INDEX.json`.
+- R25 returned; receiver reparse @55ed06ca07cc136dac7cea1ec5486bdac71d0951, 12 selected converter blocks / 51 literal rows; selector mismatches require corrected source anchors. Candidate bundle and index are research-only, no canonical admission; R25 not rerun. R26 is actual fresh-context consumption/target construction where possible; explicitly report nonisolated context if not available. No previous answers as test input, no native re-extraction, no new access/runtime or formal closure.
+- Library GGK R6, AI-Native R3, TWINMOD v2.6; existing authorization and public-data limitations; user-triggered only. GPT research may continue independently.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20/T21 RESOURCE-GROUP-SEMANTICS-R25 returned)
 - Fixed REQUEST `handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/REQUEST.md` @ `8ea31c85d66f7688b9ad3dee6d3780a1e9ea1964`, blob `775022ddc5a80b108db0ae28334e16c8acd57987`; branch `handoff/arc-06`; return `handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/return/INDEX.json`.
 - Payload commit @`0b2dfed3634e12a82652a32bcf82942c4dc0033f`; INDEX closure @`2e2da8aff514071020e48e2f9cad4c6839236956`; final readback-metadata commit and branch head @`8b19b7e7ee81224ef5539f7690664192b75f6706`. Remote INDEX reports 23 files, all JSON parsed, payload blob SHAs matched, and readback PASS.
