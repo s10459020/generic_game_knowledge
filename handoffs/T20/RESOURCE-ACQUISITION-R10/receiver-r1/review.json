@@ -1,0 +1,118 @@
+{
+  "schema": "ggk.r5.r10-receiver-review.r1",
+  "returnCommit": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+  "inputBlobs": {
+    "INDEX": "0aa6618c9fda9fa90bfb152083c162a42a03b03a",
+    "SOURCE_SHARDS": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0",
+    "SEARCH_RESULTS": "a74cfcf8401d3e386a233d2f1af455fe1217cc95",
+    "REFERENCE_CHAINS": "db19448d442309c9b7bdd69a4ee736791b83d3c9",
+    "DIFF": "0291437486efb1ceb056becff29749d530392f7a",
+    "INDEPENDENT_VERIFY": "aa24effd6ef6a1d593a8abb8c7e9c4c8a3d91b1a",
+    "PACKAGE_CHECK": "2edce91dfd037c6c0b42a7698acbfe86af85de94",
+    "EXECUTION": "0d36bf961c54989bfd0793487ce365dbc329b051"
+  },
+  "checks": {
+    "request": true,
+    "scope": true,
+    "members": true,
+    "hashes": true,
+    "metadata": true,
+    "native": true,
+    "package": true,
+    "default": true,
+    "wiring": true,
+    "credit": true,
+    "variant": true,
+    "static": true,
+    "lootGapExplicit": true
+  },
+  "sourceEvidence": {
+    "droneWiring": {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/units/drones/drone_flora_collector.ent",
+      "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+      "line": 22,
+      "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+    },
+    "scriptDefault": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 172,
+      "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+    },
+    "credit": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/items/misc/resource_giver.lua",
+      "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+      "line": 77,
+      "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+    },
+    "carbonVariant": {
+      "different_line_count": 7,
+      "left": {
+        "archive": "packs/00_win_data.zip",
+        "line_count": 372,
+        "member": "entities/resources/resource_carbon.ent",
+        "sha256": "065d2ecc1e45beeff376efbff4330f53a00bcfa06e211f7709e26cf113c44936"
+      },
+      "qualification": "bounded textual comparison of selected same-role members; not a global archive diff",
+      "right": {
+        "archive": "packs/03_win_data.zip",
+        "line_count": 379,
+        "member": "entities/resources/resource_carbon.ent",
+        "sha256": "189cb7a4f14bdfa731198175161c37a29e82d945a4768733e92f4d8f5aadb99f"
+      },
+      "unified_diff": [
+        "--- packs/00_win_data.zip::entities/resources/resource_carbon.ent\n",
+        "+++ packs/03_win_data.zip::entities/resources/resource_carbon.ent\n",
+        "@@ -222,4 +222,11 @@\n",
+        " {",
+        " \tname \"resources/resource_carbon_base\"",
+        "+\t",
+        "+\tResourceComponent",
+        "+    {",
+        "+        type_produced   carbonium",
+        "+        type            carbon_vein",
+        "+        initial_amount  750",
+        "+    }",
+        " ",
+        " \tTypeDesc"
+      ]
+    },
+    "lootWindows": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+        "claimedRange": [
+          652,
+          658
+        ],
+        "returnedLines": 0
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "081bc5f883858b40c486eb69c60709136f7a852719993ac280f0f479f958feb4",
+        "claimedRange": [
+          667,
+          673
+        ],
+        "returnedLines": 0
+      }
+    ]
+  },
+  "accepted": {
+    "itemCredit": "source-visible call, not observed credit",
+    "harvest": "wiring and script default, not explicit drone field",
+    "loot": "executor reports sampled declarations; exact cited blocks not in returned windows, not receiver-verified; retain as candidate until targeted evidence available",
+    "variant": "00/03 archive differences, not temporal revision or precedence"
+  },
+  "corrections": [
+    "REFERENCE_CHAINS describes harvest_vegetation=1 as drone declaration; verifier repair identifies absent explicit field and script line172 default. Supersede summary claim, not native source identity.",
+    "First receiver check searched lines1-60, default actually line172; corrected. Initial diagnostic script syntax error repaired. No source change.",
+    "Loot table windows omit cited ranges; 43/43 executor checks do not replace receiver access to those blocks."
+  ],
+  "limits": "Receiver consistency and selected literal checks only. No native reread, actual gameplay, effective engine effect, complete Guide, or formal closure. Reported core 47.548s not end-to-end."
+}
