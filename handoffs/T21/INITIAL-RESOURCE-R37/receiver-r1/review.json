@@ -1,0 +1,1208 @@
+{
+  "schema": "ggk.receiver.r37.initial-resource-frontier",
+  "status": "bounded_candidate_evidence_not_admitted",
+  "pins": {
+    "items": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+    "buildings": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+    "shards": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0",
+    "search": "a74cfcf8401d3e386a233d2f1af455fe1217cc95",
+    "r36": "316db7ff49ab7c6985ab4ee96fe2eaf260693a01"
+  },
+  "scope": "packs/00_win_data.zip",
+  "carbonItems": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/loot/resources/shard_carbonium.ent",
+      "hash": "08b49241e864ac1678a55a22016295fd7d1caee5e842b8d6bc492fc0b2f6d821",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "inventory": {
+          "bigger_icon": "gui/hud/resource_icons/carbonium_bigger",
+          "icon": "gui/hud/resource_icons/carbonium",
+          "item_bp": "items/loot/resources/shard_carbonium",
+          "name": "resource_name/carbonium",
+          "type": "misc"
+        },
+        "name": "items/loot/resources/shard_carbonium_item",
+        "references": [
+          {
+            "key": "item_bp",
+            "line": 15,
+            "value": "items/loot/resources/shard_carbonium"
+          },
+          {
+            "key": "script",
+            "line": 22,
+            "value": "lua/items/misc/resource_giver.lua"
+          },
+          {
+            "key": "blueprint",
+            "line": 82,
+            "value": "effects/loot/loot_collect_metallic"
+          },
+          {
+            "key": "blueprint",
+            "line": 96,
+            "value": "effects/loot/loot_max"
+          }
+        ],
+        "resource_component": {
+          "initial_amount": "1",
+          "type_produced": "carbonium"
+        },
+        "source_line": 12
+      }
+    }
+  ],
+  "resourceGiverSearchHit": {
+    "archive": "packs/00_win_data.zip",
+    "line": 33,
+    "member": "entities/items/loot/resources/shard_carbonium.ent",
+    "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+  },
+  "creditCall": {
+    "archive": "packs/00_win_data.zip",
+    "member": "lua/items/misc/resource_giver.lua",
+    "hash": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+    "line": 77,
+    "token": "PlayerService:AddResourceAmount"
+  },
+  "producers": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_synthesizer.ent",
+      "hash": "972b69f97c0f63cace0de32522a2254ef69e6d551b017aa15428962c50fb9d21",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "building": {
+          "bp": "buildings/resources/carbonium_synthesizer",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_synthesizer",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_synthesizer",
+          "menu_icon": "gui/hud/building_icons/carbonium_synthesizer",
+          "name": "carbonium_synthesizer",
+          "order": "19",
+          "require": "headquarters",
+          "upgrade": "buildings/resources/carbonium_synthesizer_lvl_2"
+        },
+        "building_costs": [
+          {
+            "building_time": "30",
+            "name": "default",
+            "steel": "500"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "500"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "2"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "1000",
+          "max_health": "1000",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_synthesizer",
+        "references": [
+          {
+            "key": "bp",
+            "line": 8,
+            "value": "buildings/resources/carbonium_synthesizer"
+          },
+          {
+            "key": "upgrade",
+            "line": 14,
+            "value": "buildings/resources/carbonium_synthesizer_lvl_2"
+          },
+          {
+            "key": "require",
+            "line": 15,
+            "value": "headquarters"
+          },
+          {
+            "key": "script",
+            "line": 56,
+            "value": "lua/buildings/building.lua"
+          },
+          {
+            "key": "blueprint",
+            "line": 354,
+            "value": "effects/buildings_and_machines/steel_factory_furnace"
+          }
+        ],
+        "source_line": 1,
+        "type": {
+          "type": "building|resource"
+        }
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+      "hash": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "buildings/resources/carbonium_factory",
+        "building": {
+          "bp": "buildings/resources/carbonium_factory_lvl_2",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_factory",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_factory",
+          "menu_icon": "gui/hud/building_icons/carbonium_factory_lvl2",
+          "name": "carbonium_factory_lvl_2",
+          "order": "1",
+          "require": "headquarters",
+          "resource_requirement": "carbon_vein",
+          "upgrade": "buildings/resources/carbonium_factory_lvl_3"
+        },
+        "building_costs": [
+          {
+            "building_time": "10",
+            "carbonium": "150",
+            "name": "default"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "35"
+            },
+            {
+              "resource": "carbon_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "1.5"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "1300",
+          "max_health": "1300",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_factory_lvl_2",
+        "references": [
+          {
+            "key": "bp",
+            "line": 11,
+            "value": "buildings/resources/carbonium_factory_lvl_2"
+          },
+          {
+            "key": "upgrade",
+            "line": 17,
+            "value": "buildings/resources/carbonium_factory_lvl_3"
+          },
+          {
+            "key": "require",
+            "line": 18,
+            "value": "headquarters"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 34,
+            "value": "carbon_vein"
+          },
+          {
+            "key": "blueprint",
+            "line": 168,
+            "value": "effects/buildings_and_machines/carbonium_factory_grab_rocks"
+          },
+          {
+            "key": "blueprint",
+            "line": 182,
+            "value": "effects/buildings_and_machines/carbonium_factory_hammer"
+          },
+          {
+            "key": "blueprint",
+            "line": 196,
+            "value": "effects/buildings_and_machines/carbonium_factory_hatch"
+          },
+          {
+            "key": "blueprint",
+            "line": 210,
+            "value": "effects/buildings_resources/carbonium_factory_working"
+          }
+        ],
+        "source_line": 1,
+        "type": {
+          "type": "building|resource"
+        }
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory_lvl_3.ent",
+      "hash": "75b3b3faf93cccd6bebe674f6199b5e84980c04eb4dd0a3c5073144053c4a289",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "buildings/resources/carbonium_factory_lvl_2",
+        "building": {
+          "bp": "buildings/resources/carbonium_factory_lvl_3",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_factory",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_factory",
+          "menu_icon": "gui/hud/building_icons/carbonium_factory_lvl3",
+          "name": "carbonium_factory_lvl_3",
+          "order": "1",
+          "require": "headquarters",
+          "resource_requirement": "carbon_vein"
+        },
+        "building_costs": [
+          {
+            "building_time": "10",
+            "carbonium": "400",
+            "name": "default"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "50"
+            },
+            {
+              "resource": "carbon_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "2.5"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "1600",
+          "max_health": "1600",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_factory_lvl_3",
+        "references": [
+          {
+            "key": "bp",
+            "line": 11,
+            "value": "buildings/resources/carbonium_factory_lvl_3"
+          },
+          {
+            "key": "require",
+            "line": 18,
+            "value": "headquarters"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 33,
+            "value": "carbon_vein"
+          },
+          {
+            "key": "blueprint",
+            "line": 162,
+            "value": "effects/buildings_and_machines/steel_factory_furnace"
+          },
+          {
+            "key": "blueprint",
+            "line": 167,
+            "value": "effects/buildings_resources/carbonium_factory_working"
+          },
+          {
+            "key": "blueprint",
+            "line": 181,
+            "value": "effects/buildings_and_machines/carbonium_factory_grab_rocks"
+          },
+          {
+            "key": "blueprint",
+            "line": 195,
+            "value": "effects/buildings_and_machines/carbonium_factory_hammer"
+          },
+          {
+            "key": "blueprint",
+            "line": 209,
+            "value": "effects/buildings_and_machines/carbonium_factory_hatch"
+          }
+        ],
+        "source_line": 1
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_synthesizer_lvl_2.ent",
+      "hash": "b4835be9bf9fd085646dee54a35a4996498118fafdc22a80a5fb0cb8d54aa94a",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "buildings/resources/carbonium_synthesizer",
+        "building": {
+          "bp": "buildings/resources/carbonium_synthesizer_lvl_2",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_synthesizer",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_synthesizer",
+          "menu_icon": "gui/hud/building_icons/carbonium_synthesizer_lvl2",
+          "name": "carbonium_synthesizer_lvl_2",
+          "order": "3",
+          "require": "headquarters",
+          "upgrade": "buildings/resources/carbonium_synthesizer_lvl_3"
+        },
+        "building_costs": [
+          {
+            "building_time": "30",
+            "cobalt": "50",
+            "name": "default",
+            "steel": "1000"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "675"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "3"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "1500",
+          "max_health": "1500",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_synthesizer_lvl_2",
+        "references": [
+          {
+            "key": "base_blueprint",
+            "line": 5,
+            "value": "buildings/resources/carbonium_synthesizer"
+          },
+          {
+            "key": "bp",
+            "line": 10,
+            "value": "buildings/resources/carbonium_synthesizer_lvl_2"
+          },
+          {
+            "key": "upgrade",
+            "line": 16,
+            "value": "buildings/resources/carbonium_synthesizer_lvl_3"
+          },
+          {
+            "key": "require",
+            "line": 17,
+            "value": "headquarters"
+          },
+          {
+            "key": "blueprint",
+            "line": 140,
+            "value": "effects/buildings_and_machines/steel_factory_furnace"
+          },
+          {
+            "key": "blueprint",
+            "line": 153,
+            "value": "effects/buildings_and_machines/level_2"
+          }
+        ],
+        "source_line": 1
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_synthesizer_lvl_3.ent",
+      "hash": "3f06f73a21ac28571af80fee7b53d2366f39eb4a75a3d41ddaa8ce6b50206912",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "buildings/resources/carbonium_synthesizer_lvl_2",
+        "building": {
+          "bp": "buildings/resources/carbonium_synthesizer_lvl_3",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_synthesizer",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_synthesizer",
+          "menu_icon": "gui/hud/building_icons/carbonium_synthesizer_lvl3",
+          "name": "carbonium_synthesizer_lvl_3",
+          "order": "3",
+          "require": "headquarters"
+        },
+        "building_costs": [
+          {
+            "building_time": "30",
+            "cobalt": "100",
+            "name": "default",
+            "steel": "1500"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "800"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "4"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "2250",
+          "max_health": "2250",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_synthesizer_lvl_3",
+        "references": [
+          {
+            "key": "base_blueprint",
+            "line": 5,
+            "value": "buildings/resources/carbonium_synthesizer_lvl_2"
+          },
+          {
+            "key": "bp",
+            "line": 10,
+            "value": "buildings/resources/carbonium_synthesizer_lvl_3"
+          },
+          {
+            "key": "require",
+            "line": 17,
+            "value": "headquarters"
+          },
+          {
+            "key": "blueprint",
+            "line": 137,
+            "value": "effects/buildings_and_machines/steel_factory_furnace"
+          },
+          {
+            "key": "blueprint",
+            "line": 150,
+            "value": "effects/buildings_and_machines/level_3"
+          }
+        ],
+        "source_line": 1
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/carbonium_factory.ent",
+      "hash": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "building": {
+          "bp": "buildings/resources/carbonium_factory",
+          "category": "resources",
+          "description": "gui/hud/building_description/carbonium_factory",
+          "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+          "localization_id": "gui/hud/building_name/carbonium_factory",
+          "menu_icon": "gui/hud/building_icons/carbonium_factory",
+          "name": "carbonium_factory",
+          "order": "1",
+          "require": "headquarters",
+          "resource_requirement": "carbon_vein",
+          "upgrade": "buildings/resources/carbonium_factory_lvl_2"
+        },
+        "building_costs": [
+          {
+            "building_time": "10",
+            "carbonium": "50",
+            "name": "default"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "1"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "1000",
+          "max_health": "1000",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "buildings/resources/carbonium_factory",
+        "references": [
+          {
+            "key": "bp",
+            "line": 8,
+            "value": "buildings/resources/carbonium_factory"
+          },
+          {
+            "key": "upgrade",
+            "line": 14,
+            "value": "buildings/resources/carbonium_factory_lvl_2"
+          },
+          {
+            "key": "require",
+            "line": 15,
+            "value": "headquarters"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 31,
+            "value": "carbon_vein"
+          },
+          {
+            "key": "script",
+            "line": 64,
+            "value": "lua/buildings/resources/carbonium_factory.lua"
+          },
+          {
+            "key": "blueprint",
+            "line": 366,
+            "value": "effects/buildings_and_machines/carbonium_factory_grab_rocks"
+          },
+          {
+            "key": "blueprint",
+            "line": 380,
+            "value": "effects/buildings_and_machines/carbonium_factory_hammer"
+          },
+          {
+            "key": "blueprint",
+            "line": 394,
+            "value": "effects/buildings_and_machines/carbonium_factory_hatch"
+          },
+          {
+            "key": "blueprint",
+            "line": 408,
+            "value": "effects/buildings_resources/carbonium_factory_working"
+          }
+        ],
+        "source_line": 1,
+        "type": {
+          "type": "building|resource"
+        }
+      }
+    }
+  ],
+  "miniMiner": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "inventory": {
+          "bigger_icon": "gui/menu/items_icons/consumables/mini_miner_advanced",
+          "description": "gui/menu/inventory/consumable_description/mini_miner_upgraded",
+          "icon": "gui/hud/items_icons/consumables/mini_miner_advanced",
+          "name": "gui/menu/inventory/consumable_name/mini_miner",
+          "type": "consumable"
+        },
+        "name": "items/consumables/mini_miner_advanced_item",
+        "references": [
+          {
+            "key": "script",
+            "line": 23,
+            "value": "lua/items/consumables/mini_miner.lua"
+          }
+        ],
+        "source_line": 1
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "inventory": {
+          "bigger_icon": "gui/menu/items_icons/consumables/mini_miner_extreme",
+          "description": "gui/menu/inventory/consumable_description/mini_miner_upgraded",
+          "icon": "gui/hud/items_icons/consumables/mini_miner_extreme",
+          "name": "gui/menu/inventory/consumable_name/mini_miner",
+          "type": "consumable"
+        },
+        "name": "items/consumables/mini_miner_extreme_item",
+        "references": [
+          {
+            "key": "script",
+            "line": 23,
+            "value": "lua/items/consumables/mini_miner.lua"
+          }
+        ],
+        "source_line": 36
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "inventory": {
+          "bigger_icon": "gui/menu/items_icons/consumables/mini_miner_standard",
+          "description": "gui/menu/inventory/consumable_description/mini_miner_standard",
+          "icon": "gui/hud/items_icons/consumables/mini_miner_standard",
+          "name": "gui/menu/inventory/consumable_name/mini_miner",
+          "type": "consumable"
+        },
+        "name": "items/consumables/mini_miner_standard_item",
+        "references": [
+          {
+            "key": "script",
+            "line": 23,
+            "value": "lua/items/consumables/mini_miner.lua"
+          }
+        ],
+        "source_line": 71
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "inventory": {
+          "bigger_icon": "gui/menu/items_icons/consumables/mini_miner_superior",
+          "description": "gui/menu/inventory/consumable_description/mini_miner_upgraded",
+          "icon": "gui/hud/items_icons/consumables/mini_miner_superior",
+          "name": "gui/menu/inventory/consumable_name/mini_miner",
+          "type": "consumable"
+        },
+        "name": "items/consumables/mini_miner_superior_item",
+        "references": [
+          {
+            "key": "script",
+            "line": 23,
+            "value": "lua/items/consumables/mini_miner.lua"
+          }
+        ],
+        "source_line": 106
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": null,
+        "building": {
+          "bp": "items/consumables/mini_miner",
+          "category": "consumable",
+          "description": "gui/menu/inventory/consumable_name/mini_miner",
+          "localization_id": "gui/menu/inventory/consumable_name/mini_miner",
+          "menu_icon": "gui/hud/building_icons/tower_basic",
+          "name": "mini_miner",
+          "resource_requirement": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        },
+        "building_costs": [],
+        "converter": {
+          "inputs": [
+            {
+              "value": "5"
+            }
+          ],
+          "outputs": [
+            {
+              "value": "5"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "250",
+          "max_health": "250",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "items/consumables/mini_miner",
+        "references": [
+          {
+            "key": "bp",
+            "line": 8,
+            "value": "items/consumables/mini_miner"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 13,
+            "value": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+          },
+          {
+            "key": "script",
+            "line": 46,
+            "value": "lua/buildings/consumable_buildings/mini_miner.lua"
+          },
+          {
+            "key": "blueprint",
+            "line": 298,
+            "value": "lights/point/orange_very_small"
+          },
+          {
+            "key": "blueprint",
+            "line": 303,
+            "value": "effects/buildings_and_machines/mini_miner_dig"
+          },
+          {
+            "key": "blueprint",
+            "line": 307,
+            "value": "effects/buildings_and_machines/mini_miner_dig_2nd_layer"
+          },
+          {
+            "key": "blueprint",
+            "line": 311,
+            "value": "effects/buildings_and_machines/mini_miner_dig_3rd_layer"
+          }
+        ],
+        "resistance": {
+          "quicksand": "12"
+        },
+        "selectable": {
+          "can_activate": "0"
+        },
+        "source_line": 141,
+        "type": {
+          "type": "building|defense|wall"
+        }
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "items/consumables/mini_miner",
+        "building": {
+          "bp": "items/consumables/mini_miner_advanced",
+          "category": "consumable",
+          "description": "gui/menu/inventory/consumable_name/mini_miner",
+          "localization_id": "gui/menu/inventory/consumable_name/mini_miner",
+          "menu_icon": "gui/hud/building_icons/tower_basic",
+          "name": "mini_miner_advanced",
+          "resource_requirement": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        },
+        "building_costs": [],
+        "converter": {
+          "inputs": [
+            {
+              "value": "5"
+            }
+          ],
+          "outputs": [
+            {
+              "value": "6"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "300",
+          "max_health": "300",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "items/consumables/mini_miner_advanced",
+        "references": [
+          {
+            "key": "base_blueprint",
+            "line": 4,
+            "value": "items/consumables/mini_miner"
+          },
+          {
+            "key": "bp",
+            "line": 9,
+            "value": "items/consumables/mini_miner_advanced"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 14,
+            "value": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+          },
+          {
+            "key": "script",
+            "line": 21,
+            "value": "lua/buildings/consumable_buildings/mini_miner.lua"
+          }
+        ],
+        "source_line": 463
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "items/consumables/mini_miner",
+        "building": {
+          "bp": "items/consumables/mini_miner_superior",
+          "category": "consumable",
+          "description": "gui/menu/inventory/consumable_name/mini_miner",
+          "localization_id": "gui/menu/inventory/consumable_name/mini_miner",
+          "menu_icon": "gui/hud/building_icons/tower_basic",
+          "name": "mini_miner_superior",
+          "resource_requirement": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        },
+        "building_costs": [],
+        "converter": {
+          "inputs": [
+            {
+              "value": "4"
+            }
+          ],
+          "outputs": [
+            {
+              "value": "7"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "350",
+          "max_health": "350",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "items/consumables/mini_miner_superior",
+        "references": [
+          {
+            "key": "base_blueprint",
+            "line": 4,
+            "value": "items/consumables/mini_miner"
+          },
+          {
+            "key": "bp",
+            "line": 9,
+            "value": "items/consumables/mini_miner_superior"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 14,
+            "value": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+          },
+          {
+            "key": "script",
+            "line": 21,
+            "value": "lua/buildings/consumable_buildings/mini_miner.lua"
+          }
+        ],
+        "source_line": 570
+      }
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/items/consumables/mini_miner.ent",
+      "hash": "94afa9eb301c4c2fb37ee371fb9f42c1f18a0ed9b824dae3cbdbd1b8b5528d93",
+      "occurrence": 1,
+      "definition": {
+        "base_blueprint": "items/consumables/mini_miner",
+        "building": {
+          "bp": "items/consumables/mini_miner_extreme",
+          "category": "consumable",
+          "description": "gui/menu/inventory/consumable_name/mini_miner",
+          "localization_id": "gui/menu/inventory/consumable_name/mini_miner",
+          "menu_icon": "gui/hud/building_icons/tower_basic",
+          "name": "mini_miner_extreme",
+          "resource_requirement": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+        },
+        "building_costs": [],
+        "converter": {
+          "inputs": [
+            {
+              "value": "3"
+            }
+          ],
+          "outputs": [
+            {
+              "value": "8"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        },
+        "health": {
+          "health": "400",
+          "max_health": "400",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "name": "items/consumables/mini_miner_extreme",
+        "references": [
+          {
+            "key": "base_blueprint",
+            "line": 4,
+            "value": "items/consumables/mini_miner"
+          },
+          {
+            "key": "bp",
+            "line": 9,
+            "value": "items/consumables/mini_miner_extreme"
+          },
+          {
+            "key": "resource_requirement",
+            "line": 14,
+            "value": "carbon_vein|iron_vein|uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein"
+          },
+          {
+            "key": "script",
+            "line": 21,
+            "value": "lua/buildings/consumable_buildings/mini_miner.lua"
+          }
+        ],
+        "source_line": 676
+      }
+    }
+  ],
+  "veinVariants": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/resources/resource_carbon.ent",
+      "hash": "065d2ecc1e45beeff376efbff4330f53a00bcfa06e211f7709e26cf113c44936",
+      "base": [
+        {
+          "line": 221,
+          "text": "EntityBlueprint"
+        },
+        {
+          "line": 222,
+          "text": "{"
+        },
+        {
+          "line": 223,
+          "text": "\tname \"resources/resource_carbon_base\""
+        },
+        {
+          "line": 224,
+          "text": ""
+        },
+        {
+          "line": 225,
+          "text": "\tTypeDesc"
+        }
+      ],
+      "derived": [
+        5,
+        21,
+        37,
+        53,
+        69,
+        82,
+        95,
+        108,
+        121,
+        134,
+        147,
+        160,
+        173,
+        186,
+        199,
+        212
+      ]
+    },
+    {
+      "archive": "packs/03_win_data.zip",
+      "member": "entities/resources/resource_carbon.ent",
+      "hash": "189cb7a4f14bdfa731198175161c37a29e82d945a4768733e92f4d8f5aadb99f",
+      "base": [
+        {
+          "line": 221,
+          "text": "EntityBlueprint"
+        },
+        {
+          "line": 222,
+          "text": "{"
+        },
+        {
+          "line": 223,
+          "text": "\tname \"resources/resource_carbon_base\""
+        },
+        {
+          "line": 224,
+          "text": "\t"
+        },
+        {
+          "line": 225,
+          "text": "\tResourceComponent"
+        },
+        {
+          "line": 227,
+          "text": "        type_produced   carbonium"
+        },
+        {
+          "line": 228,
+          "text": "        type            carbon_vein"
+        },
+        {
+          "line": 229,
+          "text": "        initial_amount  750"
+        },
+        {
+          "line": 230,
+          "text": "    }"
+        },
+        {
+          "line": 231,
+          "text": ""
+        }
+      ],
+      "derived": [
+        5,
+        21,
+        37,
+        53,
+        69,
+        82,
+        95,
+        108,
+        121,
+        134,
+        147,
+        160,
+        173,
+        186,
+        199,
+        212
+      ]
+    }
+  ],
+  "additionalSearchLeads": {
+    "mission": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/missions/v2/event_manager.lua",
+        "line": 1231
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/missions/v2/event_manager.lua",
+        "line": 1233
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/missions/event_manager.lua",
+        "line": 971
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/missions/event_manager.lua",
+        "line": 973
+      }
+    ],
+    "miniSpawn": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/buildings/consumable_buildings/mini_miner.lua",
+        "line": 57
+      }
+    ],
+    "harvester": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "line": 13
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "line": 15
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "line": 207
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "line": 386
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "line": 468
+      }
+    ]
+  },
+  "checks": {
+    "carbonItem": true,
+    "scriptReference": true,
+    "producerCount": true,
+    "synthesizers": true,
+    "factories": true,
+    "miniRoots": true,
+    "miniSite": true,
+    "variantSeparation": true,
+    "missing00": true,
+    "observed03": true
+  },
+  "limits": [
+    "Shard item ResourceComponent initial_amount is a literal token, not credited quantity or initial player stock. Search hit line33 vs root-relative projection line22 (root starts at12); no full original reread.",
+    "Mini miner item-to-deployed building binding and dynamic resourceBlueprint remain unknown; pipe-separated site token not proof of OR semantics.",
+    "00 base window lacks ResourceComponent lines; 03 has selected type_produced/carbon_vein/750, cannot apply to 00 or infer depletion.",
+    "No effective world transition or canonical Game adoption. Existing selected sources only, not complete game coverage."
+  ],
+  "nextProof": [
+    "00 shard spawning/collection event and resource_giver exact conditions/amount",
+    "00 carbon vein base full parent and mini miner resourceBlueprint mapping",
+    "mission action actual resource/amount and initial mode binding",
+    "synthesizer research/build/energy eligibility and initial steel acquisition"
+  ]
+}
