@@ -1,5 +1,14 @@
 # GGK｜ACTIVE handoff update
 
+## Current — idle (T21 CONVERTER-SEMANTICS-R9 bounded return)
+- Return commit [aae8ac43e7f597fb63191874fb21ff122adba172](https://github.com/s10459020/generic_game_knowledge/commit/aae8ac43e7f597fb63191874fb21ff122adba172), parent fixed REQUEST 86a50edf03c299ee07b64b1360baaf93c3a55103; branch `handoff/arc-06`; return `handoffs/T21/CONVERTER-SEMANTICS-R9/return/INDEX.json`.
+- Native converter research returned: rare_element_mine level/variant projections, group-based compressor/decompressor roles, crystal collector zero-output declarations, script consumers, and exact 00/03 diff. Independent verification 37/37 PASS; package verification 27/27 PASS; raw repair outputs preserved.
+- Source supports a qualified one-vein/alternative candidate, not unconditional AND, OR, input-output mapping, net energy or world-state semantics. No gameplay, runtime, modification, restricted original publication, or formal closure. Do not rerun this completed delivery; await a new ACTIVE entry.
+
+## Previous ACTIVE history
+
+# GGK｜ACTIVE handoff update
+
 ## Current — ready (T21 CONVERTER-SEMANTICS-R9; game knowledge research)
 - Fixed REQUEST `handoffs/T21/CONVERTER-SEMANTICS-R9/REQUEST.md` @ `86a50edf03c299ee07b64b1360baaf93c3a55103`, blob `25c62c18e09f33d3e69b92f5b223dec6694f882c`; branch `handoff/arc-06`; return `handoffs/T21/CONVERTER-SEMANTICS-R9/return/INDEX.json`.
 - R8 received and bounded review @ `e3abd0afb1aceadda94b26be8d163e6c41643400`. Next native priority: resolve consequential resource converter roles, particularly rare element mine grouping, actual source-visible alternative/condition semantics; expand only to valuable native gaps. GPT retains generic inference/framework work.
