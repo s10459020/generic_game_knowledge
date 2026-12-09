@@ -1,0 +1,1804 @@
+{
+  "schema": "ggk.r5.energy-alternative-paths.r1",
+  "inputs": {
+    "build": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    "research": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/research-path-pilot-1/contribution.json",
+      "ref": "b243cfe1fe47d299f99b18347e5bd2d84707bf9b",
+      "blob": "e3c76b850b1dc4e08b66f4233393a36d1116c932"
+    }
+  },
+  "groups": [
+    {
+      "family": "wind_turbine",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/wind_turbine.ent",
+          "sha256": "2b70c34b90202d57afa99f34af2b79b51e132f9af4cbd2cedf1fcbf56b908580",
+          "occurrence": 1,
+          "central_index": 3122,
+          "family": "wind_turbine",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/wind_turbine",
+            "category": "energy",
+            "description": "gui/hud/building_description/wind_turbine",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/wind_turbine",
+            "menu_icon": "gui/hud/building_icons/wind_turbine",
+            "name": "wind_turbine",
+            "order": "3",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/wind_turbine_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "40",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "12"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "12",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/wind_turbine"
+            },
+            {
+              "key": "require",
+              "line": 13,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 15,
+              "value": "buildings/energy/wind_turbine_lvl_2"
+            },
+            {
+              "key": "script",
+              "line": 71,
+              "value": "lua/buildings/energy/wind_turbine.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 307,
+              "value": "effects/buildings_energy/wind_turbine_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/wind_turbine_lvl_2.ent",
+          "sha256": "1006a4ef119ecefac0221a98a5bd3bf7e1312aa7e74d37ef8c1bca34b517f001",
+          "occurrence": 1,
+          "central_index": 4552,
+          "family": "wind_turbine",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/wind_turbine_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/wind_turbine",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/wind_turbine",
+            "menu_icon": "gui/hud/building_icons/wind_turbine_lvl2",
+            "name": "wind_turbine_lvl_2",
+            "order": "3",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/wind_turbine_lvl_3"
+          },
+          "base": "buildings/energy/wind_turbine",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "80",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "24"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "24",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/wind_turbine_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 18,
+              "value": "buildings/energy/wind_turbine_lvl_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 121,
+              "value": "effects/buildings_and_machines/level_2"
+            },
+            {
+              "key": "blueprint",
+              "line": 135,
+              "value": "effects/buildings_energy/wind_turbine_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/wind_turbine_lvl_3.ent",
+          "sha256": "9b338471a28f755317418832ca9a8dc9eafcc84a74fdd9888c3cc902c48b3ab3",
+          "occurrence": 1,
+          "central_index": 5201,
+          "family": "wind_turbine",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/wind_turbine_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/wind_turbine",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/wind_turbine",
+            "menu_icon": "gui/hud/building_icons/wind_turbine_lvl3",
+            "name": "wind_turbine_lvl_3",
+            "order": "3",
+            "require": "headquarters"
+          },
+          "base": "buildings/energy/wind_turbine_lvl_2",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "160",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "48"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "48",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/wind_turbine_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 122,
+              "value": "effects/buildings_and_machines/level_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 136,
+              "value": "effects/buildings_energy/wind_turbine_working"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "solar_panels",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/solar_panels.ent",
+          "sha256": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+          "occurrence": 1,
+          "central_index": 48160,
+          "family": "solar_panels",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/solar_panels",
+            "category": "energy",
+            "description": "gui/hud/building_description/solar_panels",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/solar_panels",
+            "menu_icon": "gui/hud/building_icons/solar_panels",
+            "name": "solar_panels",
+            "order": "4",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/solar_panels_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "2.5",
+              "carbonium": "30",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "20"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "20",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/solar_panels"
+            },
+            {
+              "key": "require",
+              "line": 13,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 15,
+              "value": "buildings/energy/solar_panels_lvl_2"
+            },
+            {
+              "key": "script",
+              "line": 71,
+              "value": "lua/buildings/energy/solar_panels.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 324,
+              "value": "effects/buildings_energy/solar_panels_open"
+            },
+            {
+              "key": "blueprint",
+              "line": 339,
+              "value": "effects/buildings_energy/solar_panels_close"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/solar_panels_lvl_2.ent",
+          "sha256": "5ab28b876b572de405869b989ed94f272bddbbe99d585f5d80a79d4f88e2997d",
+          "occurrence": 1,
+          "central_index": 42564,
+          "family": "solar_panels",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/solar_panels_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/solar_panels",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/solar_panels",
+            "menu_icon": "gui/hud/building_icons/solar_panels_lvl2",
+            "name": "solar_panels_lvl_2",
+            "order": "3",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/solar_panels_lvl_3"
+          },
+          "base": "buildings/energy/solar_panels",
+          "cost": [
+            {
+              "building_time": "2.5",
+              "carbonium": "60",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "40"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "40",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/solar_panels_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 17,
+              "value": "buildings/energy/solar_panels_lvl_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 122,
+              "value": "effects/buildings_and_machines/level_2"
+            },
+            {
+              "key": "blueprint",
+              "line": 136,
+              "value": "effects/buildings_energy/solar_panels_open"
+            },
+            {
+              "key": "blueprint",
+              "line": 151,
+              "value": "effects/buildings_energy/solar_panels_close"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/solar_panels_lvl_3.ent",
+          "sha256": "2f07091ee5e581ccad22bc02fcc7d0898c015bbba59923c453de9671ffc3b480",
+          "occurrence": 1,
+          "central_index": 24423,
+          "family": "solar_panels",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/solar_panels_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/solar_panels",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/solar_panels",
+            "menu_icon": "gui/hud/building_icons/solar_panels_lvl3",
+            "name": "solar_panels_lvl_3",
+            "order": "3",
+            "require": "headquarters"
+          },
+          "base": "buildings/energy/solar_panels_lvl_2",
+          "cost": [
+            {
+              "building_time": "2.5",
+              "carbonium": "120",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "80"
+              }
+            ],
+            "priority": {}
+          },
+          "storage": [
+            {
+              "max": "80",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/solar_panels_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 121,
+              "value": "effects/buildings_and_machines/level_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 135,
+              "value": "effects/buildings_energy/solar_panels_open"
+            },
+            {
+              "key": "blueprint",
+              "line": 149,
+              "value": "effects/buildings_energy/solar_panels_close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "carbonium_powerplant",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/carbonium_powerplant.ent",
+          "sha256": "090f3a84c34b22b6f706896255b5921fcce5341d857b2944f808b82f0f2af10c",
+          "occurrence": 1,
+          "central_index": 14058,
+          "family": "carbonium_powerplant",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/carbonium_powerplant",
+            "category": "energy",
+            "description": "gui/hud/building_description/carbonium_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "1",
+            "localization_id": "gui/hud/building_name/carbonium_powerplant",
+            "menu_icon": "gui/hud/building_icons/carbonium_powerplant",
+            "name": "carbonium_powerplant",
+            "order": "5",
+            "require": "headquarters",
+            "resource_requirement": "carbon_vein",
+            "upgrade": "buildings/energy/carbonium_powerplant_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "50",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "60"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "60",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/carbonium_powerplant"
+            },
+            {
+              "key": "upgrade",
+              "line": 14,
+              "value": "buildings/energy/carbonium_powerplant_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 15,
+              "value": "headquarters"
+            },
+            {
+              "key": "resource_requirement",
+              "line": 32,
+              "value": "carbon_vein"
+            },
+            {
+              "key": "script",
+              "line": 73,
+              "value": "lua/buildings/resources/carbonium_factory.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 365,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 371,
+              "value": "effects/buildings_and_machines/carbonium_powerplant_dig"
+            },
+            {
+              "key": "blueprint",
+              "line": 377,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 383,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 389,
+              "value": "effects/buildings_energy/carbonium_powerplant_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/carbonium_powerplant_lvl_2.ent",
+          "sha256": "81299a8181a33749f2f20a235465b88d427ffd393fffebc6f9cc772d5dc6af55",
+          "occurrence": 1,
+          "central_index": 42527,
+          "family": "carbonium_powerplant",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/carbonium_powerplant_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/carbonium_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "1",
+            "localization_id": "gui/hud/building_name/carbonium_powerplant",
+            "menu_icon": "gui/hud/building_icons/carbonium_powerplant_lvl2",
+            "name": "carbonium_powerplant_lvl_2",
+            "order": "3",
+            "require": "headquarters",
+            "resource_requirement": "carbon_vein",
+            "upgrade": "buildings/energy/carbonium_powerplant_lvl_3"
+          },
+          "base": "buildings/energy/carbonium_powerplant",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "100",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "120"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "120",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/carbonium_powerplant_lvl_2"
+            },
+            {
+              "key": "upgrade",
+              "line": 17,
+              "value": "buildings/energy/carbonium_powerplant_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 18,
+              "value": "headquarters"
+            },
+            {
+              "key": "resource_requirement",
+              "line": 35,
+              "value": "carbon_vein"
+            },
+            {
+              "key": "blueprint",
+              "line": 149,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 155,
+              "value": "effects/buildings_and_machines/carbonium_powerplant_dig"
+            },
+            {
+              "key": "blueprint",
+              "line": 161,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 167,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 173,
+              "value": "effects/buildings_energy/carbonium_powerplant_working"
+            },
+            {
+              "key": "blueprint",
+              "line": 186,
+              "value": "effects/buildings_and_machines/level_2"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/carbonium_powerplant_lvl_3.ent",
+          "sha256": "c9715b6dea4acb93d62f95bb348b70ab8182ade91fc26f22aa51f017d9ccf6e2",
+          "occurrence": 1,
+          "central_index": 43186,
+          "family": "carbonium_powerplant",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/carbonium_powerplant_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/carbonium_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "1",
+            "localization_id": "gui/hud/building_name/carbonium_powerplant",
+            "menu_icon": "gui/hud/building_icons/carbonium_powerplant_lvl3",
+            "name": "carbonium_powerplant_lvl_3",
+            "order": "3",
+            "require": "headquarters",
+            "resource_requirement": "carbon_vein"
+          },
+          "base": "buildings/energy/carbonium_powerplant_lvl_2",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "200",
+              "name": "default"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "180"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "180",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/carbonium_powerplant_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 18,
+              "value": "headquarters"
+            },
+            {
+              "key": "resource_requirement",
+              "line": 35,
+              "value": "carbon_vein"
+            },
+            {
+              "key": "blueprint",
+              "line": 149,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 155,
+              "value": "effects/buildings_and_machines/carbonium_powerplant_dig"
+            },
+            {
+              "key": "blueprint",
+              "line": 161,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 167,
+              "value": "effects/buildings_and_machines/electric_machinery_big"
+            },
+            {
+              "key": "blueprint",
+              "line": 173,
+              "value": "effects/buildings_energy/carbonium_powerplant_working"
+            },
+            {
+              "key": "blueprint",
+              "line": 186,
+              "value": "effects/buildings_and_machines/level_3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "plant_biomass_powerplant",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "occurrence": 1,
+          "central_index": 58520,
+          "family": "plant_biomass_powerplant",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/plant_biomass_powerplant",
+            "category": "energy",
+            "description": "gui/hud/building_description/plant_biomass_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/plant_biomass_powerplant",
+            "menu_icon": "gui/hud/building_icons/plant_biomass_powerplant",
+            "name": "plant_biomass_powerplant",
+            "order": "6",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/plant_biomass_powerplant_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "100",
+              "name": "default",
+              "steel": "20"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "100"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "100",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/plant_biomass_powerplant"
+            },
+            {
+              "key": "upgrade",
+              "line": 14,
+              "value": "buildings/energy/plant_biomass_powerplant_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 15,
+              "value": "headquarters"
+            },
+            {
+              "key": "script",
+              "line": 72,
+              "value": "lua/buildings/resources/carbonium_factory.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 364,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 370,
+              "value": "effects/buildings_and_machines/plant_biomass_powerplant_dynamo"
+            },
+            {
+              "key": "blueprint",
+              "line": 376,
+              "value": "effects/buildings_energy/plant_biomass_powerplant_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "occurrence": 1,
+          "central_index": 55143,
+          "family": "plant_biomass_powerplant",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/plant_biomass_powerplant_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/plant_biomass_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/plant_biomass_powerplant",
+            "menu_icon": "gui/hud/building_icons/plant_biomass_powerplant_lvl2",
+            "name": "plant_biomass_powerplant_lvl_2",
+            "order": "3",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/plant_biomass_powerplant_lvl_3"
+          },
+          "base": "buildings/energy/plant_biomass_powerplant",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "200",
+              "name": "default",
+              "steel": "40"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "150"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "150",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/plant_biomass_powerplant_lvl_2"
+            },
+            {
+              "key": "upgrade",
+              "line": 17,
+              "value": "buildings/energy/plant_biomass_powerplant_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 18,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 147,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 153,
+              "value": "effects/buildings_and_machines/plant_biomass_powerplant_dynamo"
+            },
+            {
+              "key": "blueprint",
+              "line": 159,
+              "value": "effects/buildings_energy/plant_biomass_powerplant_working"
+            },
+            {
+              "key": "blueprint",
+              "line": 172,
+              "value": "effects/buildings_and_machines/level_2"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "occurrence": 1,
+          "central_index": 921,
+          "family": "plant_biomass_powerplant",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/plant_biomass_powerplant_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/plant_biomass_powerplant",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "going_green_state": "2",
+            "localization_id": "gui/hud/building_name/plant_biomass_powerplant",
+            "menu_icon": "gui/hud/building_icons/plant_biomass_powerplant_lvl3",
+            "name": "plant_biomass_powerplant_lvl_3",
+            "order": "3",
+            "require": "headquarters"
+          },
+          "base": "buildings/energy/plant_biomass_powerplant_lvl_2",
+          "cost": [
+            {
+              "building_time": "10",
+              "carbonium": "300",
+              "name": "default",
+              "steel": "80"
+            }
+          ],
+          "converter": {
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "outputs": [
+              {
+                "resource": "energy",
+                "value": "200"
+              }
+            ],
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          "storage": [
+            {
+              "max": "200",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/plant_biomass_powerplant_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 18,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 147,
+              "value": "effects/buildings_and_machines/steel_factory_furnace"
+            },
+            {
+              "key": "blueprint",
+              "line": 153,
+              "value": "effects/buildings_and_machines/plant_biomass_powerplant_dynamo"
+            },
+            {
+              "key": "blueprint",
+              "line": 159,
+              "value": "effects/buildings_energy/plant_biomass_powerplant_working"
+            },
+            {
+              "key": "blueprint",
+              "line": 172,
+              "value": "effects/buildings_and_machines/level_3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "energy_storage",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "sha256": "39cc736c52227cdc2164fcc0a5900e0693e920b0161161741a0e4ab81c500ddc",
+          "occurrence": 1,
+          "central_index": 43508,
+          "family": "energy_storage",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/energy_storage",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage",
+            "name": "energy_storage",
+            "order": "2",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/energy_storage_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "50",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "10000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/energy_storage"
+            },
+            {
+              "key": "require",
+              "line": 13,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 14,
+              "value": "buildings/energy/energy_storage_lvl_2"
+            },
+            {
+              "key": "script",
+              "line": 46,
+              "value": "lua/buildings/building.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 285,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 300,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "sha256": "ab7f14593af7f82db089a5e7e15255545ab274265a9997115340e01a36bfd779",
+          "occurrence": 1,
+          "central_index": 17516,
+          "family": "energy_storage",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/energy_storage_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage_lvl2",
+            "name": "energy_storage_lvl_2",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/energy_storage_lvl_3"
+          },
+          "base": "buildings/energy/energy_storage",
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "100",
+              "cobalt": "10",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "20000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/energy_storage_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 17,
+              "value": "buildings/energy/energy_storage_lvl_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 103,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 117,
+              "value": "effects/buildings_and_machines/level_2"
+            },
+            {
+              "key": "blueprint",
+              "line": 131,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "sha256": "324197c350c3026e8ad6d9f924d672e5f48cbe6785c6427e40ac343404389289",
+          "occurrence": 1,
+          "central_index": 30823,
+          "family": "energy_storage",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/energy_storage_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage_lvl3",
+            "name": "energy_storage_lvl_3",
+            "require": "headquarters"
+          },
+          "base": "buildings/energy/energy_storage_lvl_2",
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "400",
+              "cobalt": "50",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "40000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/energy_storage_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 103,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 117,
+              "value": "effects/buildings_and_machines/level_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 131,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage.ent",
+          "sha256": "357ae59e9b4cff33e1d098c87f21cd3763458f0532fcf44bc2e8d054ed62df8e",
+          "occurrence": 1,
+          "central_index": 1175,
+          "family": "energy_storage",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/energy_storage",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage",
+            "name": "energy_storage",
+            "order": "2",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/energy_storage_lvl_2"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "50",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "10000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/energy_storage"
+            },
+            {
+              "key": "require",
+              "line": 13,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 15,
+              "value": "buildings/energy/energy_storage_lvl_2"
+            },
+            {
+              "key": "script",
+              "line": 47,
+              "value": "lua/buildings/building.lua"
+            },
+            {
+              "key": "blueprint",
+              "line": 286,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 301,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_2.ent",
+          "sha256": "dc99511f284e2bb4ad0a56c73aedaea020b61cd6780b21a3d6a88e8661c728cf",
+          "occurrence": 1,
+          "central_index": 2046,
+          "family": "energy_storage",
+          "level": 2,
+          "building": {
+            "bp": "buildings/energy/energy_storage_lvl_2",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage_lvl2",
+            "name": "energy_storage_lvl_2",
+            "require": "headquarters",
+            "upgrade": "buildings/energy/energy_storage_lvl_3"
+          },
+          "base": "buildings/energy/energy_storage",
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "100",
+              "cobalt": "10",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "20000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/energy_storage_lvl_2"
+            },
+            {
+              "key": "require",
+              "line": 17,
+              "value": "headquarters"
+            },
+            {
+              "key": "upgrade",
+              "line": 18,
+              "value": "buildings/energy/energy_storage_lvl_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 104,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 118,
+              "value": "effects/buildings_and_machines/level_2"
+            },
+            {
+              "key": "blueprint",
+              "line": 132,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        },
+        {
+          "archive": "packs/03_win_data.zip",
+          "member": "entities/buildings/energy/energy_storage_lvl_3.ent",
+          "sha256": "66966ad6076eaf93585a7bff4b6a9cd0ebd51383e2d2f3fc103586e820f57d97",
+          "occurrence": 1,
+          "central_index": 2256,
+          "family": "energy_storage",
+          "level": 3,
+          "building": {
+            "bp": "buildings/energy/energy_storage_lvl_3",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_storage",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_storage",
+            "menu_icon": "gui/hud/building_icons/energy_storage_lvl3",
+            "name": "energy_storage_lvl_3",
+            "require": "headquarters"
+          },
+          "base": "buildings/energy/energy_storage_lvl_2",
+          "cost": [
+            {
+              "building_time": "30",
+              "carbonium": "400",
+              "cobalt": "50",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "max": "40000",
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 11,
+              "value": "buildings/energy/energy_storage_lvl_3"
+            },
+            {
+              "key": "require",
+              "line": 17,
+              "value": "headquarters"
+            },
+            {
+              "key": "blueprint",
+              "line": 104,
+              "value": "effects/buildings_and_machines/building_2x2_omni_light"
+            },
+            {
+              "key": "blueprint",
+              "line": 118,
+              "value": "effects/buildings_and_machines/level_3"
+            },
+            {
+              "key": "blueprint",
+              "line": 132,
+              "value": "effects/buildings_energy/energy_storage_working"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "energy_connector",
+      "variants": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/energy/energy_connector.ent",
+          "sha256": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+          "occurrence": 1,
+          "central_index": 43155,
+          "family": "energy_connector",
+          "level": 1,
+          "building": {
+            "bp": "buildings/energy/energy_connector",
+            "category": "energy",
+            "description": "gui/hud/building_description/energy_connector",
+            "exclude_terrain_types": "magma_hot_ground,magma_very_hot_ground",
+            "localization_id": "gui/hud/building_name/energy_connector",
+            "menu_icon": "gui/hud/building_icons/energy_connector",
+            "name": "energy_connector",
+            "order": "1",
+            "require": "headquarters"
+          },
+          "base": null,
+          "cost": [
+            {
+              "building_time": "1",
+              "carbonium": "5",
+              "name": "default"
+            }
+          ],
+          "converter": null,
+          "storage": [
+            {
+              "resource": "energy"
+            }
+          ],
+          "references": [
+            {
+              "key": "bp",
+              "line": 8,
+              "value": "buildings/energy/energy_connector"
+            },
+            {
+              "key": "require",
+              "line": 16,
+              "value": "headquarters"
+            },
+            {
+              "key": "script",
+              "line": 47,
+              "value": "lua/buildings/energy/energy_connector.lua"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "line": 2700,
+      "blueprint": "buildings/energy/carbonium_powerplant",
+      "is_visible": "1"
+    },
+    {
+      "line": 2706,
+      "blueprint": "buildings/energy/energy_connector",
+      "is_visible": "1"
+    },
+    {
+      "line": 2712,
+      "blueprint": "buildings/energy/energy_storage",
+      "is_visible": "1"
+    },
+    {
+      "line": 2718,
+      "blueprint": "buildings/energy/plant_biomass_powerplant",
+      "is_visible": "1"
+    },
+    {
+      "line": 2724,
+      "blueprint": "buildings/energy/solar_panels",
+      "is_visible": "1"
+    },
+    {
+      "line": 2730,
+      "blueprint": "buildings/energy/wind_turbine",
+      "is_visible": "1"
+    },
+    {
+      "line": 2736,
+      "blueprint": "items/loot/resources/biomass_plant_item",
+      "is_visible": "0"
+    }
+  ],
+  "checks": {
+    "sixAwarded": true,
+    "sevenAwards": true,
+    "rows": true,
+    "power12": true,
+    "inputs": true,
+    "terrain": true,
+    "hq": true,
+    "storageVariant": true,
+    "connectorNoConverter": true
+  },
+  "comparison": {
+    "power": [
+      {
+        "family": "wind_turbine",
+        "levels": [
+          {
+            "level": 1,
+            "energy": "12",
+            "inputs": [],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "40",
+              "name": "default"
+            },
+            "priority": {}
+          },
+          {
+            "level": 2,
+            "energy": "24",
+            "inputs": [],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "80",
+              "name": "default"
+            },
+            "priority": {}
+          },
+          {
+            "level": 3,
+            "energy": "48",
+            "inputs": [],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "160",
+              "name": "default"
+            },
+            "priority": {}
+          }
+        ]
+      },
+      {
+        "family": "solar_panels",
+        "levels": [
+          {
+            "level": 1,
+            "energy": "20",
+            "inputs": [],
+            "cost": {
+              "building_time": "2.5",
+              "carbonium": "30",
+              "name": "default"
+            },
+            "priority": {}
+          },
+          {
+            "level": 2,
+            "energy": "40",
+            "inputs": [],
+            "cost": {
+              "building_time": "2.5",
+              "carbonium": "60",
+              "name": "default"
+            },
+            "priority": {}
+          },
+          {
+            "level": 3,
+            "energy": "80",
+            "inputs": [],
+            "cost": {
+              "building_time": "2.5",
+              "carbonium": "120",
+              "name": "default"
+            },
+            "priority": {}
+          }
+        ]
+      },
+      {
+        "family": "carbonium_powerplant",
+        "levels": [
+          {
+            "level": 1,
+            "energy": "60",
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "50",
+              "name": "default"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          {
+            "level": 2,
+            "energy": "120",
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "100",
+              "name": "default"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          {
+            "level": 3,
+            "energy": "180",
+            "inputs": [
+              {
+                "resource": "carbon_vein",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "200",
+              "name": "default"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          }
+        ]
+      },
+      {
+        "family": "plant_biomass_powerplant",
+        "levels": [
+          {
+            "level": 1,
+            "energy": "100",
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "100",
+              "name": "default",
+              "steel": "20"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          {
+            "level": 2,
+            "energy": "150",
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "200",
+              "name": "default",
+              "steel": "40"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          },
+          {
+            "level": 3,
+            "energy": "200",
+            "inputs": [
+              {
+                "resource": "biomass_plant",
+                "value": "1"
+              }
+            ],
+            "cost": {
+              "building_time": "10",
+              "carbonium": "300",
+              "name": "default",
+              "steel": "80"
+            },
+            "priority": {
+              "priority": "9",
+              "reset_interval": "0.5"
+            }
+          }
+        ]
+      }
+    ],
+    "storageVariants": [
+      {
+        "level": 1,
+        "sameCost": true,
+        "sameStorage": true,
+        "differentHash": true
+      },
+      {
+        "level": 2,
+        "sameCost": true,
+        "sameStorage": true,
+        "differentHash": true
+      },
+      {
+        "level": 3,
+        "sameCost": true,
+        "sameStorage": true,
+        "differentHash": true
+      }
+    ]
+  },
+  "findings": [
+    "Four production families and two support families share selected research award; seventh award is biomass item with is_visible=0. No effective unlock inference.",
+    "Empty converter input arrays are only selected projection, not absence of operational conditions. Wind and solar script references remain unresolved; no unconditional production.",
+    "Carbonium powerplant resource_requirement=carbon_vein and converter input token carbon_vein; placement/resource role remains source declaration.",
+    "All selected definitions declare headquarters and magma exclusions. Unknown terrain acceptance remains unknown.",
+    "Storage 00/03 have different hashes but selected cost/max tokens agree for all three levels; do not merge identities or infer precedence.",
+    "Connector has energy storage resource token but no max in projection, not zero capacity or unlimited storage."
+  ],
+  "limits": "Fixed historical projections only, no new native reads, no actual gameplay, no quantity units/rates, network topology or effective upgrade costs. Research 04 and building 00/03 variants not assumed effective simultaneously. No formal admission or closure. R14 remains pending."
+}
