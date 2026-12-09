@@ -1,0 +1,540 @@
+{
+  "schema": "ggk.research.ktc.r5.r22-receiver-review",
+  "authority": "candidate review, not canonical admission",
+  "pins": [
+    {
+      "path": "handoffs/T20/DEFINITION-ADMISSION-R22/return/CONTRIBUTION.json",
+      "ref": "c5429152ea8ea13f7036f14ae61365d7bdb37f4f",
+      "blob": "5f095af022e77d312ed048be899a042891526af9"
+    },
+    {
+      "path": "handoffs/T20/DEFINITION-ADMISSION-R22/return/INDEPENDENT_REVIEW.json",
+      "ref": "c5429152ea8ea13f7036f14ae61365d7bdb37f4f",
+      "blob": "c98031893105d7baf7c7d867a1f837eb98bdca23"
+    },
+    {
+      "path": "handoffs/T20/DEFINITION-ADMISSION-R22/return/CLAIM_REVIEW.json",
+      "ref": "c5429152ea8ea13f7036f14ae61365d7bdb37f4f",
+      "blob": "c6f6804b2914bc63dee97d5cc26963b46e899913"
+    },
+    {
+      "path": "handoffs/T21/FORMAL-ADOPTION-R35/receiver-r1/CONTRIBUTION-CANDIDATE.json",
+      "ref": "80581e6f8f8969fabd96ff00ce73807107a07cd6",
+      "blob": "1ef9159f6c0acdfb487e3d6b8689389579565215"
+    },
+    {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    }
+  ],
+  "independentReported": {
+    "checks": 125,
+    "passed": 121,
+    "failed": [
+      "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/basic_structures",
+      "count:token",
+      "occurrence:explicit",
+      "hq3:independent-node-check"
+    ],
+    "source": "prior Codex native parse report; receiver did not rerun local original"
+  },
+  "definitionDecisions": [
+    {
+      "id": "riftbreaker:definition:research-token-ref",
+      "missing": [
+        "definitionId",
+        "definitionRevision",
+        "knowledgeKind"
+      ],
+      "qualification": "candidate",
+      "scope": "packs/00_win_data.zip",
+      "occurrenceRequired": true,
+      "roleSpec": {
+        "identity": "snapshot + reference namespace + exact token",
+        "namespaces": [
+          "research_name",
+          "award_blueprint"
+        ],
+        "valueType": "string"
+      },
+      "decision": "hold_candidate"
+    },
+    {
+      "id": "riftbreaker:definition:research-prerequisite-declaration",
+      "missing": [
+        "definitionId",
+        "definitionRevision",
+        "knowledgeKind"
+      ],
+      "qualification": "candidate",
+      "scope": "packs/00_win_data.zip",
+      "occurrenceRequired": true,
+      "roleSpec": {
+        "attributes": "three fixed native source variants and exact line positions",
+        "participants": [
+          {
+            "cardinality": "1",
+            "role": "research"
+          },
+          {
+            "cardinality": "1",
+            "role": "declared_prerequisite"
+          }
+        ]
+      },
+      "decision": "hold_candidate"
+    },
+    {
+      "id": "riftbreaker:definition:research-award-declaration",
+      "missing": [
+        "definitionId",
+        "definitionRevision",
+        "knowledgeKind"
+      ],
+      "qualification": "candidate",
+      "scope": "packs/00_win_data.zip",
+      "occurrenceRequired": true,
+      "roleSpec": {
+        "attributes": "exact is_visible token and source locations; no effective meaning",
+        "participants": [
+          {
+            "cardinality": "1",
+            "role": "research"
+          },
+          {
+            "cardinality": "1",
+            "role": "award_blueprint"
+          }
+        ]
+      },
+      "decision": "hold_candidate"
+    }
+  ],
+  "objectAssertionShapeMissing": [
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/headquarters_lvl5",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/headquarters_lvl4",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/communications_hub_lvl_4",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/headquarters_lvl_5",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:research/building_limit_cap_increase_comms_hub",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/headquarters_lvl3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/communications_hub_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/headquarters_lvl_4",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_energy_lvl3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_energy_lvl2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/resource_handling_liquid_lvl3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/energy/gas_powerplant_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/bio_composter_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_filtering_plant_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/communications_hub_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/main/headquarters_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_energy_lvl1",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/resource_handling_liquid_lvl2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/energy/gas_powerplant_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/bio_composter_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_filtering_plant_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_material_storage_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_pump_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/water_filtering_plant_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/resource_handling_liquid_lvl1",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_material_storage_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_pump_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/water_filtering_plant_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/energy/gas_powerplant",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/bio_composter",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_filtering_plant",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_material_storage",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/liquid_pump",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_connector_t",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_connector_x",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_corner",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_ground",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_junction",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_straight",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/pipe_straight_windowless",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/water_filtering_plant",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_extractor_lvl1",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_extractor",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_extractor_lvl2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_extractor_lvl_2",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/gas_extractor_lvl3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    },
+    {
+      "id": "riftbreaker:r35:claim:token:award_blueprint:buildings/resources/gas_extractor_lvl_3",
+      "missing": [
+        "aliases",
+        "variantRefs"
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/basic_structures",
+      "originalRole": "research_name",
+      "nodeIndex": 3,
+      "review": {
+        "id": "riftbreaker:r35:claim:token:research_name:gui/menu/research/name/basic_structures",
+        "pass": false,
+        "type": "token_research_name",
+        "node": "",
+        "reason": "research token identity mismatch"
+      },
+      "referencedBy": [
+        {
+          "claim": "riftbreaker:r35:claim:prerequisite:headquarters_lvl3:0",
+          "role": "declared_prerequisite",
+          "ref": {
+            "id": "riftbreaker:object:research-ref:research_name:gui/menu/research/name/basic_structures",
+            "revision": "rb-r22-definition-admission-candidate-1",
+            "scope": "riftbreaker"
+          },
+          "priorAccepted": [
+            {
+              "id": "riftbreaker:object:research-ref:research_name:gui/menu/research/name/basic_structures",
+              "revision": "rb-r3-wiki-adoption-receiving-1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolvedParticipants": [
+    {
+      "claim": "riftbreaker:r35:claim:prerequisite:headquarters_lvl3:0",
+      "role": "declared_prerequisite",
+      "ref": {
+        "id": "riftbreaker:object:research-ref:research_name:gui/menu/research/name/basic_structures",
+        "revision": "rb-r22-definition-admission-candidate-1",
+        "scope": "riftbreaker"
+      },
+      "priorAccepted": [
+        {
+          "id": "riftbreaker:object:research-ref:research_name:gui/menu/research/name/basic_structures",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "sharedGroupRefs": 1,
+    "distinctParentNames": 12,
+    "decision": "member-level observation ref is not sufficient as a unique grouped parent identity; use exact parent window plus member identity, do not invent parent-level source record"
+  },
+  "repaired": [
+    {
+      "id": "riftbreaker:r35:claim:prerequisite:headquarters_lvl3:0",
+      "pass": true
+    },
+    {
+      "id": "riftbreaker:r35:claim:award:headquarters_lvl3:0",
+      "pass": true
+    },
+    {
+      "id": "riftbreaker:r35:claim:award:headquarters_lvl3:1",
+      "pass": true
+    },
+    {
+      "id": "riftbreaker:r35:claim:award:headquarters_lvl3:2",
+      "pass": true
+    }
+  ],
+  "tests": {
+    "allUnique": true,
+    "allFromOld": true,
+    "singleRemoved": true,
+    "allReturnedChecked": true,
+    "counts": true,
+    "oldDefMissing": true,
+    "allObjectShapeMissing": true,
+    "oneUnresolved": true,
+    "repairFour": true,
+    "separateParents": true,
+    "reviewFailures": true,
+    "nonAdmission": true
+  },
+  "decision": {
+    "acceptedEvidence": "bounded reported independent source corroboration of 102 literal claims, 4 HQ3 flag repairs; no new effective Game",
+    "formalAdmission": "hold all 3 Definition revisions and candidate assertions; source occurrence unresolved, mandatory definition and object fields missing, unresolved exact revision ref, group identity and claim-specific proof need repair",
+    "semanticCorrection": "basic_structures is a prerequisite token referenced by HQ3, and a previously accepted literal object at a different revision; absence from selected parent nodes does not negate the child token. Keep separate predicates for selected parent identity and referenced token identity; do not silently copy older revision.",
+    "next": "separate exact native occurrence/role evidence from schema repair; require fresh AI context for CK078, not merely different parser"
+  },
+  "limits": [
+    "Receiver checks saved package and references only; no fresh local original read or fresh AI context.",
+    "Source corroboration not equivalent to 102 admitted facts; no full bundle byte-fingerprint verification or all-selector validation claimed."
+  ]
+}
