@@ -1,0 +1,531 @@
+{
+  "schema": "ggk.experimental.stock-flow-time-sensitivity.r1",
+  "status": "candidate_not_canonical",
+  "pins": {
+    "guide": "83d43aa92f478e63c1ebf48398a2f97ba06cad16",
+    "infra": "60808f696936215c114b2befeacead475c200a67",
+    "prior": "a50a0efe7a4f4ff6a95d52299dcb4fb2d583814c",
+    "construction": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+  },
+  "recipes": {
+    "bio_composter": {
+      "input": {
+        "energy": 10,
+        "biomass_plant": 1,
+        "water": 10
+      },
+      "output": {
+        "flammable_gas": 25
+      },
+      "reset": null,
+      "site": null,
+      "source": {
+        "member": "entities/buildings/resources/bio_composter.ent",
+        "hash": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 100,
+        "steel": 100
+      }
+    },
+    "bio_condenser": {
+      "input": {
+        "mud_vein": 1
+      },
+      "output": {
+        "sludge": 50
+      },
+      "reset": null,
+      "site": "mud_vein",
+      "source": {
+        "member": "entities/buildings/resources/bio_condenser.ent",
+        "hash": "c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 150,
+        "steel": 150
+      }
+    },
+    "gas_extractor": {
+      "input": {
+        "energy": 10,
+        "flammable_gas_vent": 1
+      },
+      "output": {
+        "flammable_gas": 75
+      },
+      "reset": null,
+      "site": "flammable_gas_vent",
+      "source": {
+        "member": "entities/buildings/resources/gas_extractor.ent",
+        "hash": "180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 400,
+        "steel": 200
+      }
+    },
+    "gas_filtering_plant": {
+      "input": {
+        "sludge": 100,
+        "energy": 5
+      },
+      "output": {
+        "flammable_gas": 25
+      },
+      "reset": null,
+      "site": null,
+      "source": {
+        "member": "entities/buildings/resources/gas_filtering_plant.ent",
+        "hash": "07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 200,
+        "steel": 200
+      }
+    },
+    "gas_powerplant": {
+      "input": {
+        "flammable_gas": 50
+      },
+      "output": {
+        "energy": 500
+      },
+      "reset": "0.5",
+      "site": null,
+      "source": {
+        "member": "entities/buildings/energy/gas_powerplant.ent",
+        "hash": "311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 400,
+        "steel": 300
+      }
+    },
+    "plant_biomass_powerplant": {
+      "input": {
+        "biomass_plant": 1
+      },
+      "output": {
+        "energy": 100
+      },
+      "reset": "0.5",
+      "site": null,
+      "source": {
+        "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+        "hash": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "archive": "packs/00_win_data.zip",
+        "occurrence": 1
+      },
+      "build": {
+        "carbonium": 100,
+        "steel": 20
+      }
+    },
+    "communications_hub": {
+      "input": {
+        "energy": 50
+      },
+      "output": {
+        "download": 1
+      },
+      "reset": null,
+      "site": null,
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/main/communications_hub.ent",
+        "sha256": "c01e05416e3989e593d098ee9b8c856c152027783d8624e74a27e634dd998ac7",
+        "occurrence": 1,
+        "central_index": 60983,
+        "row": 369
+      },
+      "build": {
+        "carbonium": 400,
+        "steel": 600
+      }
+    }
+  },
+  "sourceBoundary": {
+    "storageMax": "10000",
+    "construction": "Event ordering, instance creation truth, activation ordering and completion side effects remain unknown.",
+    "payment": "No payment success/failure mutation, reservation, refund, or quantity semantics can be claimed."
+  },
+  "hypotheses": [
+    "Numeric converter tokens interpreted hypothetically as commensurate quantities per atomic event. All facilities prebuilt, enabled and connected; site inputs treated as available catalysts. No actual resource payment or clock semantics adopted.",
+    "Sequential debit/credit with energy overflow discarded in hypothetical capacity examples. Fixed sequences, no external replenishment. Timing alternatives use artificial intervals and full-duty events; reset_interval does not establish actual cadence."
+  ],
+  "boot": [
+    {
+      "name": "exact",
+      "fuel": 300,
+      "capacity": "unbounded",
+      "cycle": [
+        "plant_biomass_powerplant",
+        "communications_hub",
+        "communications_hub"
+      ],
+      "result": {
+        "done": 900,
+        "state": {
+          "biomass_plant": 0,
+          "energy": 0,
+          "download": 600
+        },
+        "waste": 0
+      }
+    },
+    {
+      "name": "one_short",
+      "fuel": 299,
+      "capacity": "unbounded",
+      "cycle": [
+        "plant_biomass_powerplant",
+        "communications_hub",
+        "communications_hub"
+      ],
+      "result": {
+        "done": 897,
+        "state": {
+          "biomass_plant": 0,
+          "energy": 0,
+          "download": 598
+        },
+        "blocked": "plant_biomass_powerplant",
+        "missing": "biomass_plant",
+        "waste": 0
+      }
+    },
+    {
+      "name": "cap50_fixed",
+      "fuel": 300,
+      "capacity": 50,
+      "cycle": [
+        "plant_biomass_powerplant",
+        "communications_hub",
+        "communications_hub"
+      ],
+      "result": {
+        "done": 2,
+        "state": {
+          "biomass_plant": 299,
+          "energy": 0,
+          "download": 1
+        },
+        "blocked": "communications_hub",
+        "missing": "energy",
+        "waste": 50
+      }
+    },
+    {
+      "name": "cap50_rescheduled",
+      "fuel": 300,
+      "capacity": 50,
+      "cycle": [
+        "plant_biomass_powerplant",
+        "communications_hub"
+      ],
+      "result": {
+        "done": 600,
+        "state": {
+          "biomass_plant": 0,
+          "energy": 0,
+          "download": 300
+        },
+        "waste": 15000
+      }
+    },
+    {
+      "name": "cap0",
+      "fuel": 300,
+      "capacity": 0,
+      "cycle": [
+        "plant_biomass_powerplant",
+        "communications_hub"
+      ],
+      "result": {
+        "done": 1,
+        "state": {
+          "biomass_plant": 299,
+          "energy": 0,
+          "download": 0
+        },
+        "blocked": "communications_hub",
+        "missing": "energy",
+        "waste": 100
+      }
+    }
+  ],
+  "routes": [
+    {
+      "name": "vent",
+      "seq": [
+        "gas_extractor",
+        "gas_extractor",
+        "gas_powerplant",
+        "gas_powerplant",
+        "gas_powerplant"
+      ],
+      "initial": {
+        "energy": 20,
+        "biomass_plant": 0,
+        "water": 0,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "result": {
+        "done": 5,
+        "state": {
+          "energy": 1500,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "waste": 0
+      },
+      "balance": {
+        "energy": 1480,
+        "biomass_plant": 0,
+        "water": 0,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "repeat": {
+        "done": 10,
+        "state": {
+          "energy": 2980,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "waste": 0
+      },
+      "noSeed": {
+        "done": 0,
+        "state": {
+          "energy": 0,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "blocked": "gas_extractor",
+        "missing": "energy",
+        "waste": 0
+      },
+      "oneLessSeed": {
+        "done": 1,
+        "state": {
+          "energy": 9,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 75
+        },
+        "blocked": "gas_extractor",
+        "missing": "energy",
+        "waste": 0
+      }
+    },
+    {
+      "name": "mud",
+      "seq": [
+        "bio_condenser",
+        "bio_condenser",
+        "gas_filtering_plant",
+        "bio_condenser",
+        "bio_condenser",
+        "gas_filtering_plant",
+        "gas_powerplant"
+      ],
+      "initial": {
+        "energy": 10,
+        "biomass_plant": 0,
+        "water": 0,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "result": {
+        "done": 7,
+        "state": {
+          "energy": 500,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "waste": 0
+      },
+      "balance": {
+        "energy": 490,
+        "biomass_plant": 0,
+        "water": 0,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "repeat": {
+        "done": 14,
+        "state": {
+          "energy": 990,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "waste": 0
+      },
+      "noSeed": {
+        "done": 2,
+        "state": {
+          "energy": 0,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 100,
+          "flammable_gas": 0
+        },
+        "blocked": "gas_filtering_plant",
+        "missing": "energy",
+        "waste": 0
+      },
+      "oneLessSeed": {
+        "done": 5,
+        "state": {
+          "energy": 4,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 100,
+          "flammable_gas": 25
+        },
+        "blocked": "gas_filtering_plant",
+        "missing": "energy",
+        "waste": 0
+      }
+    },
+    {
+      "name": "biomass",
+      "seq": [
+        "bio_composter",
+        "bio_composter",
+        "gas_powerplant"
+      ],
+      "initial": {
+        "energy": 20,
+        "biomass_plant": 2,
+        "water": 20,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "result": {
+        "done": 3,
+        "state": {
+          "energy": 500,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "waste": 0
+      },
+      "balance": {
+        "energy": 480,
+        "biomass_plant": -2,
+        "water": -20,
+        "sludge": 0,
+        "flammable_gas": 0
+      },
+      "repeat": {
+        "done": 3,
+        "state": {
+          "energy": 500,
+          "biomass_plant": 0,
+          "water": 0,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "blocked": "bio_composter",
+        "missing": "biomass_plant",
+        "waste": 0
+      },
+      "noSeed": {
+        "done": 0,
+        "state": {
+          "energy": 0,
+          "biomass_plant": 2,
+          "water": 20,
+          "sludge": 0,
+          "flammable_gas": 0
+        },
+        "blocked": "bio_composter",
+        "missing": "energy",
+        "waste": 0
+      },
+      "oneLessSeed": {
+        "done": 1,
+        "state": {
+          "energy": 9,
+          "biomass_plant": 1,
+          "water": 10,
+          "sludge": 0,
+          "flammable_gas": 25
+        },
+        "blocked": "bio_composter",
+        "missing": "energy",
+        "waste": 0
+      }
+    }
+  ],
+  "timed": [
+    {
+      "assumedPlantInterval": 1,
+      "assumedSupplyInterval": 1,
+      "required": {
+        "extractors": 1,
+        "filters": 2,
+        "condensers": 4,
+        "composters": 2
+      }
+    },
+    {
+      "assumedPlantInterval": 0.5,
+      "assumedSupplyInterval": 1,
+      "required": {
+        "extractors": 2,
+        "filters": 4,
+        "condensers": 8,
+        "composters": 4
+      }
+    }
+  ],
+  "checks": {
+    "exact": true,
+    "short": true,
+    "fixedCap": true,
+    "rescheduledCap": true,
+    "zeroCap": true,
+    "vent": true,
+    "mud": true,
+    "finiteFuel": true,
+    "seedBoundary": true,
+    "clockSensitivity": true,
+    "reset": true,
+    "capacity": true,
+    "construction": true,
+    "payment": true
+  },
+  "repair": "Initial payment-boundary test incorrectly expected partial; actual source status unresolved. Corrected expectation without changing evidence. Added rescheduled cap50 case to avoid conflating a failed schedule with impossibility.",
+  "limits": [
+    "No actual game cost, time, consumption, capacity or sustained production conclusion. Counts are conditional declared-token arithmetic.",
+    "No new original source access; no independent AI or full R3 semantics. Fixed sequence prefix and alternative cadence sensitivity only, not globally optimized schedules."
+  ]
+}
