@@ -1,0 +1,1510 @@
+{
+  "schema": "ggk.experimental.multi-goal-dependency.r1",
+  "status": "candidate_not_canonical",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "pins": {
+    "guide": {
+      "path": "handoffs/T21/GUIDE-PREPARATION-R17/receiver-pre-r1/guide-preparation.json",
+      "ref": "2495eb49536e72b089b61684e30c62c6193289f3",
+      "blob": "83d43aa92f478e63c1ebf48398a2f97ba06cad16"
+    },
+    "entry": {
+      "path": "handoffs/T21/GUIDE-PREPARATION-R17/receiver-pre-r1/ENTRY.json",
+      "ref": "58d9b8de8ce81fa034c0185a74580faeb4bee26e",
+      "blob": "b34c895d09b9996d5cf46c64a39c72b485641f9b"
+    },
+    "canonical": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    "build": {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    "wiki": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/wiki-adoption-receiving-r1/contribution.json",
+      "ref": "b9ad83ad607fd7bdf8c6a98529d3afe851fa45b2",
+      "blob": "b8b268481bea58693d5046c20eb586ccae563608"
+    },
+    "converter": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
+      "ref": "60175050d373a55430917a3d69f5dac1260e9bb9",
+      "blob": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+    }
+  },
+  "actions": [
+    {
+      "id": "bio_composter",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/bio_composter.ent",
+      "occurrence": 1,
+      "centralIndex": 18928,
+      "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+      "sourceRow": 66,
+      "cost": {
+        "carbonium": 100,
+        "steel": 100
+      },
+      "input": [
+        "energy",
+        "biomass_plant",
+        "water"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default",
+          "steel": "100"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "10"
+            },
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            },
+            {
+              "resource": "water",
+              "value": "10"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "25"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration",
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:66:89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0"
+      ],
+      "contextEvidence": [],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/66"
+      }
+    },
+    {
+      "id": "bio_condenser",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/bio_condenser.ent",
+      "occurrence": 1,
+      "centralIndex": 21728,
+      "sha256": "c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+      "sourceRow": 73,
+      "cost": {
+        "carbonium": 150,
+        "steel": 150
+      },
+      "input": [
+        "mud_vein"
+      ],
+      "output": [
+        "sludge"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "30",
+          "carbonium": "150",
+          "name": "default",
+          "steel": "150"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "mud_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "sludge",
+              "value": "50"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": "mud_vein",
+      "terrain": null,
+      "require": "headquarters",
+      "qualification": "candidate selected declaration",
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76"
+      ],
+      "contextEvidence": [],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/73"
+      }
+    },
+    {
+      "id": "gas_extractor",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/gas_extractor.ent",
+      "occurrence": 1,
+      "centralIndex": 38215,
+      "sha256": "180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98",
+      "sourceRow": 97,
+      "cost": {
+        "carbonium": 400,
+        "steel": 200
+      },
+      "input": [
+        "energy",
+        "flammable_gas_vent"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "60",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "200"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "10"
+            },
+            {
+              "resource": "flammable_gas_vent",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "75"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": "flammable_gas_vent",
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration",
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98"
+      ],
+      "contextEvidence": [],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/97"
+      }
+    },
+    {
+      "id": "gas_filtering_plant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/resources/gas_filtering_plant.ent",
+      "occurrence": 1,
+      "centralIndex": 3680,
+      "sha256": "07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+      "sourceRow": 51,
+      "cost": {
+        "carbonium": 200,
+        "steel": 200
+      },
+      "input": [
+        "sludge",
+        "energy"
+      ],
+      "output": [
+        "flammable_gas"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "60",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "200"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "sludge",
+              "value": "100"
+            },
+            {
+              "resource": "energy",
+              "value": "5"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "25"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration",
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804"
+      ],
+      "contextEvidence": [],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/51"
+      }
+    },
+    {
+      "id": "gas_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/gas_powerplant.ent",
+      "occurrence": 1,
+      "centralIndex": 6407,
+      "sha256": "311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+      "sourceRow": 7,
+      "cost": {
+        "carbonium": 400,
+        "steel": 300
+      },
+      "input": [
+        "flammable_gas"
+      ],
+      "output": [
+        "energy"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "120",
+          "carbonium": "400",
+          "name": "default",
+          "steel": "300"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "50"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "500"
+            }
+          ],
+          "priority": {
+            "priority": "9",
+            "reset_interval": "0.5"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "candidate selected declaration",
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+      ],
+      "contextEvidence": [],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/7"
+      }
+    },
+    {
+      "id": "plant_biomass_powerplant",
+      "archive": "packs/00_win_data.zip",
+      "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+      "occurrence": 1,
+      "centralIndex": 58520,
+      "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+      "sourceRow": 35,
+      "cost": {
+        "carbonium": 100,
+        "steel": 20
+      },
+      "input": [
+        "biomass_plant"
+      ],
+      "output": [
+        "energy"
+      ],
+      "tokens": {
+        "cost": {
+          "building_time": "10",
+          "carbonium": "100",
+          "name": "default",
+          "steel": "20"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "100"
+            }
+          ],
+          "priority": {
+            "priority": "9",
+            "reset_interval": "0.5"
+          }
+        }
+      },
+      "site": null,
+      "terrain": [
+        "magma_hot_ground",
+        "magma_very_hot_ground"
+      ],
+      "require": "headquarters",
+      "qualification": "literal admitted historical P00 roles used; matching fingerprint/occurrence in separate historical projection; no snapshot or effective identity equivalence",
+      "admittedRefs": [
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:object:building:P00",
+          "revision": "rb-r3-native-converter-registry-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:P00",
+          "revision": "rb-r3-native-converter-registry-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:property:default-build-entry-projection:P00",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling",
+          "revision": "rb-r3-wiki-adoption-receiving-1"
+        }
+      ],
+      "requiredEvidence": [
+        "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:35:a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+        "[\"riftbreaker\",\"riftbreaker:object:building:P00\",\"rb-r3-native-converter-registry-1\"]",
+        "[\"riftbreaker\",\"riftbreaker:relationship:P00\",\"rb-r3-native-converter-registry-1\"]",
+        "[\"riftbreaker\",\"riftbreaker:property:default-build-entry-projection:P00\",\"rb-r3-wiki-adoption-receiving-1\"]"
+      ],
+      "contextEvidence": [
+        "[\"riftbreaker\",\"riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant\",\"rb-r3-wiki-adoption-receiving-1\"]",
+        "[\"riftbreaker\",\"riftbreaker:relationship:research:prerequisite:basic_energy_production:gui/menu/research/name/buildings_handling\",\"rb-r3-wiki-adoption-receiving-1\"]"
+      ],
+      "sourceRef": {
+        "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+        "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+        "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+        "selector": "/rows/35"
+      }
+    }
+  ],
+  "modelLimits": [
+    "Selected six 00 archive base facilities only; no actual unlock, operation, quantity, rates, network, payment, time or world feasibility.",
+    "Hypothesis: sum two observed construction tokens as nonreplenished budget, all relevant placement/unlock/HQ assumptions explicit, resource input types remain available, facility construction and positive declared production abstracted as one transition.",
+    "Resource type and site evidence separate; site token must also be available as converter input type if declared. Unknown exclusions are not permission; caller explicitly assumes placement.",
+    "No free inputless rules, no target output used to bootstrap itself, no cross-variant effective merge. Model does not claim global optimality.",
+    "Multiple goals are named facilities prepared once each. Resource types persist and costs add; simultaneous operation and quantity, flow, timing, actual placement and redundancy are not proven.",
+    "Withdrawal experiments are hypothetical evidence invalidation, not actual source changes. Only the selected previously modeled actions and exact reference dependencies are considered."
+  ],
+  "cases": [
+    {
+      "id": "shared_filter_and_power",
+      "scenario": {
+        "id": "shared_filter_and_power",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 750,
+            "steel": 650,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "750:650:bio_condenser|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "all_three_goals",
+      "scenario": {
+        "id": "all_three_goals",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant",
+          "gas_extractor"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_extractor",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 1150,
+            "steel": 850,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "1150:850:bio_condenser|gas_extractor|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "three_exact_budget",
+      "scenario": {
+        "id": "three_exact_budget",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant",
+          "gas_extractor"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 1150,
+          "steel": 850
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_extractor",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 1150,
+            "steel": 850,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "1150:850:bio_condenser|gas_extractor|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "three_one_short",
+      "scenario": {
+        "id": "three_one_short",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant",
+          "gas_extractor"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 1150,
+          "steel": 849
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "not_found",
+        "plans": [],
+        "counts": {
+          "baseline": 0,
+          "retained": 0,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "biomass_boot",
+      "scenario": {
+        "id": "biomass_boot",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "biomass_plant",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "plant_biomass_powerplant",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 850,
+            "steel": 670,
+            "dependencies": [
+              "[\"riftbreaker\",\"riftbreaker:object:building:P00\",\"rb-r3-native-converter-registry-1\"]",
+              "[\"riftbreaker\",\"riftbreaker:property:default-build-entry-projection:P00\",\"rb-r3-wiki-adoption-receiving-1\"]",
+              "[\"riftbreaker\",\"riftbreaker:relationship:P00\",\"rb-r3-native-converter-registry-1\"]",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:35:a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "850:670:bio_condenser|gas_filtering_plant|gas_powerplant|plant_biomass_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "no_energy_no_boot",
+      "scenario": {
+        "id": "no_energy_no_boot",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "not_found",
+        "plans": [],
+        "counts": {
+          "baseline": 0,
+          "retained": 0,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "withdraw_filter",
+      "scenario": {
+        "id": "withdraw_filter",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804"
+        ]
+      },
+      "result": {
+        "resultKind": "insufficient_evidence",
+        "plans": [],
+        "counts": {
+          "baseline": 1,
+          "retained": 0,
+          "invalidated": 1
+        },
+        "blocked": [
+          "gas_filtering_plant"
+        ],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "withdraw_unneeded_extractor",
+      "scenario": {
+        "id": "withdraw_unneeded_extractor",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98"
+        ]
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 750,
+            "steel": 650,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [
+          "gas_extractor"
+        ],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "750:650:bio_condenser|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "withdraw_P00_role",
+      "scenario": {
+        "id": "withdraw_P00_role",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "biomass_plant",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "[\"riftbreaker\",\"riftbreaker:relationship:P00\",\"rb-r3-native-converter-registry-1\"]"
+        ]
+      },
+      "result": {
+        "resultKind": "insufficient_evidence",
+        "plans": [],
+        "counts": {
+          "baseline": 1,
+          "retained": 0,
+          "invalidated": 1
+        },
+        "blocked": [
+          "plant_biomass_powerplant"
+        ],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [],
+      "agree": true
+    },
+    {
+      "id": "withdraw_P00_award_context",
+      "scenario": {
+        "id": "withdraw_P00_award_context",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "biomass_plant",
+          "mud_vein"
+        ],
+        "sites": [
+          "mud_vein"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "[\"riftbreaker\",\"riftbreaker:relationship:research:award:basic_energy_production:buildings/energy/plant_biomass_powerplant\",\"rb-r3-wiki-adoption-receiving-1\"]"
+        ]
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "plant_biomass_powerplant",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 850,
+            "steel": 670,
+            "dependencies": [
+              "[\"riftbreaker\",\"riftbreaker:object:building:P00\",\"rb-r3-native-converter-registry-1\"]",
+              "[\"riftbreaker\",\"riftbreaker:property:default-build-entry-projection:P00\",\"rb-r3-wiki-adoption-receiving-1\"]",
+              "[\"riftbreaker\",\"riftbreaker:relationship:P00\",\"rb-r3-native-converter-registry-1\"]",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:35:a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [
+          "plant_biomass_powerplant"
+        ],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "850:670:bio_condenser|gas_filtering_plant|gas_powerplant|plant_biomass_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "initial_sludge_no_mud_site",
+      "scenario": {
+        "id": "initial_sludge_no_mud_site",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "gas_filtering_plant"
+        ],
+        "seed": [
+          "energy",
+          "sludge"
+        ],
+        "sites": [],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 600,
+            "steel": 500,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 1,
+          "retained": 1,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "600:500:gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "alternative_survives",
+      "scenario": {
+        "id": "alternative_survives",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "bio_condenser"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98"
+        ]
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 750,
+            "steel": 650,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 3,
+          "retained": 1,
+          "invalidated": 2
+        },
+        "blocked": [
+          "gas_extractor"
+        ],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "750:650:bio_condenser|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "alternative_baseline",
+      "scenario": {
+        "id": "alternative_baseline",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "bio_condenser"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": []
+      },
+      "result": {
+        "resultKind": "conditional",
+        "plans": [
+          {
+            "steps": [
+              "bio_condenser",
+              "gas_filtering_plant",
+              "gas_powerplant"
+            ],
+            "carbonium": 750,
+            "steel": 650,
+            "dependencies": [
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:73:c90c23a6e594d163401d8579128eebceb328df1718010872ed5166aaaef94d76",
+              "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:7:311259b44c97a8e51558e24a82009863405d9c4aedc5af4946451d4d78ca9f24"
+            ]
+          }
+        ],
+        "counts": {
+          "baseline": 3,
+          "retained": 3,
+          "invalidated": 0
+        },
+        "blocked": [],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [
+        "750:650:bio_condenser|gas_filtering_plant|gas_powerplant"
+      ],
+      "agree": true
+    },
+    {
+      "id": "alternative_both_withdrawn",
+      "scenario": {
+        "id": "alternative_both_withdrawn",
+        "scope": "riftbreaker",
+        "snapshot": "steam:780310:22623738",
+        "hq": true,
+        "terrain": "assumed_nonexcluded_terrain",
+        "allowed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "placementAssumed": [
+          "bio_composter",
+          "bio_condenser",
+          "gas_extractor",
+          "gas_filtering_plant",
+          "gas_powerplant",
+          "plant_biomass_powerplant"
+        ],
+        "goals": [
+          "gas_powerplant",
+          "bio_condenser"
+        ],
+        "seed": [
+          "energy",
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "sites": [
+          "mud_vein",
+          "flammable_gas_vent"
+        ],
+        "budget": {
+          "carbonium": 2000,
+          "steel": 2000
+        },
+        "withdrawn": [
+          "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:97:180a597cc0af82eebeeb63364ad1f89c1042e87ba0dc4a1efca5a435309dcb98",
+          "row:a1b7f464f13c7ceab6daa96be24d8519d776213c:51:07a145c94932339fce6ce9ea95140fe474a0059dcbf93282e98cc5ae67d3a804"
+        ]
+      },
+      "result": {
+        "resultKind": "insufficient_evidence",
+        "plans": [],
+        "counts": {
+          "baseline": 3,
+          "retained": 0,
+          "invalidated": 3
+        },
+        "blocked": [
+          "gas_extractor",
+          "gas_filtering_plant"
+        ],
+        "contextual": [],
+        "optimality": "Pareto only among retained feasible subsets in frozen declaration model; no actual global optimum",
+        "qualification": "conditional model or bounded non-result; withdrawal does not prove nonexistence"
+      },
+      "oracle": [],
+      "agree": true
+    }
+  ],
+  "checks": {
+    "exactSource": true,
+    "admittedRefs": true,
+    "oracle": true,
+    "shared": true,
+    "allThree": true,
+    "budget": true,
+    "bootstrap": true,
+    "withdrawal": true,
+    "unrelated": true,
+    "context": true,
+    "stock": true,
+    "alternativeSelective": true,
+    "invalid": true
+  },
+  "invalid": [
+    {
+      "id": "wrong_snapshot",
+      "rejected": true
+    },
+    {
+      "id": "wrong_evidence",
+      "rejected": true
+    },
+    {
+      "id": "missing_goals",
+      "rejected": true
+    },
+    {
+      "id": "duplicate_goal",
+      "rejected": true
+    },
+    {
+      "id": "unknown_hq",
+      "rejected": true
+    }
+  ],
+  "limits": [
+    "No actual source update or withdrawal was performed. Baseline model is not a proof of real feasibility; insufficient_evidence only describes loss of support for previously modeled witnesses.",
+    "Independent sequence search checks Pareto action sets and cost totals, not actual game behavior. Same GPT, no new AI."
+  ]
+}
