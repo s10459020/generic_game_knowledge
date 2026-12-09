@@ -1,0 +1,99 @@
+{
+  "schema": "ggk.experimental.resume-entry.r1",
+  "id": "riftbreaker:experimental:resume-r1",
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "frameworkRevision": "AI-Native-R3",
+  "knowledgeRevision": "resume-candidate-r1",
+  "status": "candidate_not_canonical",
+  "authority": "Use alongside, never replace, the formal R3 manifest and Library specification. User supplies lawful source and top-level question. No independent AI acceptance yet.",
+  "canonical": {
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "assets": {
+    "canonical": {
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+      "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+      "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+    },
+    "fixture": {
+      "path": "handoffs/T21/CONVERTER-SEMANTICS-R9/receiver-pre-r1/framework-conditions/fixture.json",
+      "ref": "4286c1ebc3cb07aa38f3b60d14258674a414131f",
+      "blob": "041831d80aca3172da4df2c9349e0cdc0fe13d53"
+    },
+    "network": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    },
+    "roles": {
+      "path": "handoffs/T21/CONVERTER-SEMANTICS-R9/return/CONVERTER_TABLE.json",
+      "ref": "aae8ac43e7f597fb63191874fb21ff122adba172",
+      "blob": "d04bb39c873043c2d692b5d9b3362434b366e8a0"
+    },
+    "review": {
+      "path": "handoffs/T21/CONVERTER-SEMANTICS-R9/receiver-r1/review.json",
+      "ref": "d30ac9c13e881bd3ac857fb0a66810d1d007ae91",
+      "blob": "ad8fd89ca36291a5175fa55fefba584f842fdcb2"
+    },
+    "gate": {
+      "path": "handoffs/T21/RESEARCH-CAPACITY-R5/receiver-r2/version-use-gate-context.json",
+      "ref": "6eccbcfc012c53881da66200c9838cf8dd7fe317",
+      "blob": "ced633e243fae7ada14af78bb6db9c84a36a7f83"
+    },
+    "witness": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r1/framework-witness/witness.js",
+      "ref": "6f91862148278684e1d2cb94fe51a72725693b3e",
+      "blob": "32be4dbb2f5b55b2aa00261a4fa894fdde466b49"
+    },
+    "projection": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-pre-r2/framework-resume/knowledge-projection.json",
+      "ref": "ef3c2e16bd3800357a3605074db0965bc3b22423",
+      "blob": "3752a5a3815a061affb21520f7fc8cd52450f674"
+    }
+  },
+  "entry": {
+    "first": [
+      "projection"
+    ],
+    "onDemand": [
+      "network",
+      "roles",
+      "review",
+      "gate"
+    ],
+    "tools": [
+      "witness"
+    ],
+    "selectors": {
+      "wiki": "index[].atom / evidence[].member / gateRows[].id",
+      "guide": "models -> rules -> evidenceRef; context explicit",
+      "audit": "resolve selected witness to evidence id and fixed asset selector; check roleEvidence for rare mine"
+    },
+    "policy": {
+      "scopeMismatch": "reject",
+      "unindexed": "unknown_not_absent",
+      "missingEvidence": "reject_derived_claim",
+      "models": "separate; no promotion to world facts",
+      "rules": "model assumptions; no merge across snapshots",
+      "historicalCases": "fixture only for regression, not required for new queries"
+    }
+  },
+  "buildChecks": {
+    "canonicalUnchanged": true,
+    "fixedSnapshot": true,
+    "evidence": true,
+    "models": true,
+    "roleRefs": true,
+    "gate": true,
+    "allModelRefs": true,
+    "allEvidenceRefs": true,
+    "qualifications": true
+  },
+  "limits": [
+    "bounded historical models; no world effects, quantities, construction, actual game readiness, other archives or full game coverage",
+    "source snapshots fixed; no cross-game proof"
+  ]
+}
