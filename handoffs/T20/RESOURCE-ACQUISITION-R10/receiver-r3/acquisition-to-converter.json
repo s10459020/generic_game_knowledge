@@ -1,0 +1,593 @@
+{
+  "schema": "ggk.r5.r10.acquisition-to-converter.r1",
+  "inputs": {
+    "r10": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SOURCE_SHARDS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0"
+    },
+    "search": {
+      "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/return/SEARCH_RESULTS.json",
+      "ref": "0533c6d51031b8182ed5e24d92106ceb8c4cba88",
+      "blob": "a74cfcf8401d3e386a233d2f1af455fe1217cc95"
+    },
+    "r7": {
+      "path": "handoffs/T20/SOURCE-STRUCTURE-R7/return/SOURCE_SHARDS.json",
+      "ref": "6a6ecefcde1eead7806079de1591715ba0a34a55",
+      "blob": "b135b82ebec45783d0278b58d2cd97790fab3783"
+    },
+    "network": {
+      "path": "handoffs/T20/CROSS-FORMAT-DISCOVERY-R8/receiver-pre-r2/resource-seed-discovery.json",
+      "ref": "21d5c1b523bda967eba1fceae213bece9e44bb7a",
+      "blob": "e01c0375afe46060e0f5960a07a7eda6ce0579bb"
+    }
+  },
+  "drone": [
+    {
+      "name": "drone_resource_collector",
+      "script": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_resource_collector.ent",
+        "sha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+        "line": 22,
+        "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+      },
+      "time": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_resource_collector.ent",
+        "sha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+        "line": 29,
+        "text": "\t\t\tharvest_time\t\t\tfloat:\"5.0\""
+      },
+      "storage": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_resource_collector.ent",
+        "sha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+        "line": 30,
+        "text": "\t\t\tharvest_storage\t\t\tfloat:\"5.0\""
+      },
+      "mode": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_resource_collector.ent",
+        "sha256": "ef217c169b38e260c94dfa09856b7b498f289db233f6444f6ba449738ee1d547",
+        "line": 31,
+        "text": "\t\t\tharvest_vegetation  \tint:\"0\""
+      },
+      "default": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "line": 172,
+        "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+      },
+      "timeToken": "5.0",
+      "storageToken": "5.0",
+      "modeQualification": "explicit_zero"
+    },
+    {
+      "name": "drone_flora_collector",
+      "script": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "line": 22,
+        "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+      },
+      "time": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "line": 29,
+        "text": "\t\t\tharvest_time\t\tfloat:\"3.0\""
+      },
+      "storage": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "line": 30,
+        "text": "\t\t\tharvest_storage\t\tfloat:\"15\""
+      },
+      "mode": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "line": 31,
+        "text": "\t\t\t"
+      },
+      "default": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "line": 172,
+        "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+      },
+      "timeToken": "3.0",
+      "storageToken": "15",
+      "modeQualification": "default_candidate_if_lookup_absent"
+    }
+  ],
+  "resourceLinks": [
+    {
+      "token": "biomass_plant",
+      "itemName": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_plant.ent",
+        "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+        "line": 14,
+        "text": "\tname \"items/loot/resources/biomass_plant_item\""
+      },
+      "script": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_plant.ent",
+        "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+        "line": 33,
+        "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+      },
+      "typeProduced": [
+        {
+          "asset": "r7",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/items/loot/resources/biomass_plant.ent",
+          "sha256": "26af47266a3c779fa5bc1194b253d12fcf6e6e97281841f9df1a53db2579f4fe",
+          "line": 18,
+          "text": "\t\ttype_produced \tbiomass_plant"
+        }
+      ],
+      "consumers": [
+        {
+          "id": "buildings/energy/plant_biomass_powerplant",
+          "member": "entities/buildings/energy/plant_biomass_powerplant.ent",
+          "sha256": "a4e008e7a4e09c5e7586ce63d55a14738b51a0b594dfa78cc9aef887a6dd55f7",
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "id": "buildings/energy/plant_biomass_powerplant_lvl_2",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_2.ent",
+          "sha256": "00d63e206dda412bfbe0e3dd68ca3dd15604710f75f8d001c2799f8c24bfce48",
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "150"
+            }
+          ]
+        },
+        {
+          "id": "buildings/energy/plant_biomass_powerplant_lvl_3",
+          "member": "entities/buildings/energy/plant_biomass_powerplant_lvl_3.ent",
+          "sha256": "36bf4999c156da61318a03625f895b5eade3e49f400d2ebbdc2793bbd657ff1d",
+          "inputs": [
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "200"
+            }
+          ]
+        },
+        {
+          "id": "buildings/resources/bio_composter",
+          "member": "entities/buildings/resources/bio_composter.ent",
+          "sha256": "89cedb48dbc252292ad9b66938b85201372eb2dea71ab73c0a9eb44b0eeebdf0",
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "10"
+            },
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            },
+            {
+              "resource": "water",
+              "value": "10"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "25"
+            }
+          ]
+        },
+        {
+          "id": "buildings/resources/bio_composter_lvl_2",
+          "member": "entities/buildings/resources/bio_composter_lvl_2.ent",
+          "sha256": "3f8cfd91cee274a484992bfa7e83851f46ebf0e61544be72a5bc8fcd9495f423",
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            },
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            },
+            {
+              "resource": "water",
+              "value": "10"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "50"
+            }
+          ]
+        },
+        {
+          "id": "buildings/resources/bio_composter_lvl_3",
+          "member": "entities/buildings/resources/bio_composter_lvl_3.ent",
+          "sha256": "0ca50a26cc5c7d8ab93caee7128c2991b47a29963f108e5de49fb7bd9c5370b4",
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "40"
+            },
+            {
+              "resource": "biomass_plant",
+              "value": "1"
+            },
+            {
+              "resource": "water",
+              "value": "10"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "flammable_gas",
+              "value": "75"
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 77,
+        "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+      }
+    },
+    {
+      "token": "biomass_animal",
+      "itemName": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_animal.ent",
+        "sha256": "f2b21e29695b0257e111aff56533fb446c060283190be9206bf1318484515325",
+        "line": 14,
+        "text": "\tname \"items/loot/resources/biomass_animal_item\""
+      },
+      "script": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/items/loot/resources/biomass_animal.ent",
+        "sha256": "f2b21e29695b0257e111aff56533fb446c060283190be9206bf1318484515325",
+        "line": 33,
+        "text": "\t\tscript \"lua/items/misc/resource_giver.lua\""
+      },
+      "typeProduced": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "line": 18,
+          "member": "entities/items/loot/resources/biomass_animal.ent",
+          "text": "\t\ttype_produced \tbiomass_animal",
+          "asset": "search",
+          "sha256": "f2b21e29695b0257e111aff56533fb446c060283190be9206bf1318484515325",
+          "qualification": "exact token search sample, not complete parent block"
+        }
+      ],
+      "consumers": [
+        {
+          "id": "buildings/energy/animal_biomass_powerplant",
+          "member": "entities/buildings/energy/animal_biomass_powerplant.ent",
+          "sha256": "529d56ca8ab26419a78ffa064a107521f76ea0626693458ea6752bfed4d87464",
+          "inputs": [
+            {
+              "resource": "biomass_animal",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "200"
+            }
+          ]
+        },
+        {
+          "id": "buildings/energy/animal_biomass_powerplant_lvl_2",
+          "member": "entities/buildings/energy/animal_biomass_powerplant_lvl_2.ent",
+          "sha256": "25bc3dae8a457b3ca2995f5f36cc5f0e315fb838bb04f47f13d39d17a40e76d0",
+          "inputs": [
+            {
+              "resource": "biomass_animal",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "300"
+            }
+          ]
+        },
+        {
+          "id": "buildings/energy/animal_biomass_powerplant_lvl_3",
+          "member": "entities/buildings/energy/animal_biomass_powerplant_lvl_3.ent",
+          "sha256": "81d34c81b07b2450edae6f764daadf6c6cf0f9a10cd341510698758d5f64030f",
+          "inputs": [
+            {
+              "resource": "biomass_animal",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "400"
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "asset": "r10",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 77,
+        "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+      }
+    }
+  ],
+  "staged": [
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 443,
+      "text": "    for resource, _ in pairs( self.storage ) do"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 444,
+      "text": "        local currentAmount = self.current_storage[ resource ] or 0.0"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 445,
+      "text": "        local resourceAmount = GetGatherableResourceAmount(target, resource, self.harvest_vegetation);"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 446,
+      "text": "        resourceAmount = resourceAmount - currentAmount"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 449,
+      "text": "        if harvestAmount > 0.0 then"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 450,
+      "text": "            self.current_storage[ resource ] = currentAmount + harvestAmount"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 451,
+      "text": "            --ChangeGatherableResourceAmount( target, resource, resourceAmount - harvestAmount, self.harvest_vegetation )"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 459,
+      "text": "function harvester_drone:OnHarvestExit()"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 460,
+      "text": "    local target = self:GetDroneActionTarget();"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 461,
+      "text": "    if EntityService:IsAlive( target ) then"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 463,
+      "text": "        for resource, harvestAmount in pairs( self.current_storage ) do"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 464,
+      "text": "            local resourceAmount = GetGatherableResourceAmount(target, resource, self.harvest_vegetation);"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 465,
+      "text": "            ChangeGatherableResourceAmount( target, resource, resourceAmount - harvestAmount, self.harvest_vegetation )"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 329,
+      "text": "    local player = PlayerService:GetPlayerForEntity( owner )"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 330,
+      "text": "    PlayerService:AddResourceAmount(player, resource, amount, true);"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/units/air/resource_harvester_drone.lua",
+      "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+      "line": 332,
+      "text": "    self:UpdateResourceStorage(resource, -amount);"
+    }
+  ],
+  "spawn": [
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 55,
+      "text": "function loot_spawner:SpawnLoot()"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 62,
+      "text": "\t\tlocal count = math.min( toSpawn, self.packageSize );"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 75,
+      "text": "\t\tif ( self.playerEntity ~= INVALID_ID and self.playerEntity ~= nil) then"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 76,
+      "text": "\t\t\tQueueEvent(\"CreateItemInInventoryRequest\", self.playerEntity, self.blueprint,2,self.playerId)"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 77,
+      "text": "\t\telse"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 78,
+      "text": "\t\t\tItemService:SpawnLoot( self.entity, self.blueprint, count, lifeTime, self.data )"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 88,
+      "text": "\t\t\tif refl_loot_component.loot_award ~= \"\" then"
+    },
+    {
+      "asset": "r10",
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/loot_spawner.lua",
+      "sha256": "c62d27bee7216d6811de9a61018548142311660811ea3f8800bb104e2de026a6",
+      "line": 89,
+      "text": "\t\t\t\tQueueEvent(\"SpawnFromLootContainerRequest\", self.entity, EntityService:GetWorldTransform( self.entity), refl_loot_component.loot_award, 0)"
+    }
+  ],
+  "checks": {
+    "twoDrones": true,
+    "declaredTokens": true,
+    "defaultDistinction": true,
+    "buffer": true,
+    "commentNotAction": true,
+    "exitDebit": true,
+    "creditThenStorage": true,
+    "differentSpawnArguments": true,
+    "resourceLinks": true,
+    "exactReuse": true
+  },
+  "repair": "Initial JS diagnostic syntax error corrected. First link check failed: capped R10 search samples lack plant type_produced. R7 same archive/member/hash gives line18 token; reused without reread. Animal remains exact-token sample, not full parent block.",
+  "findings": [
+    "Same harvester script, different declared time/storage tokens and explicit mode vs default candidate. No effective speed, capacity unit or throughput inferred.",
+    "Harvest body accumulates current_storage at L450; L451 is comment, actual target decrement call in OnHarvestExit L465 under IsAlive L461; unload credit L330 and local storage adjustment L332. Missing blocks prevent proof of complete ordering, amount formula, failure behavior or conservation.",
+    "Loot spawner has playerEntity branch literal argument 2 vs world SpawnLoot count, not proven item count or equivalent award. No table→spawn linkage proven.",
+    "Biomass item token + script reference + common credit call + exact converter input token form a source-level pathway candidate; world availability, actual collection, credit amount, and converter conditions remain unresolved. No seed assumption automatically promoted. Plant and animal separate."
+  ],
+  "limits": "Fixed projections only, no new native read. Partial windows not complete parent contexts; no legal full Guide, quantitative flow, actual world effects or formal closure. R11 pending; no duplicate dispatch."
+}
