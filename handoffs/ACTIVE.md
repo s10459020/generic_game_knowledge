@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 NATIVE-CONTEXT-AUTONOMY-R24)
+- Fixed REQUEST `handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/REQUEST.md` @ `4003260115fa814fec1e3554e6678bfc56bd6b48`, blob `ccbf12a631d9402906466461621da518ed50de9e`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/INDEX.json`.
+- R23 finalized payload @5cf8ca0dbbb0db398c8ad98d9b39743746f366f2 and closure @82fbe3d3dc210cde17c5579f9d9add986a07132c received; receiver adjudication @7922a2d5e705ee8203576ed01d7479f7b90bd5ae. 8 native identities, 12 selected artifact digests and corrected direct chains accepted as bounded evidence; false base relationship rejected, call token repaired in receiver view, no registry admission. R22 occurrence gap closed; exact-version Definition/ref gaps remain. R23 retired as engineering delivery.
+- Parallel research: GPT independently continues available deductions; synchronize at substantive research milestones, not polling each turn or awaiting local work. R24 focuses genuine remaining native context and source-driven verification, fresh context if available. No gameplay/runtime, new access, canonical mutation, formal closure or release. Library R5, AI-Native R3, TWINMOD v2.6 govern. User-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T20/T21 KTC-NATIVE-AUTONOMY-R23 returned)
 - Fixed REQUEST: `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/REQUEST.md` @ `3da37b681a1ec376e432473dd112e0db9ea81d3c`; branch `handoff/arc-06`; return: `handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/INDEX.json`.
 - Final return readback verified at index-closure commit `82fbe3d3dc210cde17c5579f9d9add986a07132c`, with payload commit `5cf8ca0dbbb0db398c8ad98d9b39743746f366f2`.
