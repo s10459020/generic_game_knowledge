@@ -1,0 +1,127 @@
+{
+  "schema": "ggk.t20.resource_group_semantics_r25.execution",
+  "status": "PASS",
+  "authority": {
+    "mainHead": "dcd83e1018dc753deb61057c7f4bfc0a7af525d4",
+    "agentsBlob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+    "activeBlob": "e1f0905cf819677740a0d2ce7bc8b65df7d84fb3",
+    "requestCommit": "8ea31c85d66f7688b9ad3dee6d3780a1e9ea1964",
+    "requestBlob": "775022ddc5a80b108db0ae28334e16c8acd57987",
+    "branch": "handoff/arc-06",
+    "returnPath": "handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/return/INDEX.json"
+  },
+  "localSource": {
+    "gameRoot": "D:/Gamer_Platform/Steam/steamapps/common/Riftbreaker",
+    "appId": "780310",
+    "buildId": "22623738",
+    "archive": "packs/00_win_data.zip",
+    "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+    "selectedMembers": 15,
+    "readMode": "bounded ZIP member reads; 1MiB streaming archive hash; no whole-archive ReadAllBytes"
+  },
+  "commands": [
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r25_extract.py",
+        "--game-root",
+        "D:\\Gamer_Platform\\Steam\\steamapps\\common\\Riftbreaker",
+        "--out",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\SOURCE_EXTRACT.json"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"archiveSha256\": \"b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba\", \"selected\": 15, \"allUnique\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r25_package.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"definitions\": 3, \"claims\": 12, \"objects\": 6, \"properties\": 3, \"relationships\": 3}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r25_verify.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"checks\": 53, \"rare\": 3, \"liquid\": 9, \"scripts\": 3}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Nodejs\\node.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r3-minimal-shape-gate.js",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\CONTRIBUTION.json"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"ggk.research.r3.minimal-shape-gate\",\n  \"count\": 15,\n  \"failed\": [],\n  \"pass\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r25_record_check.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"definitions\": 3, \"claims\": 12, \"checks\": 14}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work\\r25_consume.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\t20_r25_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"tests\": 10, \"question\": \"What can a conditional guide say about rare_element_mine multi-input/output group?\"}\n",
+      "stderr": ""
+    }
+  ],
+  "toolVersions": {
+    "python": "3.10.7",
+    "node": "v24.15.0",
+    "npm": "11.12.1"
+  },
+  "outputs": {
+    "sourceMembers": 15,
+    "definitions": 3,
+    "claims": 12,
+    "independentChecks": 53,
+    "recordChecks": 14,
+    "consumerTests": 10,
+    "shapeGate": "PASS"
+  },
+  "knownAttempts": [
+    {
+      "attempt": "whole_archive_read",
+      "status": "aborted_and_fixed",
+      "reason": "replaced whole-file archive read with 1MiB streaming hash before final verification"
+    },
+    {
+      "attempt": "level_script_assumption",
+      "status": "corrected",
+      "reason": "verified base script link and preserved level files as no-local-override"
+    }
+  ],
+  "uncompleted": [
+    "No effective engine semantics, runtime selection, rates, placement result, world state, or gameplay observation was obtained or claimed.",
+    "No restricted original files or private paths are included in this public return package."
+  ]
+}

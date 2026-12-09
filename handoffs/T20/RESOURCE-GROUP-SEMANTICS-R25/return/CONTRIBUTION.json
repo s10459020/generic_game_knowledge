@@ -1,0 +1,2511 @@
+{
+  "schema": "ggk.contribution.r3",
+  "id": "riftbreaker:contribution:r25-resource-group-semantics-candidate",
+  "scope": "riftbreaker",
+  "frameworkRevision": "AI-Native-R3",
+  "baseManifestRef": {
+    "scope": "riftbreaker",
+    "id": "github:s10459020/generic_game_knowledge/handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "digest": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
+  },
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "steam:780310:22623738",
+      "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:resource-group-native-object",
+      "revision": "rb-r25-resource-group-native-object-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:resource-group-native-property",
+      "revision": "rb-r25-resource-group-native-property-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "riftbreaker:definition:resource-group-declaration-relationship",
+      "revision": "rb-r25-resource-group-declaration-relationship-1"
+    }
+  ],
+  "executionRecordRef": {
+    "scope": "riftbreaker",
+    "id": "handoffs/T20/RESOURCE-GROUP-SEMANTICS-R25/return/EXECUTION.json",
+    "revision": "r25-final"
+  },
+  "extensions": {
+    "status": "candidate_only_not_effective_game",
+    "newClaimCounts": {
+      "definitions": 3,
+      "claims": 12,
+      "objects": 6,
+      "properties": 3,
+      "relationships": 3
+    },
+    "r8Reuse": true
+  },
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "r25:unresolved:converter-group-engine-semantics",
+      "revision": "r25-analysis-1",
+      "reason": "No static proof of AND/OR input selection, one_vein_mode semantics, site association, output mapping, rates, stock or effective production."
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "r25:unresolved:independent-ai-context",
+      "revision": "r25-analysis-1",
+      "reason": "Same continuation context; no independent-AI acceptance claimed."
+    }
+  ],
+  "verificationRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "r25:source-evidence",
+      "revision": "r25-final"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "r25:independent-check",
+      "revision": "r25-final"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "r25:shape-gate",
+      "revision": "r25-final"
+    }
+  ],
+  "changes": {
+    "game": {
+      "game.definition": [
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:definition:resource-group-native-object",
+          "scope": "riftbreaker",
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "status": "ok",
+          "content": {
+            "definitionId": "riftbreaker:definition:resource-group-native-object",
+            "definitionRevision": "rb-r25-resource-group-native-object-1",
+            "knowledgeKind": "object",
+            "meaning": "Exact source-visible native object/member/block projection.",
+            "applicability": {
+              "semanticPredicate": "Exact source-visible native member/block projection; no effective engine or runtime claim.",
+              "variant": "packs/00_win_data.zip",
+              "sourceSnapshot": {
+                "scope": "riftbreaker",
+                "id": "steam:780310:22623738",
+                "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+              }
+            },
+            "valueOrRoleSpec": {
+              "identity": "snapshot + native variant + member + selector + role",
+              "valueType": "string/object/relationship"
+            },
+            "validation": [
+              "Require exact member occurrence, digest, selector and role.",
+              "Preserve literal order and named group fields.",
+              "Reject wrong variant, missing shared/local evidence, and alternative-vs-required promotion."
+            ],
+            "uncertaintyPolicy": "Candidate source projection only; ResourceConverterDesc grammar, engine selection, effective flow and rates remain unknown.",
+            "provenance": [
+              {
+                "scope": "riftbreaker",
+                "id": "r25:source-extract",
+                "revision": "r25-source-extract-1"
+              }
+            ]
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:source-extract",
+              "revision": "r25-source-extract-1"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "No effective production, stock, construction completion, site selection, output mapping, or runtime semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:definition:resource-group-native-property",
+          "scope": "riftbreaker",
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "status": "ok",
+          "content": {
+            "definitionId": "riftbreaker:definition:resource-group-native-property",
+            "definitionRevision": "rb-r25-resource-group-native-property-1",
+            "knowledgeKind": "property",
+            "meaning": "Exact source-visible property/value selector on a native object.",
+            "applicability": {
+              "semanticPredicate": "Exact source-visible native member/block projection; no effective engine or runtime claim.",
+              "variant": "packs/00_win_data.zip",
+              "sourceSnapshot": {
+                "scope": "riftbreaker",
+                "id": "steam:780310:22623738",
+                "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+              }
+            },
+            "valueOrRoleSpec": {
+              "identity": "snapshot + native variant + member + selector + role",
+              "valueType": "string/object/relationship"
+            },
+            "validation": [
+              "Require exact member occurrence, digest, selector and role.",
+              "Preserve literal order and named group fields.",
+              "Reject wrong variant, missing shared/local evidence, and alternative-vs-required promotion."
+            ],
+            "uncertaintyPolicy": "Candidate source projection only; ResourceConverterDesc grammar, engine selection, effective flow and rates remain unknown.",
+            "provenance": [
+              {
+                "scope": "riftbreaker",
+                "id": "r25:source-extract",
+                "revision": "r25-source-extract-1"
+              }
+            ]
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-property-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:source-extract",
+              "revision": "r25-source-extract-1"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "No effective production, stock, construction completion, site selection, output mapping, or runtime semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:definition:resource-group-declaration-relationship",
+          "scope": "riftbreaker",
+          "kind": "game.definition",
+          "qualification": "candidate",
+          "status": "ok",
+          "content": {
+            "definitionId": "riftbreaker:definition:resource-group-declaration-relationship",
+            "definitionRevision": "rb-r25-resource-group-declaration-relationship-1",
+            "knowledgeKind": "relationship",
+            "meaning": "Exact source-visible declaration relationship between native objects; no effective flow semantics.",
+            "applicability": {
+              "semanticPredicate": "Exact source-visible native member/block projection; no effective engine or runtime claim.",
+              "variant": "packs/00_win_data.zip",
+              "sourceSnapshot": {
+                "scope": "riftbreaker",
+                "id": "steam:780310:22623738",
+                "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+              }
+            },
+            "valueOrRoleSpec": {
+              "identity": "snapshot + native variant + member + selector + role",
+              "valueType": "string/object/relationship"
+            },
+            "validation": [
+              "Require exact member occurrence, digest, selector and role.",
+              "Preserve literal order and named group fields.",
+              "Reject wrong variant, missing shared/local evidence, and alternative-vs-required promotion."
+            ],
+            "uncertaintyPolicy": "Candidate source projection only; ResourceConverterDesc grammar, engine selection, effective flow and rates remain unknown.",
+            "provenance": [
+              {
+                "scope": "riftbreaker",
+                "id": "r25:source-extract",
+                "revision": "r25-source-extract-1"
+              }
+            ]
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-declaration-relationship-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:source-extract",
+              "revision": "r25-source-extract-1"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "No effective production, stock, construction completion, site selection, output mapping, or runtime semantics."
+            ]
+          }
+        }
+      ]
+    },
+    "analyze": {
+      "analyze.claim": [
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine",
+                "name": "buildings/resources/rare_element_mine",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine.ent",
+                    "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "EntityBlueprint header + ResourceConverterDesc",
+                "sourceRole": "rare-resource-building"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "EntityBlueprint header + ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine.ent:EntityBlueprint header + ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine.ent",
+              "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:property:rare_element_mine:one_vein_mode",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-property",
+            "revision": "rb-r25-resource-group-native-property-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-property-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            },
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-property",
+                  "revision": "rb-r25-resource-group-native-property-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:r25:object:rare_element_mine",
+                  "revision": "r25-source-extract-1"
+                },
+                "value": {
+                  "literal": "1",
+                  "field": "one_vein_mode",
+                  "selector": "ResourceConverterDesc.one_vein_mode",
+                  "sourceMember": "entities/buildings/resources/rare_element_mine.ent"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc.one_vein_mode",
+                "sourceRole": "literal native property"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc.one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine.ent:ResourceConverterDesc.one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine.ent",
+              "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine:resource-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine:resource-converter-group",
+                "name": "ResourceConverterDesc@rare_element_mine",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine:resource-converter-group",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine.ent",
+                    "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "resource-converter-group"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine.ent:ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine.ent",
+              "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+              "selector": "ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:relationship:rare_element_mine:declares-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-declaration-relationship",
+            "revision": "rb-r25-resource-group-declaration-relationship-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-declaration-relationship-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            },
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-declaration-relationship",
+                  "revision": "rb-r25-resource-group-declaration-relationship-1"
+                },
+                "participants": [
+                  {
+                    "role": "building",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine",
+                      "revision": "r25-source-extract-1"
+                    }
+                  },
+                  {
+                    "role": "converterGroup",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine:resource-converter-group",
+                      "revision": "r25-source-extract-1"
+                    }
+                  }
+                ],
+                "attributes": {
+                  "inputsOrdered": [
+                    {
+                      "startLine": 54,
+                      "endLine": 58,
+                      "fields": {
+                        "resource": "energy",
+                        "value": "50"
+                      },
+                      "lines": [
+                        {
+                          "line": 54,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 55,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 56,
+                          "text": "\t\t\t\tresource \t\t\t\"energy\""
+                        },
+                        {
+                          "line": 57,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"50\""
+                        },
+                        {
+                          "line": 58,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 60,
+                      "endLine": 65,
+                      "fields": {
+                        "resource": "uranium_ore_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 60,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 61,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 62,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore_vein\""
+                        },
+                        {
+                          "line": 63,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 64,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 65,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 67,
+                      "endLine": 72,
+                      "fields": {
+                        "resource": "titanium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 67,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 68,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 69,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium_vein\""
+                        },
+                        {
+                          "line": 70,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 71,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 72,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 73,
+                      "endLine": 78,
+                      "fields": {
+                        "resource": "palladium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 73,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 74,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 75,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium_vein\""
+                        },
+                        {
+                          "line": 76,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 77,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 78,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 79,
+                      "endLine": 84,
+                      "fields": {
+                        "resource": "cobalt_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 79,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 80,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 81,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt_vein\""
+                        },
+                        {
+                          "line": 82,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 83,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 84,
+                          "text": "\t\t\t}\t\t\t"
+                        }
+                      ]
+                    }
+                  ],
+                  "outputsOrdered": [
+                    {
+                      "startLine": 89,
+                      "endLine": 94,
+                      "fields": {
+                        "resource": "uranium_ore",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 89,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 90,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 91,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore\""
+                        },
+                        {
+                          "line": 92,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 93,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 94,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 95,
+                      "endLine": 100,
+                      "fields": {
+                        "resource": "palladium",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 95,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 96,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 97,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium\""
+                        },
+                        {
+                          "line": 98,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 99,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 100,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 101,
+                      "endLine": 106,
+                      "fields": {
+                        "resource": "titanium",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 101,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 102,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 103,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium\""
+                        },
+                        {
+                          "line": 104,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 105,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 106,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 107,
+                      "endLine": 112,
+                      "fields": {
+                        "resource": "cobalt",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 107,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 108,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 109,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt\""
+                        },
+                        {
+                          "line": 110,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 111,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 112,
+                          "text": "\t\t\t}\t\t\t"
+                        }
+                      ]
+                    }
+                  ],
+                  "resourceRequirement": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine.ent",
+                      "line": 40,
+                      "text": "\t\t}"
+                    }
+                  ],
+                  "oneVeinMode": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine.ent",
+                      "line": 115,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine.ent",
+                      "line": 116,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "priority": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine.ent",
+                      "line": 115,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine.ent",
+                      "line": 116,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "mappingStatus": "unknown",
+                  "effectiveStatus": "unknown"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "literal declaration relationship"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine.ent:ResourceConverterDesc in/out + resource_requirement + one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine.ent",
+              "memberSha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+              "selector": "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine_lvl_2",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine_lvl_2",
+                "name": "buildings/resources/rare_element_mine_lvl_2",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine_lvl_2",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                    "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "EntityBlueprint header + ResourceConverterDesc",
+                "sourceRole": "rare-resource-building"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "EntityBlueprint header + ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_2.ent:EntityBlueprint header + ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+              "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:property:rare_element_mine_lvl_2:one_vein_mode",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-property",
+            "revision": "rb-r25-resource-group-native-property-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-property-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            },
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-property",
+                  "revision": "rb-r25-resource-group-native-property-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:r25:object:rare_element_mine_lvl_2",
+                  "revision": "r25-source-extract-1"
+                },
+                "value": {
+                  "literal": "1",
+                  "field": "one_vein_mode",
+                  "selector": "ResourceConverterDesc.one_vein_mode",
+                  "sourceMember": "entities/buildings/resources/rare_element_mine_lvl_2.ent"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc.one_vein_mode",
+                "sourceRole": "literal native property"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc.one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_2.ent:ResourceConverterDesc.one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+              "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine_lvl_2:resource-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine_lvl_2:resource-converter-group",
+                "name": "ResourceConverterDesc@rare_element_mine_lvl_2",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine_lvl_2:resource-converter-group",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                    "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "resource-converter-group"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_2.ent:ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+              "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+              "selector": "ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:relationship:rare_element_mine_lvl_2:declares-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-declaration-relationship",
+            "revision": "rb-r25-resource-group-declaration-relationship-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-declaration-relationship-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            },
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-declaration-relationship",
+                  "revision": "rb-r25-resource-group-declaration-relationship-1"
+                },
+                "participants": [
+                  {
+                    "role": "building",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine_lvl_2",
+                      "revision": "r25-source-extract-1"
+                    }
+                  },
+                  {
+                    "role": "converterGroup",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine_lvl_2:resource-converter-group",
+                      "revision": "r25-source-extract-1"
+                    }
+                  }
+                ],
+                "attributes": {
+                  "inputsOrdered": [
+                    {
+                      "startLine": 49,
+                      "endLine": 53,
+                      "fields": {
+                        "resource": "energy",
+                        "value": "85"
+                      },
+                      "lines": [
+                        {
+                          "line": 49,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 50,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 51,
+                          "text": "\t\t\t\tresource \t\t\t\"energy\""
+                        },
+                        {
+                          "line": 52,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"85\""
+                        },
+                        {
+                          "line": 53,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 55,
+                      "endLine": 60,
+                      "fields": {
+                        "resource": "uranium_ore_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 55,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 56,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 57,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore_vein\""
+                        },
+                        {
+                          "line": 58,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 59,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 60,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 62,
+                      "endLine": 67,
+                      "fields": {
+                        "resource": "titanium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 62,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 63,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 64,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium_vein\""
+                        },
+                        {
+                          "line": 65,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 66,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 67,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 68,
+                      "endLine": 73,
+                      "fields": {
+                        "resource": "palladium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 68,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 69,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 70,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium_vein\""
+                        },
+                        {
+                          "line": 71,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 72,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 73,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 74,
+                      "endLine": 79,
+                      "fields": {
+                        "resource": "cobalt_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 74,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 75,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 76,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt_vein\""
+                        },
+                        {
+                          "line": 77,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 78,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 79,
+                          "text": "\t\t\t}\t"
+                        }
+                      ]
+                    }
+                  ],
+                  "outputsOrdered": [
+                    {
+                      "startLine": 84,
+                      "endLine": 89,
+                      "fields": {
+                        "resource": "uranium_ore",
+                        "value": "1.5",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 84,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 85,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 86,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore\""
+                        },
+                        {
+                          "line": 87,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1.5\""
+                        },
+                        {
+                          "line": 88,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 89,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 90,
+                      "endLine": 95,
+                      "fields": {
+                        "resource": "palladium",
+                        "value": "1.5",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 90,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 91,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 92,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium\""
+                        },
+                        {
+                          "line": 93,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1.5\""
+                        },
+                        {
+                          "line": 94,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 95,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 96,
+                      "endLine": 101,
+                      "fields": {
+                        "resource": "titanium",
+                        "value": "1.5",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 96,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 97,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 98,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium\""
+                        },
+                        {
+                          "line": 99,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1.5\""
+                        },
+                        {
+                          "line": 100,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 101,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 102,
+                      "endLine": 107,
+                      "fields": {
+                        "resource": "cobalt",
+                        "value": "1.5",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 102,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 103,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 104,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt\""
+                        },
+                        {
+                          "line": 105,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1.5\""
+                        },
+                        {
+                          "line": 106,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 107,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    }
+                  ],
+                  "resourceRequirement": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                      "line": 42,
+                      "text": "\t\t\t}\t\t\t"
+                    }
+                  ],
+                  "oneVeinMode": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                      "line": 110,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                      "line": 111,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "priority": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                      "line": 110,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+                      "line": 111,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "mappingStatus": "unknown",
+                  "effectiveStatus": "unknown"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "literal declaration relationship"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_2.ent:ResourceConverterDesc in/out + resource_requirement + one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_2.ent",
+              "memberSha256": "376abb10aef61bd1ebab4e2b78c4d6ddba4a8c4e00f92da1ac64ade15ba281b2",
+              "selector": "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine_lvl_3",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine_lvl_3",
+                "name": "buildings/resources/rare_element_mine_lvl_3",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine_lvl_3",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                    "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "EntityBlueprint header + ResourceConverterDesc",
+                "sourceRole": "rare-resource-building"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "EntityBlueprint header + ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_3.ent:EntityBlueprint header + ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+              "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+              "selector": "EntityBlueprint header + ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:property:rare_element_mine_lvl_3:one_vein_mode",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-property",
+            "revision": "rb-r25-resource-group-native-property-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-property-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            },
+            "assertion": {
+              "kind": "game.property",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-property",
+                  "revision": "rb-r25-resource-group-native-property-1"
+                },
+                "subjectRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:r25:object:rare_element_mine_lvl_3",
+                  "revision": "r25-source-extract-1"
+                },
+                "value": {
+                  "literal": "1",
+                  "field": "one_vein_mode",
+                  "selector": "ResourceConverterDesc.one_vein_mode",
+                  "sourceMember": "entities/buildings/resources/rare_element_mine_lvl_3.ent"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc.one_vein_mode",
+                "sourceRole": "literal native property"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc.one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-property",
+              "revision": "rb-r25-resource-group-native-property-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_3.ent:ResourceConverterDesc.one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+              "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+              "selector": "ResourceConverterDesc.one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:object:rare_element_mine_lvl_3:resource-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-native-object",
+            "revision": "rb-r25-resource-group-native-object-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-native-object-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            },
+            "assertion": {
+              "kind": "game.object",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-native-object",
+                  "revision": "rb-r25-resource-group-native-object-1"
+                },
+                "semanticId": "riftbreaker:r25:object:rare_element_mine_lvl_3:resource-converter-group",
+                "name": "ResourceConverterDesc@rare_element_mine_lvl_3",
+                "aliases": [],
+                "nativeIdentityRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:native:riftbreaker:r25:object:rare_element_mine_lvl_3:resource-converter-group",
+                    "revision": "r25-source-extract-1"
+                  }
+                ],
+                "variantRefs": [
+                  {
+                    "scope": "riftbreaker",
+                    "id": "r25:variant:entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                    "revision": "r25-source-extract-1",
+                    "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                    "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+                    "variant": "packs/00_win_data.zip"
+                  }
+                ],
+                "identityQualification": "literal source object candidate; not effective identity",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "resource-converter-group"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-native-object",
+              "revision": "rb-r25-resource-group-native-object-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_3.ent:ResourceConverterDesc",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+              "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+              "selector": "ResourceConverterDesc"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        },
+        {
+          "schema": "ggk.record.r3",
+          "id": "riftbreaker:r25:relationship:rare_element_mine_lvl_3:declares-converter-group",
+          "scope": "riftbreaker",
+          "kind": "analyze.claim",
+          "qualification": "candidate",
+          "status": "ok",
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "riftbreaker:definition:resource-group-declaration-relationship",
+            "revision": "rb-r25-resource-group-declaration-relationship-1"
+          },
+          "context": {
+            "knowledgeRevision": "rb-r25-resource-group-declaration-relationship-1",
+            "nativeVariant": "packs/00_win_data.zip",
+            "sourceSnapshot": {
+              "scope": "riftbreaker",
+              "id": "steam:780310:22623738",
+              "revision": "4c9a274f88a073dcc97942f946f7ee9c46004cbd855bad5801e15eedf4517a37"
+            }
+          },
+          "content": {
+            "definitionRef": {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            },
+            "assertion": {
+              "kind": "game.relationship",
+              "content": {
+                "definitionRef": {
+                  "scope": "riftbreaker",
+                  "id": "riftbreaker:definition:resource-group-declaration-relationship",
+                  "revision": "rb-r25-resource-group-declaration-relationship-1"
+                },
+                "participants": [
+                  {
+                    "role": "building",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine_lvl_3",
+                      "revision": "r25-source-extract-1"
+                    }
+                  },
+                  {
+                    "role": "converterGroup",
+                    "ref": {
+                      "scope": "riftbreaker",
+                      "id": "riftbreaker:r25:object:rare_element_mine_lvl_3:resource-converter-group",
+                      "revision": "r25-source-extract-1"
+                    }
+                  }
+                ],
+                "attributes": {
+                  "inputsOrdered": [
+                    {
+                      "startLine": 49,
+                      "endLine": 53,
+                      "fields": {
+                        "resource": "energy",
+                        "value": "125"
+                      },
+                      "lines": [
+                        {
+                          "line": 49,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 50,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 51,
+                          "text": "\t\t\t\tresource \t\t\t\"energy\""
+                        },
+                        {
+                          "line": 52,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"125\""
+                        },
+                        {
+                          "line": 53,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 55,
+                      "endLine": 60,
+                      "fields": {
+                        "resource": "uranium_ore_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 55,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 56,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 57,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore_vein\""
+                        },
+                        {
+                          "line": 58,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 59,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 60,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 62,
+                      "endLine": 67,
+                      "fields": {
+                        "resource": "titanium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 62,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 63,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 64,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium_vein\""
+                        },
+                        {
+                          "line": 65,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 66,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 67,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 68,
+                      "endLine": 73,
+                      "fields": {
+                        "resource": "palladium_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 68,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 69,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 70,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium_vein\""
+                        },
+                        {
+                          "line": 71,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 72,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 73,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 74,
+                      "endLine": 79,
+                      "fields": {
+                        "resource": "cobalt_vein",
+                        "value": "1",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 74,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 75,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 76,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt_vein\""
+                        },
+                        {
+                          "line": 77,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"1\""
+                        },
+                        {
+                          "line": 78,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 79,
+                          "text": "\t\t\t}\t\t\t\t"
+                        }
+                      ]
+                    }
+                  ],
+                  "outputsOrdered": [
+                    {
+                      "startLine": 84,
+                      "endLine": 89,
+                      "fields": {
+                        "resource": "uranium_ore",
+                        "value": "2",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 84,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 85,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 86,
+                          "text": "\t\t\t\tresource \t\t\t\"uranium_ore\""
+                        },
+                        {
+                          "line": 87,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"2\""
+                        },
+                        {
+                          "line": 88,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 89,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 90,
+                      "endLine": 95,
+                      "fields": {
+                        "resource": "palladium",
+                        "value": "2",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 90,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 91,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 92,
+                          "text": "\t\t\t\tresource \t\t\t\"palladium\""
+                        },
+                        {
+                          "line": 93,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"2\""
+                        },
+                        {
+                          "line": 94,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 95,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 96,
+                      "endLine": 101,
+                      "fields": {
+                        "resource": "titanium",
+                        "value": "2",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 96,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 97,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 98,
+                          "text": "\t\t\t\tresource \t\t\t\"titanium\""
+                        },
+                        {
+                          "line": 99,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"2\""
+                        },
+                        {
+                          "line": 100,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 101,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    },
+                    {
+                      "startLine": 102,
+                      "endLine": 107,
+                      "fields": {
+                        "resource": "cobalt",
+                        "value": "2",
+                        "family": "rare"
+                      },
+                      "lines": [
+                        {
+                          "line": 102,
+                          "text": "\t\t\tGameplayResource"
+                        },
+                        {
+                          "line": 103,
+                          "text": "\t\t\t{"
+                        },
+                        {
+                          "line": 104,
+                          "text": "\t\t\t\tresource \t\t\t\"cobalt\""
+                        },
+                        {
+                          "line": 105,
+                          "text": "\t\t\t\tvalue\t\t\t \t\"2\""
+                        },
+                        {
+                          "line": 106,
+                          "text": "\t\t\t\tfamily\t\t\t\t\"rare\""
+                        },
+                        {
+                          "line": 107,
+                          "text": "\t\t\t}"
+                        }
+                      ]
+                    }
+                  ],
+                  "resourceRequirement": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                      "line": 42,
+                      "text": "\t\t\t}\t\t\t"
+                    }
+                  ],
+                  "oneVeinMode": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                      "line": 110,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                      "line": 111,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "priority": [
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                      "line": 110,
+                      "text": "\t\t}"
+                    },
+                    {
+                      "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+                      "line": 111,
+                      "text": "\t\t"
+                    }
+                  ],
+                  "mappingStatus": "unknown",
+                  "effectiveStatus": "unknown"
+                },
+                "presence": "present",
+                "selector": "ResourceConverterDesc",
+                "sourceRole": "literal declaration relationship"
+              }
+            },
+            "applicability": {
+              "nativeVariant": "packs/00_win_data.zip",
+              "selector": "ResourceConverterDesc"
+            },
+            "qualificationBasis": {
+              "method": "direct ZIP source extraction plus independent literal and shape checks",
+              "evidenceWindow": [
+                "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+              ]
+            },
+            "conflictRefs": []
+          },
+          "inputs": [
+            {
+              "scope": "riftbreaker",
+              "id": "riftbreaker:definition:resource-group-declaration-relationship",
+              "revision": "rb-r25-resource-group-declaration-relationship-1"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "riftbreaker",
+              "id": "r25:evidence:entities/buildings/resources/rare_element_mine_lvl_3.ent:ResourceConverterDesc in/out + resource_requirement + one_vein_mode",
+              "revision": "r25-source-extract-1",
+              "member": "entities/buildings/resources/rare_element_mine_lvl_3.ent",
+              "memberSha256": "4ffb9d20d6ca44de51a03865f721ba36e13a5328bd7347c8831a17e01c05c4be",
+              "selector": "ResourceConverterDesc in/out + resource_requirement + one_vein_mode"
+            }
+          ],
+          "coverage": {
+            "demandRefs": [
+              "r25-native-resource-group"
+            ],
+            "state": "sufficient_for_named_demand",
+            "limits": [
+              "Source-visible candidate only; no runtime/effective semantics."
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

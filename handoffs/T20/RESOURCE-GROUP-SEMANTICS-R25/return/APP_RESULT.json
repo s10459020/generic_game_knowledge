@@ -1,0 +1,28 @@
+{
+  "schema": "ggk.t20.resource_group_semantics_r25.app_result",
+  "status": "PASS",
+  "question": "What can a conditional guide say about rare_element_mine multi-input/output group?",
+  "answer": {
+    "sourceVisible": [
+      "Levels 1-3 each declare four rare-family vein input rows in the order uranium_ore_vein, titanium_vein, palladium_vein, cobalt_vein.",
+      "Levels 1-3 each declare four rare-family output rows; output order is uranium_ore, palladium, titanium, cobalt, with values 1, 1.5, and 2 by level.",
+      "Each level contains the pipe-delimited resource_requirement and one_vein_mode=1; the base entity links carbonium_factory.lua, while level files have no local script override."
+    ],
+    "unresolved": [
+      "The source does not establish whether all four inputs are required, whether one vein is selected, or how each input maps to each output.",
+      "No effective rate, construction completion, runtime selection, world state, or gameplay observation is asserted."
+    ],
+    "conditionalGuideBoundary": "A guide may cite the literal declarations and mark the selection/output mapping as unresolved; it must not turn any hypothesis into a required or effective rule."
+  },
+  "complementaryLiquidContext": {
+    "pump": "Named vein alternatives appear in resource_requirement, with group/family/attachment and storage declarations.",
+    "compressorDecompressor": "The selected declarations use local/local_compressed groups, energy and attachments; concrete material identity is not present in those converter rows and scripts remain a dynamic boundary.",
+    "placement": "headquarters requirements, pump min_radius=20 and excluded terrain literals are preserved; no effective placement result is claimed."
+  },
+  "evidenceRefs": [
+    "t20_r25_work/SOURCE_EXTRACT.json",
+    "t20_r25_work/INDEPENDENT_CHECK.json",
+    "t20_r25_work/CONTRIBUTION.json",
+    "t21_converter_semantics_r9_return/REFERENCE_CHAINS.json"
+  ]
+}
