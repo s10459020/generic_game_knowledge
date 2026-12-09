@@ -1,0 +1,36 @@
+{
+  "schema": "ggk.t20.guide_formalization_r21.admission_review",
+  "status": "candidate_not_canonical",
+  "manifestMutation": false,
+  "registeredDefinitionsReused": [
+    "riftbreaker:definition:research-prerequisite-declaration@rb-r3-wiki-adoption-receiving-1",
+    "riftbreaker:definition:research-token-ref@rb-r3-wiki-adoption-receiving-1",
+    "riftbreaker:definition:building-native-ref@rb-r3-native-converter-registry-1",
+    "riftbreaker:definition:default-build-entry-projection@rb-r3-wiki-adoption-receiving-1"
+  ],
+  "proposedCandidate": {
+    "id": "riftbreaker:candidate:r21-natural-gas-structural-route",
+    "applicability": "packs/00_win_data.zip selected natural-gas route; researcher-selected initial state with headquarters_lvl3",
+    "positive": [
+      "literal ResearchNode requirements, costs and awards for the selected HQ/liquid/gas chain",
+      "literal HQ3/HQ4/HQ5 base_blueprint, buildable, upgrade, BuildingCostInfo and building_time",
+      "conditional structural route reaches the declared gas_extractor_lvl3 award"
+    ],
+    "negative": [
+      "not an effective research/payment/completion proof",
+      "not an effective construction/activation proof",
+      "not a converter rate, timing or network-flow proof"
+    ],
+    "unknown": [
+      "engine completion and award activation",
+      "actual inventory/payment and construction completion",
+      "effective facility operation and terminal world state"
+    ]
+  },
+  "criteria": {
+    "A_source_identity": {"status": "met_for_selected_scope", "evidence": ["SOURCE_EVIDENCE.json", "INDEPENDENT_CHECK.json"]},
+    "B_application": {"status": "met_conditionally", "evidence": ["GUIDE_RESULT.json", "WIKI_RESULT.json", "DEPENDENCY_TEST.json"]},
+    "C_independent_review": {"status": "static_independent_only", "evidence": ["INDEPENDENT_CHECK.json"], "independentAI": false}
+  },
+  "receiverDecision": "not claimed; candidate remains subject to Library/R3 admission review"
+}

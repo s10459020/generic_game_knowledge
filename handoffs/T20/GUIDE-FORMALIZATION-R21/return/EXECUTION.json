@@ -1,0 +1,37 @@
+{
+  "schema": "ggk.t20.guide_formalization_r21.execution",
+  "status": "completed_candidate",
+  "authority": {
+    "repository": "s10459020/generic_game_knowledge",
+    "mainHead": "e16c428e1b6422a282619d59cfca07012da0ac71",
+    "agentsBlob": "7f1eb4669409ef3257c498e742b06239136abaf8",
+    "activeBlob": "11825a3f8eae1d616d3afa16eb35f22399ac409d",
+    "requestCommit": "c9f878ddb29c58c9db27eef76a3336b2f49d5b9f",
+    "requestBlob": "3365ede40184b8202be960b071d66d9e310e3cbe",
+    "branch": "handoff/arc-06"
+  },
+  "fixedInputs": [
+    {"name": "R20 return", "payloadCommit": "df5e9a3fff3e98bbd1558288c5e1352ad4a3260f", "indexBlob": "042405a68f760a1265befa1c0fad27f2c9d56bb9"},
+    {"name": "R33 proof frontier review", "commit": "36d8d9cc6ae66589397849f1987656559f924c99", "blob": "48951c9d1ec81c4fa51b13ad7ed4eb00688c893a"},
+    {"name": "R32 integrated application review", "commit": "d1badb660d8dc4b98a657e963e520c1a5a6e75b9", "blob": "f4d97a317647b4422749b862039e5a9ac390c08f"},
+    {"name": "R3 reconciled manifest", "revision": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3", "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"}
+  ],
+  "environment": {"sourceSnapshot": "Steam AppID 780310 / BuildID 22623738", "python": "3.10.7", "node": "v24.15.0", "powershell": "7.7.0", "accessMode": "authorized local static read-only archive extraction"},
+  "commands": [
+    {"command": "python t20_r21_work/r21_extract.py --game-root [authorized-local-game-root] --out t20_r21_work/extracted", "output": "assets=13 observations=13 research_nodes=12 scripts=9", "raw": "RAW_RUN/01_extract.stdout.json"},
+    {"command": "python t20_r21_work/r21_consumer.py --r21 t20_r21_work/extracted/CONTRIBUTION.json --r20 t20_r20_return/CONTRIBUTION.json --input t20_r21_work/CONSUMPTION_BASE.json --out t20_r21_return/GUIDE_RESULT.json --wiki-out t20_r21_return/WIKI_RESULT.json", "output": "structuralClosed=true stepCount=11 effective=unknown", "raw": "RAW_RUN/02_consumer.stdout.json"},
+    {"command": "python t20_r21_work/r21_mutation.py --r21 t20_r21_work/extracted/CONTRIBUTION.json --r20 t20_r20_return/CONTRIBUTION.json --base t20_r21_work/CONSUMPTION_BASE.json --out t20_r21_return/DEPENDENCY_TEST.json", "output": "PASS; withdrawal reopens the structural frontier", "raw": "RAW_RUN/03_mutation.stdout.json"},
+    {"command": "python t20_r21_work/r21_idempotence.py --r21 t20_r21_work/extracted/CONTRIBUTION.json --r20 t20_r20_return/CONTRIBUTION.json --input t20_r21_work/CONSUMPTION_BASE.json --out t20_r21_return/IDEMPOTENCE_TEST.json", "output": "PASS; same input no-op and conflicting same revision rejected", "raw": "RAW_RUN/04_idempotence.stdout.json"},
+    {"command": "python t20_r21_work/r21_independent.py --game-root [authorized-local-game-root] --evidence t20_r21_return/SOURCE_EVIDENCE.json --out t20_r21_return/INDEPENDENT_CHECK.json", "output": "PASS; 21 structural checks", "raw": "RAW_RUN/05_independent.stdout.json"},
+    {"command": "node t20_r21_work/r21_run_lint.js t20_r21_return t20_r21_return/tools/manifest_subset.json", "output": "PASS", "raw": "RAW_RUN/07_lint.stdout.json"},
+    {"command": "python t20_r21_work/r21_finalize_refs.py", "output": "SHA-256 verification and execution refs finalized", "raw": "RAW_RUN/08_finalize_refs.stdout.json"}
+  ],
+  "repairs": [
+    "Initial idempotence conflict mutation targeted a node absent from R20; changed test to gas_energy_lvl3, a genuine same-name cross-revision conflict, then PASS.",
+    "R21 consumer was amended to expose selected R20 observation refs in usedKnowledgeRefs; reran consumer, mutation and idempotence tests.",
+    "R20 was loaded and consumed as fixed prior evidence; no R20 extraction was rerun."
+  ],
+  "failures": ["No unresolved execution failure remains."],
+  "notPerformed": ["No gameplay/runtime observation, reverse engineering, source edit, new access, canonical mutation, formal closure or release."],
+  "semanticStop": "Static evidence closes the selected structural graph only; effective research completion/payment/award activation, construction activation and converter flow remain unknown."
+}
