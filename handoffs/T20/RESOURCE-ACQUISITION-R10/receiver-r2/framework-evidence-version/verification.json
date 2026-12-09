@@ -1,0 +1,711 @@
+{
+  "schema": "ggk.experimental.evidence-revision.r1",
+  "status": "candidate_not_canonical",
+  "input": {
+    "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-r1/review.json",
+    "ref": "59d1416759ab06b45901719c8421457e6fd8a86f",
+    "blob": "8c7c2199cc2c9765c6f71a0cc0ece0b2b5aea1b6"
+  },
+  "scope": "riftbreaker",
+  "snapshot": "steam:780310:22623738",
+  "records": [
+    {
+      "id": "drone-wiring",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "explicit_script_reference"
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_flora_collector.ent",
+        "sha256": "1cb871f623b17feb58362e36f2bdb8c8fe372aac17374da8321b5338fad55022",
+        "line": 22,
+        "text": "\t\tscript \"lua/units/air/resource_harvester_drone.lua\""
+      }
+    },
+    {
+      "id": "harvester-default",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "script_default",
+        "token": "1",
+        "condition": "data lookup absent; effective field and call not observed"
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "sha256": "6ac25094670d9820f65cb44f8d5a9f4dec89d5820b626fffefffc245ff9b3f08",
+        "line": 172,
+        "text": "    self.harvest_vegetation = self.data:GetIntOrDefault(\"harvest_vegetation\", 1 ) == 1;"
+      }
+    },
+    {
+      "id": "harvest-interpretation",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "candidate",
+      "value": {
+        "role": "explicit_drone_field",
+        "token": "1"
+      },
+      "inputs": [
+        {
+          "scope": "riftbreaker",
+          "id": "drone-wiring",
+          "revision": "r1",
+          "snapshot": "steam:780310:22623738",
+          "archive": "00"
+        }
+      ],
+      "source": {
+        "asset": "R10/REFERENCE_CHAINS",
+        "qualification": "historical summary; incorrect role"
+      }
+    },
+    {
+      "id": "harvest-interpretation",
+      "revision": "r2",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "script_default",
+        "token": "1",
+        "effective": "unknown"
+      },
+      "inputs": [
+        {
+          "scope": "riftbreaker",
+          "id": "drone-wiring",
+          "revision": "r1",
+          "snapshot": "steam:780310:22623738",
+          "archive": "00"
+        },
+        {
+          "scope": "riftbreaker",
+          "id": "harvester-default",
+          "revision": "r1",
+          "snapshot": "steam:780310:22623738",
+          "archive": "00"
+        }
+      ],
+      "source": {
+        "asset": {
+          "path": "handoffs/T20/RESOURCE-ACQUISITION-R10/receiver-r1/review.json",
+          "ref": "59d1416759ab06b45901719c8421457e6fd8a86f",
+          "blob": "8c7c2199cc2c9765c6f71a0cc0ece0b2b5aea1b6"
+        },
+        "selector": "accepted.harvest"
+      }
+    },
+    {
+      "id": "harvest-view",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "candidate",
+      "value": {
+        "role": "explicit_drone_field"
+      },
+      "inputs": [
+        {
+          "scope": "riftbreaker",
+          "id": "harvest-interpretation",
+          "revision": "r1",
+          "snapshot": "steam:780310:22623738",
+          "archive": "00"
+        }
+      ],
+      "source": null
+    },
+    {
+      "id": "harvest-view",
+      "revision": "r2",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "script_default",
+        "effective": "unknown"
+      },
+      "inputs": [
+        {
+          "scope": "riftbreaker",
+          "id": "harvest-interpretation",
+          "revision": "r2",
+          "snapshot": "steam:780310:22623738",
+          "archive": "00"
+        }
+      ],
+      "source": null
+    },
+    {
+      "id": "credit-call",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "source_call",
+        "effective": "unknown"
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/items/misc/resource_giver.lua",
+        "sha256": "97907e507cb004104aa72260b0bc592901791780318c257b0954c221d8d45f8c",
+        "line": 77,
+        "text": "\t\tPlayerService:AddResourceAmount( owner , resource.first, resource.second, false )"
+      }
+    },
+    {
+      "id": "loot-declaration-0",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "candidate",
+      "value": {
+        "role": "executor_report",
+        "returnedLines": 0
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "c0fe22096ee0ba2a4808a12f883e919ea44a028639cd6a6403a41d7694f15f4f",
+        "claimedRange": [
+          652,
+          658
+        ],
+        "returnedLines": 0
+      }
+    },
+    {
+      "id": "loot-declaration-1",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03",
+      "qualification": "candidate",
+      "value": {
+        "role": "executor_report",
+        "returnedLines": 0
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/blueprint_tables/loot_table.dat",
+        "sha256": "081bc5f883858b40c486eb69c60709136f7a852719993ac280f0f479f958feb4",
+        "claimedRange": [
+          667,
+          673
+        ],
+        "returnedLines": 0
+      }
+    },
+    {
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00",
+      "qualification": "supported",
+      "value": {
+        "role": "source_diff",
+        "initialAmount": null,
+        "qualification": "not asserted absent globally"
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "line_count": 372,
+        "member": "entities/resources/resource_carbon.ent",
+        "sha256": "065d2ecc1e45beeff376efbff4330f53a00bcfa06e211f7709e26cf113c44936"
+      }
+    },
+    {
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "scope": "riftbreaker",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03",
+      "qualification": "supported",
+      "value": {
+        "role": "source_diff",
+        "initialAmount": "750",
+        "qualification": "added block in selected 03 variant"
+      },
+      "inputs": [],
+      "source": {
+        "archive": "packs/03_win_data.zip",
+        "line_count": 379,
+        "member": "entities/resources/resource_carbon.ent",
+        "sha256": "189cb7a4f14bdfa731198175161c37a29e82d945a4768733e92f4d8f5aadb99f"
+      }
+    }
+  ],
+  "activeBefore": [
+    {
+      "scope": "riftbreaker",
+      "id": "drone-wiring",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvester-default",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvest-interpretation",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvest-view",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "credit-call",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "loot-declaration-0",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "loot-declaration-1",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03"
+    }
+  ],
+  "activeAfter": [
+    {
+      "scope": "riftbreaker",
+      "id": "drone-wiring",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvester-default",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvest-interpretation",
+      "revision": "r2",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "harvest-view",
+      "revision": "r2",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "credit-call",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "loot-declaration-0",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "loot-declaration-1",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "00"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "carbon-base-declaration",
+      "revision": "r1",
+      "snapshot": "steam:780310:22623738",
+      "archive": "03"
+    }
+  ],
+  "changes": [
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-interpretation",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "candidate_only"
+      },
+      "after": {
+        "status": "historical_or_withdrawn"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-view",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "candidate_only"
+      },
+      "after": {
+        "status": "historical_or_withdrawn"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-interpretation",
+        "revision": "r2",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "historical_or_withdrawn"
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "script_default",
+          "token": "1",
+          "effective": "unknown"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-view",
+        "revision": "r2",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "historical_or_withdrawn"
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "script_default",
+          "effective": "unknown"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "credit-call",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_call",
+          "effective": "unknown"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_call",
+          "effective": "unknown"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "loot-declaration-0",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "candidate_only"
+      },
+      "after": {
+        "status": "candidate_only"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "loot-declaration-1",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "03"
+      },
+      "before": {
+        "status": "candidate_only"
+      },
+      "after": {
+        "status": "candidate_only"
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "carbon-base-declaration",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": null,
+          "qualification": "not asserted absent globally"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": null,
+          "qualification": "not asserted absent globally"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "carbon-base-declaration",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "03"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": "750",
+          "qualification": "added block in selected 03 variant"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": "750",
+          "qualification": "added block in selected 03 variant"
+        }
+      }
+    }
+  ],
+  "withdrawal": [
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-interpretation",
+        "revision": "r2",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "script_default",
+          "token": "1",
+          "effective": "unknown"
+        }
+      },
+      "after": {
+        "status": "insufficient_evidence",
+        "dependencies": [
+          "supported",
+          "historical_or_withdrawn"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "harvest-view",
+        "revision": "r2",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "script_default",
+          "effective": "unknown"
+        }
+      },
+      "after": {
+        "status": "insufficient_evidence",
+        "dependencies": [
+          "insufficient_evidence"
+        ]
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "credit-call",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_call",
+          "effective": "unknown"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_call",
+          "effective": "unknown"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "carbon-base-declaration",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "00"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": null,
+          "qualification": "not asserted absent globally"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": null,
+          "qualification": "not asserted absent globally"
+        }
+      }
+    },
+    {
+      "ref": {
+        "scope": "riftbreaker",
+        "id": "carbon-base-declaration",
+        "revision": "r1",
+        "snapshot": "steam:780310:22623738",
+        "archive": "03"
+      },
+      "before": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": "750",
+          "qualification": "added block in selected 03 variant"
+        }
+      },
+      "after": {
+        "status": "supported",
+        "value": {
+          "role": "source_diff",
+          "initialAmount": "750",
+          "qualification": "added block in selected 03 variant"
+        }
+      }
+    }
+  ],
+  "checks": {
+    "oldRetained": true,
+    "oldNotCurrent": true,
+    "newQualified": true,
+    "effectiveUnknown": true,
+    "withdrawDependent": true,
+    "unrelatedRetained": true,
+    "lootNotPromoted": true,
+    "variantSeparate": true,
+    "wrongScope": true,
+    "duplicateActive": true,
+    "missingExact": true,
+    "noSilentRebind": true
+  },
+  "limits": [
+    "Controlled candidate projection, not formal R3 records or actual source snapshot revision. R10 summary correction is real; withdrawal of script default is simulated. Supported means specified literal/projection only, not effective gameplay. Archive 00/03 are variants, not chronological versions.",
+    "Single conjunction of evidence dependencies, no general alternative proof sets or production-grade transactional storage. No independent native or independent AI verification. Exact refs remain immutable; active selection maintained separately."
+  ],
+  "tool": {
+    "commit": "c65cd6eb91651271875fa153cca073f9aeb7ed13",
+    "blob": "8536633876162c9c87c3bf1298065e27a595b1cc"
+  }
+}
