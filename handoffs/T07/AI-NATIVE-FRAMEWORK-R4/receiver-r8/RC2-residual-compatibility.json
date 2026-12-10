@@ -1,0 +1,174 @@
+{
+  "schema": "ggk.research.r4.residual-compatibility.r1",
+  "pins": [
+    {
+      "id": "construction",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/energy-pilot-3/construction-mechanism-r3/contribution.json",
+      "ref": "75ef83d0cf678c8dd396234713078cab7d25df11",
+      "blob": "6b4ac18ca63ffe57cfee6d64b64b7b2bf646fe95"
+    },
+    {
+      "id": "guide",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/guide-bootstrap-pilot-1/contribution.json",
+      "ref": "f405e8432168acaf7859ab7aa5648e64ed53f984",
+      "blob": "edc89061fc5dc40b02c8d99b8723d05672f4b07f"
+    },
+    {
+      "id": "source",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/source-records.json",
+      "ref": "5561db4748499a60707b14d04e90cbfc0d9cd054",
+      "blob": "5de295b88574185aa42fbcf4b341be443c31b78f"
+    }
+  ],
+  "counts": {
+    "records": 40,
+    "searches": 2,
+    "demands": 6,
+    "results": 3,
+    "mechanisms": 1
+  },
+  "searches": [
+    {
+      "id": "riftbreaker:search:historical-index-building-path-r1",
+      "coverage": {
+        "denominator": 20,
+        "matched": 17,
+        "nonmatched": 3,
+        "unresolved": 0,
+        "enumeration": "complete_for_supplied_index_only",
+        "nativeEnumeration": "unknown",
+        "predicateCoverage": "complete_for_supplied_index_only",
+        "semanticCoverage": "unknown"
+      },
+      "partitionFields": [
+        "matched",
+        "nonmatched",
+        "unresolved"
+      ],
+      "partitionSum": 20,
+      "hits": 17,
+      "methodType": "legacy_asset"
+    },
+    {
+      "id": "riftbreaker:search:historical-building-structure-r1",
+      "coverage": {
+        "denominator": 17,
+        "groupedConverterObserved": 7,
+        "markerOnly": 3,
+        "unresolved": 7,
+        "nativeEnumeration": "unknown",
+        "predicateCoverage": "partial",
+        "semanticCoverage": "unknown"
+      },
+      "partitionFields": [
+        "groupedConverterObserved",
+        "markerOnly",
+        "unresolved"
+      ],
+      "partitionSum": 17,
+      "hits": 10,
+      "methodType": "legacy_asset"
+    }
+  ],
+  "results": [
+    {
+      "id": "riftbreaker:result:construction-completion",
+      "qualification": "candidate",
+      "resultKind": "insufficient_evidence",
+      "unresolved": [
+        {
+          "id": "riftbreaker:demand:construction-world-transition",
+          "resolved": true,
+          "status": "blocked"
+        }
+      ],
+      "routeCount": 0
+    },
+    {
+      "id": "riftbreaker:result:bootstrap-budget-screen",
+      "qualification": "candidate",
+      "resultKind": "conditional",
+      "unresolved": [
+        {
+          "id": "riftbreaker:demand:bootstrap:1",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:2",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:3",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:4",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:5",
+          "resolved": true,
+          "status": "blocked"
+        }
+      ],
+      "routeCount": 0
+    },
+    {
+      "id": "riftbreaker:result:bootstrap-world-guide",
+      "qualification": "candidate",
+      "resultKind": "insufficient_evidence",
+      "unresolved": [
+        {
+          "id": "riftbreaker:demand:bootstrap:1",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:2",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:3",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:4",
+          "resolved": true,
+          "status": "blocked"
+        },
+        {
+          "id": "riftbreaker:demand:bootstrap:5",
+          "resolved": true,
+          "status": "blocked"
+        }
+      ],
+      "routeCount": 0
+    }
+  ],
+  "checks": {
+    "searchBound": true,
+    "searchNoNativeClosure": true,
+    "resultsNoFeasible": true,
+    "unresolvedDemandsResolve": true,
+    "allDemandsRetainMissing": true,
+    "mechanismUnknownWorld": true
+  },
+  "mappingObligations": {
+    "source_search": "retain fixed asset method and map to Source-owned MethodRef only with explicit method definition; coverage partition profile declares disjoint categories, denominator and native-universe scope; no automatic native completeness",
+    "mechanism": "local expression only; typed variables and operator mapping, trigger and effective world effects unknown",
+    "app_demand": "split natural-language requiredKnowledge and missing into explicit typed selectors preserving original text, origin question or autonomous, proof stays unknown",
+    "app_result": "preserve conditional/insufficient result and assumptions, route empty not feasible; external verification artifacts typed",
+    "app_state_snapshot_transition": "no instances in selected residual inputs; do not manufacture effective state replay"
+  },
+  "limits": [
+    "Fixed R3 candidate and observed records only; no new RC2 record migration or independent game truth admission.",
+    "Selected bounds and direct demand links checked, not full reference/proof audit. Category partitions are declared by historical records, not independently reconstructed native sets.",
+    "First attempt incorrectly expected matched/nonmatched fields in both search profiles; fixed distinct partitions and reran."
+  ]
+}
