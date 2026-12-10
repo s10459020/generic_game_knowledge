@@ -1,5 +1,13 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 R28-RECEIVER-TRANSPORT-R29)
+- Fixed REQUEST `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/REQUEST.md` @ `8b0294516ed9cc081100ededb7a4cadc1593536b`, blob `3d9590eaaaa6684dfe145c06bb323cdea326309f`; branch `handoff/arc-06`; return `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/INDEX.json`.
+- R28 native access recovered; receiver verified 9/10 indexed payloads, 27/27 source-summary crosschecks, 330 unique member occurrences. Largest derived projection failed complete receiver retrieval (not proof of original corruption). R29 first repairs transport using existing fixed projection, <=64 KiB independently verifiable legal chunks with exact scope/map; no repeated full native extraction. Then targeted exact parent evidence for item acquisition, mission, and alternate leads for SR09/SR16/SR14 where necessary. Retain all original R28 artifacts and limitations.
+- R28 five sections are an evidence package, not completed formal GGK five-layer semantics. RUN07 resumes locator-based research; no effective rule promotion, no independent acceptance or canonical admission. R3 remains formal. User-triggered only.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — returned (T20/T21 NATIVE-ACCESS-RECOVERY-R28)
 - Fixed REQUEST `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/REQUEST.md` @ `8f6f52b66711f9ad1400e32000a007de8fc383bb`, blob `0bf2de8d89436c9fa567ed73c693e9908c9d9cc4`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/return/INDEX.json`.
 - R27 A checked four default locations but found no authorized native root; all 26 effective source obligations remain. Recover via the historical R25 successful locator reference in the REQUEST, then authorized local Steam configuration if needed; never republish private paths. New separate SR-ITEM-ACQUIRE-R27 obligation, total 27. Resume only actual unresolved native work; no equivalent repeated searches.
