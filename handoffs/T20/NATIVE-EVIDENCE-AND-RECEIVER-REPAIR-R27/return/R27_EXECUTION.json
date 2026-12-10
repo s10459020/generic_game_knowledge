@@ -5,7 +5,33 @@
   ],
   "delivery": "T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27",
   "failures": [
-    "current authorized native packs root not resolved; A native read deferred"
+    "current authorized native packs root not resolved; A native read deferred",
+    "fixed INPUT_SNAPSHOT digest field absent; repaired by using the pinned blob anchor",
+    "first R4 schema pass rejected app.result verificationRefs shape; repaired to artifactRef",
+    "rerun left one stale generated index entry; cleaned exact generated-output names and reran"
+  ],
+  "recoveryEvents": [
+    {
+      "seq": 1,
+      "phase": "B",
+      "operation": "input_shape_repair",
+      "outcome": "pass",
+      "detail": "used fixed projection blob when independent digest key was absent"
+    },
+    {
+      "seq": 2,
+      "phase": "B",
+      "operation": "r4_artifact_ref_repair",
+      "outcome": "pass",
+      "detail": "verificationRefs now use artifact record refs; fixed schema rerun PASS"
+    },
+    {
+      "seq": 3,
+      "phase": "C",
+      "operation": "output_index_cleanup",
+      "outcome": "pass",
+      "detail": "only this run's generated output names were cleared before final rerun"
+    }
   ],
   "outputs": [
     "R27_INPUT_CONTEXT.json",
