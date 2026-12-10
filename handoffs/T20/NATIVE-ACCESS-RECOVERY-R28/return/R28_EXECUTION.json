@@ -1,0 +1,54 @@
+{
+  "schema": "ggk.r28.execution",
+  "status": "completed",
+  "performedAtUtc": "2026-12-10T12:46:45.999753+00:00",
+  "tools": {
+    "python": "3.10.7",
+    "powershell": "7.7.0",
+    "platform": "Windows_NT"
+  },
+  "commands": [
+    {
+      "label": "historical locator recovery",
+      "method": "read fixed R25 EXECUTION blob 77ae4074b58ba36f4fec3a75303d4213458b5841 and use private locator locally",
+      "result": "root and packs resolved; private path withheld"
+    },
+    {
+      "label": "appmanifest identity check",
+      "method": "authorized local appmanifest_780310.acf read",
+      "result": {
+        "appId": "780310",
+        "buildId": "22623738"
+      }
+    },
+    {
+      "label": "archive probe",
+      "method": "r28_probe.ps1; five named packs only",
+      "result": "all five present; archive hashes recorded in R28_ACCESS.json"
+    },
+    {
+      "label": "native structure projection",
+      "method": "r28_extract.py; bounded member-name selection plus exact historical member",
+      "result": {
+        "archives": 5,
+        "memberProjections": 330,
+        "nativeStructureReadObligations": 24,
+        "noTargetedMemberReadObligations": 3,
+        "itemLiteralReferenceMatches": 11
+      }
+    },
+    {
+      "label": "five-layer construction",
+      "method": "r28_layers.py",
+      "result": {
+        "layerCount": 5,
+        "candidateRecordCount": 27
+      }
+    }
+  ],
+  "failures": [
+    "No semantic/gameplay/runtime conclusion was attempted.",
+    "Three obligations had no bounded member-name hit; this is not source exhaustion."
+  ],
+  "localPathPolicy": "absolute local paths and manifest launcher path omitted from all returned payloads"
+}
