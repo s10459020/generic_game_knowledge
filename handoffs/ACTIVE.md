@@ -1,9 +1,13 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20/T21 NATIVE-ACCESS-RECOVERY-R28)
+## Current — returned (T20/T21 NATIVE-ACCESS-RECOVERY-R28)
 - Fixed REQUEST `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/REQUEST.md` @ `8f6f52b66711f9ad1400e32000a007de8fc383bb`, blob `0bf2de8d89436c9fa567ed73c693e9908c9d9cc4`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/return/INDEX.json`.
 - R27 A checked four default locations but found no authorized native root; all 26 effective source obligations remain. Recover via the historical R25 successful locator reference in the REQUEST, then authorized local Steam configuration if needed; never republish private paths. New separate SR-ITEM-ACQUIRE-R27 obligation, total 27. Resume only actual unresolved native work; no equivalent repeated searches.
 - Receiver rechecked latest R27 return @`ad6de57c7fb988b747af50bf43ecc57fe948408b`, INDEX `a491d46d0d642d37d879bf91412aba19fff8205a`: 14/14 indexed payload files byte/hash matched; changed logs add actual recovery events, A/B payload unchanged. Receiver identified dangling object references and source-search demand targets, repaired separately as 17-record candidate `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/receiver-r1/R27_RECEIVER_CONTRIBUTION.json` @ `05c7cfd40bd8a57dd30acaf2c51a91024a16772c`, blob `316efb46dae7624365fe664f75772cbbd5f7b955`. Four effective demands remain open. No independent pass or canonical admission. R27 historical returns unchanged. User-triggered only; R3 formal.
+- R28 return commit `118b60e2533f459449b645ab20fd0315ac56d7b3`; remote INDEX blob `d7aa4a0edeeb79d17bd78ed7767450f568b37e59`; final fixed-ref readback: 11/11 return files matched their expected Git blob SHAs, `R28_READBACK.status=PASS`, outgoing scan PASS.
+- Authorized historical locator recovery succeeded on the local host. AppID `780310`, BuildID `22623738`; five packs were present and 00 archive matched the historical anchor SHA. R28 produced 27 per-ID source records; 24 had current native structure hits, 3 remained bounded-selection misses without source-exhaustion claim.
+- Separate `SR-ITEM-ACQUIRE-R27` exact member was read with the required SHA and 11 bounded literal-reference matches. Five-layer candidate projection contains source identity, structure evidence, bounded references, candidate records and consumer/next-proof boundaries.
+- Candidate-only. No raw/native original, private path, runtime/gameplay observation, semantic finalization, independent R26/R4 acceptance, canonical admission or permission extension was performed.
 
 ## Previous ACTIVE history
 # GGK｜ACTIVE handoff update
