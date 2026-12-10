@@ -1,5 +1,14 @@
 # GGK｜ACTIVE handoff update
 
+## Current — ready (T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27)
+- Fixed REQUEST `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/REQUEST.md` @ `fa10fc76d3a38f098b0426dc0b890fe23b9cdae2`, blob `be1d6f0ac09d5a5904ec786d8e9258643a0d3f89`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/return/INDEX.json`.
+- Consolidated 26 named Source obligations from RUN-03; prioritize native mission/world, resource grouping, progression/environment, then other feasible native gaps. Verify legal static original access first, per-ID bounded coverage/remaining obligations and exact evidence. No full-original publication, gameplay, or unproved source exhaustion.
+- Targeted R4 typed-demand, bounded-search and reevaluation repair; R26/R4 raw-log path hygiene; separate candidate outputs and actual verification. Preserve previous returns and do not rewrite history. No canonical admission or independent pass based on same-context repair.
+- R26 and R4 RC2 returned and receiver audited, useful nonisolated candidates only. Genuine independent gate remains separate and pending; do not rerun nonisolated prior work. User-triggered only. Library remains formal management authority; R3 formal, R4 RC2 candidate.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
+
 ## Current — idle (T21/T09 R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26 returned)
 - Fixed REQUEST `handoffs/T21/R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26/REQUEST.md` @ `81c838dfc19013aa29863dd12048dc90c1ff9792`, blob `8a63d58ac6125b614f8cbba5e770225f3f25d4ed`; branch `handoff/arc-06`; return `handoffs/T21/R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26/return/INDEX.json`.
 - R26 payload @`f9f42208b9b47288e6eea96e637268dacbcc3030`; INDEX closure @`bd4472969d2cbe7a8403a355de816d8a636538eb`; final readback metadata/head @`4b6c12ae5bcb0a1462a19001eb6e4c61a17350b8`. Remote readback: 12 files, all JSON parsed, all payload blob SHAs matched, INDEX readback PASS.
