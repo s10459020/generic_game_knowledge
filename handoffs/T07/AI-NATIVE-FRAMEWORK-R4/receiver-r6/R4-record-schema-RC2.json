@@ -1,0 +1,6386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ggk:r4:rc2:record",
+  "title": "GGK R4 RC2 candidate record structural profile",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "source.definition"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "sourceType": {
+              "$ref": "#/$defs/text"
+            },
+            "allowedOperations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            },
+            "qualificationBasis": {
+              "$ref": "#/$defs/structured"
+            },
+            "locatorScheme": {
+              "$ref": "#/$defs/structured"
+            },
+            "accessBoundary": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "sourceType",
+            "allowedOperations",
+            "qualificationBasis",
+            "locatorScheme",
+            "accessBoundary"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "source.snapshot"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "sourceDefinitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "gameVersion": {
+              "$ref": "#/$defs/value"
+            },
+            "sourceRevision": {
+              "$ref": "#/$defs/value"
+            },
+            "identityEvidence": {
+              "$ref": "#/$defs/structured"
+            },
+            "accessStatus": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "sourceDefinitionRef",
+            "gameVersion",
+            "sourceRevision",
+            "identityEvidence",
+            "accessStatus"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "source.locator"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "snapshotRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "nativeAddress": {
+              "$ref": "#/$defs/structured"
+            },
+            "identityEvidence": {
+              "$ref": "#/$defs/structured"
+            },
+            "ambiguity": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "snapshotRef",
+            "nativeAddress",
+            "identityEvidence",
+            "ambiguity"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "source.search"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "snapshotRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "scopeSelector": {
+              "$ref": "#/$defs/selector"
+            },
+            "methodRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "coverageBound": {
+              "$ref": "#/$defs/structured"
+            },
+            "hits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "unsearched": {
+              "$ref": "#/$defs/structured"
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "snapshotRef",
+            "scopeSelector",
+            "methodRef",
+            "coverageBound",
+            "hits",
+            "unsearched",
+            "limits"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "source.acquisition"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "snapshotRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "locatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "operation": {
+              "$ref": "#/$defs/text"
+            },
+            "result": {
+              "$ref": "#/$defs/structured"
+            },
+            "nativeContext": {
+              "$ref": "#/$defs/structured"
+            },
+            "integrityEvidence": {
+              "$ref": "#/$defs/structured"
+            },
+            "diagnostics": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "snapshotRef",
+            "locatorRef",
+            "operation",
+            "result",
+            "nativeContext",
+            "integrityEvidence",
+            "diagnostics"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.observation"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "acquisitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "nativeLocator": {
+              "$ref": "#/$defs/structured"
+            },
+            "nativeToken": {
+              "$ref": "#/$defs/value"
+            },
+            "sequenceOrOccurrence": {
+              "$ref": "#/$defs/structured"
+            },
+            "parentContext": {
+              "$ref": "#/$defs/structured"
+            },
+            "observationLimits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "acquisitionRef",
+            "nativeLocator",
+            "nativeToken",
+            "sequenceOrOccurrence",
+            "parentContext",
+            "observationLimits"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.rule"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "ruleId": {
+              "$ref": "#/$defs/text"
+            },
+            "ruleRevision": {
+              "$ref": "#/$defs/text"
+            },
+            "ruleKind": {
+              "$ref": "#/$defs/text"
+            },
+            "applicability": {
+              "$ref": "#/$defs/structured"
+            },
+            "inputSpecs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "procedure": {
+              "$ref": "#/$defs/procedure"
+            },
+            "targetDefinition": {
+              "$ref": "#/$defs/value"
+            },
+            "validation": {
+              "$ref": "#/$defs/structured"
+            },
+            "failurePolicy": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "ruleId",
+            "ruleRevision",
+            "ruleKind",
+            "applicability",
+            "inputSpecs",
+            "procedure",
+            "targetDefinition",
+            "validation",
+            "failurePolicy"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.mapping"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "observationRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "ruleRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "targetDefinitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "bindings": {
+              "$ref": "#/$defs/structured"
+            },
+            "outcome": {
+              "$ref": "#/$defs/structured"
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "observationRefs",
+            "ruleRef",
+            "targetDefinitionRef",
+            "bindings",
+            "outcome",
+            "limits"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.claim"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "mappingOrMethod": {
+              "$ref": "#/$defs/structured"
+            },
+            "assertion": {
+              "$ref": "#/$defs/structured"
+            },
+            "applicability": {
+              "$ref": "#/$defs/structured"
+            },
+            "qualificationBasis": {
+              "$ref": "#/$defs/structured"
+            },
+            "conflictRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "definitionRef",
+            "mappingOrMethod",
+            "assertion",
+            "applicability",
+            "qualificationBasis",
+            "conflictRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.result"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "questionOrDemandRef": {
+              "$ref": "#/$defs/value"
+            },
+            "observationRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "mappingRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "claimRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "gapRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "validationRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "questionOrDemandRef",
+            "observationRefs",
+            "mappingRefs",
+            "claimRefs",
+            "gapRefs",
+            "validationRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "analyze.gap"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "demand": {
+              "$ref": "#/$defs/value"
+            },
+            "missingKnowledgeOrSource": {
+              "$ref": "#/$defs/selector"
+            },
+            "attemptedMethods": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "nextEvidenceOrStopCondition": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "demand",
+            "missingKnowledgeOrSource",
+            "attemptedMethods",
+            "reason",
+            "nextEvidenceOrStopCondition"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.definition"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionId": {
+              "$ref": "#/$defs/text"
+            },
+            "definitionRevision": {
+              "$ref": "#/$defs/text"
+            },
+            "knowledgeKind": {
+              "enum": [
+                "object",
+                "property",
+                "relationship",
+                "mechanism",
+                "state"
+              ]
+            },
+            "meaning": {
+              "$ref": "#/$defs/text"
+            },
+            "applicability": {
+              "$ref": "#/$defs/structured"
+            },
+            "typeSpec": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "roleSpecs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/roleSpec"
+              },
+              "minItems": 0
+            },
+            "fieldSpecs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fieldSpec"
+              },
+              "minItems": 0
+            },
+            "validation": {
+              "$ref": "#/$defs/structured"
+            },
+            "signatureRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "generationRuleRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "uncertaintyPolicy": {
+              "$ref": "#/$defs/structured"
+            },
+            "proofPolicy": {
+              "$ref": "#/$defs/structured"
+            },
+            "provenance": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "definitionId",
+            "definitionRevision",
+            "knowledgeKind",
+            "meaning",
+            "applicability",
+            "typeSpec",
+            "roleSpecs",
+            "fieldSpecs",
+            "validation",
+            "signatureRefs",
+            "generationRuleRefs",
+            "uncertaintyPolicy",
+            "proofPolicy",
+            "provenance"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.object"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "semanticId": {
+              "$ref": "#/$defs/text"
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            },
+            "nativeIdentityRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "variantRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "identityQualification": {
+              "$ref": "#/$defs/text"
+            },
+            "classification": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 0
+            },
+            "analysisClaimRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "definitionRef",
+            "semanticId",
+            "names",
+            "nativeIdentityRefs",
+            "variantRefs",
+            "identityQualification",
+            "classification",
+            "analysisClaimRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.property"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "subject": {
+              "$ref": "#/$defs/binding"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "presence": {
+              "enum": [
+                "present",
+                "unobserved",
+                "absent",
+                "not_applicable"
+              ]
+            },
+            "analysisClaimRef": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "definitionRef",
+            "subject",
+            "value",
+            "presence",
+            "analysisClaimRef"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.relationship"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/roleBinding"
+              },
+              "minItems": 0
+            },
+            "group": {
+              "$ref": "#/$defs/value"
+            },
+            "attributes": {
+              "$ref": "#/$defs/value"
+            },
+            "presence": {
+              "enum": [
+                "present",
+                "unobserved",
+                "absent",
+                "not_applicable"
+              ]
+            },
+            "analysisClaimRef": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "definitionRef",
+            "participants",
+            "group",
+            "attributes",
+            "presence",
+            "analysisClaimRef"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.mechanism"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "applicability": {
+              "$ref": "#/$defs/structured"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/roleBinding"
+              },
+              "minItems": 0
+            },
+            "trigger": {
+              "$ref": "#/$defs/expression"
+            },
+            "conditions": {
+              "$ref": "#/$defs/expression"
+            },
+            "behavior": {
+              "$ref": "#/$defs/expression"
+            },
+            "effects": {
+              "$ref": "#/$defs/effectSpec"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "evaluationSupport": {
+              "$ref": "#/$defs/structured"
+            },
+            "analysisClaimRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "definitionRef",
+            "applicability",
+            "parameters",
+            "participants",
+            "trigger",
+            "conditions",
+            "behavior",
+            "effects",
+            "timing",
+            "constraints",
+            "evaluationSupport",
+            "analysisClaimRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "game.state_definition"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "variableId": {
+              "$ref": "#/$defs/text"
+            },
+            "ownerScope": {
+              "$ref": "#/$defs/binding"
+            },
+            "valueSpec": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "initialization": {
+              "$ref": "#/$defs/value"
+            },
+            "allowedTransitions": {
+              "$ref": "#/$defs/value"
+            },
+            "invariants": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "analysisClaimRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "definitionRef",
+            "variableId",
+            "ownerScope",
+            "valueSpec",
+            "initialization",
+            "allowedTransitions",
+            "invariants",
+            "analysisClaimRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.question"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "userRequest": {
+              "$ref": "#/$defs/text"
+            },
+            "goalRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "initialState": {
+              "$ref": "#/$defs/value"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "gameScopeVersions": {
+              "$ref": "#/$defs/structured"
+            },
+            "requiredEvidence": {
+              "$ref": "#/$defs/structured"
+            },
+            "successCriteria": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "userRequest",
+            "goalRefs",
+            "initialState",
+            "constraints",
+            "gameScopeVersions",
+            "requiredEvidence",
+            "successCriteria"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.goal"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "goalCondition": {
+              "$ref": "#/$defs/expression"
+            },
+            "stateScope": {
+              "$ref": "#/$defs/structured"
+            },
+            "parentGoal": {
+              "$ref": "#/$defs/value"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "successTest": {
+              "$ref": "#/$defs/structured"
+            }
+          },
+          "required": [
+            "goalCondition",
+            "stateScope",
+            "parentGoal",
+            "constraints",
+            "successTest"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.state_snapshot"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "stateDefinitionRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "provenance": {
+              "enum": [
+                "initial",
+                "observed",
+                "assumed",
+                "derived"
+              ]
+            },
+            "branchId": {
+              "$ref": "#/$defs/text"
+            },
+            "timeOrEvent": {
+              "$ref": "#/$defs/value"
+            },
+            "knowledgeRevision": {
+              "$ref": "#/$defs/text"
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/selector"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "stateDefinitionRefs",
+            "values",
+            "provenance",
+            "branchId",
+            "timeOrEvent",
+            "knowledgeRevision",
+            "unknowns"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.transition"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "beforeRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "mechanismRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameterBindings": {
+              "$ref": "#/$defs/structured"
+            },
+            "preconditionResult": {
+              "$ref": "#/$defs/value"
+            },
+            "effects": {
+              "$ref": "#/$defs/effectSpec"
+            },
+            "afterRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "verificationRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "beforeRef",
+            "mechanismRef",
+            "parameterBindings",
+            "preconditionResult",
+            "effects",
+            "afterRef",
+            "verificationRefs"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.demand"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "goalRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "requiredKnowledge": {
+              "$ref": "#/$defs/selector"
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "knownRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/selector"
+              },
+              "minItems": 0
+            },
+            "sufficiencyCondition": {
+              "$ref": "#/$defs/proofExpr"
+            },
+            "statusDetail": {
+              "enum": [
+                "open",
+                "satisfied",
+                "blocked",
+                "superseded"
+              ]
+            },
+            "derivations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "origin": {
+              "$ref": "#/$defs/origin"
+            }
+          },
+          "required": [
+            "goalRefs",
+            "requiredKnowledge",
+            "reason",
+            "knownRefs",
+            "missing",
+            "sufficiencyCondition",
+            "statusDetail",
+            "derivations",
+            "origin"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ggk.record.r4"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "app.result"
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "rejected",
+            "unsupported",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "qualification": {
+          "enum": [
+            "observed",
+            "candidate",
+            "supported",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "questionRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "knowledgeRevision": {
+              "$ref": "#/$defs/text"
+            },
+            "usedKnowledgeRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/structured"
+              },
+              "minItems": 0
+            },
+            "goalEvaluation": {
+              "$ref": "#/$defs/structured"
+            },
+            "answerOrPolicy": {
+              "$ref": "#/$defs/structured"
+            },
+            "resultKind": {
+              "enum": [
+                "feasible",
+                "infeasible_proven",
+                "not_found",
+                "insufficient_evidence",
+                "conditional",
+                "supported",
+                "partial",
+                "unknown",
+                "conflict"
+              ]
+            },
+            "unresolvedDemandRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "verificationRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 0
+            },
+            "resultMode": {
+              "enum": [
+                "wiki",
+                "guide"
+              ]
+            }
+          },
+          "required": [
+            "questionRef",
+            "knowledgeRevision",
+            "usedKnowledgeRefs",
+            "assumptions",
+            "goalEvaluation",
+            "answerOrPolicy",
+            "resultKind",
+            "unresolvedDemandRefs",
+            "verificationRefs",
+            "limits",
+            "resultMode"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "support": {
+          "$ref": "#/$defs/proofExpr"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "scope",
+        "id",
+        "revision",
+        "kind",
+        "context",
+        "status",
+        "qualification",
+        "semanticLevel",
+        "content",
+        "inputs",
+        "evidence",
+        "coverage",
+        "support"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "structured": {
+      "type": "object"
+    },
+    "ref": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "scope",
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "assetRef": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selector": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "revision",
+        "digest",
+        "selector"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "enum": [
+                    "ref"
+                  ]
+                },
+                "ref": {
+                  "$ref": "#/$defs/ref"
+                }
+              },
+              "required": [
+                "tag",
+                "ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "enum": [
+                    "common"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "tag",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "enum": [
+                    "not_applicable"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "tag",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "applicability": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "snapshot",
+        "applicability"
+      ],
+      "additionalProperties": false
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "expectedKind": {
+          "enum": [
+            "source.definition",
+            "source.snapshot",
+            "source.locator",
+            "source.search",
+            "source.acquisition",
+            "analyze.observation",
+            "analyze.rule",
+            "analyze.mapping",
+            "analyze.claim",
+            "analyze.result",
+            "analyze.gap",
+            "game.definition",
+            "game.object",
+            "game.property",
+            "game.relationship",
+            "game.mechanism",
+            "game.state_definition",
+            "app.question",
+            "app.goal",
+            "app.state_snapshot",
+            "app.transition",
+            "app.demand",
+            "app.result"
+          ]
+        },
+        "definitionPattern": {
+          "type": "object"
+        },
+        "roleBindings": {
+          "type": "object"
+        },
+        "predicate": {
+          "$ref": "#/$defs/expression"
+        },
+        "coverageNeed": {
+          "type": "object"
+        },
+        "semanticNeed": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        }
+      },
+      "required": [
+        "scope",
+        "context",
+        "expectedKind",
+        "definitionPattern",
+        "roleBindings",
+        "predicate",
+        "coverageNeed",
+        "semanticNeed"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "record"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "purpose": {
+              "enum": [
+                "provenance",
+                "derivation",
+                "trace",
+                "consumer",
+                "prior_revision"
+              ]
+            }
+          },
+          "required": [
+            "tag",
+            "ref",
+            "purpose"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "asset"
+              ]
+            },
+            "asset": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "purpose": {
+              "enum": [
+                "provenance",
+                "derivation",
+                "trace",
+                "consumer",
+                "prior_revision"
+              ]
+            }
+          },
+          "required": [
+            "tag",
+            "asset",
+            "purpose"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "ref"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "tag",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "selector"
+              ]
+            },
+            "selector": {
+              "$ref": "#/$defs/selector"
+            }
+          },
+          "required": [
+            "tag",
+            "selector"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "variable"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "roleRef": {
+      "type": "object",
+      "properties": {
+        "definitionRef": {
+          "$ref": "#/$defs/ref"
+        },
+        "roleId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "definitionRef",
+        "roleId"
+      ],
+      "additionalProperties": false
+    },
+    "roleBinding": {
+      "type": "object",
+      "properties": {
+        "roleRef": {
+          "$ref": "#/$defs/roleRef"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        }
+      },
+      "required": [
+        "roleRef",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeric": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantityKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resourceRef": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/binding"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "enum": [
+                    "not_applicable"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "tag",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "token",
+        "numeric",
+        "quantityKind",
+        "dimension",
+        "unit",
+        "basis",
+        "resourceRef"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "literal"
+              ]
+            },
+            "type": {
+              "enum": [
+                "string",
+                "boolean",
+                "integer",
+                "exact_decimal",
+                "null"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "tag",
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "quantity"
+              ]
+            },
+            "quantity": {
+              "$ref": "#/$defs/quantity"
+            }
+          },
+          "required": [
+            "tag",
+            "quantity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "ref"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "tag",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "selector"
+              ]
+            },
+            "selector": {
+              "$ref": "#/$defs/selector"
+            }
+          },
+          "required": [
+            "tag",
+            "selector"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "variable"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "expression"
+              ]
+            },
+            "expression": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "tag",
+            "expression"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "list"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "group"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "demandRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "absent"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proof": {
+              "$ref": "#/$defs/proofExpr"
+            }
+          },
+          "required": [
+            "tag",
+            "reason",
+            "proof"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "not_applicable"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proof": {
+              "$ref": "#/$defs/proofExpr"
+            }
+          },
+          "required": [
+            "tag",
+            "reason",
+            "proof"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 2
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/link"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "tag",
+            "alternatives",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unsupported"
+              ]
+            },
+            "representation": {},
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operatorVersion": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "representation",
+            "reason",
+            "operatorVersion"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "typeSpec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "scalar"
+              ]
+            },
+            "type": {
+              "enum": [
+                "string",
+                "boolean",
+                "integer",
+                "exact_decimal",
+                "null"
+              ]
+            },
+            "constraints": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "type",
+            "constraints"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "ref"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "source.definition",
+                "source.snapshot",
+                "source.locator",
+                "source.search",
+                "source.acquisition",
+                "analyze.observation",
+                "analyze.rule",
+                "analyze.mapping",
+                "analyze.claim",
+                "analyze.result",
+                "analyze.gap",
+                "game.definition",
+                "game.object",
+                "game.property",
+                "game.relationship",
+                "game.mechanism",
+                "game.state_definition",
+                "app.question",
+                "app.goal",
+                "app.state_snapshot",
+                "app.transition",
+                "app.demand",
+                "app.result"
+              ]
+            },
+            "scopePolicy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "definitionRef": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "tag",
+            "kind",
+            "scopePolicy"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "selector"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "source.definition",
+                "source.snapshot",
+                "source.locator",
+                "source.search",
+                "source.acquisition",
+                "analyze.observation",
+                "analyze.rule",
+                "analyze.mapping",
+                "analyze.claim",
+                "analyze.result",
+                "analyze.gap",
+                "game.definition",
+                "game.object",
+                "game.property",
+                "game.relationship",
+                "game.mechanism",
+                "game.state_definition",
+                "app.question",
+                "app.goal",
+                "app.state_snapshot",
+                "app.transition",
+                "app.demand",
+                "app.result"
+              ]
+            }
+          },
+          "required": [
+            "tag",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "quantity"
+              ]
+            },
+            "constraints": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "constraints"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "variable"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "$ref": "#/$defs/typeSpec"
+            }
+          },
+          "required": [
+            "tag",
+            "id",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "expression"
+              ]
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorProfile": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "resultType",
+            "operatorProfile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "list"
+              ]
+            },
+            "item": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ordered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tag",
+            "item",
+            "min",
+            "max",
+            "ordered"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "tuple"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/fieldSpec"
+              },
+              "minItems": 0
+            },
+            "ordered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "tag",
+            "fields",
+            "ordered"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "union"
+              ]
+            },
+            "discriminator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "$ref": "#/$defs/typeSpec"
+                  }
+                },
+                "required": [
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "tag",
+            "discriminator",
+            "variants"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "optional"
+              ]
+            },
+            "inner": {
+              "$ref": "#/$defs/typeSpec"
+            }
+          },
+          "required": [
+            "tag",
+            "inner"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "roleSpec": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/typeSpec"
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "groupPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "$ref": "#/$defs/expression"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "min",
+        "max",
+        "ordered",
+        "groupPolicy",
+        "applicability"
+      ],
+      "additionalProperties": false
+    },
+    "fieldSpec": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/typeSpec"
+        },
+        "presencePolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "obligation": {
+          "enum": [
+            "required",
+            "conditional",
+            "optional",
+            "not_applicable"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/expression"
+        },
+        "proofNeed": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "presencePolicy",
+        "obligation",
+        "applicability",
+        "proofNeed"
+      ],
+      "additionalProperties": false
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unknown"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unsupported"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "literal"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "variable"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "state"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "stateRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "owner": {
+              "$ref": "#/$defs/binding"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "stateRef",
+            "owner"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "all"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "any"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "not"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "eq"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "ne"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "lt"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "le"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "gt"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "ge"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "add"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "subtract"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "multiply"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "divide"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "min"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "max"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "round"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "exists"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "predicate"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "event"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "action"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "time"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "call"
+              ]
+            },
+            "version": {
+              "enum": [
+                "r4-core-1"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            },
+            "resultType": {
+              "$ref": "#/$defs/typeSpec"
+            },
+            "operatorRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "version",
+            "args",
+            "resultType"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "effectSpec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "no_effect"
+              ]
+            },
+            "proof": {
+              "$ref": "#/$defs/proofExpr"
+            }
+          },
+          "required": [
+            "tag",
+            "proof"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "assign"
+              ]
+            },
+            "stateRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "owner": {
+              "$ref": "#/$defs/binding"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "stateRef",
+            "owner",
+            "value",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "increase"
+              ]
+            },
+            "stateRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "owner": {
+              "$ref": "#/$defs/binding"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "stateRef",
+            "owner",
+            "value",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "decrease"
+              ]
+            },
+            "stateRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "owner": {
+              "$ref": "#/$defs/binding"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "stateRef",
+            "owner",
+            "value",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "create"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/binding"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "target",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "remove"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/binding"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "target",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "enable"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/binding"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "target",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "disable"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/binding"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "target",
+            "condition",
+            "timing"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "transfer"
+              ]
+            },
+            "stateRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "from": {
+              "$ref": "#/$defs/binding"
+            },
+            "to": {
+              "$ref": "#/$defs/binding"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "timing": {
+              "$ref": "#/$defs/value"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "tag",
+            "stateRef",
+            "from",
+            "to",
+            "value",
+            "condition",
+            "timing",
+            "constraints"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "sequence"
+              ]
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effectSpec"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "tag",
+            "effects"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "parallel"
+              ]
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effectSpec"
+              },
+              "minItems": 1
+            },
+            "synchronization": {
+              "type": "object"
+            },
+            "conflictPolicy": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "effects",
+            "synchronization",
+            "conflictPolicy"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "guarded"
+              ]
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "effect": {
+              "$ref": "#/$defs/effectSpec"
+            }
+          },
+          "required": [
+            "tag",
+            "condition",
+            "effect"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "repeat"
+              ]
+            },
+            "effect": {
+              "$ref": "#/$defs/effectSpec"
+            },
+            "termination": {
+              "$ref": "#/$defs/expression"
+            },
+            "horizon": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "tag",
+            "effect",
+            "termination",
+            "horizon"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "choice"
+              ]
+            },
+            "branches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "$ref": "#/$defs/expression"
+                  },
+                  "effect": {
+                    "$ref": "#/$defs/effectSpec"
+                  },
+                  "probability": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "required": [
+                  "condition",
+                  "effect",
+                  "probability"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "coverage": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "branches",
+            "coverage"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "outcomes"
+              ]
+            },
+            "branches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "condition": {
+                    "$ref": "#/$defs/expression"
+                  },
+                  "effect": {
+                    "$ref": "#/$defs/effectSpec"
+                  },
+                  "probability": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "required": [
+                  "condition",
+                  "effect",
+                  "probability"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "coverage": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "branches",
+            "coverage"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "proofExpr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "tag",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "leaf"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "assertion": {
+              "type": "object"
+            },
+            "semanticLevel": {
+              "enum": [
+                "native_observation",
+                "native_declaration",
+                "local_expression",
+                "effective",
+                "hypothesis",
+                "application"
+              ]
+            },
+            "qualification": {
+              "enum": [
+                "observed",
+                "supported"
+              ]
+            },
+            "context": {
+              "$ref": "#/$defs/context"
+            },
+            "coverageNeed": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "tag",
+            "ref",
+            "assertion",
+            "semanticLevel",
+            "qualification",
+            "context",
+            "coverageNeed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "all"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/proofExpr"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "tag",
+            "children"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "any"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/proofExpr"
+              },
+              "minItems": 1
+            },
+            "completeness": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tag": {
+                      "enum": [
+                        "unknown"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "tag",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tag": {
+                      "enum": [
+                        "proved"
+                      ]
+                    },
+                    "proof": {
+                      "$ref": "#/$defs/proofExpr"
+                    }
+                  },
+                  "required": [
+                    "tag",
+                    "proof"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "tag",
+            "children",
+            "completeness"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "question"
+              ]
+            },
+            "questionRef": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "tag",
+            "questionRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "autonomous"
+              ]
+            },
+            "ruleRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "basisRefs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ref"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "tag",
+            "ruleRef",
+            "basisRefs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ruleSpec": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "parsing",
+            "structural",
+            "semantic_mapping",
+            "derivation",
+            "adjudication",
+            "generation"
+          ]
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "guard": {
+          "$ref": "#/$defs/expression"
+        },
+        "emit": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "proofPolicy": {
+          "type": "object"
+        },
+        "stopPolicy": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "patterns",
+        "bindings",
+        "guard",
+        "emit",
+        "applicability",
+        "proofPolicy",
+        "stopPolicy"
+      ],
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputPatterns": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "contextGuard": {
+          "$ref": "#/$defs/expression"
+        },
+        "compatibility": {
+          "type": "object"
+        },
+        "outputPattern": {
+          "type": "object"
+        },
+        "semanticLevel": {
+          "enum": [
+            "native_observation",
+            "native_declaration",
+            "local_expression",
+            "effective",
+            "hypothesis",
+            "application"
+          ]
+        },
+        "proofPolicy": {
+          "type": "object"
+        },
+        "failurePolicy": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "inputPatterns",
+        "bindings",
+        "contextGuard",
+        "compatibility",
+        "outputPattern",
+        "semanticLevel",
+        "proofPolicy",
+        "failurePolicy"
+      ],
+      "additionalProperties": false
+    },
+    "procedure": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "declarative"
+              ]
+            },
+            "rule": {
+              "$ref": "#/$defs/ruleSpec"
+            }
+          },
+          "required": [
+            "tag",
+            "rule"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "signature"
+              ]
+            },
+            "signature": {
+              "$ref": "#/$defs/signature"
+            }
+          },
+          "required": [
+            "tag",
+            "signature"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "opaque"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asset": {
+              "$ref": "#/$defs/assetRef"
+            }
+          },
+          "required": [
+            "tag",
+            "description",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "partial",
+            "sufficient_for_named_demand",
+            "unknown"
+          ]
+        },
+        "demandRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "minItems": 0
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "state",
+        "demandRefs",
+        "limits"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
