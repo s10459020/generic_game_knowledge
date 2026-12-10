@@ -1,3 +1,8 @@
+## Current — ready (T20/T21 R30-EXACT-PARENT-SEMANTICS)
+- Fixed REQUEST `handoffs/T20/R30-EXACT-PARENT-SEMANTICS/REQUEST.md` @ `23d3ecd4ad57c63dcb8a3ca92dcea2c8a5e564ab`, blob `038a3cebd4a4e0c97b076d27f9e9ab08f7a4cf02`; branch `handoff/arc-06`; return `handoffs/T20/R30-EXACT-PARENT-SEMANTICS/return/INDEX.json`.
+- COMPOSITION R7 receiver identified L22018 target coverage defect and missing mission guard/handler operands. Existing legal native source only; A exact item parent and operands, B exact mission actions/guards/dispatch, C bounded network evidence follow-through if available. No repeat R29 transport, no generic first-N markers. ChatGPT independently continues 72 remaining R29 chunk receipts and knowledge review; do not duplicate.
+- Candidate only; Library R8 / formal R3 and fixed R4 RC2 unaffected. User-triggered, no gameplay/runtime, new permissions, canonical admission or independent pass. Previous returned history preserved.
+
 ## Current — returned (user-directed GD-06 R29 receiver-review supplement)
 - Direct user authorization: implement and verify the GD-06 unified strategy model, repair R29 evidence receipt, perform actual review, and preserve the result. No separate fixed REQUEST was supplied; the scope is bounded to the existing R29 candidate projection and does not replace its fixed REQUEST.
 - Base R29 REQUEST `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/REQUEST.md` @ `8b0294516ed9cc081100ededb7a4cadc1593536b`; branch `handoff/arc-06`; supplement return `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/GD-06/GD06_INDEX.json`.
