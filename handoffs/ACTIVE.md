@@ -5,6 +5,13 @@
 - R25 returned; receiver reparse @55ed06ca07cc136dac7cea1ec5486bdac71d0951, 12 selected converter blocks / 51 literal rows; selector mismatches require corrected source anchors. Candidate bundle and index are research-only, no canonical admission; R25 not rerun. R26 is actual fresh-context consumption/target construction where possible; explicitly report nonisolated context if not available. No previous answers as test input, no native re-extraction, no new access/runtime or formal closure.
 - Library GGK R6, AI-Native R3, TWINMOD v2.6; existing authorization and public-data limitations; user-triggered only. GPT research may continue independently.
 
+
+## Parallel named assignment — ready (GGK-R4-RC2-INDEPENDENT-01)
+- User-authorized 2026-12-10. Only start on the explicit named instruction “執行 GGK R4 RC2 獨立驗收” in a genuinely fresh AI task. Ordinary “繼續 GGK” still selects R26 above. No background execution or automatic launch.
+- Fixed REQUEST `handoffs/T07/AI-NATIVE-FRAMEWORK-R4/independent-rc2/REQUEST.md` @ `676970412079696018eca5e7952561caa8f6767a`, blob `5d940c50ff37f2ca255a29263959633688592eaf`; branch `handoff/r4-rc2-independent`; return `handoffs/T07/AI-NATIVE-FRAMEWORK-R4/independent-rc2/return/INDEX.json`.
+- Independent consumption contract @38299828a046106c5ebfe05ffb65c91ceefe4798, unchanged source/allowed normative inputs and blind-test boundaries. Read only current routing metadata, not historical answers or reference implementations. Record actual isolation or nonisolated limitation. No forced positive Guide, no new native access, no canonical mutation.
+- R4 RC2 internal broad research is concluded at candidate gate; only targeted repairs from actual use. Existing R3 remains formal authority; scoped adoption requires receiver A-shape/A-ref/B/C review of actual returned artifacts and user adoption decision. R26 default assignment, existing branch and return location preserved unchanged. Library management and formal progress unchanged.
+
 ## Previous ACTIVE history
 # GGK｜ACTIVE handoff update
 
