@@ -1,0 +1,204 @@
+{
+  "schema": "ggk.r26.independent-candidate-consumption.result",
+  "status": "useful_bounded_result_nonisolated",
+  "isolation": {
+    "status": "nonisolated",
+    "genuinelyFreshAiContext": false,
+    "independentPass": false,
+    "reason": "This chat contains earlier GGK engineering context; no fresh AI context can be established here."
+  },
+  "primaryQuestion": "What can a combined liquid transport Guide conclude from level-1 and level-3 pump/compressor/decompressor declarations?",
+  "primaryAnswer": {
+    "sourceVisible": [
+      "Pump rows declare vein -> local and local -> vein group directions with values 100 at level 1 and 200 at level 3, and output attachment att_out_1.",
+      "Compressor rows declare local -> local_compressed, plus explicit energy 500 at level 1 and 1000 at level 3, with input attachment att_in_1.",
+      "Decompressor rows declare local_compressed -> local, plus explicit energy 50 at level 1 and 100 at level 3, with output attachment att_out_1.",
+      "Selected pump storage declarations are local/att_out_1 with max 400 and 800; selected decompressor storage declarations are local/att_out_1 with max 0."
+    ],
+    "guideBoundary": "A conditional Guide may describe these ordered native group declarations and energy tokens. It cannot conclude effective material binding, input selection, storage behavior, rate, throughput, activation or construction completion."
+  },
+  "complementaryQuestion": "Do the level-1 and level-3 liquid pump, compressor and decompressor declarations share a source-visible headquarters prerequisite, and can a bounded construction Guide treat that as a cross-building prerequisite?",
+  "complementaryAnswer": {
+    "status": "partial_unknown",
+    "literal": "The selected pump level-1/level-3 candidate records both carry the same pipe-delimited vein requirement.",
+    "unresolved": "No selected compressor/decompressor requirement records establish a shared headquarters prerequisite; candidate absence is not game-level absence and no effective construction meaning is claimed."
+  },
+  "qualification": "candidate consumption only; no canonical admission and no effective semantics",
+  "checks": [
+    {
+      "name": "fixed_bundle_pin",
+      "status": "PASS",
+      "detail": "exact candidate bundle pin"
+    },
+    {
+      "name": "selected_record_count",
+      "status": "PASS",
+      "detail": "12 selected records"
+    },
+    {
+      "name": "all_candidate_qualified",
+      "status": "PASS",
+      "detail": "no candidate promoted"
+    },
+    {
+      "name": "all_partial_coverage",
+      "status": "PASS",
+      "detail": "partial coverage retained"
+    },
+    {
+      "name": "nonisolated_context",
+      "status": "PASS",
+      "detail": "fresh AI context unavailable; no independent pass claim"
+    },
+    {
+      "name": "literal_rows:liquid_pump:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"vein\", \"value\": \"100\", \"specific_group\": \"local\", \"family\": \"production\"}"
+    },
+    {
+      "name": "literal_rows:liquid_pump:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"specific_group\": \"vein\", \"family\": \"production\", \"value\": \"100\", \"attachment\": \"att_out_1\"}"
+    },
+    {
+      "name": "literal_rows:liquid_pump_lvl_3:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"vein\", \"value\": \"200\", \"specific_group\": \"local\", \"family\": \"production\"}"
+    },
+    {
+      "name": "literal_rows:liquid_pump_lvl_3:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"specific_group\": \"vein\", \"value\": \"200\", \"attachment\": \"att_out_1\", \"family\": \"production\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"value\": \"100\", \"family\": \"production\", \"attachment\": \"att_in_1\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor:energy",
+      "status": "PASS",
+      "detail": "{\"resource\": \"energy\", \"value\": \"500\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local_compressed\", \"family\": \"production\", \"value\": \"100\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor_lvl_3:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"value\": \"200\", \"family\": \"production\", \"attachment\": \"att_in_1\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor_lvl_3:energy",
+      "status": "PASS",
+      "detail": "{\"resource\": \"energy\", \"value\": \"1000\"}"
+    },
+    {
+      "name": "literal_rows:liquid_compressor_lvl_3:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local_compressed\", \"family\": \"production\", \"value\": \"200\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"local_compressed\", \"value\": \"100\", \"family\": \"production\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor:energy",
+      "status": "PASS",
+      "detail": "{\"resource\": \"energy\", \"value\": \"50\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"family\": \"production\", \"value\": \"100\", \"attachment\": \"att_out_1\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor_lvl_3:in",
+      "status": "PASS",
+      "detail": "{\"group\": \"local_compressed\", \"value\": \"200\", \"family\": \"production\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor_lvl_3:energy",
+      "status": "PASS",
+      "detail": "{\"resource\": \"energy\", \"value\": \"100\"}"
+    },
+    {
+      "name": "literal_rows:liquid_decompressor_lvl_3:out",
+      "status": "PASS",
+      "detail": "{\"group\": \"local\", \"family\": \"production\", \"attachment\": \"att_out_1\", \"value\": \"200\"}"
+    },
+    {
+      "name": "storage_literal:liquid_pump",
+      "status": "PASS",
+      "detail": "[{\"line\": 79, \"field\": \"group\", \"value\": \"local\"}, {\"line\": 80, \"field\": \"max\", \"value\": \"400\"}, {\"line\": 81, \"field\": \"attachment\", \"value\": \"att_out_1\"}]"
+    },
+    {
+      "name": "storage_literal:liquid_pump_lvl_3",
+      "status": "PASS",
+      "detail": "[{\"line\": 74, \"field\": \"group\", \"value\": \"local\"}, {\"line\": 75, \"field\": \"max\", \"value\": \"800\"}, {\"line\": 76, \"field\": \"attachment\", \"value\": \"att_out_1\"}]"
+    },
+    {
+      "name": "storage_literal:liquid_decompressor",
+      "status": "PASS",
+      "detail": "[{\"line\": 77, \"field\": \"group\", \"value\": \"local\"}, {\"line\": 78, \"field\": \"max\", \"value\": \"0\"}, {\"line\": 79, \"field\": \"attachment\", \"value\": \"att_out_1\"}]"
+    },
+    {
+      "name": "storage_literal:liquid_decompressor_lvl_3",
+      "status": "PASS",
+      "detail": "[{\"line\": 79, \"field\": \"group\", \"value\": \"local\"}, {\"line\": 80, \"field\": \"max\", \"value\": \"0\"}, {\"line\": 81, \"field\": \"attachment\", \"value\": \"att_out_1\"}]"
+    },
+    {
+      "name": "compressor_storage_unobserved",
+      "status": "PASS",
+      "detail": "no selected compressor storage record; do not infer absence"
+    },
+    {
+      "name": "question_recorded_before_requirement_read",
+      "status": "PASS",
+      "detail": "question selection marker preserved"
+    },
+    {
+      "name": "pump_requirement_literal",
+      "status": "PASS",
+      "detail": "pump level 1/3 requirement rows match"
+    },
+    {
+      "name": "shared_headquarters_not_supported",
+      "status": "PASS",
+      "detail": "no compressor/decompressor requirement records in fixed selected scope"
+    },
+    {
+      "name": "negative_wrong_version",
+      "status": "PASS",
+      "detail": "wrong bundle pin rejected"
+    },
+    {
+      "name": "negative_duplicate_record",
+      "status": "PASS",
+      "detail": "duplicate record id rejected"
+    },
+    {
+      "name": "negative_evidence_withdrawal",
+      "status": "PASS",
+      "detail": "withdrawn evidence cannot support storage claim"
+    },
+    {
+      "name": "negative_incomplete_storage",
+      "status": "PASS",
+      "detail": "missing storage record remains unresolved"
+    },
+    {
+      "name": "negative_candidate_as_effective",
+      "status": "PASS",
+      "detail": "mutation is detectable and not accepted as fixed candidate evidence"
+    }
+  ],
+  "counts": {
+    "checks": 34,
+    "selectedRecords": 12,
+    "requirementRecords": 2
+  }
+}
