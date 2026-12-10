@@ -1,0 +1,425 @@
+{
+  "schema": "ggk.research.spatial-network-guide",
+  "authority": "hypothetical graph and flow model; no actual transmission radius, topology, terrain layout or capacity semantics established",
+  "source": {
+    "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+    "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "selected": [
+      {
+        "name": "headquarters",
+        "member": "entities/buildings/main/headquarters.ent",
+        "sha": "c4fefc517d05d21751153d042c087be67001880b6b997726ada09943d47e80e7",
+        "occurrence": 1,
+        "cost": {
+          "building_time": "10",
+          "carbonium": "200",
+          "name": "default",
+          "steel": "200"
+        },
+        "converter": {
+          "inputs": [],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            }
+          ],
+          "priority": {}
+        }
+      },
+      {
+        "name": "solar_panels",
+        "member": "entities/buildings/energy/solar_panels.ent",
+        "sha": "bc7dba57876fa6fb42df5252ce27de68cdc4f72e1509e5727f1e114698af7706",
+        "occurrence": 1,
+        "cost": {
+          "building_time": "2.5",
+          "carbonium": "30",
+          "name": "default"
+        },
+        "converter": {
+          "inputs": [],
+          "outputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            }
+          ],
+          "priority": {}
+        }
+      },
+      {
+        "name": "carbonium_factory",
+        "member": "entities/buildings/resources/carbonium_factory.ent",
+        "sha": "d2125ea01892db962a52b8e4d6e50fa43fd189625bb32f5fd037e2c578328d0b",
+        "occurrence": 1,
+        "cost": {
+          "building_time": "10",
+          "carbonium": "50",
+          "name": "default"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            },
+            {
+              "resource": "carbon_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "carbonium",
+              "value": "1"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      {
+        "name": "steel_factory",
+        "member": "entities/buildings/resources/steel_factory.ent",
+        "sha": "4ccacd44154f011b3d9a0fc2e0d299cc80a135d386ff23bb289bdbae5d1cb876",
+        "occurrence": 1,
+        "cost": {
+          "building_time": "10",
+          "carbonium": "50",
+          "name": "default"
+        },
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "20"
+            },
+            {
+              "resource": "iron_vein",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "steel",
+              "value": "1"
+            }
+          ],
+          "priority": {
+            "priority": "4"
+          }
+        }
+      },
+      {
+        "name": "energy_connector",
+        "member": "entities/buildings/energy/energy_connector.ent",
+        "sha": "542f8b19b9445e83546bb21eea188f8277b15a23ad22c55452fe6a8e0eb43685",
+        "occurrence": 1,
+        "cost": {
+          "building_time": "1",
+          "carbonium": "5",
+          "name": "default"
+        },
+        "converter": null
+      }
+    ]
+  },
+  "model": {
+    "fixed": [
+      {
+        "id": "HQ",
+        "x": 0,
+        "y": 0,
+        "world": "W",
+        "role": "producer",
+        "amount": 20
+      },
+      {
+        "id": "Solar",
+        "x": 0,
+        "y": 4,
+        "world": "W",
+        "role": "producer",
+        "amount": 20
+      },
+      {
+        "id": "Carbon",
+        "x": 10,
+        "y": 0,
+        "world": "W",
+        "role": "consumer",
+        "amount": 20
+      },
+      {
+        "id": "Steel",
+        "x": 10,
+        "y": 4,
+        "world": "W",
+        "role": "consumer",
+        "amount": 20
+      }
+    ],
+    "candidates": [
+      {
+        "id": "R0",
+        "x": 4,
+        "y": 0,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R1",
+        "x": 8,
+        "y": 0,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R2",
+        "x": 4,
+        "y": 4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R3",
+        "x": 8,
+        "y": 4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R4",
+        "x": 0,
+        "y": 4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R5",
+        "x": 4,
+        "y": -4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R6",
+        "x": 8,
+        "y": -4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R7",
+        "x": 10,
+        "y": -4,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R8",
+        "x": 4,
+        "y": 2,
+        "world": "W",
+        "role": "relay"
+      },
+      {
+        "id": "R9",
+        "x": 8,
+        "y": 2,
+        "world": "W",
+        "role": "relay"
+      }
+    ],
+    "assumptions": [
+      "Coordinates, worlds, relay placement sites, blocked sites, range and edge capacity artificial. Source and sink numbers use selected declared converter values interpreted as compatible per-interval quantities; connector cost literal treated as additive spendable value. HQ and solar both modeled at declared output 20; Carbonium and Steel Factory each 20 demand. All devices already active, accessible stocks and sites assumed sufficient except explicitly blocked candidates. No actual map, unit, transmission law, connection capacity, loss, priority, line-of-sight, placement overlap, or game implementation proved.",
+      "Producers supply up to declared amount, consumers terminate flow, relays carry flow along same-world links within threshold. Each directed link artificial capacity, producers do not accept flow and consumers do not relay. Shared supply conserved by max flow. All candidate subset layouts enumerated. Robust means all demands still satisfied after removal of any one installed relay only; no producer failure, time variation or correlated damage.",
+      "Minimum cost among tested candidate sites equals fewest relays because identical declared cost. Not global placement or actual building recommendation."
+    ]
+  },
+  "results": [
+    {
+      "cfg": {
+        "id": "baseline",
+        "range": 5,
+        "cap": 100
+      },
+      "tested": 1024,
+      "valid": 608,
+      "robust": 96,
+      "maxFlow": 40,
+      "goalDemand": 40,
+      "best": {
+        "relayIds": [
+          "R1",
+          "R8"
+        ],
+        "count": 2,
+        "cost": 10,
+        "flow": 40
+      },
+      "bestRobust": {
+        "relayIds": [
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R8"
+        ],
+        "count": 5,
+        "cost": 25,
+        "flow": 40
+      }
+    },
+    {
+      "cfg": {
+        "id": "single-link-capacity-20",
+        "range": 5,
+        "cap": 20
+      },
+      "tested": 1024,
+      "valid": 476,
+      "robust": 80,
+      "maxFlow": 40,
+      "goalDemand": 40,
+      "best": {
+        "relayIds": [
+          "R0",
+          "R1",
+          "R8"
+        ],
+        "count": 3,
+        "cost": 15,
+        "flow": 40
+      },
+      "bestRobust": {
+        "relayIds": [
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R8"
+        ],
+        "count": 5,
+        "cost": 25,
+        "flow": 40
+      }
+    },
+    {
+      "cfg": {
+        "id": "single-link-capacity-10",
+        "range": 5,
+        "cap": 10
+      },
+      "tested": 1024,
+      "valid": 100,
+      "robust": 0,
+      "maxFlow": 40,
+      "goalDemand": 40,
+      "best": {
+        "relayIds": [
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R8"
+        ],
+        "count": 5,
+        "cost": 25,
+        "flow": 40
+      },
+      "bestRobust": null
+    },
+    {
+      "cfg": {
+        "id": "short-range",
+        "range": 4,
+        "cap": 100
+      },
+      "tested": 1024,
+      "valid": 212,
+      "robust": 0,
+      "maxFlow": 40,
+      "goalDemand": 40,
+      "best": {
+        "relayIds": [
+          "R0",
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "count": 4,
+        "cost": 20,
+        "flow": 40
+      },
+      "bestRobust": null
+    },
+    {
+      "cfg": {
+        "id": "terrain-blocks-central",
+        "range": 5,
+        "cap": 100,
+        "blocked": [
+          "R0",
+          "R1",
+          "R8",
+          "R9"
+        ]
+      },
+      "tested": 64,
+      "valid": 8,
+      "robust": 0,
+      "maxFlow": 40,
+      "goalDemand": 40,
+      "best": {
+        "relayIds": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "count": 3,
+        "cost": 15,
+        "flow": 40
+      },
+      "bestRobust": null
+    },
+    {
+      "cfg": {
+        "id": "only-one-producer",
+        "range": 5,
+        "cap": 100,
+        "disableSolar": true
+      },
+      "tested": 1024,
+      "valid": 0,
+      "robust": 0,
+      "maxFlow": 20,
+      "goalDemand": 40,
+      "best": null,
+      "bestRobust": null
+    },
+    {
+      "cfg": {
+        "id": "consumer-other-world",
+        "range": 5,
+        "cap": 100,
+        "otherWorld": true
+      },
+      "tested": 1024,
+      "valid": 0,
+      "robust": 0,
+      "maxFlow": 20,
+      "goalDemand": 40,
+      "best": null,
+      "bestRobust": null
+    }
+  ],
+  "knowledgeImplications": [
+    "Spatial reachability does not establish transferable quantity; sum supply, connectivity, cut capacity, consumer demand and shared constraints all matter.",
+    "An App goal for resilient operation requires a different success test (all specified failure branches) from normal operation; redundancy can alter preferred layout.",
+    "Represent world identity, object instance coordinates/frame, allowed placements, typed edges and edge capacity in existing Game Definition/Relationship/Mechanism and App snapshots. Connectivity is derived conditional on known link rule; not assert from spatial proximity alone.",
+    "When source has unresolved local resource selectors, do not treat same named material across distinct attachment pools as connected. Derive provider/consumer compatibility and transport separately."
+  ]
+}
