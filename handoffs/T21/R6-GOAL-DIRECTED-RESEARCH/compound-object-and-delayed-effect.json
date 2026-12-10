@@ -1,0 +1,2404 @@
+{
+  "schema": "ggk.research.compound-object-and-delayed-effect",
+  "authority": "saved native root declarations and synthetic effect countermodels, no actual damage or behavior claim",
+  "source": {
+    "blob": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
+    "rows": [
+      {
+        "member": "entities/units/ground/stregaros.ent",
+        "sha": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab",
+        "occurrence": 1,
+        "name": "units/ground/stregaros",
+        "rootLine": 1,
+        "health": {
+          "health": "300",
+          "max_health": "300",
+          "regeneration": "0",
+          "regeneration_cooldown": "0"
+        },
+        "resistance": null,
+        "base": "units/ground/stregaros_base",
+        "script": [
+          {
+            "key": "script",
+            "line": 9,
+            "value": "lua/units/ground/stregaros.lua"
+          }
+        ]
+      },
+      {
+        "member": "entities/units/ground/stregaros.ent",
+        "sha": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab",
+        "occurrence": 1,
+        "name": "units/ground/stregaros/shield",
+        "rootLine": 192,
+        "health": {
+          "health": "10",
+          "max_health": "10"
+        },
+        "resistance": {
+          "acid": "0.0",
+          "area": "0.11",
+          "cryo": "0.0",
+          "energy": "0.0",
+          "fire": "0.0",
+          "physical": "0.0"
+        },
+        "base": null,
+        "script": []
+      },
+      {
+        "member": "entities/units/ground/stregaros.ent",
+        "sha": "82d4fc72a9fa2a60ff882e299d595b0809dab81972cad2aae01a4a3609def8ab",
+        "occurrence": 1,
+        "name": "units/ground/stregaros_base",
+        "rootLine": 308,
+        "health": null,
+        "resistance": {
+          "acid": "2.0",
+          "area": "1.0",
+          "cryo": "1.0",
+          "energy": "1.0",
+          "fire": "1.0",
+          "physical": "0.25"
+        },
+        "base": null,
+        "script": []
+      }
+    ]
+  },
+  "findings": [
+    "The same native member has three distinct named roots: body, shield and base. Root locator must include root identity/line, not just member digest. A name path does not prove shield ownership/interception or effective inheritance.",
+    "Body has health declaration 300; shield root 10 with distinct resistance declaration including zero tokens. No valid inference that zero means immunity or a divisor; effective formula and routing unknown."
+  ],
+  "assumptions": [
+    "Damage examples ignore actual resistances and use artificial damage 5/10/15/30/100 per event. Body and shield declared health interpreted as initial amount in App model. Compare body-only, shield interception with no spill, and spillover; no regeneration or other changes. Shield object binding and policies unproven.",
+    "Delayed damage event synthetic, with amount 300, due interval 2, same initial health; actor/target identity and slot selection alternatives are countermodels. Slot binding may deliberately affect a newly instantiated object; this is not a claim about game handle reuse. Healing 100, optional resurrection after lethal damage, and actor death cancellation hypothetical. Heal capped at declared health; no actual script, projectile, healing or resurrection semantics claimed."
+  ],
+  "damage": [
+    {
+      "dmg": 5,
+      "policy": "body_only",
+      "stepsToBodyZero": 60,
+      "body": 0,
+      "shield": 10,
+      "absorbed": 0,
+      "trace": [
+        {
+          "t": 1,
+          "body": 295,
+          "shield": 10
+        },
+        {
+          "t": 2,
+          "body": 290,
+          "shield": 10
+        },
+        {
+          "t": 3,
+          "body": 285,
+          "shield": 10
+        },
+        {
+          "t": 4,
+          "body": 280,
+          "shield": 10
+        },
+        {
+          "t": 5,
+          "body": 275,
+          "shield": 10
+        },
+        {
+          "t": 6,
+          "body": 270,
+          "shield": 10
+        },
+        {
+          "t": 7,
+          "body": 265,
+          "shield": 10
+        },
+        {
+          "t": 8,
+          "body": 260,
+          "shield": 10
+        },
+        {
+          "t": 9,
+          "body": 255,
+          "shield": 10
+        },
+        {
+          "t": 10,
+          "body": 250,
+          "shield": 10
+        },
+        {
+          "t": 11,
+          "body": 245,
+          "shield": 10
+        },
+        {
+          "t": 12,
+          "body": 240,
+          "shield": 10
+        },
+        {
+          "t": 13,
+          "body": 235,
+          "shield": 10
+        },
+        {
+          "t": 14,
+          "body": 230,
+          "shield": 10
+        },
+        {
+          "t": 15,
+          "body": 225,
+          "shield": 10
+        },
+        {
+          "t": 16,
+          "body": 220,
+          "shield": 10
+        },
+        {
+          "t": 17,
+          "body": 215,
+          "shield": 10
+        },
+        {
+          "t": 18,
+          "body": 210,
+          "shield": 10
+        },
+        {
+          "t": 19,
+          "body": 205,
+          "shield": 10
+        },
+        {
+          "t": 20,
+          "body": 200,
+          "shield": 10
+        },
+        {
+          "t": 21,
+          "body": 195,
+          "shield": 10
+        },
+        {
+          "t": 22,
+          "body": 190,
+          "shield": 10
+        },
+        {
+          "t": 23,
+          "body": 185,
+          "shield": 10
+        },
+        {
+          "t": 24,
+          "body": 180,
+          "shield": 10
+        },
+        {
+          "t": 25,
+          "body": 175,
+          "shield": 10
+        },
+        {
+          "t": 26,
+          "body": 170,
+          "shield": 10
+        },
+        {
+          "t": 27,
+          "body": 165,
+          "shield": 10
+        },
+        {
+          "t": 28,
+          "body": 160,
+          "shield": 10
+        },
+        {
+          "t": 29,
+          "body": 155,
+          "shield": 10
+        },
+        {
+          "t": 30,
+          "body": 150,
+          "shield": 10
+        },
+        {
+          "t": 31,
+          "body": 145,
+          "shield": 10
+        },
+        {
+          "t": 32,
+          "body": 140,
+          "shield": 10
+        },
+        {
+          "t": 33,
+          "body": 135,
+          "shield": 10
+        },
+        {
+          "t": 34,
+          "body": 130,
+          "shield": 10
+        },
+        {
+          "t": 35,
+          "body": 125,
+          "shield": 10
+        },
+        {
+          "t": 36,
+          "body": 120,
+          "shield": 10
+        },
+        {
+          "t": 37,
+          "body": 115,
+          "shield": 10
+        },
+        {
+          "t": 38,
+          "body": 110,
+          "shield": 10
+        },
+        {
+          "t": 39,
+          "body": 105,
+          "shield": 10
+        },
+        {
+          "t": 40,
+          "body": 100,
+          "shield": 10
+        },
+        {
+          "t": 41,
+          "body": 95,
+          "shield": 10
+        },
+        {
+          "t": 42,
+          "body": 90,
+          "shield": 10
+        },
+        {
+          "t": 43,
+          "body": 85,
+          "shield": 10
+        },
+        {
+          "t": 44,
+          "body": 80,
+          "shield": 10
+        },
+        {
+          "t": 45,
+          "body": 75,
+          "shield": 10
+        },
+        {
+          "t": 46,
+          "body": 70,
+          "shield": 10
+        },
+        {
+          "t": 47,
+          "body": 65,
+          "shield": 10
+        },
+        {
+          "t": 48,
+          "body": 60,
+          "shield": 10
+        },
+        {
+          "t": 49,
+          "body": 55,
+          "shield": 10
+        },
+        {
+          "t": 50,
+          "body": 50,
+          "shield": 10
+        },
+        {
+          "t": 51,
+          "body": 45,
+          "shield": 10
+        },
+        {
+          "t": 52,
+          "body": 40,
+          "shield": 10
+        },
+        {
+          "t": 53,
+          "body": 35,
+          "shield": 10
+        },
+        {
+          "t": 54,
+          "body": 30,
+          "shield": 10
+        },
+        {
+          "t": 55,
+          "body": 25,
+          "shield": 10
+        },
+        {
+          "t": 56,
+          "body": 20,
+          "shield": 10
+        },
+        {
+          "t": 57,
+          "body": 15,
+          "shield": 10
+        },
+        {
+          "t": 58,
+          "body": 10,
+          "shield": 10
+        },
+        {
+          "t": 59,
+          "body": 5,
+          "shield": 10
+        },
+        {
+          "t": 60,
+          "body": 0,
+          "shield": 10
+        }
+      ]
+    },
+    {
+      "dmg": 5,
+      "policy": "intercept",
+      "stepsToBodyZero": 62,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 5
+        },
+        {
+          "t": 2,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 295,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 290,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 285,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 275,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 265,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 260,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 255,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 245,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 235,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 230,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 225,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 215,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 205,
+          "shield": 0
+        },
+        {
+          "t": 22,
+          "body": 200,
+          "shield": 0
+        },
+        {
+          "t": 23,
+          "body": 195,
+          "shield": 0
+        },
+        {
+          "t": 24,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 25,
+          "body": 185,
+          "shield": 0
+        },
+        {
+          "t": 26,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 27,
+          "body": 175,
+          "shield": 0
+        },
+        {
+          "t": 28,
+          "body": 170,
+          "shield": 0
+        },
+        {
+          "t": 29,
+          "body": 165,
+          "shield": 0
+        },
+        {
+          "t": 30,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 31,
+          "body": 155,
+          "shield": 0
+        },
+        {
+          "t": 32,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 33,
+          "body": 145,
+          "shield": 0
+        },
+        {
+          "t": 34,
+          "body": 140,
+          "shield": 0
+        },
+        {
+          "t": 35,
+          "body": 135,
+          "shield": 0
+        },
+        {
+          "t": 36,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 37,
+          "body": 125,
+          "shield": 0
+        },
+        {
+          "t": 38,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 39,
+          "body": 115,
+          "shield": 0
+        },
+        {
+          "t": 40,
+          "body": 110,
+          "shield": 0
+        },
+        {
+          "t": 41,
+          "body": 105,
+          "shield": 0
+        },
+        {
+          "t": 42,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 43,
+          "body": 95,
+          "shield": 0
+        },
+        {
+          "t": 44,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 45,
+          "body": 85,
+          "shield": 0
+        },
+        {
+          "t": 46,
+          "body": 80,
+          "shield": 0
+        },
+        {
+          "t": 47,
+          "body": 75,
+          "shield": 0
+        },
+        {
+          "t": 48,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 49,
+          "body": 65,
+          "shield": 0
+        },
+        {
+          "t": 50,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 51,
+          "body": 55,
+          "shield": 0
+        },
+        {
+          "t": 52,
+          "body": 50,
+          "shield": 0
+        },
+        {
+          "t": 53,
+          "body": 45,
+          "shield": 0
+        },
+        {
+          "t": 54,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 55,
+          "body": 35,
+          "shield": 0
+        },
+        {
+          "t": 56,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 57,
+          "body": 25,
+          "shield": 0
+        },
+        {
+          "t": 58,
+          "body": 20,
+          "shield": 0
+        },
+        {
+          "t": 59,
+          "body": 15,
+          "shield": 0
+        },
+        {
+          "t": 60,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 61,
+          "body": 5,
+          "shield": 0
+        },
+        {
+          "t": 62,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 5,
+      "policy": "spill",
+      "stepsToBodyZero": 62,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 5
+        },
+        {
+          "t": 2,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 295,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 290,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 285,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 275,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 265,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 260,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 255,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 245,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 235,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 230,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 225,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 215,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 205,
+          "shield": 0
+        },
+        {
+          "t": 22,
+          "body": 200,
+          "shield": 0
+        },
+        {
+          "t": 23,
+          "body": 195,
+          "shield": 0
+        },
+        {
+          "t": 24,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 25,
+          "body": 185,
+          "shield": 0
+        },
+        {
+          "t": 26,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 27,
+          "body": 175,
+          "shield": 0
+        },
+        {
+          "t": 28,
+          "body": 170,
+          "shield": 0
+        },
+        {
+          "t": 29,
+          "body": 165,
+          "shield": 0
+        },
+        {
+          "t": 30,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 31,
+          "body": 155,
+          "shield": 0
+        },
+        {
+          "t": 32,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 33,
+          "body": 145,
+          "shield": 0
+        },
+        {
+          "t": 34,
+          "body": 140,
+          "shield": 0
+        },
+        {
+          "t": 35,
+          "body": 135,
+          "shield": 0
+        },
+        {
+          "t": 36,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 37,
+          "body": 125,
+          "shield": 0
+        },
+        {
+          "t": 38,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 39,
+          "body": 115,
+          "shield": 0
+        },
+        {
+          "t": 40,
+          "body": 110,
+          "shield": 0
+        },
+        {
+          "t": 41,
+          "body": 105,
+          "shield": 0
+        },
+        {
+          "t": 42,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 43,
+          "body": 95,
+          "shield": 0
+        },
+        {
+          "t": 44,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 45,
+          "body": 85,
+          "shield": 0
+        },
+        {
+          "t": 46,
+          "body": 80,
+          "shield": 0
+        },
+        {
+          "t": 47,
+          "body": 75,
+          "shield": 0
+        },
+        {
+          "t": 48,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 49,
+          "body": 65,
+          "shield": 0
+        },
+        {
+          "t": 50,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 51,
+          "body": 55,
+          "shield": 0
+        },
+        {
+          "t": 52,
+          "body": 50,
+          "shield": 0
+        },
+        {
+          "t": 53,
+          "body": 45,
+          "shield": 0
+        },
+        {
+          "t": 54,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 55,
+          "body": 35,
+          "shield": 0
+        },
+        {
+          "t": 56,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 57,
+          "body": 25,
+          "shield": 0
+        },
+        {
+          "t": 58,
+          "body": 20,
+          "shield": 0
+        },
+        {
+          "t": 59,
+          "body": 15,
+          "shield": 0
+        },
+        {
+          "t": 60,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 61,
+          "body": 5,
+          "shield": 0
+        },
+        {
+          "t": 62,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 10,
+      "policy": "body_only",
+      "stepsToBodyZero": 30,
+      "body": 0,
+      "shield": 10,
+      "absorbed": 0,
+      "trace": [
+        {
+          "t": 1,
+          "body": 290,
+          "shield": 10
+        },
+        {
+          "t": 2,
+          "body": 280,
+          "shield": 10
+        },
+        {
+          "t": 3,
+          "body": 270,
+          "shield": 10
+        },
+        {
+          "t": 4,
+          "body": 260,
+          "shield": 10
+        },
+        {
+          "t": 5,
+          "body": 250,
+          "shield": 10
+        },
+        {
+          "t": 6,
+          "body": 240,
+          "shield": 10
+        },
+        {
+          "t": 7,
+          "body": 230,
+          "shield": 10
+        },
+        {
+          "t": 8,
+          "body": 220,
+          "shield": 10
+        },
+        {
+          "t": 9,
+          "body": 210,
+          "shield": 10
+        },
+        {
+          "t": 10,
+          "body": 200,
+          "shield": 10
+        },
+        {
+          "t": 11,
+          "body": 190,
+          "shield": 10
+        },
+        {
+          "t": 12,
+          "body": 180,
+          "shield": 10
+        },
+        {
+          "t": 13,
+          "body": 170,
+          "shield": 10
+        },
+        {
+          "t": 14,
+          "body": 160,
+          "shield": 10
+        },
+        {
+          "t": 15,
+          "body": 150,
+          "shield": 10
+        },
+        {
+          "t": 16,
+          "body": 140,
+          "shield": 10
+        },
+        {
+          "t": 17,
+          "body": 130,
+          "shield": 10
+        },
+        {
+          "t": 18,
+          "body": 120,
+          "shield": 10
+        },
+        {
+          "t": 19,
+          "body": 110,
+          "shield": 10
+        },
+        {
+          "t": 20,
+          "body": 100,
+          "shield": 10
+        },
+        {
+          "t": 21,
+          "body": 90,
+          "shield": 10
+        },
+        {
+          "t": 22,
+          "body": 80,
+          "shield": 10
+        },
+        {
+          "t": 23,
+          "body": 70,
+          "shield": 10
+        },
+        {
+          "t": 24,
+          "body": 60,
+          "shield": 10
+        },
+        {
+          "t": 25,
+          "body": 50,
+          "shield": 10
+        },
+        {
+          "t": 26,
+          "body": 40,
+          "shield": 10
+        },
+        {
+          "t": 27,
+          "body": 30,
+          "shield": 10
+        },
+        {
+          "t": 28,
+          "body": 20,
+          "shield": 10
+        },
+        {
+          "t": 29,
+          "body": 10,
+          "shield": 10
+        },
+        {
+          "t": 30,
+          "body": 0,
+          "shield": 10
+        }
+      ]
+    },
+    {
+      "dmg": 10,
+      "policy": "intercept",
+      "stepsToBodyZero": 31,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 290,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 260,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 230,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 200,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 170,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 140,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 110,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 22,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 23,
+          "body": 80,
+          "shield": 0
+        },
+        {
+          "t": 24,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 25,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 26,
+          "body": 50,
+          "shield": 0
+        },
+        {
+          "t": 27,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 28,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 29,
+          "body": 20,
+          "shield": 0
+        },
+        {
+          "t": 30,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 31,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 10,
+      "policy": "spill",
+      "stepsToBodyZero": 31,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 290,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 260,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 230,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 200,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 170,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 140,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 110,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 22,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 23,
+          "body": 80,
+          "shield": 0
+        },
+        {
+          "t": 24,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 25,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 26,
+          "body": 50,
+          "shield": 0
+        },
+        {
+          "t": 27,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 28,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 29,
+          "body": 20,
+          "shield": 0
+        },
+        {
+          "t": 30,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 31,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 15,
+      "policy": "body_only",
+      "stepsToBodyZero": 20,
+      "body": 0,
+      "shield": 10,
+      "absorbed": 0,
+      "trace": [
+        {
+          "t": 1,
+          "body": 285,
+          "shield": 10
+        },
+        {
+          "t": 2,
+          "body": 270,
+          "shield": 10
+        },
+        {
+          "t": 3,
+          "body": 255,
+          "shield": 10
+        },
+        {
+          "t": 4,
+          "body": 240,
+          "shield": 10
+        },
+        {
+          "t": 5,
+          "body": 225,
+          "shield": 10
+        },
+        {
+          "t": 6,
+          "body": 210,
+          "shield": 10
+        },
+        {
+          "t": 7,
+          "body": 195,
+          "shield": 10
+        },
+        {
+          "t": 8,
+          "body": 180,
+          "shield": 10
+        },
+        {
+          "t": 9,
+          "body": 165,
+          "shield": 10
+        },
+        {
+          "t": 10,
+          "body": 150,
+          "shield": 10
+        },
+        {
+          "t": 11,
+          "body": 135,
+          "shield": 10
+        },
+        {
+          "t": 12,
+          "body": 120,
+          "shield": 10
+        },
+        {
+          "t": 13,
+          "body": 105,
+          "shield": 10
+        },
+        {
+          "t": 14,
+          "body": 90,
+          "shield": 10
+        },
+        {
+          "t": 15,
+          "body": 75,
+          "shield": 10
+        },
+        {
+          "t": 16,
+          "body": 60,
+          "shield": 10
+        },
+        {
+          "t": 17,
+          "body": 45,
+          "shield": 10
+        },
+        {
+          "t": 18,
+          "body": 30,
+          "shield": 10
+        },
+        {
+          "t": 19,
+          "body": 15,
+          "shield": 10
+        },
+        {
+          "t": 20,
+          "body": 0,
+          "shield": 10
+        }
+      ]
+    },
+    {
+      "dmg": 15,
+      "policy": "intercept",
+      "stepsToBodyZero": 21,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 285,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 255,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 225,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 195,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 165,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 135,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 105,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 75,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 45,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 15,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 15,
+      "policy": "spill",
+      "stepsToBodyZero": 21,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 295,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 265,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 235,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 205,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 175,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 145,
+          "shield": 0
+        },
+        {
+          "t": 12,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 13,
+          "body": 115,
+          "shield": 0
+        },
+        {
+          "t": 14,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 15,
+          "body": 85,
+          "shield": 0
+        },
+        {
+          "t": 16,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 17,
+          "body": 55,
+          "shield": 0
+        },
+        {
+          "t": 18,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 19,
+          "body": 25,
+          "shield": 0
+        },
+        {
+          "t": 20,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 21,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 30,
+      "policy": "body_only",
+      "stepsToBodyZero": 10,
+      "body": 0,
+      "shield": 10,
+      "absorbed": 0,
+      "trace": [
+        {
+          "t": 1,
+          "body": 270,
+          "shield": 10
+        },
+        {
+          "t": 2,
+          "body": 240,
+          "shield": 10
+        },
+        {
+          "t": 3,
+          "body": 210,
+          "shield": 10
+        },
+        {
+          "t": 4,
+          "body": 180,
+          "shield": 10
+        },
+        {
+          "t": 5,
+          "body": 150,
+          "shield": 10
+        },
+        {
+          "t": 6,
+          "body": 120,
+          "shield": 10
+        },
+        {
+          "t": 7,
+          "body": 90,
+          "shield": 10
+        },
+        {
+          "t": 8,
+          "body": 60,
+          "shield": 10
+        },
+        {
+          "t": 9,
+          "body": 30,
+          "shield": 10
+        },
+        {
+          "t": 10,
+          "body": 0,
+          "shield": 10
+        }
+      ]
+    },
+    {
+      "dmg": 30,
+      "policy": "intercept",
+      "stepsToBodyZero": 11,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 270,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 240,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 180,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 150,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 120,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 90,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 60,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 30,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 30,
+      "policy": "spill",
+      "stepsToBodyZero": 11,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 280,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 250,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 220,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 190,
+          "shield": 0
+        },
+        {
+          "t": 5,
+          "body": 160,
+          "shield": 0
+        },
+        {
+          "t": 6,
+          "body": 130,
+          "shield": 0
+        },
+        {
+          "t": 7,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 8,
+          "body": 70,
+          "shield": 0
+        },
+        {
+          "t": 9,
+          "body": 40,
+          "shield": 0
+        },
+        {
+          "t": 10,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 11,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 100,
+      "policy": "body_only",
+      "stepsToBodyZero": 3,
+      "body": 0,
+      "shield": 10,
+      "absorbed": 0,
+      "trace": [
+        {
+          "t": 1,
+          "body": 200,
+          "shield": 10
+        },
+        {
+          "t": 2,
+          "body": 100,
+          "shield": 10
+        },
+        {
+          "t": 3,
+          "body": 0,
+          "shield": 10
+        }
+      ]
+    },
+    {
+      "dmg": 100,
+      "policy": "intercept",
+      "stepsToBodyZero": 4,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 300,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 200,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 100,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "dmg": 100,
+      "policy": "spill",
+      "stepsToBodyZero": 4,
+      "body": 0,
+      "shield": 0,
+      "absorbed": 10,
+      "trace": [
+        {
+          "t": 1,
+          "body": 210,
+          "shield": 0
+        },
+        {
+          "t": 2,
+          "body": 110,
+          "shield": 0
+        },
+        {
+          "t": 3,
+          "body": 10,
+          "shield": 0
+        },
+        {
+          "t": 4,
+          "body": 0,
+          "shield": 0
+        }
+      ]
+    }
+  ],
+  "eventCases": [
+    {
+      "cfg": {
+        "id": "identity-replace",
+        "replace": true,
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 1,
+          "event": "remove_old_create_new"
+        },
+        {
+          "t": 2,
+          "event": "target_invalid"
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 0,
+          "alive": false
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": true
+        },
+        "new": {
+          "id": "new",
+          "slot": "target",
+          "generation": 2,
+          "hp": 300,
+          "alive": true
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "slot-replace",
+        "replace": true,
+        "bind": "slot"
+      },
+      "log": [
+        {
+          "t": 1,
+          "event": "remove_old_create_new"
+        },
+        {
+          "t": 2,
+          "event": "damage",
+          "id": "new",
+          "hp": 0
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 0,
+          "alive": false
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": true
+        },
+        "new": {
+          "id": "new",
+          "slot": "target",
+          "generation": 2,
+          "hp": 0,
+          "alive": false
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "actor-dies-cancel",
+        "actorDies": true,
+        "cancelOnActorDeath": true,
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 1,
+          "event": "actor_removed"
+        },
+        {
+          "t": 2,
+          "event": "cancel_actor_dead"
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 300,
+          "alive": true
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": false
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "actor-dies-persist",
+        "actorDies": true,
+        "cancelOnActorDeath": false,
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 1,
+          "event": "actor_removed"
+        },
+        {
+          "t": 2,
+          "event": "damage",
+          "id": "old",
+          "hp": 0
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 0,
+          "alive": false
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": false
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "heal-before-lethal",
+        "heal": true,
+        "order": "heal_first",
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 2,
+          "event": "heal",
+          "id": "old",
+          "hp": 300
+        },
+        {
+          "t": 2,
+          "event": "damage",
+          "id": "old",
+          "hp": 0
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 0,
+          "alive": false
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": true
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "heal-after-lethal",
+        "heal": true,
+        "order": "damage_first",
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 2,
+          "event": "damage",
+          "id": "old",
+          "hp": 0
+        },
+        {
+          "t": 2,
+          "event": "heal_rejected_dead",
+          "id": "old"
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 0,
+          "alive": false
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": true
+        }
+      }
+    },
+    {
+      "cfg": {
+        "id": "explicit-revive",
+        "heal": true,
+        "revive": true,
+        "order": "damage_first",
+        "bind": "instance"
+      },
+      "log": [
+        {
+          "t": 2,
+          "event": "damage",
+          "id": "old",
+          "hp": 0
+        },
+        {
+          "t": 2,
+          "event": "heal",
+          "id": "old",
+          "hp": 100
+        }
+      ],
+      "final": {
+        "old": {
+          "id": "old",
+          "slot": "target",
+          "generation": 1,
+          "hp": 100,
+          "alive": true
+        },
+        "attacker": {
+          "id": "attacker",
+          "alive": true
+        }
+      }
+    }
+  ],
+  "knowledgeDemands": [
+    {
+      "kind": "game.relationship",
+      "selector": "root-specific compound object parent/attachment and damage receiver binding",
+      "why": "same member does not establish runtime body-shield relation"
+    },
+    {
+      "kind": "game.mechanism",
+      "selector": "damage routing, resistance semantics, absorption, overflow and death trigger",
+      "why": "same raw damage produces different state trajectory"
+    },
+    {
+      "kind": "game.state_definition",
+      "selector": "live object identity and generation/lifecycle state",
+      "why": "delayed event cannot rely on reused coordinate or slot alone"
+    },
+    {
+      "kind": "game.mechanism",
+      "selector": "event scheduling, cancellation, eligibility at effect time and heal versus revive",
+      "why": "effects may persist after actor removal or be invalidated; ordinary heal not inherently revive"
+    }
+  ]
+}
