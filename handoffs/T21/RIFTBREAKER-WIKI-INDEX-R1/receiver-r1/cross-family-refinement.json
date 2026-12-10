@@ -1,0 +1,408 @@
+{
+  "schema": "ggk.research.riftbreaker.cross-family-refinement.r1",
+  "pins": [
+    {
+      "name": "RESEARCH_01.json",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/RESEARCH_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "1d06d21b253e3611cc59751c892ae70a4c1a0353"
+    },
+    {
+      "name": "ITEMS_UPGRADES_01.json",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d"
+    },
+    {
+      "name": "ITEMS_UPGRADES_02.json",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_02.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "6fabf6745bd8d6e3edcd0551b82ecf0cc0280cfb"
+    },
+    {
+      "name": "BUILDINGS_01.json",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c"
+    },
+    {
+      "name": "TABLES.json",
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/TABLES.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "81386e5d77dd729323b52e56712b0093fce832bd"
+    }
+  ],
+  "research": {
+    "rows": 123,
+    "uniqueLocators": 123,
+    "archiveMembers": 11,
+    "archiveMemberNames": 33,
+    "requirementOccurrences": 123,
+    "counts": {
+      "unique": 0,
+      "ambiguous": 112,
+      "none": 11
+    },
+    "sameName": 112,
+    "selfIncluded": 112,
+    "uniqueSelf": 0,
+    "examples": [
+      {
+        "source": "[\"packs/00_win_data.zip\",\"scripts/research/research_tree.rt\",2672]",
+        "token": "gui/menu/research/name/buildings_handling",
+        "targetLines": [
+          2672,
+          2745,
+          2985,
+          3070,
+          3370,
+          4508
+        ]
+      },
+      {
+        "source": "[\"packs/00_win_data.zip\",\"scripts/research/research_tree.rt\",2745]",
+        "token": "gui/menu/research/name/buildings_handling",
+        "targetLines": [
+          2672,
+          2745,
+          2985,
+          3070,
+          3370,
+          4508
+        ]
+      },
+      {
+        "source": "[\"packs/00_win_data.zip\",\"scripts/research/research_tree.rt\",2985]",
+        "token": "gui/menu/research/name/buildings_handling",
+        "targetLines": [
+          2672,
+          2745,
+          2985,
+          3070,
+          3370,
+          4508
+        ]
+      }
+    ],
+    "conclusion": "research_name is not a unique node identifier even inside one member; the projection may expose category/name references rather than identity; no self-edge or node graph admitted"
+  },
+  "itemBlueprint": {
+    "occurrences": 512,
+    "uniqueTokens": 36,
+    "pathHits": 16,
+    "pathAmbiguous": 0,
+    "common": [
+      [
+        "items/loot/resources/specimen_base",
+        337
+      ],
+      [
+        "items/loot/weapon_mods/mod_advanced",
+        17
+      ],
+      [
+        "items/loot/weapon_mods/mod_extreme",
+        17
+      ],
+      [
+        "items/loot/weapon_mods/mod_standard",
+        17
+      ],
+      [
+        "items/loot/weapon_mods/mod_superior",
+        17
+      ],
+      [
+        "items/skills/jump_splash_effects",
+        8
+      ],
+      [
+        "items/skills/jump_cryo_effects",
+        8
+      ],
+      [
+        "items/skills/jump_acid_effects",
+        8
+      ]
+    ],
+    "conclusion": "path matching is separate from declaration matching; do not infer effective target from filename"
+  },
+  "craftExample": {
+    "armory": [
+      {
+        "name": "buildings/main/armory_lvl_5",
+        "source": {
+          "member": "entities/buildings/main/armory_lvl_5.ent",
+          "line": 1,
+          "sha": "ff94fc6e8290a3fdce5eaf5a3a2adfe401c3650d505a5237386262077500746a"
+        },
+        "cost": [
+          {
+            "building_time": "60",
+            "carbonium": "1600",
+            "name": "default",
+            "steel": "3200"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "200"
+            },
+            {
+              "resource": "carbonium",
+              "value": "2"
+            },
+            {
+              "resource": "steel",
+              "value": "2"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "consumables_manufacturing",
+              "value": "10"
+            },
+            {
+              "resource": "player_ammo_manufacturing",
+              "value": "2.0"
+            }
+          ],
+          "priority": {
+            "priority": "5"
+          }
+        }
+      },
+      {
+        "name": "buildings/main/armory_lvl_4",
+        "source": {
+          "member": "entities/buildings/main/armory_lvl_4.ent",
+          "line": 1,
+          "sha": "df6f56c5308c4b99d4eeec78b217020148cede90e3a502a95d5e810793e7f06c"
+        },
+        "cost": [
+          {
+            "building_time": "60",
+            "carbonium": "800",
+            "name": "default",
+            "steel": "1600"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "150"
+            },
+            {
+              "resource": "carbonium",
+              "value": "1.7"
+            },
+            {
+              "resource": "steel",
+              "value": "1.7"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "consumables_manufacturing",
+              "value": "7.5"
+            },
+            {
+              "resource": "player_ammo_manufacturing",
+              "value": "1.75"
+            }
+          ],
+          "priority": {
+            "priority": "5"
+          }
+        },
+        "upgrade": "buildings/main/armory_lvl_5"
+      },
+      {
+        "name": "buildings/main/armory_lvl_3",
+        "source": {
+          "member": "entities/buildings/main/armory_lvl_3.ent",
+          "line": 1,
+          "sha": "c083c93c1053dc5c2a29e41f839b66f8aeba589e841acea1eb417109c7e163d1"
+        },
+        "cost": [
+          {
+            "building_time": "60",
+            "carbonium": "400",
+            "name": "default",
+            "steel": "800"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "100"
+            },
+            {
+              "resource": "carbonium",
+              "value": "1.5"
+            },
+            {
+              "resource": "steel",
+              "value": "1.5"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "consumables_manufacturing",
+              "value": "5"
+            },
+            {
+              "resource": "player_ammo_manufacturing",
+              "value": "1.5"
+            }
+          ],
+          "priority": {
+            "priority": "5"
+          }
+        },
+        "upgrade": "buildings/main/armory_lvl_4"
+      },
+      {
+        "name": "buildings/main/armory",
+        "source": {
+          "member": "entities/buildings/main/armory.ent",
+          "line": 1,
+          "sha": "a42ff446672b5c420c9eae9f88e9d09b3aa87c62d1d58cf085536b34e612e241"
+        },
+        "cost": [
+          {
+            "building_time": "60",
+            "carbonium": "50",
+            "name": "default",
+            "steel": "200"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "40"
+            },
+            {
+              "resource": "carbonium",
+              "value": "1"
+            },
+            {
+              "resource": "steel",
+              "value": "1"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "consumables_manufacturing",
+              "value": "1.5"
+            },
+            {
+              "resource": "player_ammo_manufacturing",
+              "value": "1"
+            }
+          ],
+          "priority": {
+            "priority": "5"
+          }
+        },
+        "upgrade": "buildings/main/armory_lvl_2"
+      },
+      {
+        "name": "buildings/main/armory_lvl_2",
+        "source": {
+          "member": "entities/buildings/main/armory_lvl_2.ent",
+          "line": 1,
+          "sha": "f421f1ae3c9adeea256a06fb7b8f3b20d695cec5fada3f7ed2e2bbea26e062f6"
+        },
+        "cost": [
+          {
+            "building_time": "60",
+            "carbonium": "200",
+            "name": "default",
+            "steel": "400"
+          }
+        ],
+        "converter": {
+          "inputs": [
+            {
+              "resource": "energy",
+              "value": "60"
+            },
+            {
+              "resource": "carbonium",
+              "value": "1.2"
+            },
+            {
+              "resource": "steel",
+              "value": "1.2"
+            }
+          ],
+          "outputs": [
+            {
+              "resource": "consumables_manufacturing",
+              "value": "2.5"
+            },
+            {
+              "resource": "player_ammo_manufacturing",
+              "value": "1.25"
+            }
+          ],
+          "priority": {
+            "priority": "5"
+          }
+        },
+        "upgrade": "buildings/main/armory_lvl_3"
+      }
+    ],
+    "chosen": [
+      {
+        "costs": [
+          {
+            "count": "300.000",
+            "resource": "consumables_manufacturing"
+          }
+        ],
+        "is_unique": null,
+        "key": "items/consumables/cryo_sentry_standard_item",
+        "source_line": 183,
+        "archive": "packs/00_win_data.zip",
+        "table": 0,
+        "row": 10
+      }
+    ],
+    "matchedItems": [
+      {
+        "name": "items/consumables/cryo_sentry_standard_item",
+        "member": "entities/items/consumables/cryo_sentry.ent",
+        "line": 71,
+        "inventory": {
+          "bigger_icon": "gui/menu/items_icons/consumables/cryo_sentry_standard",
+          "description": "gui/menu/inventory/consumable_description/cryo_sentry_standard",
+          "icon": "gui/hud/items_icons/consumables/cryo_sentry_standard",
+          "name": "gui/menu/inventory/consumable_name/cryo_sentry",
+          "type": "consumable"
+        }
+      }
+    ]
+  },
+  "checks": {
+    "nodeLocators": true,
+    "reqCount": true,
+    "allClassified": true,
+    "blueprintCount": true,
+    "armory5": true,
+    "craftFound": true,
+    "matchedItem": true,
+    "craftUsesToken": true,
+    "armoryOutput": true
+  },
+  "limits": [
+    "All joins are fixed-projection native tokens only; no engine load/mode/holder/payment or timing semantics established.",
+    "Source row order/line locators not semantic identity. Held-out blind-test material used in receiver research only; this context cannot serve as independent executor."
+  ]
+}
