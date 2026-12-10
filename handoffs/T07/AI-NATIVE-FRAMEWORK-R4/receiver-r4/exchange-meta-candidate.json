@@ -1,0 +1,291 @@
+{
+  "schema": "ggk.research.r4.exchange-meta.r1",
+  "scope": "riftbreaker",
+  "revision": "r4-research-4.1",
+  "authority": "candidate-only",
+  "profiles": {
+    "game.object": {
+      "required": {
+        "identity": "object",
+        "classification": "selector",
+        "variants": "array"
+      },
+      "roles": []
+    },
+    "game.property": {
+      "required": {
+        "value": "value"
+      },
+      "roles": [
+        {
+          "id": "subject",
+          "kind": "game.object",
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "game.relationship": {
+      "required": {
+        "direction": "enum:directed,undirected",
+        "group": "string",
+        "conditions": "expr"
+      },
+      "roles": [
+        {
+          "id": "subject",
+          "kind": "game.object",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "target",
+          "kind": "game.object",
+          "min": 1,
+          "max": 1,
+          "unresolved": true
+        }
+      ]
+    },
+    "game.mechanism": {
+      "required": {
+        "trigger": "expr",
+        "condition": "expr",
+        "effects": "effects",
+        "timing": "value",
+        "localExpression": "expr"
+      },
+      "roles": [
+        {
+          "id": "actor",
+          "kind": "game.object",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "target",
+          "kind": "game.object",
+          "min": 0,
+          "max": null,
+          "unresolved": true
+        }
+      ]
+    },
+    "game.state_definition": {
+      "required": {
+        "variable": "string",
+        "valueDomain": "value",
+        "initialization": "value",
+        "invariants": "expr",
+        "transitions": "array"
+      },
+      "roles": [
+        {
+          "id": "owner",
+          "kind": "game.object",
+          "min": 1,
+          "max": 1
+        }
+      ]
+    }
+  },
+  "operators": {
+    "unknown": 0,
+    "literal": 0,
+    "var": 0,
+    "div": 2,
+    "ge": 2,
+    "eq": 2,
+    "and": 2,
+    "or": 2
+  },
+  "recordProfiles": {
+    "source.locator": {
+      "locator": "object",
+      "pin": "object"
+    },
+    "source.search": {
+      "selector": "selector",
+      "hits": "refs",
+      "status": "enum:unique,ambiguous,not_found"
+    },
+    "analyze.observation": {
+      "sourceRef": "ref",
+      "values": "object"
+    },
+    "analyze.claim": {
+      "observationRef": "ref",
+      "assertion": "object",
+      "level": "enum:literal,hypothesis"
+    },
+    "game.definition": {
+      "targetKind": "string",
+      "meaning": "string",
+      "semanticLevel": "enum:literal,hypothesis",
+      "roleSpecs": "array",
+      "fieldSpecs": "object",
+      "origin": "ref",
+      "applicability": "object"
+    },
+    "app.question": {
+      "request": "string"
+    },
+    "app.goal": {
+      "questionRef": "ref",
+      "goal": "selector"
+    },
+    "app.demand": {
+      "goalRef": "ref",
+      "selector": "selector",
+      "requires": "string",
+      "basis": "refs"
+    },
+    "analyze.gap": {
+      "demandRef": "ref",
+      "selector": "selector"
+    },
+    "app.result": {
+      "goalRef": "ref",
+      "used": "refs",
+      "unresolved": "refs",
+      "status": "enum:bounded_literal,insufficient_evidence"
+    }
+  },
+  "rules": [
+    {
+      "id": "spawn-property@1",
+      "match": "spawner",
+      "kind": "game.property",
+      "semantic": "literal",
+      "meaning": "Grouped spawn declaration tokens",
+      "fields": {
+        "value": {
+          "$": "group"
+        }
+      },
+      "roles": {
+        "subject": {
+          "$": "subject"
+        }
+      }
+    },
+    {
+      "id": "spawn-relation@1",
+      "match": "spawner",
+      "kind": "game.relationship",
+      "semantic": "hypothesis",
+      "meaning": "Candidate target-reference relation, not effective spawn",
+      "fields": {
+        "direction": "directed",
+        "group": {
+          "$": "groupId"
+        },
+        "conditions": {
+          "op": "unknown"
+        }
+      },
+      "roles": {
+        "subject": {
+          "$": "subject"
+        },
+        "target": {
+          "$": "target"
+        }
+      }
+    },
+    {
+      "id": "spawn-state@1",
+      "match": "spawner",
+      "kind": "game.state_definition",
+      "semantic": "hypothesis",
+      "meaning": "Candidate state for number of active generated objects, semantics unknown",
+      "fields": {
+        "variable": "active_generated_count",
+        "valueDomain": {
+          "tag": "unknown"
+        },
+        "initialization": {
+          "tag": "unknown"
+        },
+        "invariants": {
+          "op": "unknown"
+        },
+        "transitions": []
+      },
+      "roles": {
+        "owner": {
+          "$": "subject"
+        }
+      }
+    },
+    {
+      "id": "spawn-mechanism@1",
+      "match": "spawner",
+      "kind": "game.mechanism",
+      "semantic": "hypothesis",
+      "meaning": "Candidate generation behavior; no effective transition proven",
+      "fields": {
+        "trigger": {
+          "op": "unknown"
+        },
+        "condition": {
+          "op": "unknown"
+        },
+        "effects": [
+          {
+            "op": "unknown",
+            "state": {
+              "$": "state"
+            }
+          }
+        ],
+        "timing": {
+          "tag": "unknown"
+        },
+        "localExpression": {
+          "op": "unknown"
+        }
+      },
+      "roles": {
+        "actor": {
+          "$": "subject"
+        },
+        "target": {
+          "$": "target"
+        }
+      }
+    },
+    {
+      "id": "build-local@1",
+      "match": "build-expression",
+      "kind": "game.mechanism",
+      "semantic": "hypothesis",
+      "meaning": "Local construction expression, no world completion proven",
+      "fields": {
+        "trigger": {
+          "op": "unknown"
+        },
+        "condition": {
+          "$": "condition"
+        },
+        "effects": [
+          {
+            "op": "unknown"
+          }
+        ],
+        "timing": {
+          "tag": "unknown"
+        },
+        "localExpression": {
+          "$": "expression"
+        }
+      },
+      "roles": {
+        "actor": {
+          "$": "subject"
+        },
+        "target": []
+      }
+    }
+  ]
+}
