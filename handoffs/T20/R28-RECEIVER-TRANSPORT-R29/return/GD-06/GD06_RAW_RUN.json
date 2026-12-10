@@ -1,0 +1,49 @@
+{
+  "schema": "ggk.gd06.raw-run.v1",
+  "status": "PASS",
+  "commands": [
+    {
+      "command": "python gd06_work\\GD06_STRATEGY_MODEL.py --r29-return r29_work\\return --output-dir gd06_work\\result",
+      "stdout": "{\"status\": \"PASS\", \"model\": {\"transportMembers\": 330, \"transportObligations\": 27, \"targetedChunks\": 99, \"targetIds\": 18, \"crossReferenceCount\": 413, \"errorCount\": 0}, \"selfTests\": 4}"
+    },
+    {
+      "command": "remote final-tree readback",
+      "stdout": "treeCount=140 indexReturnFileCount=139 finalChangedFiles=3 missing=0 unexpected=INDEX.json"
+    }
+  ],
+  "selfTestSummary": {
+    "schema": "ggk.gd06.self-test.v1",
+    "status": "PASS",
+    "cases": [
+      {
+        "name": "missing_transport_record",
+        "expected": "reject",
+        "observed": "FAIL",
+        "pass": true,
+        "errorCount": 3
+      },
+      {
+        "name": "transport_digest_mutation",
+        "expected": "reject",
+        "observed": "FAIL",
+        "pass": true,
+        "errorCount": 1
+      },
+      {
+        "name": "missing_targeted_parent_chunk",
+        "expected": "reject",
+        "observed": "FAIL",
+        "pass": true,
+        "errorCount": 3
+      },
+      {
+        "name": "unknown_target_group",
+        "expected": "reject",
+        "observed": "FAIL",
+        "pass": true,
+        "errorCount": 3
+      }
+    ]
+  }
+}
+
