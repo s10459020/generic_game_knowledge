@@ -170,7 +170,7 @@
     "source.search": {
       "snapshotRef": "ref:source.snapshot",
       "scopeSelector": "selector",
-      "methodRef": "ref:analyze.rule",
+      "methodRef": "methodRef",
       "coverageBound": "structured",
       "hits": "list:structured",
       "unsearched": "structured",
@@ -226,7 +226,7 @@
       "mappingRefs": "list:ref:analyze.mapping",
       "claimRefs": "list:ref:analyze.claim",
       "gapRefs": "list:ref:analyze.gap",
-      "validationRefs": "list:ref"
+      "validationRefs": "list:artifactRef"
     },
     "analyze.gap": {
       "demand": "value",
@@ -332,7 +332,7 @@
       "preconditionResult": "value",
       "effects": "effectSpec",
       "afterRef": "ref:app.state_snapshot",
-      "verificationRefs": "list:ref"
+      "verificationRefs": "list:artifactRef"
     },
     "app.demand": {
       "goalRefs": "list:ref:app.goal",
@@ -354,7 +354,7 @@
       "answerOrPolicy": "structured",
       "resultKind": "enum:feasible,infeasible_proven,not_found,insufficient_evidence,conditional,supported,partial,unknown,conflict",
       "unresolvedDemandRefs": "list:ref:app.demand",
-      "verificationRefs": "list:ref",
+      "verificationRefs": "list:artifactRef",
       "limits": "list:text",
       "resultMode": "enum:wiki,guide"
     }
@@ -426,7 +426,8 @@
         "conflict",
         "unsupported"
       ],
-      "unknown": "explicit reason and optional demandRefs; absence and not-applicable require support"
+      "unknown": "explicit reason and optional demandRefs; absence and not-applicable require support",
+      "literal": "tag literal with exact type-specific payload; decimals are exact strings"
     },
     "quantity": {
       "required": [
@@ -470,7 +471,9 @@
         "time",
         "call"
       ],
-      "requirements": "versioned operator, typed operands, binding, applicability; evaluation errors distinct from unknown; unknown input cannot license world effect"
+      "requirements": "versioned operator, typed operands, binding, applicability; evaluation errors distinct from unknown; unknown input cannot license world effect",
+      "version": "r4-core-1",
+      "arity": "binary exact two; unary not/exists/round exact one; all/any/min/max nonempty; named predicate/event/action/time/call require operatorRef"
     },
     "effectSpec": {
       "tags": [
@@ -586,7 +589,22 @@
       "opaque": "versioned AssetRef or text, not executable by this profile"
     },
     "proofPolicy": "Only accepted applicable premise proofs, not self-declared supported; proof graph cycles stay open; separately check applicable counterevidence. A bounded any may refute only with explicit accepted completeness evidence.",
-    "resultPolicy": "resultMode selects guide or wiki enum; feasible must have no unresolved goal-sensitive obligation, no unsupported assumption and independently verified policy; structure checker does not admit."
+    "resultPolicy": "resultMode selects guide or wiki enum; feasible must have no unresolved goal-sensitive obligation, no unsupported assumption and independently verified policy; structure checker does not admit.",
+    "methodRef": {
+      "required": [
+        "sourceDefinitionRef",
+        "methodId",
+        "revision"
+      ],
+      "meaning": "Source-owned versioned operation method"
+    },
+    "artifactRef": {
+      "tags": [
+        "record",
+        "asset"
+      ],
+      "meaning": "External verification or execution artifacts need not pretend to be GGK records"
+    }
   },
   "manifest": {
     "required": [
@@ -610,7 +628,9 @@
       "integrity",
       "status"
     ],
-    "admission": "separate accepted/candidate; exact immutable ref index; bounded coverage"
+    "admission": "separate accepted/candidate; exact immutable ref index; bounded coverage",
+    "schema": "ggk.manifest.r4",
+    "referenceIndex": "array of {ref,asset,status}; no ambiguous ID revisions"
   },
   "contribution": {
     "required": [
@@ -626,7 +646,8 @@
       "verificationRefs",
       "executionRecordRef"
     ],
-    "changes": "domain/kind grouped insert or revision with priorRef and reason; same exact ref+same content no-op; differing content reject, revise or conflict; no in-place historical edits"
+    "changes": "ordered tagged insert/revision entries with domain/kind and complete record; revision requires priorRef/reason. External verification and execution refs use artifactRef.",
+    "schema": "ggk.contribution.r4"
   },
   "interfaces": {
     "SA": {
@@ -671,7 +692,8 @@
         "app.demand",
         "bounded_failure"
       ]
-    }
+    },
+    "wire": "ggk.request.r4 and ggk.response.r4, per-interface payloads in schema; bounded failures explicit status, diagnostics and coverage"
   },
   "verification": [
     {
@@ -738,5 +760,6 @@
   "base": {
     "ref": "35828e1f5394fdd629eb30253b669a4a3860799b",
     "blob": "7a2ee7a1ba903ea7f17b1aa79f2b44166bb6b09c"
-  }
+  },
+  "validationBoundary": "JSON Schema validates envelopes, required fields and tagged structure. Generic structured fields remain definition-specific; cross-reference resolution, role/arity semantics beyond schema, proof, authorization, manifests/digests, and independent use require separate checks."
 }
