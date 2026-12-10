@@ -1,0 +1,701 @@
+{
+  "schema": "ggk.contract.r4.candidate",
+  "revision": "AI-Native-R4-RC1",
+  "authority": "candidate_only",
+  "encoding": {
+    "formats": [
+      "json",
+      "jsonl"
+    ],
+    "utf8": true,
+    "duplicateKeys": "reject before parsing",
+    "nonfinite": "reject",
+    "exactDecimal": "string or proven exact representation"
+  },
+  "identity": {
+    "ref": [
+      "scope",
+      "id",
+      "revision"
+    ],
+    "assetRef": [
+      "location",
+      "revision",
+      "digest",
+      "selector"
+    ],
+    "roleRef": [
+      "definitionRef",
+      "roleId"
+    ],
+    "fieldRef": [
+      "recordRef",
+      "fieldPath"
+    ],
+    "locator": [
+      "snapshotRef",
+      "asset",
+      "memberOccurrence",
+      "declarationSelector",
+      "groupSelector",
+      "fieldSelector"
+    ],
+    "selector": [
+      "scope",
+      "context",
+      "expectedKind",
+      "definitionPattern",
+      "roleBindings",
+      "predicate",
+      "coverageNeed",
+      "semanticNeed"
+    ],
+    "rules": "Ref resolves exact immutable record; Selector is unresolved query, not Ref; asset and semantic identity distinct."
+  },
+  "envelope": {
+    "required": [
+      "schema",
+      "scope",
+      "id",
+      "revision",
+      "kind",
+      "context",
+      "status",
+      "qualification",
+      "semanticLevel",
+      "content",
+      "inputs",
+      "evidence",
+      "coverage",
+      "support"
+    ],
+    "schema": "ggk.record.r4",
+    "optional": [
+      "extensions"
+    ],
+    "context": [
+      "sourceSnapshotOrExplicitCommon",
+      "applicability"
+    ],
+    "coverage": [
+      "state",
+      "demandRefs",
+      "limits"
+    ],
+    "support": "proof expression; no implicit AND over provenance"
+  },
+  "enums": {
+    "status": [
+      "ok",
+      "error",
+      "rejected",
+      "unsupported",
+      "ambiguous",
+      "unknown"
+    ],
+    "qualification": [
+      "observed",
+      "candidate",
+      "supported",
+      "unknown",
+      "conflict"
+    ],
+    "semanticLevel": [
+      "native_observation",
+      "native_declaration",
+      "local_expression",
+      "effective",
+      "hypothesis",
+      "application"
+    ],
+    "presence": [
+      "present",
+      "unobserved",
+      "absent",
+      "not_applicable"
+    ],
+    "coverage": [
+      "partial",
+      "sufficient_for_named_demand",
+      "unknown"
+    ],
+    "admission": [
+      "candidate",
+      "accepted",
+      "rejected",
+      "superseded",
+      "invalidated"
+    ],
+    "demand": [
+      "open",
+      "satisfied",
+      "blocked",
+      "superseded"
+    ],
+    "guide": [
+      "feasible",
+      "infeasible_proven",
+      "not_found",
+      "insufficient_evidence",
+      "conditional"
+    ],
+    "wiki": [
+      "supported",
+      "partial",
+      "unknown",
+      "conflict"
+    ]
+  },
+  "records": {
+    "source.definition": {
+      "sourceType": "text",
+      "allowedOperations": "list:text",
+      "qualificationBasis": "structured",
+      "locatorScheme": "structured",
+      "accessBoundary": "structured"
+    },
+    "source.snapshot": {
+      "sourceDefinitionRef": "ref:source.definition",
+      "gameVersion": "value",
+      "sourceRevision": "value",
+      "identityEvidence": "structured",
+      "accessStatus": "text"
+    },
+    "source.locator": {
+      "snapshotRef": "ref:source.snapshot",
+      "nativeAddress": "structured",
+      "identityEvidence": "structured",
+      "ambiguity": "structured"
+    },
+    "source.search": {
+      "snapshotRef": "ref:source.snapshot",
+      "scopeSelector": "selector",
+      "methodRef": "ref",
+      "coverageBound": "structured",
+      "hits": "list:structured",
+      "unsearched": "structured",
+      "limits": "list:text"
+    },
+    "source.acquisition": {
+      "snapshotRef": "ref:source.snapshot",
+      "locatorRef": "ref:source.locator",
+      "operation": "text",
+      "result": "structured",
+      "nativeContext": "structured",
+      "integrityEvidence": "structured",
+      "diagnostics": "structured"
+    },
+    "analyze.observation": {
+      "acquisitionRef": "ref:source.acquisition",
+      "nativeLocator": "structured",
+      "nativeToken": "value",
+      "sequenceOrOccurrence": "structured",
+      "parentContext": "structured",
+      "observationLimits": "list:text"
+    },
+    "analyze.rule": {
+      "ruleId": "text",
+      "ruleRevision": "text",
+      "ruleKind": "text",
+      "applicability": "structured",
+      "inputSpecs": "list:structured",
+      "procedure": "ruleSpec",
+      "targetDefinition": "value",
+      "validation": "structured",
+      "failurePolicy": "structured"
+    },
+    "analyze.mapping": {
+      "observationRefs": "list:ref:analyze.observation",
+      "ruleRef": "ref:analyze.rule",
+      "targetDefinitionRef": "ref:game.definition",
+      "bindings": "structured",
+      "outcome": "structured",
+      "limits": "list:text"
+    },
+    "analyze.claim": {
+      "definitionRef": "ref:game.definition",
+      "mappingOrMethod": "structured",
+      "assertion": "structured",
+      "applicability": "structured",
+      "qualificationBasis": "structured",
+      "conflictRefs": "list:ref:analyze.claim"
+    },
+    "analyze.result": {
+      "questionOrDemandRef": "ref",
+      "observationRefs": "list:ref:analyze.observation",
+      "mappingRefs": "list:ref:analyze.mapping",
+      "claimRefs": "list:ref:analyze.claim",
+      "gapRefs": "list:ref:analyze.gap",
+      "validationRefs": "list:ref"
+    },
+    "analyze.gap": {
+      "demand": "value",
+      "missingKnowledgeOrSource": "selector",
+      "attemptedMethods": "list:structured",
+      "reason": "text",
+      "nextEvidenceOrStopCondition": "structured"
+    },
+    "game.definition": {
+      "definitionId": "text",
+      "definitionRevision": "text",
+      "knowledgeKind": "enum:object,property,relationship,mechanism,state",
+      "meaning": "text",
+      "applicability": "structured",
+      "typeSpec": "typeSpec",
+      "roleSpecs": "list:roleSpec",
+      "fieldSpecs": "list:fieldSpec",
+      "validation": "structured",
+      "signatureRefs": "list:ref",
+      "generationRuleRefs": "list:ref",
+      "uncertaintyPolicy": "structured",
+      "proofPolicy": "structured",
+      "provenance": "structured"
+    },
+    "game.object": {
+      "definitionRef": "ref:game.definition",
+      "semanticId": "text",
+      "names": "list:text",
+      "nativeIdentityRefs": "list:ref",
+      "variantRefs": "list:ref:game.object",
+      "identityQualification": "text",
+      "classification": "list:value",
+      "analysisClaimRefs": "list:ref:analyze.claim"
+    },
+    "game.property": {
+      "definitionRef": "ref:game.definition",
+      "subject": "binding",
+      "value": "value",
+      "presence": "enum:present,unobserved,absent,not_applicable",
+      "analysisClaimRef": "ref:analyze.claim"
+    },
+    "game.relationship": {
+      "definitionRef": "ref:game.definition",
+      "participants": "list:roleBinding",
+      "group": "value",
+      "attributes": "value",
+      "presence": "enum:present,unobserved,absent,not_applicable",
+      "analysisClaimRef": "ref:analyze.claim"
+    },
+    "game.mechanism": {
+      "definitionRef": "ref:game.definition",
+      "applicability": "structured",
+      "parameters": "list:structured",
+      "participants": "list:roleBinding",
+      "trigger": "expression",
+      "conditions": "expression",
+      "behavior": "expression",
+      "effects": "effectSpec",
+      "timing": "value",
+      "constraints": "list:expression",
+      "evaluationSupport": "structured",
+      "analysisClaimRefs": "list:ref:analyze.claim"
+    },
+    "game.state_definition": {
+      "definitionRef": "ref:game.definition",
+      "variableId": "text",
+      "ownerScope": "binding",
+      "valueSpec": "typeSpec",
+      "initialization": "value",
+      "allowedTransitions": "value",
+      "invariants": "list:expression",
+      "analysisClaimRefs": "list:ref:analyze.claim"
+    },
+    "app.question": {
+      "userRequest": "text",
+      "goalRefs": "list:ref:app.goal",
+      "initialState": "value",
+      "constraints": "list:expression",
+      "gameScopeVersions": "structured",
+      "requiredEvidence": "structured",
+      "successCriteria": "structured"
+    },
+    "app.goal": {
+      "goalCondition": "expression",
+      "stateScope": "structured",
+      "parentGoal": "value",
+      "constraints": "list:expression",
+      "successTest": "structured"
+    },
+    "app.state_snapshot": {
+      "stateDefinitionRefs": "list:ref:game.state_definition",
+      "values": "list:structured",
+      "provenance": "enum:initial,observed,assumed,derived",
+      "branchId": "text",
+      "timeOrEvent": "value",
+      "knowledgeRevision": "text",
+      "unknowns": "list:selector"
+    },
+    "app.transition": {
+      "beforeRef": "ref:app.state_snapshot",
+      "mechanismRef": "ref:game.mechanism",
+      "parameterBindings": "structured",
+      "preconditionResult": "value",
+      "effects": "effectSpec",
+      "afterRef": "ref:app.state_snapshot",
+      "verificationRefs": "list:ref"
+    },
+    "app.demand": {
+      "questionRef": "ref:app.question",
+      "goalRefs": "list:ref:app.goal",
+      "requiredKnowledge": "selector",
+      "reason": "text",
+      "knownRefs": "list:ref",
+      "missing": "list:selector",
+      "sufficiencyCondition": "proofExpr",
+      "statusDetail": "enum:open,satisfied,blocked,superseded",
+      "derivations": "list:structured"
+    },
+    "app.result": {
+      "questionRef": "ref:app.question",
+      "knowledgeRevision": "text",
+      "usedKnowledgeRefs": "list:ref",
+      "assumptions": "list:structured",
+      "goalEvaluation": "structured",
+      "answerOrPolicy": "structured",
+      "resultKind": "text",
+      "unresolvedDemandRefs": "list:ref:app.demand",
+      "verificationRefs": "list:ref",
+      "limits": "list:text"
+    }
+  },
+  "structures": {
+    "typeSpec": {
+      "tag": [
+        "scalar",
+        "ref",
+        "selector",
+        "quantity",
+        "variable",
+        "expression",
+        "list",
+        "tuple",
+        "union",
+        "optional"
+      ],
+      "fields": "tag-specific constraints; recursive types require finite value and declared recursion; union discriminator mandatory"
+    },
+    "roleSpec": {
+      "required": [
+        "id",
+        "type",
+        "min",
+        "max",
+        "ordered",
+        "groupPolicy",
+        "applicability"
+      ],
+      "max": "integer >= min or null (unbounded)"
+    },
+    "fieldSpec": {
+      "required": [
+        "id",
+        "type",
+        "presencePolicy",
+        "obligation",
+        "applicability",
+        "proofNeed"
+      ],
+      "obligation": [
+        "required",
+        "conditional",
+        "optional",
+        "not_applicable"
+      ]
+    },
+    "roleBinding": {
+      "required": [
+        "roleRef",
+        "binding"
+      ],
+      "binding": "tagged ref, selector or declared variable; resolved and unresolved distinct"
+    },
+    "value": {
+      "tags": [
+        "literal",
+        "quantity",
+        "ref",
+        "selector",
+        "variable",
+        "expression",
+        "list",
+        "group",
+        "unknown",
+        "absent",
+        "not_applicable",
+        "conflict",
+        "unsupported"
+      ],
+      "unknown": "explicit reason and optional demandRefs; absence and not-applicable require support"
+    },
+    "quantity": {
+      "required": [
+        "token",
+        "numeric",
+        "quantityKind",
+        "dimension",
+        "unit",
+        "basis",
+        "resourceRef"
+      ],
+      "compatible": "kind, dimension, unit or proved conversion, basis, resource identity and context; unknown never sufficient"
+    },
+    "expression": {
+      "tags": [
+        "literal",
+        "variable",
+        "state",
+        "predicate",
+        "unknown",
+        "unsupported",
+        "all",
+        "any",
+        "not",
+        "eq",
+        "ne",
+        "lt",
+        "le",
+        "gt",
+        "ge",
+        "exists",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "min",
+        "max",
+        "round",
+        "event",
+        "action",
+        "time",
+        "call"
+      ],
+      "requirements": "versioned operator, typed operands, binding, applicability; evaluation errors distinct from unknown; unknown input cannot license world effect"
+    },
+    "effectSpec": {
+      "tags": [
+        "unknown",
+        "no_effect",
+        "assign",
+        "increase",
+        "decrease",
+        "create",
+        "remove",
+        "enable",
+        "disable",
+        "transfer",
+        "sequence",
+        "choice",
+        "parallel",
+        "repeat",
+        "guarded",
+        "outcomes"
+      ],
+      "requirements": "state/owner refs or typed selector, typed amount and conditions, timing, conflict/termination/coverage; no_effect requires explicit proof; probability only if supported"
+    },
+    "signature": {
+      "required": [
+        "id",
+        "revision",
+        "inputPatterns",
+        "bindings",
+        "contextGuard",
+        "compatibility",
+        "outputPattern",
+        "semanticLevel",
+        "proofPolicy",
+        "failurePolicy"
+      ]
+    },
+    "ruleSpec": {
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "patterns",
+        "bindings",
+        "guard",
+        "emit",
+        "applicability",
+        "proofPolicy",
+        "stopPolicy"
+      ],
+      "kinds": [
+        "parsing",
+        "structural",
+        "semantic_mapping",
+        "derivation",
+        "adjudication",
+        "generation"
+      ],
+      "emit": "candidate selector/demand/definition by default; supported derivation only under admitted rule and proof"
+    },
+    "proofExpr": {
+      "tags": [
+        "leaf",
+        "all",
+        "any"
+      ],
+      "leaf": "exact admitted assertion/ref + required semanticLevel/context/coverage; no self-support; empty operands invalid except explicitly evidenced identity cases"
+    },
+    "policy": {
+      "required": [
+        "initialState",
+        "goal",
+        "branches",
+        "observationModel",
+        "constraints",
+        "coverage",
+        "objective",
+        "verificationRefs"
+      ],
+      "branch": "observable history or belief guard, action or transition refs, successor, termination; no hidden-state oracle"
+    }
+  },
+  "manifest": {
+    "required": [
+      "schema",
+      "id",
+      "scope",
+      "frameworkRevision",
+      "sourceSnapshots",
+      "knowledgeRevision",
+      "datasets",
+      "definitions",
+      "references",
+      "compatibility"
+    ],
+    "dataset": [
+      "domain",
+      "kind",
+      "encoding",
+      "location",
+      "revision",
+      "integrity",
+      "status"
+    ],
+    "admission": "separate accepted/candidate; exact immutable ref index; bounded coverage"
+  },
+  "contribution": {
+    "required": [
+      "schema",
+      "id",
+      "scope",
+      "baseManifestRef",
+      "frameworkRevision",
+      "sourceSnapshotRefs",
+      "definitionRevisionRefs",
+      "changes",
+      "unresolvedRefs",
+      "verificationRefs",
+      "executionRecordRef"
+    ],
+    "changes": "domain/kind grouped insert or revision with priorRef and reason; same exact ref+same content no-op; differing content reject, revise or conflict; no in-place historical edits"
+  },
+  "interfaces": {
+    "SA": {
+      "request": [
+        "scope",
+        "snapshotConstraint",
+        "selector",
+        "allowedOperation",
+        "neededContext",
+        "completeness"
+      ],
+      "response": [
+        "source.acquisition",
+        "source.search",
+        "bounded_failure"
+      ]
+    },
+    "AG": {
+      "request": [
+        "acquisitionRefs",
+        "ruleRefs",
+        "question",
+        "requiredQualification",
+        "semanticNeed"
+      ],
+      "response": [
+        "analyze.result",
+        "analyze.gap"
+      ]
+    },
+    "GA": {
+      "request": [
+        "operation",
+        "selectorOrRefs",
+        "context",
+        "coverageNeed",
+        "semanticNeed",
+        "goalRef"
+      ],
+      "response": [
+        "game_records",
+        "app.demand",
+        "bounded_failure"
+      ]
+    }
+  },
+  "verification": [
+    {
+      "id": "A1",
+      "level": "A",
+      "test": "encoding, envelope, kind, mandatory shape, tagged value/operator, uniqueness"
+    },
+    {
+      "id": "A2",
+      "level": "A",
+      "test": "exact ref resolution, role/cardinality/type, explicit scope mapping, selector distinction"
+    },
+    {
+      "id": "A3",
+      "level": "A",
+      "test": "manifest/contribution pins and immutable revision, duplicate idempotence and conflict"
+    },
+    {
+      "id": "B1",
+      "level": "B",
+      "test": "authorized native provenance, declaration/group/field locator, raw values and order"
+    },
+    {
+      "id": "B2",
+      "level": "B",
+      "test": "mapping/applicability and exact assertion projection, qualified definition and rule, semantic level"
+    },
+    {
+      "id": "B3",
+      "level": "B",
+      "test": "quantity compatibility, unknown/absence/conflict, local expression vs effective transition"
+    },
+    {
+      "id": "B4",
+      "level": "B",
+      "test": "AND/OR proof admissibility, alternatives, withdrawal, cycles and revision impact"
+    },
+    {
+      "id": "C1",
+      "level": "C",
+      "test": "independent AI reads specification and unseen fixed legal source, proposes definition, validates and saves"
+    },
+    {
+      "id": "C2",
+      "level": "C",
+      "test": "direct Game consumption, cross-domain reverse demand and forward evidence, repeat/withdrawal regression"
+    },
+    {
+      "id": "C3",
+      "level": "C",
+      "test": "conditional vs supported Guide, observable policy branches, feasibility vs optimality and bounded infeasibility"
+    },
+    {
+      "id": "C4",
+      "level": "C",
+      "test": "heterogeneous game, unseen definition/rule extension without changing common grammar"
+    }
+  ],
+  "migration": {
+    "policy": "R3 remains immutable; read-only adapters explicitly preserve raw content, status, semantic level, evidence, context, ordered groups and unknowns; record conversion is not admission",
+    "unmapped": "gap/unsupported; preserve original ref",
+    "inFlight": "keep original contract; adapt on receipt"
+  }
+}
