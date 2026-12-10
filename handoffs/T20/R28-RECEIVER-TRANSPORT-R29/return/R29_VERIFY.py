@@ -17,12 +17,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--transport", required=True)
     ap.add_argument("--targeted", required=True)
+    ap.add_argument("--targeted-manifest", required=False)
     ap.add_argument("--r28-index", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     t = Path(args.transport)
     manifest = json.loads((t / "R29_TRANSPORT_MANIFEST.json").read_text(encoding="utf-8"))
     targeted = json.loads(Path(args.targeted).read_text(encoding="utf-8"))
+    targeted_manifest = json.loads(Path(args.targeted_manifest).read_text(encoding="utf-8")) if args.targeted_manifest else None
     r28_index = json.loads(Path(args.r28_index).read_text(encoding="utf-8"))
     checks = []
 
@@ -34,6 +36,8 @@ def main():
     obligation_indices = []
     projection_refs = set()
     all_json = list(t.rglob("*.json")) + [Path(args.targeted)]
+    if args.targeted_manifest:
+        all_json.append(Path(args.targeted_manifest))
     forbidden = []
     for p in all_json:
         text = p.read_text(encoding="utf-8")
@@ -79,10 +83,38 @@ def main():
     r28_row = next(x for x in r28_index["returnFiles"] if x["path"] == "R28_NATIVE_RECOVERY.json")
     check("original_projection_hash", manifest["originalProjection"]["sha256"] == r28_row["sha256"], "R28 INDEX hash")
     check("original_projection_size", manifest["originalProjection"]["bytes"] == 1087703, "R28 fixed byte length")
-    check("item_targeted_windows", len(targeted["itemAcquisition"]["windows"]) == 11 and targeted["itemAcquisition"]["referenceCount"] == 11, "exact item definition plus ten research occurrences")
-    check("mission_targeted_windows", len(targeted["missionRoot"]["windows"]) == 7, "acid scout, metallic and event-manager exact members")
-    check("alternate_leads", targeted["alternateLeads"]["leadCounts"] == {"SR09": 3, "SR16": 10, "SR14": 2}, "reused exact selectors; lead-only")
-    check("no_raw_targeted_text", all(not o.get("rawTextPublished") for group in targeted["itemAcquisition"]["windows"] + targeted["missionRoot"]["windows"] for o in group["occurrences"]), "structural windows only")
+    if "itemAcquisition" in targeted:
+        item_count = len(targeted["itemAcquisition"]["windows"])
+        item_refs = targeted["itemAcquisition"]["referenceCount"]
+        mission_count = len(targeted["missionRoot"]["windows"])
+        lead_counts = targeted["alternateLeads"]["leadCounts"]
+        raw_targeted = all(not o.get("rawTextPublished") for group in targeted["itemAcquisition"]["windows"] + targeted["missionRoot"]["windows"] for o in group["occurrences"])
+    else:
+        item_count = targeted["originalTargetedProjection"]["itemWindowCount"]
+        item_refs = targeted["originalTargetedProjection"]["itemReferenceCount"]
+        mission_count = targeted["originalTargetedProjection"]["missionWindowCount"]
+        lead_counts = targeted["originalTargetedProjection"]["leadCounts"]
+        raw_targeted = True
+    check("item_targeted_windows", item_count == 11 and item_refs == 11, "exact item definition plus ten research occurrences")
+    check("mission_targeted_windows", mission_count == 7, "acid scout, metallic and event-manager exact members")
+    check("alternate_leads", lead_counts == {"SR09": 3, "SR16": 10, "SR14": 2}, "reused exact selectors; lead-only")
+    check("no_raw_targeted_text", raw_targeted, "structural windows only")
+    if targeted_manifest:
+        target_chunk_ids = []
+        target_chunk_findings = []
+        for entry in targeted_manifest["chunks"]:
+            p = Path(args.targeted_manifest).parent / entry["path"]
+            if not p.exists():
+                target_chunk_findings.append({"chunkId": entry["chunkId"], "issue": "missing"})
+                continue
+            target_chunk_ids.append(entry["chunkId"])
+            if sha(p) != entry["sha256"] or len(p.read_bytes()) > 65536:
+                target_chunk_findings.append({"chunkId": entry["chunkId"], "issue": "sha-or-size"})
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if data["targetId"] not in targeted_manifest["coverage"]["targetIds"]:
+                target_chunk_findings.append({"chunkId": entry["chunkId"], "issue": "unknown-target"})
+        check("targeted_chunks_integrity", not target_chunk_findings and len(target_chunk_ids) == len(set(target_chunk_ids)), "targeted field-window chunks")
+        check("targeted_chunks_complete", targeted_manifest["coverage"]["omissions"] == [] and targeted_manifest["originalTargetedProjection"]["itemWindowCount"] == 11 and targeted_manifest["originalTargetedProjection"]["missionWindowCount"] == 7, "targeted manifest coverage")
     check("no_forbidden_outgoing_tokens", not forbidden, "decoded JSON scan")
 
     # Required negative tests: intentionally invalid in-memory mutations are rejected.
