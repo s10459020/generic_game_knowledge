@@ -1,0 +1,59 @@
+{
+  "schema": "ggk.gd06.execution.v1",
+  "status": "PASS",
+  "commands": [
+    "python gd06_work\\GD06_STRATEGY_MODEL.py --r29-return r29_work\\return --output-dir gd06_work\\result",
+    "python gd06_work\\GD06_PACKAGE.py"
+  ],
+  "inputs": {
+    "localR29Projection": "r29_work/return",
+    "remoteR29Branch": "handoff/arc-06",
+    "remoteFinalHead": "9cb53a21afe9faca0ccda4443379b830e7a44bc1"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "phase": "implementation",
+      "operation": "lane-separated receiver and unified strategy model",
+      "outcome": "implemented",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "verification",
+      "operation": "R29 projection load, hash/byte manifest checks, index closure, obligation joins, targeted identity/context checks",
+      "outcome": "PASS; 0 errors",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "mutation",
+      "operation": "missing record, digest mutation, missing parent, unknown target group",
+      "outcome": "4/4 rejected",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "remote-readback",
+      "operation": "final branch tree and final three changed files compared with R29 index/diff",
+      "outcome": "PASS_WITH_STALE_METADATA_REPAIR",
+      "origin": "direct_observation"
+    }
+  ],
+  "toolVersion": {
+    "python": "runtime reported by execution host; exact version retained in process environment",
+    "modelSchema": "ggk.gd06.unified-strategy-model.v1"
+  },
+  "failuresAndRepairs": [
+    "Initial implementation used the wrong R29 field name transportProjectionRef; corrected to projectionRef.",
+    "Initial implementation incorrectly required sourceProjectionRef to be in the 330-member transport lane; corrected to validate source-reference syntax plus exact receiver-side projectionRef.",
+    "R29 final readback metadata points to the parent commit; recorded and repaired at receiver layer without rewriting historical R29 files."
+  ],
+  "limitations": [
+    "No raw originals or private paths.",
+    "No gameplay/runtime observation.",
+    "No semantic finalization, independent-AI acceptance, or canonical admission.",
+    "Scores are receiver heuristics, not game-mechanism truth."
+  ]
+}
+
