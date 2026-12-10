@@ -1,4 +1,4 @@
-// RC2 bounded structural/legacy/proof controls. node RC2-conformance-check.js R4-record-schema-RC2.json R4-exchange-contract-RC2.json converter-contribution.json
+// RC2 bounded conformance controls. node RC2-conformance-check.js schema.json contract.json converter.json manifest.json
 const pins=[
   {
     "id": "schema",
@@ -17,8 +17,49 @@ const pins=[
     "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/native-converter-registry-r1/contribution.json",
     "ref": "60175050d373a55430917a3d69f5dac1260e9bb9",
     "blob": "1b2e9363e4bd3cd9d376b2a7914a43202f44e3e4"
+  },
+  {
+    "id": "manifest",
+    "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R3/source-discovery-integration-r1/manifest-reconciled.json",
+    "ref": "3807eda37e1fb39e5203f88a45c597ffd3b1c5f3",
+    "blob": "d66a4ffc64d52ffb2c74879f64042dec8cdea530"
   }
 ];
+function exchangeChecks(data,pins,migrated,old,root,stable,eq,clone){
+ const converter=pins.find(p=>p.id==="converter"),manifest=pins.find(p=>p.id==="manifest");
+ const asset=p=>({location:"github:s10459020/generic_game_knowledge/"+p.path,revision:p.ref,digest:p.blob,selector:null});
+ const oldRef=r=>({scope:r.scope,id:r.id,revision:r.context.knowledgeRevision});
+ const recordRef=r=>({scope:r.scope,id:r.id,revision:r.revision});
+ // Execution/verification references here are deliberate structural fixtures; this contribution is never submitted/admitted.
+ const syntheticArtifact={tag:"asset",asset:{location:"fixture:execution-result-not-published",revision:"fixture-1",digest:null,selector:null}};
+ const batch={schema:"ggk.contribution.r4",id:"rc2-converter-exchange-test",scope:"riftbreaker",baseManifestRef:asset(manifest),frameworkRevision:"AI-Native-R4-RC2",sourceSnapshotRefs:[old[0].context.sourceSnapshot],definitionRevisionRefs:[...new Map(old.map(r=>[stable(r.content.definitionRef),r.content.definitionRef])).values()],changes:migrated.map((r,i)=>({tag:"revision",domain:"game",kind:r.kind,record:r,priorRef:oldRef(old[i]),reason:"Candidate structural migration test; legacy semantic admission unchanged"})),unresolvedRefs:[],verificationRefs:[syntheticArtifact],executionRecordRef:syntheticArtifact};
+ const accepted=data.manifest.datasets.some(d=>d.domain==="game"&&d.status.startsWith("accepted")&&d.location.digest===converter.blob&&d.location.revision===converter.ref);
+ const legacy=new Map(old.map(r=>[stable(oldRef(r)),r]));
+ function receive(batch,existing){
+  if(!root(batch)||!eq(batch.baseManifestRef,asset(manifest))||!accepted)return {status:"rejected",index:existing};
+  const next=new Map(existing);
+  for(const c of batch.changes){
+   if(c.kind!==c.record.kind||c.domain!==c.kind.split(".")[0]||c.record.scope!==batch.scope||c.record.qualification!=="candidate")return {status:"rejected",index:existing};
+   if(c.tag==="revision"&&(!legacy.has(stable(c.priorRef))||c.priorRef.scope!==c.record.scope||c.priorRef.id!==c.record.id||c.priorRef.revision===c.record.revision))return {status:"rejected",index:existing};
+   const k=stable(recordRef(c.record));if(next.has(k)&&!eq(next.get(k),c.record))return {status:"conflict",index:existing};next.set(k,c.record);
+  }return {status:"candidate_only",index:next};
+ }
+ const empty=new Map(),first=receive(batch,empty),repeat=receive(batch,first.index);
+ const corrupt=clone(batch);corrupt.changes.at(-1).record.content.presence="unobserved";
+ const conflict=receive(corrupt,first.index);
+ const wrong=clone(batch);wrong.changes.at(-1).domain="app";
+ const bad=receive(wrong,empty);
+ const prior=clone(batch);prior.changes[0].priorRef.revision="wrong";
+ const base=clone(batch);base.baseManifestRef.digest="wrong";
+ return {manifestPinAccepted:accepted,actualContributionShape:root(batch),actualContributionRoundtrip:eq(JSON.parse(JSON.stringify(batch)),batch),candidateReceiveSeven:first.status==="candidate_only"&&first.index.size===7,repeatNoop:repeat.status==="candidate_only"&&repeat.index.size===7&&[...repeat.index].every(([k,v])=>eq(v,first.index.get(k))),immutableConflict:conflict.status==="conflict"&&conflict.index===first.index,atomicRejectBadDomain:bad.status==="rejected"&&bad.index.size===0,wrongPriorRejected:receive(prior,empty).status==="rejected",wrongBaseRejected:receive(base,empty).status==="rejected"};
+}
+function parseStrict(input){
+ let i=0;const ws=()=>{while(/[ \t\r\n]/.test(input[i]??"X"))i++};
+ function string(){const start=i++;while(i<input.length){const c=input[i++];if(c==="\\"){i++;continue}if(c==='"'){const v=JSON.parse(input.slice(start,i));for(let j=0;j<v.length;j++){const n=v.charCodeAt(j);if(n>=0xD800&&n<=0xDBFF){const m=v.charCodeAt(++j);if(!(m>=0xDC00&&m<=0xDFFF))throw Error("unpaired surrogate")}else if(n>=0xDC00&&n<=0xDFFF)throw Error("unpaired surrogate")}return v}}throw Error("unterminated string")}
+ function value(depth=0){if(depth>100)throw Error("depth limit");ws();const c=input[i];if(c==='"')return string();if(c==="{"){i++;ws();const entries=[],keys=new Set();if(input[i]==="}"){i++;return {}}while(true){ws();if(input[i]!=='"')throw Error("key");const k=string();if(keys.has(k))throw Error("duplicate key");keys.add(k);ws();if(input[i++]!==":")throw Error("colon");entries.push([k,value(depth+1)]);ws();const sep=input[i++];if(sep==="}")return Object.fromEntries(entries);if(sep!==",")throw Error("separator")}}if(c==="["){i++;ws();const a=[];if(input[i]==="]"){i++;return a}while(true){a.push(value(depth+1));ws();const sep=input[i++];if(sep==="]")return a;if(sep!==",")throw Error("separator")}}const m=input.slice(i).match(/^(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/);if(!m)throw Error("token");i+=m[0].length;const v=JSON.parse(m[0]);if(typeof v==="number"&&!Number.isSafeInteger(v))throw Error("RC2 core numeric policy: use exact decimal strings");return v}
+ const v=value();ws();if(i!==input.length)throw Error("trailing");return v;
+}
+function parserChecks(parseStrict){const reject=s=>{try{parseStrict(s);return false}catch{return true}};return {validExact:parseStrict('{"a":[1,"0.10000000000000001",null,true]}').a[1]==="0.10000000000000001",duplicateRejected:reject('{"a":1,"a":2}'),nestedDuplicateRejected:reject('{"x":{"a":1,"\\u0061":2}}'),nonfiniteRejected:reject('{"a":1e999}'),unsafeIntegerRejected:reject('{"a":9007199254740993}'),unpairedSurrogateRejected:reject('"\\ud800"'),trailingRejected:reject('{"a":1}{}'),validSurrogate:parseStrict('"\\ud83d\\ude00"').length===2};}
 function audit(data,pins){
  const S=data.schema,C=data.contract,D=S.$defs;
  const stable=x=>JSON.stringify(x,(_,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
@@ -101,6 +142,6 @@ function audit(data,pins){
  }
  const l2=new Map(ledger);l2.delete(stable(ref("a")));const l3=new Map(l2);l3.delete(stable(ref("b")));
  const proofChecks={supportedLeaf:evaluate(leaf("a"),ledger)==="supported",candidateCannotClose:evaluate(leaf("candidate"),ledger)==="open",literalNotEffective:evaluate(leaf("a","effective"),ledger)==="open",wrongRevision:evaluate({...leaf("a"),ref:{...ref("a"),revision:"r2"}},ledger)==="open",wrongAssertion:evaluate({...leaf("a"),assertion:{name:"other"}},ledger)==="open",wrongContext:evaluate({...leaf("a"),context:{...context,applicability:{other:true}}},ledger)==="open",allNeedsAll:evaluate(all(leaf("a"),u),ledger)==="open",alternativeRetained:evaluate(any([leaf("a"),leaf("b")]),l2)==="supported",allWithdrawnOpen:evaluate(any([leaf("a"),leaf("b")]),l3)==="open",incompleteNegativeOpen:evaluate(any([leaf("no")]),ledger)==="open",completeNegativeRefuted:evaluate(any([leaf("no")],{tag:"proved",proof:leaf("complete")}),ledger)==="refuted",conflictNotFalse:evaluate(any([leaf("conflict")]),ledger)==="conflict",cycleNotSelfSupporting:evaluate(leaf("cycle"),ledger)==="open",unknownNotRefuted:evaluate(u,ledger)==="open",emptyProofInvalid:evaluate(all(),ledger)==="invalid"};
- return {checks,proofChecks,counts:{recordKinds:fixtures.length,exchangeEnvelopes:envFixtures.length,missingTests,missingPass,actualMigrated:migrated.length},limits:["Schema-generated fixtures are synthetic, not independent AI. Custom generic checker covers emitted keyword subset, not standard library validation or strict input parser.","7 historical relationships mapped structurally as candidates, legacy Definition/claim and external refs not migrated or all resolved; no semantic admission. No full R3 migration.","Proof outcomes use synthetic external adjudication ledger, exact matching only; no counterevidence discovery, context subsumption, native evidence review or completeness proof implementation.","Opaque structured fields, full Role/Type constraints, manifest pin checks, contribution merge and all cross-record semantics remain outside this checker."]};
+ const exchange=exchangeChecks(data,pins,migrated,old,root,stable,eq,clone);const parser=parserChecks(parseStrict);Object.assign(checks,exchange,parser);return {checks,proofChecks,counts:{recordKinds:fixtures.length,exchangeEnvelopes:envFixtures.length,missingTests,missingPass,actualMigrated:migrated.length},limits:["Schema-generated fixtures are synthetic, not independent AI. Custom generic checker covers emitted keyword subset, not standard library validation or strict input parser.","7 historical relationships mapped structurally as candidates, legacy Definition/claim and external refs not migrated or all resolved; no semantic admission. No full R3 migration.","Proof outcomes use synthetic external adjudication ledger, exact matching only; no counterevidence discovery, context subsumption, native evidence review or completeness proof implementation.","Opaque structured fields, full Role/Type constraints, manifest pin checks, contribution merge and all cross-record semantics remain outside this checker."]};
 }
-const fs=require('fs');const data=Object.fromEntries(pins.map((p,i)=>[p.id,JSON.parse(fs.readFileSync(process.argv[i+2],'utf8'))]));const r=audit(data,pins);console.log(JSON.stringify(r,null,2));if(!Object.values(r.checks).every(Boolean)||!Object.values(r.proofChecks).every(Boolean))process.exitCode=1;
+const fs=require('fs'),crypto=require('crypto');const data=Object.fromEntries(pins.map((p,i)=>{const bytes=fs.readFileSync(process.argv[i+2]);const h=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');if(h!==p.blob)throw Error('input blob mismatch: '+p.id);return [p.id,JSON.parse(bytes.toString('utf8'))]}));const r=audit(data,pins);console.log(JSON.stringify(r,null,2));if(!Object.values(r.checks).every(Boolean)||!Object.values(r.proofChecks).every(Boolean))process.exitCode=1;
