@@ -1,9 +1,13 @@
 # GGK｜ACTIVE handoff update
 
-## Current — ready (T20/T21 R28-RECEIVER-TRANSPORT-R29)
+## Current — returned (T20/T21 R28-RECEIVER-TRANSPORT-R29)
 - Fixed REQUEST `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/REQUEST.md` @ `8b0294516ed9cc081100ededb7a4cadc1593536b`, blob `3d9590eaaaa6684dfe145c06bb323cdea326309f`; branch `handoff/arc-06`; return `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/INDEX.json`.
 - R28 native access recovered; receiver verified 9/10 indexed payloads, 27/27 source-summary crosschecks, 330 unique member occurrences. Largest derived projection failed complete receiver retrieval (not proof of original corruption). R29 first repairs transport using existing fixed projection, <=64 KiB independently verifiable legal chunks with exact scope/map; no repeated full native extraction. Then targeted exact parent evidence for item acquisition, mission, and alternate leads for SR09/SR16/SR14 where necessary. Retain all original R28 artifacts and limitations.
 - R28 five sections are an evidence package, not completed formal GGK five-layer semantics. RUN07 resumes locator-based research; no effective rule promotion, no independent acceptance or canonical admission. R3 remains formal. User-triggered only.
+- R29 final return commit `9cb53a21afe9faca0ccda4443379b830e7a44bc1`; remote INDEX blob `8ba6cdc5f18381f7cbf6e1c821498d4a1fb42516`; final branch head confirmed and final readback files matched their expected Git blob SHAs.
+- R28 native projection was verified locally at 1,087,703 bytes and SHA-256 `4e9840f70eb42ce0dd576fa05db43f12a61c6c44a567d4cfd3e4e4db491724dc`. R29 returned 25 transport chunks covering 330 member indices and 27 obligations with zero unresolved transport refs; all chunks stayed below 64 KiB.
+- Targeted static evidence was split into 99 independently retrievable field-window chunks: 11 item-reference windows, 7 mission-root windows, and lead-only selectors for SR09/SR16/SR14 at 3/10/2. R29 validation ran 504 checks with zero failures; outgoing scan PASS.
+- Final receiver readback covered 140 files with `R29_READBACK.status=PASS`; no raw originals, private local paths, runtime/gameplay observation, semantic finalization, independent acceptance or canonical admission. R3 remains formal; R29 is candidate-only.
 
 ## Previous ACTIVE history
 # GGK｜ACTIVE handoff update
