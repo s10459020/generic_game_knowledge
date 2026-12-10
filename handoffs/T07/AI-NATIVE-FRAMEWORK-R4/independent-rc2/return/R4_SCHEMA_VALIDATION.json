@@ -1,0 +1,23 @@
+{
+  "schema": "ggk.r4.rc2.schema-validation",
+  "status": "PASS",
+  "schemaCheck": "PASS",
+  "checkers": {
+    "fastjsonschema": {
+      "status": "PASS",
+      "version": "2.16.3",
+      "errors": []
+    },
+    "python-jsonschema": {
+      "status": "UNSUPPORTED",
+      "version": "4.17.3",
+      "errors": [
+        {
+          "type": "RefResolutionError",
+          "message": "unknown url type: ''"
+        }
+      ]
+    }
+  },
+  "limitation": "python-jsonschema resolver was separately recorded as unsupported; fastjsonschema passed the fixed R4 schema. This validates shape only, not admission, semantic truth or independent-context status."
+}

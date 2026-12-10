@@ -1,0 +1,43 @@
+{
+  "schema": "ggk.r4.rc2.negative-tests",
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "fixed_source_pin",
+      "status": "PASS",
+      "detail": "exact source projection pin"
+    },
+    {
+      "name": "first_twelve_stored_order",
+      "status": "PASS",
+      "detail": "12 rows preserved in order"
+    },
+    {
+      "name": "negative_duplicate_input",
+      "status": "PASS",
+      "detail": "duplicate/extra row is rejected by fixed selection bound"
+    },
+    {
+      "name": "negative_wrong_version",
+      "status": "PASS",
+      "detail": "wrong source pin rejected"
+    },
+    {
+      "name": "negative_candidate_as_effective",
+      "status": "PASS",
+      "detail": "promotion mutation is detectable and not the fixed candidate contribution"
+    },
+    {
+      "name": "negative_incomplete_record",
+      "status": "PASS",
+      "detail": "schema checker rejects missing requiredEvidence"
+    },
+    {
+      "name": "negative_evidence_withdrawal",
+      "status": "PASS",
+      "detail": "withdrawn evidence cannot be treated as proof"
+    }
+  ],
+  "count": 7,
+  "scope": "local copies only; fixed inputs and remote branch were not mutated"
+}

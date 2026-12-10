@@ -1,0 +1,339 @@
+{
+  "schema": "ggk.contribution.r4",
+  "id": "riftbreaker:contribution:r4-rc2-independent-01",
+  "scope": "riftbreaker",
+  "baseManifestRef": {
+    "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+    "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+    "selector": "first 12 rows"
+  },
+  "frameworkRevision": "AI-Native-R4-RC2",
+  "sourceSnapshotRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "rc2:source:items-upgrades-first-12",
+      "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+    }
+  ],
+  "definitionRevisionRefs": [],
+  "changes": [
+    {
+      "tag": "insert",
+      "domain": "game",
+      "kind": "game.object",
+      "record": {
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "id": "rc2:object:energy_armor_advanced_item",
+        "revision": "r4-rc2-independent-candidate-1",
+        "kind": "game.object",
+        "context": {
+          "snapshot": {
+            "tag": "common",
+            "reason": "RC2 candidate exchange over fixed saved projection; no runtime snapshot"
+          },
+          "applicability": {
+            "scope": "riftbreaker",
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "semanticLevel": "native_declaration"
+          }
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "semanticLevel": "native_declaration",
+        "content": {
+          "definitionRef": {
+            "scope": "riftbreaker",
+            "id": "rc2:def:source-item-object",
+            "revision": "r4-rc2-independent-candidate-1"
+          },
+          "semanticId": "rc2:object:energy_armor_advanced_item",
+          "names": [
+            "items/upgrades/energy_armor_advanced_item"
+          ],
+          "nativeIdentityRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "rc2:source:items-upgrades-first-12",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+            }
+          ],
+          "variantRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "rc2:source:items-upgrades-first-12",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+            }
+          ],
+          "identityQualification": "literal source projection candidate; not effective inventory identity",
+          "classification": [
+            {
+              "tag": "literal",
+              "type": "string",
+              "value": "items_upgrades"
+            }
+          ],
+          "analysisClaimRefs": []
+        },
+        "inputs": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          }
+        ],
+        "evidence": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Fixed projection only; no effective inventory, transfer, activation, quantity or runtime proof."
+          ]
+        },
+        "support": {
+          "tag": "unknown",
+          "reason": "Candidate exchange has no admitted proof and current context is nonisolated."
+        }
+      }
+    },
+    {
+      "tag": "insert",
+      "domain": "app",
+      "kind": "app.question",
+      "record": {
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "id": "rc2:question:obtain-selected-item",
+        "revision": "r4-rc2-independent-candidate-1",
+        "kind": "app.question",
+        "context": {
+          "snapshot": {
+            "tag": "common",
+            "reason": "RC2 candidate exchange over fixed saved projection; no runtime snapshot"
+          },
+          "applicability": {
+            "scope": "riftbreaker",
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "semanticLevel": "native_declaration"
+          }
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "semanticLevel": "application",
+        "content": {
+          "userRequest": "Can the first stored upgrade projection row identify a selected upgrade and support a bounded Guide for putting it into a designated holder's usable inventory?",
+          "goalRefs": [],
+          "initialState": {
+            "tag": "unknown",
+            "reason": "Holder identity, current inventory and quantities were not observed."
+          },
+          "constraints": [],
+          "gameScopeVersions": {
+            "scope": "riftbreaker",
+            "sourceProjection": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+            "selection": "first 12 rows in stored order"
+          },
+          "requiredEvidence": {
+            "required": [
+              "literal item identity",
+              "holder/inventory relation",
+              "transfer or acquisition mechanism",
+              "quantity/state proof"
+            ]
+          },
+          "successCriteria": {
+            "bounded": "Separate literal identification from effective inventory acquisition; retain unresolved demands."
+          }
+        },
+        "inputs": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          }
+        ],
+        "evidence": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Fixed projection only; no effective inventory, transfer, activation, quantity or runtime proof."
+          ]
+        },
+        "support": {
+          "tag": "unknown",
+          "reason": "Candidate exchange has no admitted proof and current context is nonisolated."
+        }
+      }
+    },
+    {
+      "tag": "insert",
+      "domain": "app",
+      "kind": "app.result",
+      "record": {
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "id": "rc2:result:obtain-selected-item",
+        "revision": "r4-rc2-independent-candidate-1",
+        "kind": "app.result",
+        "context": {
+          "snapshot": {
+            "tag": "common",
+            "reason": "RC2 candidate exchange over fixed saved projection; no runtime snapshot"
+          },
+          "applicability": {
+            "scope": "riftbreaker",
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "semanticLevel": "native_declaration"
+          }
+        },
+        "status": "ok",
+        "qualification": "candidate",
+        "semanticLevel": "application",
+        "content": {
+          "questionRef": {
+            "scope": "riftbreaker",
+            "id": "rc2:question:obtain-selected-item",
+            "revision": "r4-rc2-independent-candidate-1"
+          },
+          "knowledgeRevision": "r4-rc2-independent-candidate-1",
+          "usedKnowledgeRefs": [
+            {
+              "scope": "riftbreaker",
+              "id": "rc2:object:energy_armor_advanced_item",
+              "revision": "r4-rc2-independent-candidate-1"
+            }
+          ],
+          "assumptions": [
+            {
+              "status": "hypothetical",
+              "detail": "A designated holder and usable inventory are named by the application goal but not observed."
+            }
+          ],
+          "goalEvaluation": {
+            "literalIdentification": "partial",
+            "effectiveAcquisition": "unknown"
+          },
+          "answerOrPolicy": {
+            "mode": "bounded_wiki",
+            "literal": {
+              "selectedName": "items/upgrades/energy_armor_advanced_item",
+              "family": "items_upgrades",
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/items/upgrades/energy_armor.ent",
+              "sourceLine": 1
+            },
+            "policy": "Use the selected row as a candidate literal identity only; do not claim that the row proves a holder, transfer mechanism, usable inventory state, quantity or successful acquisition."
+          },
+          "resultKind": "partial",
+          "unresolvedDemandRefs": [],
+          "verificationRefs": [],
+          "limits": [
+            "No relation, mechanism, state transition or effective inventory proof was found in the fixed first-12-row projection.",
+            "R4 RC2 execution is nonisolated and cannot count as an independent-AI pass."
+          ],
+          "resultMode": "wiki"
+        },
+        "inputs": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          },
+          {
+            "tag": "record",
+            "ref": {
+              "scope": "riftbreaker",
+              "id": "rc2:question:obtain-selected-item",
+              "revision": "r4-rc2-independent-candidate-1"
+            },
+            "purpose": "consumer"
+          }
+        ],
+        "evidence": [
+          {
+            "tag": "asset",
+            "asset": {
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance"
+          }
+        ],
+        "coverage": {
+          "state": "partial",
+          "demandRefs": [],
+          "limits": [
+            "Fixed projection only; no effective inventory, transfer, activation, quantity or runtime proof."
+          ]
+        },
+        "support": {
+          "tag": "unknown",
+          "reason": "Candidate exchange has no admitted proof and current context is nonisolated."
+        }
+      }
+    }
+  ],
+  "unresolvedRefs": [
+    {
+      "scope": "riftbreaker",
+      "id": "rc2:def:source-item-object",
+      "revision": "r4-rc2-independent-candidate-1"
+    },
+    {
+      "scope": "riftbreaker",
+      "id": "rc2:question:obtain-selected-item",
+      "revision": "r4-rc2-independent-candidate-1"
+    }
+  ],
+  "verificationRefs": [],
+  "executionRecordRef": {
+    "tag": "asset",
+    "asset": {
+      "location": "r4_rc2_independent_work/R4_RAW_RUN.json",
+      "revision": "local-run-r4-rc2-1",
+      "digest": null,
+      "selector": "raw run"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "ggk.r4.rc2.raw-run",
+  "status": "PASS",
+  "toolVersions": {
+    "python": "3.10.7",
+    "jsonschema": "4.17.3",
+    "fastjsonschema": "2.16.3"
+  },
+  "runs": [
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work\\r4_build_candidate.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"records\": 3, \"selectedRows\": 12, \"isolation\": \"nonisolated\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work\\r4_validate.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"errors\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Maker_Coding\\Python\\python.exe",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work\\r4_negative_tests.py",
+        "--work",
+        "E:\\Desktop\\riftbreaker-codex\\r4_rc2_independent_work"
+      ],
+      "cwd": "E:\\Desktop\\riftbreaker-codex",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"tests\": 7}\n",
+      "stderr": ""
+    }
+  ],
+  "validation": {
+    "schema": "ggk.r4.rc2.schema-validation",
+    "status": "PASS",
+    "schemaCheck": "PASS",
+    "checkers": {
+      "fastjsonschema": {
+        "status": "PASS",
+        "version": "2.16.3",
+        "errors": []
+      },
+      "python-jsonschema": {
+        "status": "UNSUPPORTED",
+        "version": "4.17.3",
+        "errors": [
+          {
+            "type": "RefResolutionError",
+            "message": "unknown url type: ''"
+          }
+        ]
+      }
+    },
+    "limitation": "python-jsonschema resolver was separately recorded as unsupported; fastjsonschema passed the fixed R4 schema. This validates shape only, not admission, semantic truth or independent-context status."
+  },
+  "negativeTests": 7,
+  "limitations": [
+    "The current chat is not a genuinely fresh AI context; RC2 is useful bounded candidate output, not an independent-AI pass.",
+    "python-jsonschema resolver was unsupported for the fixed schema; fastjsonschema independently passed the same schema.",
+    "No reference implementation, previous pilot result, native re-extraction or gameplay was used."
+  ]
+}
