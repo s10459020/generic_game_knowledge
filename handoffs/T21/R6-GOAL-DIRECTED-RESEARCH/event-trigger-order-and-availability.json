@@ -1,0 +1,1050 @@
+{
+  "schema": "ggk.research.event-trigger-order-and-availability",
+  "authority": "conditional synthetic event research only; no new effective native claims",
+  "source": {
+    "path": "handoffs/T21/R6-GOAL-DIRECTED-RESEARCH/progression-gates-and-event-availability.json",
+    "ref": "3af59c0a365529015e4c89d39c1eb6c09fa5b84b",
+    "mission": {
+      "source": {
+        "blob": "a74cfcf8401d3e386a233d2f1af455fe1217cc95"
+      },
+      "observations": [
+        {
+          "member": "lua/missions/v2/event_manager.lua",
+          "lines": [
+            1231,
+            1233
+          ],
+          "meaning": "Leading-player resource change requests with amount and negative amount."
+        },
+        {
+          "member": "lua/missions/event_manager.lua",
+          "lines": [
+            971,
+            973
+          ],
+          "meaning": "Separate script with analogous positive and negative argument calls."
+        }
+      ],
+      "limit": "Search hits only, no complete guard, action identity, amount resolution, invocation, applicable implementation or effect. Hypothetical mission event in search does not establish actual +500/-100 or game event eligibility."
+    },
+    "lifecycle": {
+      "source": {
+        "path": "handoffs/T20/KTC-NATIVE-AUTONOMY-R23/return/SOURCE_EXTRACT.json",
+        "ref": "5cf8ca0dbbb0db398c8ad98d9b39743746f366f2"
+      },
+      "observations": [
+        {
+          "member": "lua/buildings/drone_spawner_building.lua",
+          "range": [
+            47,
+            60
+          ],
+          "meaning": "OnLoad calls landing spot and drone spawning functions."
+        },
+        {
+          "member": "lua/buildings/drone_spawner_building.lua",
+          "range": [
+            93,
+            104
+          ],
+          "meaning": "OnActivate and OnDeactivate pass true or false respectively to UpdateActiveDrones for current drone collection."
+        },
+        {
+          "member": "lua/buildings/drone_spawner_building.lua",
+          "range": [
+            105,
+            142
+          ],
+          "meaning": "SpawnDrones selects blueprint, requests SpawnEntity, binds owner target, registers events and calls UpdateActiveDrones with isActive."
+        }
+      ],
+      "candidateStateVariables": [
+        "building exists",
+        "building active",
+        "drone exists",
+        "drone activation state",
+        "owner binding",
+        "resource unlocked"
+      ],
+      "limit": "Visible request and callback bodies only; actual spawn success, activation effect, callback scheduling and destroy/upgrade behavior unknown."
+    }
+  },
+  "assumptions": [
+    "Uses four selected building costs and three research prerequisite/award declarations from source. Initially HQ1 exists; research instant/free, completion grants selected access, HQ2 replaces HQ1 with lineage-compatible prerequisite, construction instant and automatic activation, site and non-modeled inputs available. Resource costs assumed actual debit in a shared account.",
+    "Event triggers, mandatory execution, signed delta, revocation and persistence are invented counter-hypotheses, not literal game event effects. Mandatory event, once eligible, must precede other actions; one-shot. Goal requires event completed when mandatory. Negative effect rejected if insufficient stock. All other effects omitted. No actual game time, permissions, script semantics or engine operation established.",
+    "Breadth-first finite state search with all listed operations; exact only within these assumptions and selected operations. Model initial stock and event reward amounts synthetic."
+  ],
+  "totalCost": {
+    "carbonium": 980,
+    "steel": 1100
+  },
+  "cases": [
+    {
+      "config": {
+        "operating": true,
+        "id": "optional-negative",
+        "c": 980,
+        "delta": -100,
+        "trigger": "start",
+        "mandatory": false
+      },
+      "status": "conditional_found",
+      "steps": 7,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 480,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": false
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 15,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": false
+      },
+      "visited": 38
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "forced-negative",
+        "c": 980,
+        "delta": -100,
+        "trigger": "start",
+        "mandatory": true
+      },
+      "status": "infeasible_in_finite_model",
+      "steps": null,
+      "trace": [],
+      "final": null,
+      "visited": 17
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "forced-negative-extra-stock",
+        "c": 1080,
+        "delta": -100,
+        "trigger": "start",
+        "mandatory": true
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "event",
+          "state": {
+            "research": 0,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 480,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 15,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": true
+      },
+      "visited": 23
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "grant-before-upgrade",
+        "c": 480,
+        "delta": 500,
+        "trigger": "research",
+        "mandatory": true
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 480,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 480,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 480,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "event",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 480,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 15,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": true
+      },
+      "visited": 21
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "grant-after-upgrade",
+        "c": 480,
+        "delta": 500,
+        "trigger": "upgrade",
+        "mandatory": true
+      },
+      "status": "infeasible_in_finite_model",
+      "steps": null,
+      "trace": [],
+      "final": null,
+      "visited": 10
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "grant-after-upgrade-threshold",
+        "c": 500,
+        "delta": 500,
+        "trigger": "upgrade",
+        "mandatory": true
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 500,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 500,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 500,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 0,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "event",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 500,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 470,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 420,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 20,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 15,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 20,
+        "s": 0,
+        "event": true
+      },
+      "visited": 24
+    },
+    {
+      "config": {
+        "operating": false,
+        "id": "revoke-after-construction-built",
+        "c": 980,
+        "delta": 0,
+        "trigger": "after_build",
+        "mandatory": true,
+        "revoke": 2,
+        "persistent": true
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 480,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": false
+          }
+        },
+        {
+          "action": "event",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 15,
+            "active": 12,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 13,
+        "built": 15,
+        "active": 12,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": true
+      },
+      "visited": 23
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "revoke-after-construction-operating",
+        "c": 980,
+        "delta": 0,
+        "trigger": "after_build",
+        "mandatory": true,
+        "revoke": 2,
+        "persistent": true
+      },
+      "status": "infeasible_in_finite_model",
+      "steps": null,
+      "trace": [],
+      "final": null,
+      "visited": 23
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "revoke-build-only",
+        "c": 980,
+        "delta": 0,
+        "trigger": "after_build",
+        "mandatory": true,
+        "revoke": 2,
+        "persistent": false
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 3,
+            "access": 13,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 1,
+            "active": 0,
+            "hq": 2,
+            "c": 480,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": false
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": false
+          }
+        },
+        {
+          "action": "event",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 13,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": true
+      },
+      "visited": 23
+    },
+    {
+      "config": {
+        "operating": true,
+        "id": "revoke-before-construction",
+        "c": 980,
+        "delta": 0,
+        "trigger": "research",
+        "mandatory": true,
+        "revoke": 2,
+        "persistent": false
+      },
+      "status": "conditional_found",
+      "steps": 8,
+      "trace": [
+        {
+          "action": "research:buildings_handling",
+          "state": {
+            "research": 1,
+            "access": 0,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_energy_production",
+          "state": {
+            "research": 5,
+            "access": 2,
+            "built": 0,
+            "active": 0,
+            "hq": 1,
+            "c": 980,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "build:solar_panels",
+          "state": {
+            "research": 5,
+            "access": 2,
+            "built": 2,
+            "active": 2,
+            "hq": 1,
+            "c": 950,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "research:basic_structures",
+          "state": {
+            "research": 7,
+            "access": 15,
+            "built": 2,
+            "active": 2,
+            "hq": 1,
+            "c": 950,
+            "s": 1100,
+            "event": false
+          }
+        },
+        {
+          "action": "event",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 2,
+            "active": 2,
+            "hq": 1,
+            "c": 950,
+            "s": 1100,
+            "event": true
+          }
+        },
+        {
+          "action": "build:headquarters_lvl_2",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 3,
+            "active": 2,
+            "hq": 2,
+            "c": 450,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:carbonium_factory",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 7,
+            "active": 6,
+            "hq": 2,
+            "c": 400,
+            "s": 600,
+            "event": true
+          }
+        },
+        {
+          "action": "build:communications_hub",
+          "state": {
+            "research": 7,
+            "access": 13,
+            "built": 15,
+            "active": 14,
+            "hq": 2,
+            "c": 0,
+            "s": 0,
+            "event": true
+          }
+        }
+      ],
+      "final": {
+        "research": 7,
+        "access": 13,
+        "built": 15,
+        "active": 14,
+        "hq": 2,
+        "c": 0,
+        "s": 0,
+        "event": true
+      },
+      "visited": 29
+    }
+  ],
+  "knowledgeImplications": [
+    {
+      "kind": "game.mechanism",
+      "selector": "event trigger and evaluation phase",
+      "reason": "Identical final reward can be unusable before the action needed to trigger it."
+    },
+    {
+      "kind": "game.mechanism",
+      "selector": "required vs optional event and priority",
+      "reason": "Optional adverse event may be avoided; mandatory one changes feasibility."
+    },
+    {
+      "kind": "game.state_definition",
+      "selector": "availability of existing object versus permission for future construction",
+      "reason": "Revocation might affect only future actions or terminate current activity; distinguish scope and lifecycle."
+    },
+    {
+      "kind": "app.constraint",
+      "selector": "goal evaluated before, after or throughout event",
+      "reason": "Object existence and sustained operating goal are different terminal and temporal constraints."
+    }
+  ],
+  "limits": "No full mission callback body, action parameter resolution, invocation or grant/revoke evidence. Revocation is a hypothetical state-transition contrast, not observed behavior."
+}
