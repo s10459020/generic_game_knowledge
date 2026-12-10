@@ -1,0 +1,65 @@
+{
+  "schema": "ggk.r29.execution",
+  "status": "completed",
+  "performedAtUtc": "2026-12-10T13:15:01.233503+00:00",
+  "commands": [
+    {
+      "operation": "R28 fixed projection integrity",
+      "method": "local SHA256/byte check against R28 INDEX",
+      "result": {
+        "bytes": 1087703,
+        "sha256": "4e9840f70eb42ce0dd576fa05db43f12a61c6c44a567d4cfd3e4e4db491724dc",
+        "match": true
+      }
+    },
+    {
+      "operation": "receiver transport repair",
+      "method": "r29_transport_chunks.py; no archive reread",
+      "result": {
+        "chunkCount": 25,
+        "maxChunkBytes": 45099,
+        "unresolvedTransportRefs": 0
+      }
+    },
+    {
+      "operation": "targeted parent windows",
+      "method": "r29_targeted_windows.py; exact R28 member leads only",
+      "result": {
+        "itemWindows": 11,
+        "missionWindows": 7,
+        "SR09Leads": 3,
+        "SR16Leads": 10,
+        "SR14Leads": 2
+      }
+    },
+    {
+      "operation": "verification",
+      "method": "R29_VERIFY.py",
+      "result": {
+        "status": "PASS",
+        "checkCount": 502,
+        "failures": 0
+      }
+    }
+  ],
+  "repairLog": [
+    {
+      "phase": "initial-check",
+      "outcome": "FAIL",
+      "detail": "210 stale compact projection refs did not resolve after R28 member-array reindexing"
+    },
+    {
+      "phase": "repair",
+      "outcome": "PASS",
+      "detail": "normalized by archive/member/occurrence/bytes/SHA; original reported ref retained separately"
+    },
+    {
+      "phase": "final-check",
+      "outcome": "PASS",
+      "detail": "all 330 member indices, 27 obligations and 0 transport refs unresolved"
+    }
+  ],
+  "limits": [
+    "No full native extraction rerun; no runtime, binary, gameplay or external guide access."
+  ]
+}
