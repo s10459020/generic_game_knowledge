@@ -1,4 +1,13 @@
 # GGK｜ACTIVE handoff update
+## Current — returned (T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27)
+- Fixed REQUEST `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/REQUEST.md` @ `fa10fc76d3a38f098b0426dc0b890fe23b9cdae2`, blob `be1d6f0ac09d5a5904ec786d8e9258643a0d3f89`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/return/INDEX.json`.
+- Return commit `7105d6b57776f870bd394695d3afc9e92ff2a395`; remote INDEX blob `3da80552c13b16b7a6128e5b98792a524a6ef50d`; remote readback: 15/15 JSON files parsed and normalized content matched the local payload; branch head confirmed at the same commit.
+- A: 26 named Source obligations recorded per ID. Current bounded capability check did not resolve an authorized native packs root; reused evidence is explicitly historic projection only, with no source-exhaustion claim.
+- B: new candidate-only R4 repair contribution with 14 records, 4 typed `app.demand`, 4 `analyze.gap`, actual fixed-projection bounded search, repaired question/result links, fixed-schema PASS and six negative tests PASS.
+- C: sanitized successor logs and outgoing scan PASS; no new absolute path/private path/restricted original was published. Historical R26/R4 raw-log disclosure remains historical and was not erased.
+- D: independent gate remains pending; same-context R27 engineering is not an independent-AI pass. No canonical admission, gameplay/runtime observation, permission extension or framework release.
+
+## Previous ACTIVE history
 
 ## Current — ready (T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27)
 - Fixed REQUEST `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/REQUEST.md` @ `fa10fc76d3a38f098b0426dc0b890fe23b9cdae2`, blob `be1d6f0ac09d5a5904ec786d8e9258643a0d3f89`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/return/INDEX.json`.
