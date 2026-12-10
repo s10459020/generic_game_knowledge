@@ -1,0 +1,186 @@
+{
+  "schema": "ggk.research.candidate.production-evidence-sufficiency",
+  "scope": "RiftBreaker, bounded static projection reuse; noncanonical",
+  "date": "2026-12-10",
+  "pins": [
+    {
+      "path": "handoffs/T04/ENERGY-COLLAB-R1/return/R2_OBSERVATIONS.json",
+      "ref": "5d7b4f3d2c3135761538f82f1ec75ef892ad2ad4",
+      "blob": "925e4f9447d78effe6683078ae7d4a82bd67415e"
+    },
+    {
+      "path": "handoffs/T04/G01-CONSTRUCTION/return/G01_R2_EVIDENCE.json",
+      "ref": "d4986086c6d3df52ecdf8a6da7389c37d50dfba6",
+      "blob": "c188879f030e2816d59b6ec649ffd3c02884fbaf"
+    },
+    {
+      "path": "handoffs/T20/STOCK-FLOW-SEMANTICS-R20/return/SOURCE_EVIDENCE.json",
+      "ref": "df5e9a3fff3e98bbd1558288c5e1352ad4a3260f",
+      "blob": "4783cb3091c6f328899d11fc61fb5f3a05f49fc2"
+    },
+    {
+      "path": "handoffs/T20/STOCK-FLOW-SEMANTICS-R20/return/SEMANTIC_BOUNDARIES.json",
+      "ref": "df5e9a3fff3e98bbd1558288c5e1352ad4a3260f",
+      "blob": "7ba2a5fce82f86dfabb7cea9e901cfc3c709dc8f"
+    },
+    {
+      "path": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/BUILDINGS_01.json",
+      "ref": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+      "blob": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+      "qualification": "previous-turn fixed read, not reread this turn"
+    }
+  ],
+  "checks": {
+    "energyConstructionSnapshotEqual": true,
+    "distinctRiftPredicateNames": true,
+    "objectiveFinishedByBlueprint": true,
+    "objectiveFinishedByName": true,
+    "objectiveSuccessCall": true,
+    "paymentUnresolved": true,
+    "sixGeneratorStorageEqualLiteral": true,
+    "threePureStorageWithoutConverter": true,
+    "threeConverterWithoutStorage": true,
+    "energyItemInitialAmount": true,
+    "itemCreditCallSeparate": true,
+    "rateNotQualified": true,
+    "storageNotGlobal": true
+  },
+  "method": "Fetch fixed JSON projections; inspect selected static references by source ID and line; filter R20 projections by converter and storage presence; compare same-resource literal values, without inferring rates; classify goal-specific obligations conservatively. 13/13 bounded structural checks, not independent native or runtime verification.",
+  "counts": {
+    "projections": 40,
+    "converters": 21,
+    "energyGenerators": 6,
+    "pureEnergyStorage": 3,
+    "converterWithoutStorage": 3
+  },
+  "generatorOutputAndStorageTokens": {
+    "gas": [
+      500,
+      750,
+      1000
+    ],
+    "plantBiomass": [
+      100,
+      150,
+      200
+    ],
+    "resetIntervalToken": "0.5"
+  },
+  "energyStorageTokens": [
+    10000,
+    20000,
+    40000
+  ],
+  "evidenceSelections": {
+    "distinctPredicates": [
+      "R2 consumer_references.RIFT_STATION hits line 72",
+      "R2 consumer_references.MEGA_RIFT hits line 133"
+    ],
+    "finishedObjective": [
+      "G01 O08 context.objective lines 57,61,71,75,91"
+    ],
+    "payment": "G01 O07 unresolved",
+    "itemCredit": [
+      "R20 resource_energy.ent ResourceComponent lines 5-9",
+      "R20 resource_giver.lua selected lines 68,77"
+    ],
+    "boundary": "R20 SEMANTIC_BOUNDARIES not_qualified"
+  },
+  "obligations": {
+    "identity": "supported_declaration",
+    "declared_cost": "supported_declaration",
+    "declared_io": "supported_declaration",
+    "initial": "assumed",
+    "effective_variant": "unknown",
+    "access": "partial",
+    "placement": "partial",
+    "payment": "unknown",
+    "completion": "partial",
+    "activation": "unknown",
+    "supply": "unknown",
+    "cycle": "unknown",
+    "credit": "unknown",
+    "finite_site": "unknown",
+    "sustain": "unknown"
+  },
+  "goalSets": {
+    "declaration": [
+      "identity",
+      "declared_cost",
+      "declared_io"
+    ],
+    "construction": [
+      "identity",
+      "declared_cost",
+      "initial",
+      "effective_variant",
+      "access",
+      "placement",
+      "payment",
+      "completion"
+    ],
+    "firstCredit": [
+      "identity",
+      "declared_cost",
+      "declared_io",
+      "initial",
+      "effective_variant",
+      "access",
+      "placement",
+      "payment",
+      "completion",
+      "activation",
+      "supply",
+      "cycle",
+      "credit"
+    ],
+    "finiteRepeat": [
+      "identity",
+      "declared_cost",
+      "declared_io",
+      "initial",
+      "effective_variant",
+      "access",
+      "placement",
+      "payment",
+      "completion",
+      "activation",
+      "supply",
+      "cycle",
+      "credit",
+      "finite_site"
+    ],
+    "sustained": [
+      "identity",
+      "declared_cost",
+      "declared_io",
+      "initial",
+      "effective_variant",
+      "access",
+      "placement",
+      "payment",
+      "completion",
+      "activation",
+      "supply",
+      "cycle",
+      "credit",
+      "finite_site",
+      "sustain"
+    ]
+  },
+  "result": "Declaration-only question supported; actual construction and production Guide insufficient_evidence, previous arithmetic witness conditional only. A goal-specific conditional may assume initial scenario without promoting it to truth. No exact timing necessary for a deadline-free goal if effective liveness can be proven independently. Finite site and sustained obligation mean sufficiency of required inputs over the relevant horizon, not mandatory depletion formula for every case.",
+  "engineering": {
+    "activeBlob": "abfb8a9dde8885554069baa4a6140e6588df57cc",
+    "requestRef": "81c838dfc19013aa29863dd12048dc90c1ff9792",
+    "requestBlob": "8a63d58ac6125b614f8cbba5e770225f3f25d4ed",
+    "returnBranch": "handoff/arc-06",
+    "returnIndex": "handoffs/T21/R6-INDEPENDENT-CANDIDATE-CONSUMPTION-R26/return/INDEX.json",
+    "returnRead": "HTTP 404; no conclusion on execution"
+  },
+  "limits": [
+    "No new local acquisition, engine execution, independent new AI, native semantic closure, formal R3 admission or progress changes.",
+    "Goal obligations are selected research candidates, not required universal fields or progress units.",
+    "No effective unit, payment, resource credit, build completion, placement or sustained behavior established.",
+    "Public artifact contains only derived factual summaries and references to prior fixed projections."
+  ]
+}
