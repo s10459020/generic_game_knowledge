@@ -1,0 +1,55 @@
+{
+  "schema": "ggk.gd06.r29-receipt-repair.v1",
+  "status": "PASS_WITH_REPAIR_RECORDED",
+  "scope": "R29 candidate evidence receipt only",
+  "remoteBasis": {
+    "branch": "handoff/arc-06",
+    "finalHead": "9cb53a21afe9faca0ccda4443379b830e7a44bc1",
+    "parentHead": "82adcb1294d2941220af29197452dc08178adca9",
+    "finalCommitChangedOnly": [
+      "handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/INDEX.json",
+      "handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/R29_OUTGOING_SCAN.json",
+      "handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/R29_READBACK.json"
+    ],
+    "remoteTreeFileCount": 140,
+    "indexReturnFileCount": 139,
+    "indexSelfExclusion": "INDEX.json is the 140th tree file and is intentionally absent from its own returnFiles list"
+  },
+  "preRepairFindings": [
+    {
+      "id": "R29-READBACK-HEAD-MISMATCH",
+      "finding": "R29_READBACK.verifiedCommit and INDEX.readback.verifiedCommit point to the parent 82ad commit while the branch head is 9cb.",
+      "classification": "stale final-readback metadata; not evidence payload corruption"
+    },
+    {
+      "id": "R29-LANE-CONFLATION",
+      "finding": "Ten exact targeted research-tree windows are not members of the 330-record transport lane.",
+      "classification": "targeted-only receipt; not a dangling transport reference"
+    }
+  ],
+  "repairAppliedByGD06": {
+    "metadata": "Use the final branch head and commit diff as the receipt anchor; preserve historical R29 files unchanged.",
+    "lanes": "Validate transport and targeted lanes independently, and join only by exact identity or targetGroup.",
+    "transportExactTargetCount": 8,
+    "targetedOnlyTargetCount": 10,
+    "unresolvedTransportRefs": []
+  },
+  "finalReadbackEvidence": {
+    "treeCountPass": true,
+    "indexPayloadCoveragePass": true,
+    "finalChangedFilesFetched": {
+      "INDEX.json": "8ba6cdc5f18381f7cbf6e1c821498d4a1fb42516",
+      "R29_OUTGOING_SCAN.json": "1b5bd7b67d7971613d7bf6b1a9af3b97e6f07568",
+      "R29_READBACK.json": "6ce2a743df81dc7fbdd0e56f6dc6b7a9a6991cec"
+    },
+    "inheritedPayloadsUnchangedByFinalCommit": 137,
+    "result": "final tree is closed at 140 files; historical R29 readback metadata discrepancy is explicitly retained and repaired in the GD-06 receiver layer"
+  },
+  "limits": [
+    "No raw originals or private paths.",
+    "No gameplay/runtime observation.",
+    "No semantic finalization, independent-AI acceptance, or canonical admission.",
+    "Scores are receiver heuristics, not game-mechanism truth."
+  ]
+}
+
