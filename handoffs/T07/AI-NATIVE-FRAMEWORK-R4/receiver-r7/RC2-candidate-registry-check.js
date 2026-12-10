@@ -25,6 +25,69 @@ const pins=[
     "blob": "418c08c2a7ba8db280d4453db089bee22afbcbd2"
   }
 ];
+function integrateProof(arr,D,valid,unval,canonical,eq,clone){
+ const records=clone(arr),ref=r=>({scope:r.scope,id:r.id,revision:r.revision}),key=x=>canonical([x.scope,x.id,x.revision]),idx=new Map(records.map(r=>[key(ref(r)),r]));
+ const requirement=r=>({tag:"leaf",ref:ref(r),assertion:{projection:"complete_content"},semanticLevel:r.semanticLevel,qualification:r.semanticLevel==="native_observation"?"observed":"supported",context:r.context,coverageNeed:{profile:"selected-complete-projection"}});
+ const all=children=>({tag:"all",children}),any=children=>({tag:"any",children,completeness:{tag:"unknown",reason:"Existence query, no exhaustive negative coverage established"}});
+ // An explicit conservative proof proposal for exact record content, not an implicit rule over all trace/evidence links.
+ for(const r of records){const needs=[...new Map(r.inputs.filter(x=>x.tag==="record"&&x.purpose==="derivation").map(x=>[key(x.ref),x.ref])).values()];if(needs.length)r.support=all(needs.map(x=>requirement(idx.get(key(x)))));}
+ const relations=records.filter(r=>r.kind==="game.relationship"),observations=records.filter(r=>r.kind==="analyze.observation");
+ // Literal existential projection: an observation containing an exact token is sufficient for this named query,
+ // NOT for the full multi-witness identity record or its prior admission.
+ function tokenQuery(token){
+  return any(observations.flatMap(o=>{const rows=unval(o.content.nativeToken),indices=rows.flatMap((r,i)=>r.resource===token?[i]:[]);if(!indices.length)return [];return [{...requirement(o),assertion:{projection:"native_resource_token_exists",token,indices},coverageNeed:{profile:"named-literal-existence"}}]}))
+ }
+ function projectionMatches(p,r){
+  if(eq(p.assertion,{projection:"complete_content"}))return eq(p.coverageNeed,{profile:"selected-complete-projection"});
+  if(p.assertion.projection!=="native_resource_token_exists"||r.kind!=="analyze.observation"||!eq(p.coverageNeed,{profile:"named-literal-existence"}))return false;
+  const rows=unval(r.content.nativeToken),inds=rows.flatMap((x,i)=>x.resource===p.assertion.token?[i]:[]);
+  return inds.length>0&&eq(inds,p.assertion.indices);
+ }
+ function evaluate(p,ledger,active=new Set()){
+  if(!valid(p,D.proofExpr))return "invalid";
+  if(p.tag==="unknown")return "open";
+  if(p.tag==="leaf"){
+   const k=key(p.ref),r=idx.get(k),ad=ledger.get(k);
+   if(!r||!ad||ad.admission!=="accepted"||ad.qualification!==p.qualification||p.semanticLevel!==r.semanticLevel||!eq(p.context,r.context)||!projectionMatches(p,r)||active.has(k))return "open";
+   if(ad.defeater)return "conflict";
+   if(r.support.tag==="unknown")return ad.independentRootReview===true?"supported":"open";
+   return evaluate(r.support,ledger,new Set([...active,k]));
+  }
+  const s=p.children.map(x=>evaluate(x,ledger,active));
+  if(s.includes("invalid"))return "invalid";
+  if(p.tag==="all")return s.includes("conflict")?"conflict":s.includes("refuted")?"refuted":s.every(x=>x==="supported")?"supported":"open";
+  if(s.includes("supported"))return "supported";if(s.includes("conflict"))return "conflict";
+  return s.every(x=>x==="refuted")&&p.completeness.tag==="proved"&&evaluate(p.completeness.proof,ledger,active)==="supported"?"refuted":"open";
+ }
+ const actual=new Map(); // No receiver-admitted RC2 records exist in this candidate exchange.
+ const synthetic=new Map(records.map(r=>[key(ref(r)),{admission:"accepted",qualification:requirement(r).qualification,independentRootReview:true}]));
+ const status=ledger=>relations.map(r=>evaluate(requirement(r),ledger)),base=status(synthetic),actualStatus=status(actual);
+ const k00=relations.find(r=>r.id.endsWith(":K00")),obs=idx.get(key(k00.content.group.ref));
+ const one=new Map(synthetic);one.delete(key(ref(obs)));
+ const allEnergy=new Map(synthetic);for(const o of observations.filter(o=>unval(o.content.nativeToken).some(x=>x.resource==="energy")))allEnergy.delete(key(ref(o)));
+ const def=new Map(synthetic);def.delete(key(k00.content.definitionRef));
+ const claim=new Map(synthetic);claim.set(key(k00.content.analysisClaimRef),{...claim.get(key(k00.content.analysisClaimRef)),defeater:true});
+ const unreviewed=new Map(synthetic);for(const [k,v] of unreviewed)unreviewed.set(k,{...v,independentRootReview:false});
+ const tq=tokenQuery("energy"),wrong=clone(tq.children[0]);wrong.assertion.indices=[999];
+ const trace=clone(k00);trace.inputs.push({tag:"record",ref:{scope:"fixture",id:"withdrawn-trace",revision:"r1"},purpose:"trace"});
+ const checks={
+ embeddedSupportSchema:records.every(r=>valid(r,D.record)),
+ candidatesUnadmitted:records.every(r=>r.qualification==="candidate")&&actualStatus.every(s=>s==="open"),
+ syntheticGroundedSeven:base.every(s=>s==="supported"),
+ rootReviewRequired:status(unreviewed).every(s=>s==="open"),
+ fullProjectionWithdrawal:status(one).includes("open"),
+ namedTokenAlternative:evaluate(tq,one)==="supported",
+ allTokenWitnessesOpen:evaluate(tq,allEnergy)==="open",
+ actualTokenOpen:evaluate(tq,actual)==="open",
+ sharedDefinitionOpen:status(def).every(s=>s==="open"),
+ defeaterBlocksSpecific:status(claim)[relations.indexOf(k00)]==="conflict",
+ wrongProjectionOpen:evaluate(wrong,synthetic)==="open",
+ traceNotInProof:eq(trace.support,k00.support),
+ wrongSemanticLevelOpen:evaluate({...requirement(obs),semanticLevel:"effective"},synthetic)==="open",
+ exactRevisionRequired:evaluate({...requirement(obs),ref:{...ref(obs),revision:"wrong"}},synthetic)==="open",
+ candidateSupportRoundtrip:eq(JSON.parse(JSON.stringify(records)),records)};
+ return {counts:{records:records.length,explicitProofProposals:records.filter(r=>r.support.tag!=="unknown").length,unknownRootProofs:records.filter(r=>r.support.tag==="unknown").length,actualSupported:actualStatus.filter(s=>s==="supported").length,syntheticSupported:base.filter(s=>s==="supported").length,syntheticAfterOneWithdrawal:status(one).filter(s=>s==="supported").length,namedTokenWitnesses:tq.children.length},checks,limits:["Integrated support expressions on selected RC2 candidates. No actual RC2 admission ledger; actual proofs open.","Synthetic ledger tests evaluator, not game truth or independent adjudication. Conservative complete-content proof proposal uses all explicit core derivation dependencies; does not assert minimal necessary evidence.","Named literal existence query uses OR across exact observation row matches; does not re-admit an entire multi-witness identity/claim record after withdrawal.","Applicable defeater flag is synthetic external input, no automated contradiction discovery or full rule applicability. Trace test verifies proof expression unchanged, not real repository mutation."]};
+}
 function check(data,pins){
  const D=data.schema.$defs,canonical=x=>JSON.stringify(x,(_,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v),eq=(a,b)=>canonical(a)===canonical(b),obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x),clone=x=>JSON.parse(JSON.stringify(x));
  function valid(x,s,d=0){if(d>120)return false;if(s.$ref)return valid(x,D[s.$ref.split("/").at(-1)],d+1);if(s.oneOf)return s.oneOf.filter(a=>valid(x,a,d+1)).length===1;if(s.enum&&!s.enum.some(a=>eq(a,x)))return false;if(s.type&&!({object:obj(x),array:Array.isArray(x),string:typeof x==="string",integer:Number.isSafeInteger(x),boolean:typeof x==="boolean",null:x===null})[s.type])return false;if(s.minLength!==undefined&&x.length<s.minLength||s.minItems!==undefined&&x.length<s.minItems||s.maxItems!==undefined&&x.length>s.maxItems||s.minimum!==undefined&&x<s.minimum||s.pattern&&!new RegExp(s.pattern).test(x))return false;if(s.required&&!s.required.every(k=>Object.hasOwn(x,k)))return false;if(s.additionalProperties===false&&Object.keys(x).some(k=>!Object.hasOwn(s.properties,k)))return false;if(s.properties&&!Object.entries(s.properties).every(([k,t])=>!Object.hasOwn(x,k)||valid(x[k],t,d+1)))return false;if(s.items&&!x.every(v=>valid(v,s.items,d+1)))return false;return true}
@@ -103,6 +166,6 @@ function check(data,pins){
  const arr=[...records.values()],errors=arr.flatMap(r=>verify(r).map(e=>({id:r.id,error:e}))),shape=arr.filter(r=>valid(r,D.record)).length;
  const relations=arr.filter(r=>r.kind==="game.relationship"),r=relations[0],mutate=f=>{const v=clone(r);f(v);return verify(v)};
  const checks={selectedAll:arr.length===selected.length,allSchema:shape===arr.length,allCrossRefs:errors.length===0,allCandidate:arr.every(r=>r.qualification==="candidate"&&r.support.tag==="unknown"),sevenRelations:relations.length===7,roundtrip:eq(JSON.parse(JSON.stringify(arr)),arr),wrongRole:mutate(v=>v.content.participants[1].binding.ref=v.content.participants[0].binding.ref).includes("role-type"),wrongRevision:mutate(v=>v.content.definitionRef.revision="bad").some(x=>x.startsWith("ref:")),claimProjection:mutate(v=>v.content.presence="unobserved").includes("claim-projection"),wrongRoleDefinition:mutate(v=>v.content.participants[1].roleRef.definitionRef=v.content.participants[0].binding.ref).includes("role-type")};
- return {counts:{records:arr.length,shape,byKind:arr.reduce((a,r)=>(a[r.kind]=(a[r.kind]??0)+1,a),{})},checks,errors:errors.slice(0,15),limits:["Selected historical candidate registry only, not all 23 kinds or full R3 migration. Fixed R3 records mapped explicitly and retained by pin. Opaque rule and grouped native token representations not a full semantic Definition.","All records are candidate with unknown support; source record access is reuse of prior legal projections, not new native acquisition. No actual R4 admission or effective game proof.","Cross-record checks cover selected converter/resource profiles, not general type expression or proof semantics. Schema checker covers emitted subset, not independent standard validator." ]};
+ const integrated=integrateProof(arr,D,valid,unval,canonical,eq,clone);Object.assign(checks,integrated.checks);return {integrated,counts:{records:arr.length,shape,byKind:arr.reduce((a,r)=>(a[r.kind]=(a[r.kind]??0)+1,a),{})},checks,errors:errors.slice(0,15),limits:["Selected historical candidate registry only, not all 23 kinds or full R3 migration. Fixed R3 records mapped explicitly and retained by pin. Opaque rule and grouped native token representations not a full semantic Definition.","All records are candidate with unknown support; source record access is reuse of prior legal projections, not new native acquisition. No actual R4 admission or effective game proof.","Cross-record checks cover selected converter/resource profiles, not general type expression or proof semantics. Schema checker covers emitted subset, not independent standard validator." ]};
 }
 const fs=require('fs'),crypto=require('crypto');const data=Object.fromEntries(pins.map((p,i)=>{const b=fs.readFileSync(process.argv[i+2]);if(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==p.blob)throw Error('pin '+p.id);return [p.id,JSON.parse(b.toString('utf8'))]}));const r=check(data,pins);console.log(JSON.stringify(r,null,2));if(!Object.values(r.checks).every(Boolean))process.exitCode=1;
