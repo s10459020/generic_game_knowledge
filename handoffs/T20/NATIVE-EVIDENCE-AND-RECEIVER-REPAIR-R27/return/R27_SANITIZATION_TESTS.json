@@ -1,0 +1,27 @@
+{
+  "fixtures": [
+    {
+      "class": "absolute",
+      "name": "windows_absolute_fixture",
+      "shouldFlag": true
+    },
+    {
+      "class": "unc",
+      "name": "unc_fixture",
+      "shouldFlag": true
+    },
+    {
+      "class": "posix_absolute",
+      "name": "posix_home_fixture",
+      "shouldFlag": true
+    },
+    {
+      "class": "relative",
+      "name": "relative_logical_reference",
+      "shouldFlag": false
+    }
+  ],
+  "redaction": "absolute paths, UNC paths and private workspace identifiers are represented only by fixture class; no real path is copied into outgoing files",
+  "schema": "ggk.r27.c.sanitization-tests",
+  "status": "PASS"
+}

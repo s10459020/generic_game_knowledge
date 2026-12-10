@@ -1,0 +1,75 @@
+{
+  "delivery": "T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27",
+  "events": [
+    {
+      "evidence": "R27_INPUT_CONTEXT.json",
+      "operation": "read_remote_authority",
+      "origin": "direct_observation",
+      "outcome": "pass",
+      "phase": "preflight",
+      "seq": 1
+    },
+    {
+      "evidence": "A_SOURCE_OBLIGATIONS.json",
+      "operation": "bounded_source_capability_check",
+      "origin": "direct_observation",
+      "outcome": "access/capability limited",
+      "phase": "A",
+      "seq": 2
+    },
+    {
+      "evidence": "B_BOUNDED_SEARCH.json",
+      "operation": "bounded_fixed_projection_search",
+      "origin": "direct_observation",
+      "outcome": "pass",
+      "phase": "B",
+      "seq": 3
+    },
+    {
+      "evidence": "R27_B_SCHEMA_VALIDATION.json",
+      "operation": "r4_typed_demand_repair_and_validation",
+      "origin": "direct_observation",
+      "outcome": "PASS",
+      "phase": "B",
+      "seq": 4
+    },
+    {
+      "evidence": "R27_B_TYPED_TESTS.json",
+      "operation": "negative_tests",
+      "origin": "direct_observation",
+      "outcome": "PASS",
+      "phase": "B",
+      "seq": 5
+    },
+    {
+      "evidence": "R27_SANITIZATION_TESTS.json",
+      "operation": "sanitization_fixtures",
+      "origin": "direct_observation",
+      "outcome": "pass",
+      "phase": "C",
+      "seq": 6
+    },
+    {
+      "evidence": "D_INDEPENDENT_GATE.json",
+      "operation": "fresh_context_gate",
+      "origin": "direct_observation",
+      "outcome": "pending",
+      "phase": "D",
+      "seq": 7
+    },
+    {
+      "evidence": "R27_EXECUTION.json",
+      "operation": "bounded_checkpoint",
+      "origin": "direct_observation",
+      "outcome": "pass",
+      "phase": "stop",
+      "seq": 8
+    }
+  ],
+  "redaction": {
+    "absolutePaths": "not copied",
+    "oldHistory": "not rewritten",
+    "restrictedOriginals": "not published"
+  },
+  "schema": "ggk.r27.raw-run-sanitized"
+}

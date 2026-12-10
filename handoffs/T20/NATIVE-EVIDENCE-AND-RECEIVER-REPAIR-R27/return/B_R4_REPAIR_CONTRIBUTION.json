@@ -1,0 +1,2229 @@
+{
+  "baseManifestRef": {
+    "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+    "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+    "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+    "selector": "rows[0..11] stored-order selection"
+  },
+  "changes": [
+    {
+      "domain": "source",
+      "kind": "source.definition",
+      "record": {
+        "content": {
+          "accessBoundary": {
+            "rawOriginals": "withheld",
+            "rows": "first 12 only",
+            "runtime": "forbidden"
+          },
+          "allowedOperations": [
+            "read fixed selected rows",
+            "bounded keyword search",
+            "record provenance"
+          ],
+          "locatorScheme": {
+            "kind": "relative repository path plus stored-order row selector"
+          },
+          "qualificationBasis": {
+            "basis": "fixed source projection pinned by commit/blob/digest",
+            "directNativeRead": false
+          },
+          "sourceType": "saved cross-family JSON projection"
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "native_declaration"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "Fixed public projection only; native original is not available in this run."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "id": "r27:def:fixed-items-upgrades-projection",
+        "inputs": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "kind": "source.definition",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "native_declaration",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "source",
+      "kind": "source.definition",
+      "record": {
+        "content": {
+          "accessBoundary": {
+            "input": "first 12 stored-order rows",
+            "output": "projection-level search facts only"
+          },
+          "allowedOperations": [
+            "parse",
+            "walk",
+            "match",
+            "count",
+            "preserve unresolved"
+          ],
+          "locatorScheme": {
+            "kind": "JSON path"
+          },
+          "qualificationBasis": {
+            "observed": "R27 runner executed against fixed projection"
+          },
+          "sourceType": "local bounded JSON search method"
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "local_expression"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "Search method does not establish game semantics."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "id": "r27:def:bounded-projection-search",
+        "inputs": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "kind": "source.definition",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "local_expression",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "source",
+      "kind": "source.snapshot",
+      "record": {
+        "content": {
+          "accessStatus": "reused_fixed_projection_only; current authorized native root unavailable",
+          "gameVersion": {
+            "tag": "literal",
+            "type": "string",
+            "value": "historical projection; current build not revalidated"
+          },
+          "identityEvidence": {
+            "blob": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+            "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+            "selector": "rows[0..11]"
+          },
+          "sourceDefinitionRef": {
+            "id": "r27:def:fixed-items-upgrades-projection",
+            "revision": "r27-repair-1",
+            "scope": "riftbreaker"
+          },
+          "sourceRevision": {
+            "tag": "literal",
+            "type": "string",
+            "value": "8e022e161cedb566fa3b1a1a910c34afb23093e0"
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "native_declaration"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [],
+          "limits": [
+            "Snapshot is a saved projection, not a fresh native archive snapshot."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "id": "r27:source:fixed-items-upgrades-snapshot",
+        "inputs": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "kind": "source.snapshot",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "native_declaration",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "source",
+      "kind": "source.search",
+      "record": {
+        "content": {
+          "coverageBound": {
+            "keywordCategories": [
+              "holder_inventory",
+              "acquisition_transfer",
+              "quantity_state",
+              "applicability"
+            ],
+            "rows": 12,
+            "selection": "first 12 stored order",
+            "totalRowsDeclaredByInput": 684
+          },
+          "hits": [
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][0].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][0].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][1].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][1].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][2].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][2].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][3].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][3].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][4].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][4].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][5].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][5].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][6].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][6].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][7].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][7].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][8].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][8].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][9].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][9].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][10].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][10].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][11].definition.inventory.description",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            },
+            {
+              "category": "holder_inventory",
+              "path": "rows[0..11][11].definition.inventory.name",
+              "terms": [
+                "inventory"
+              ],
+              "valueClass": "string"
+            }
+          ],
+          "limits": [
+            "Projection provenance and literal inventory labels do not establish holder, transfer, quantity/state or effective applicability."
+          ],
+          "methodRef": {
+            "methodId": "r27-local-json-path-keyword-search",
+            "revision": "r27-repair-1",
+            "sourceDefinitionRef": {
+              "id": "r27:def:bounded-projection-search",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          },
+          "scopeSelector": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "fixed projection rows[0..11]"
+            },
+            "definitionPattern": {
+              "namedDemand": "fixed projection rows[0..11]"
+            },
+            "expectedKind": "source.snapshot",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "snapshotRef": {
+            "id": "r27:source:fixed-items-upgrades-snapshot",
+            "revision": "r27-repair-1",
+            "scope": "riftbreaker"
+          },
+          "unsearched": {
+            "engine": true,
+            "nativeMembers": true,
+            "rows": "12..683",
+            "runtime": true
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "local_expression"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Search is bounded to first 12 saved rows; a hit is not proof of the demanded relation."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "id": "r27:search:holder-acquisition-quantity-applicability",
+        "inputs": [
+          {
+            "purpose": "provenance",
+            "ref": {
+              "id": "r27:source:fixed-items-upgrades-snapshot",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "kind": "source.search",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "local_expression",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.demand",
+      "record": {
+        "content": {
+          "derivations": [
+            {
+              "kind": "bounded_search",
+              "scope": "rows[0..11]",
+              "searchRef": {
+                "id": "r27:search:holder-acquisition-quantity-applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              }
+            }
+          ],
+          "goalRefs": [],
+          "knownRefs": [
+            {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "missing": [
+            {
+              "context": {
+                "applicability": {
+                  "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                  "scope": "riftbreaker",
+                  "semanticLevel": "application"
+                },
+                "snapshot": {
+                  "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                  "tag": "common"
+                }
+              },
+              "coverageNeed": {
+                "bounded": true,
+                "required": "holder identity and a relation connecting the item to usable inventory"
+              },
+              "definitionPattern": {
+                "namedDemand": "holder identity and a relation connecting the item to usable inventory"
+              },
+              "expectedKind": "analyze.gap",
+              "predicate": {
+                "reason": "No effective predicate is asserted from the fixed projection.",
+                "tag": "unknown",
+                "version": "r4-core-1"
+              },
+              "roleBindings": {},
+              "scope": "riftbreaker",
+              "semanticNeed": "application"
+            }
+          ],
+          "origin": {
+            "questionRef": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "question"
+          },
+          "reason": "R27 repair preserves the named unresolved demand: holder/inventory relation.",
+          "requiredKnowledge": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "holder identity and a relation connecting the item to usable inventory"
+            },
+            "definitionPattern": {
+              "namedDemand": "holder identity and a relation connecting the item to usable inventory"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "statusDetail": "open",
+          "sufficiencyCondition": {
+            "reason": "A source-visible proof of holder/inventory relation is required; the fixed projection is insufficient.",
+            "tag": "unknown"
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Demand remains open because the bounded projection does not prove the required relation."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:demand:holder-inventory",
+        "inputs": [
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "app.demand",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "analyze",
+      "kind": "analyze.gap",
+      "record": {
+        "content": {
+          "attemptedMethods": [
+            {
+              "method": "r27-local-json-path-keyword-search",
+              "outcome": "partial",
+              "scope": "fixed rows[0..11]"
+            }
+          ],
+          "demand": {
+            "ref": {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "ref"
+          },
+          "missingKnowledgeOrSource": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "holder identity and a relation connecting the item to usable inventory"
+            },
+            "definitionPattern": {
+              "namedDemand": "holder identity and a relation connecting the item to usable inventory"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "nextEvidenceOrStopCondition": {
+            "required": "holder identity and a relation connecting the item to usable inventory",
+            "stopCondition": "keep open until authorized native parent/relationship evidence is read"
+          },
+          "reason": "No sufficient proof of holder/inventory relation was available within the allowed fixed projection."
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "This is a recorded unresolved gap, not a negative proof."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:gap:holder-inventory",
+        "inputs": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "analyze.gap",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.demand",
+      "record": {
+        "content": {
+          "derivations": [
+            {
+              "kind": "bounded_search",
+              "scope": "rows[0..11]",
+              "searchRef": {
+                "id": "r27:search:holder-acquisition-quantity-applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              }
+            }
+          ],
+          "goalRefs": [],
+          "knownRefs": [
+            {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "missing": [
+            {
+              "context": {
+                "applicability": {
+                  "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                  "scope": "riftbreaker",
+                  "semanticLevel": "application"
+                },
+                "snapshot": {
+                  "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                  "tag": "common"
+                }
+              },
+              "coverageNeed": {
+                "bounded": true,
+                "required": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+              },
+              "definitionPattern": {
+                "namedDemand": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+              },
+              "expectedKind": "analyze.gap",
+              "predicate": {
+                "reason": "No effective predicate is asserted from the fixed projection.",
+                "tag": "unknown",
+                "version": "r4-core-1"
+              },
+              "roleBindings": {},
+              "scope": "riftbreaker",
+              "semanticNeed": "application"
+            }
+          ],
+          "origin": {
+            "questionRef": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "question"
+          },
+          "reason": "R27 repair preserves the named unresolved demand: acquisition or transfer mechanism.",
+          "requiredKnowledge": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+            },
+            "definitionPattern": {
+              "namedDemand": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "statusDetail": "open",
+          "sufficiencyCondition": {
+            "reason": "A source-visible proof of acquisition or transfer mechanism is required; the fixed projection is insufficient.",
+            "tag": "unknown"
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Demand remains open because the bounded projection does not prove the required relation."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:demand:acquisition-transfer",
+        "inputs": [
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "app.demand",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "analyze",
+      "kind": "analyze.gap",
+      "record": {
+        "content": {
+          "attemptedMethods": [
+            {
+              "method": "r27-local-json-path-keyword-search",
+              "outcome": "partial",
+              "scope": "fixed rows[0..11]"
+            }
+          ],
+          "demand": {
+            "ref": {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "ref"
+          },
+          "missingKnowledgeOrSource": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+            },
+            "definitionPattern": {
+              "namedDemand": "a source-visible acquisition, transfer, grant, pickup or equip mechanism"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "nextEvidenceOrStopCondition": {
+            "required": "a source-visible acquisition, transfer, grant, pickup or equip mechanism",
+            "stopCondition": "keep open until authorized native parent/relationship evidence is read"
+          },
+          "reason": "No sufficient proof of acquisition or transfer mechanism was available within the allowed fixed projection."
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "This is a recorded unresolved gap, not a negative proof."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:gap:acquisition-transfer",
+        "inputs": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "analyze.gap",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.demand",
+      "record": {
+        "content": {
+          "derivations": [
+            {
+              "kind": "bounded_search",
+              "scope": "rows[0..11]",
+              "searchRef": {
+                "id": "r27:search:holder-acquisition-quantity-applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              }
+            }
+          ],
+          "goalRefs": [],
+          "knownRefs": [
+            {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "missing": [
+            {
+              "context": {
+                "applicability": {
+                  "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                  "scope": "riftbreaker",
+                  "semanticLevel": "application"
+                },
+                "snapshot": {
+                  "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                  "tag": "common"
+                }
+              },
+              "coverageNeed": {
+                "bounded": true,
+                "required": "quantity, stack, current state or successful state transition evidence"
+              },
+              "definitionPattern": {
+                "namedDemand": "quantity, stack, current state or successful state transition evidence"
+              },
+              "expectedKind": "analyze.gap",
+              "predicate": {
+                "reason": "No effective predicate is asserted from the fixed projection.",
+                "tag": "unknown",
+                "version": "r4-core-1"
+              },
+              "roleBindings": {},
+              "scope": "riftbreaker",
+              "semanticNeed": "application"
+            }
+          ],
+          "origin": {
+            "questionRef": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "question"
+          },
+          "reason": "R27 repair preserves the named unresolved demand: quantity/state proof.",
+          "requiredKnowledge": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "quantity, stack, current state or successful state transition evidence"
+            },
+            "definitionPattern": {
+              "namedDemand": "quantity, stack, current state or successful state transition evidence"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "statusDetail": "open",
+          "sufficiencyCondition": {
+            "reason": "A source-visible proof of quantity/state proof is required; the fixed projection is insufficient.",
+            "tag": "unknown"
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Demand remains open because the bounded projection does not prove the required relation."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:demand:quantity-state",
+        "inputs": [
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "app.demand",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "analyze",
+      "kind": "analyze.gap",
+      "record": {
+        "content": {
+          "attemptedMethods": [
+            {
+              "method": "r27-local-json-path-keyword-search",
+              "outcome": "partial",
+              "scope": "fixed rows[0..11]"
+            }
+          ],
+          "demand": {
+            "ref": {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "ref"
+          },
+          "missingKnowledgeOrSource": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "quantity, stack, current state or successful state transition evidence"
+            },
+            "definitionPattern": {
+              "namedDemand": "quantity, stack, current state or successful state transition evidence"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "nextEvidenceOrStopCondition": {
+            "required": "quantity, stack, current state or successful state transition evidence",
+            "stopCondition": "keep open until authorized native parent/relationship evidence is read"
+          },
+          "reason": "No sufficient proof of quantity/state proof was available within the allowed fixed projection."
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "This is a recorded unresolved gap, not a negative proof."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:gap:quantity-state",
+        "inputs": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "analyze.gap",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.demand",
+      "record": {
+        "content": {
+          "derivations": [
+            {
+              "kind": "bounded_search",
+              "scope": "rows[0..11]",
+              "searchRef": {
+                "id": "r27:search:holder-acquisition-quantity-applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              }
+            }
+          ],
+          "goalRefs": [],
+          "knownRefs": [
+            {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "missing": [
+            {
+              "context": {
+                "applicability": {
+                  "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                  "scope": "riftbreaker",
+                  "semanticLevel": "application"
+                },
+                "snapshot": {
+                  "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                  "tag": "common"
+                }
+              },
+              "coverageNeed": {
+                "bounded": true,
+                "required": "definition resolution and applicable archive/loader/variant scope"
+              },
+              "definitionPattern": {
+                "namedDemand": "definition resolution and applicable archive/loader/variant scope"
+              },
+              "expectedKind": "analyze.gap",
+              "predicate": {
+                "reason": "No effective predicate is asserted from the fixed projection.",
+                "tag": "unknown",
+                "version": "r4-core-1"
+              },
+              "roleBindings": {},
+              "scope": "riftbreaker",
+              "semanticNeed": "application"
+            }
+          ],
+          "origin": {
+            "questionRef": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "question"
+          },
+          "reason": "R27 repair preserves the named unresolved demand: definition/applicability.",
+          "requiredKnowledge": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "definition resolution and applicable archive/loader/variant scope"
+            },
+            "definitionPattern": {
+              "namedDemand": "definition resolution and applicable archive/loader/variant scope"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "statusDetail": "open",
+          "sufficiencyCondition": {
+            "reason": "A source-visible proof of definition/applicability is required; the fixed projection is insufficient.",
+            "tag": "unknown"
+          }
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Demand remains open because the bounded projection does not prove the required relation."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:demand:applicability",
+        "inputs": [
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "app.demand",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "analyze",
+      "kind": "analyze.gap",
+      "record": {
+        "content": {
+          "attemptedMethods": [
+            {
+              "method": "r27-local-json-path-keyword-search",
+              "outcome": "partial",
+              "scope": "fixed rows[0..11]"
+            }
+          ],
+          "demand": {
+            "ref": {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "ref"
+          },
+          "missingKnowledgeOrSource": {
+            "context": {
+              "applicability": {
+                "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+                "scope": "riftbreaker",
+                "semanticLevel": "native_declaration"
+              },
+              "snapshot": {
+                "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+                "tag": "common"
+              }
+            },
+            "coverageNeed": {
+              "bounded": true,
+              "required": "definition resolution and applicable archive/loader/variant scope"
+            },
+            "definitionPattern": {
+              "namedDemand": "definition resolution and applicable archive/loader/variant scope"
+            },
+            "expectedKind": "source.search",
+            "predicate": {
+              "reason": "No effective predicate is asserted from the fixed projection.",
+              "tag": "unknown",
+              "version": "r4-core-1"
+            },
+            "roleBindings": {},
+            "scope": "riftbreaker",
+            "semanticNeed": "native_declaration"
+          },
+          "nextEvidenceOrStopCondition": {
+            "required": "definition resolution and applicable archive/loader/variant scope",
+            "stopCondition": "keep open until authorized native parent/relationship evidence is read"
+          },
+          "reason": "No sufficient proof of definition/applicability was available within the allowed fixed projection."
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "This is a recorded unresolved gap, not a negative proof."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:gap:applicability",
+        "inputs": [
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "analyze.gap",
+        "qualification": "observed",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.question",
+      "record": {
+        "content": {
+          "constraints": [],
+          "gameScopeVersions": {
+            "r27Revision": "r27-repair-1",
+            "scope": "riftbreaker",
+            "selection": "first 12 rows in stored order",
+            "sourceProjection": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json"
+          },
+          "goalRefs": [],
+          "initialState": {
+            "reason": "Holder identity, current inventory, transfer and quantities were not observed.",
+            "tag": "unknown"
+          },
+          "requiredEvidence": {
+            "required": [
+              "literal item identity",
+              "holder/inventory relation",
+              "transfer or acquisition mechanism",
+              "quantity/state proof",
+              "definition/applicability"
+            ],
+            "typedDemandRefs": [
+              {
+                "id": "r27:demand:holder-inventory",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "r27:demand:acquisition-transfer",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "r27:demand:quantity-state",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              },
+              {
+                "id": "r27:demand:applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              }
+            ]
+          },
+          "successCriteria": {
+            "bounded": "Separate literal identification from effective inventory acquisition and retain unresolved typed demands."
+          },
+          "userRequest": "Can the first stored upgrade projection row identify a selected upgrade and support a bounded Guide for putting it into a designated holder's usable inventory?"
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "Question is a repaired candidate envelope; no effective inventory answer is claimed."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:question:obtain-selected-item-repaired",
+        "inputs": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          }
+        ],
+        "kind": "app.question",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    },
+    {
+      "domain": "app",
+      "kind": "app.result",
+      "record": {
+        "content": {
+          "answerOrPolicy": {
+            "literal": {
+              "archive": "packs/00_win_data.zip",
+              "family": "items_upgrades",
+              "member": "entities/items/upgrades/energy_armor.ent",
+              "selectedName": "items/upgrades/energy_armor_advanced_item",
+              "sourceLine": 1
+            },
+            "mode": "bounded_wiki",
+            "policy": "Use the fixed row as a candidate literal identity only; do not claim holder, transfer, usable inventory, quantity, state transition or effective applicability.",
+            "searchOutcome": {
+              "actualSearch": true,
+              "partial": true,
+              "scope": "rows[0..11]"
+            }
+          },
+          "assumptions": [
+            {
+              "detail": "A designated holder and usable inventory are application goals, not observed state.",
+              "status": "hypothetical"
+            }
+          ],
+          "goalEvaluation": {
+            "applicability": "unknown",
+            "effectiveAcquisition": "unknown",
+            "literalIdentification": "partial"
+          },
+          "knowledgeRevision": "r27-repair-1",
+          "limits": [
+            "Fixed projection only; no effective inventory, transfer, quantity/state, runtime or loader proof.",
+            "R27 B/C work is same-context engineering and cannot count as independent-AI acceptance."
+          ],
+          "questionRef": {
+            "id": "r27:question:obtain-selected-item-repaired",
+            "revision": "r27-repair-1",
+            "scope": "riftbreaker"
+          },
+          "resultKind": "partial",
+          "resultMode": "wiki",
+          "unresolvedDemandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "usedKnowledgeRefs": [
+            {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "verificationRefs": [
+            {
+              "ref": {
+                "id": "r27:search:holder-acquisition-quantity-applicability",
+                "revision": "r27-repair-1",
+                "scope": "riftbreaker"
+              },
+              "tag": "record"
+            }
+          ]
+        },
+        "context": {
+          "applicability": {
+            "nativeVariant": "fixed saved ITEMS_UPGRADES_01 projection",
+            "scope": "riftbreaker",
+            "semanticLevel": "application"
+          },
+          "snapshot": {
+            "reason": "R27 same-context repair over a fixed saved projection; no runtime snapshot",
+            "tag": "common"
+          }
+        },
+        "coverage": {
+          "demandRefs": [
+            {
+              "id": "r27:demand:holder-inventory",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:acquisition-transfer",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:quantity-state",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            {
+              "id": "r27:demand:applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            }
+          ],
+          "limits": [
+            "No effective holder, transfer, quantity/state, or loader applicability proof; result remains partial."
+          ],
+          "state": "partial"
+        },
+        "evidence": [
+          {
+            "asset": {
+              "digest": "ec190e81adc628c02d9148adf07ece6b9b0ddd5d",
+              "location": "handoffs/T20/CROSS-FAMILY-WIKI-R1/return/ITEMS_UPGRADES_01.json",
+              "revision": "8e022e161cedb566fa3b1a1a910c34afb23093e0",
+              "selector": "rows[0..11] stored-order selection"
+            },
+            "purpose": "provenance",
+            "tag": "asset"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "id": "r27:result:obtain-selected-item-repaired",
+        "inputs": [
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:question:obtain-selected-item-repaired",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "consumer",
+            "ref": {
+              "id": "r27:object:energy-armor-advanced-item",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          },
+          {
+            "purpose": "trace",
+            "ref": {
+              "id": "r27:search:holder-acquisition-quantity-applicability",
+              "revision": "r27-repair-1",
+              "scope": "riftbreaker"
+            },
+            "tag": "record"
+          }
+        ],
+        "kind": "app.result",
+        "qualification": "candidate",
+        "revision": "r27-repair-1",
+        "schema": "ggk.record.r4",
+        "scope": "riftbreaker",
+        "semanticLevel": "application",
+        "status": "ok",
+        "support": {
+          "reason": "R27 preserves the distinction between observed projection, candidate records and effective game truth.",
+          "tag": "unknown"
+        }
+      },
+      "tag": "insert"
+    }
+  ],
+  "definitionRevisionRefs": [
+    {
+      "id": "r27:def:fixed-items-upgrades-projection",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:def:bounded-projection-search",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    }
+  ],
+  "executionRecordRef": {
+    "asset": {
+      "digest": null,
+      "location": "R27_EXECUTION.json",
+      "revision": "r27-repair-1",
+      "selector": "sanitized execution record"
+    },
+    "tag": "asset"
+  },
+  "frameworkRevision": "AI-Native-R4-RC2",
+  "id": "riftbreaker:contribution:r27-repair-1",
+  "schema": "ggk.contribution.r4",
+  "scope": "riftbreaker",
+  "sourceSnapshotRefs": [
+    {
+      "id": "r27:source:fixed-items-upgrades-snapshot",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    }
+  ],
+  "unresolvedRefs": [
+    {
+      "id": "r27:demand:holder-inventory",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:demand:acquisition-transfer",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:demand:quantity-state",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:demand:applicability",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:gap:holder-inventory",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:gap:acquisition-transfer",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:gap:quantity-state",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    },
+    {
+      "id": "r27:gap:applicability",
+      "revision": "r27-repair-1",
+      "scope": "riftbreaker"
+    }
+  ],
+  "verificationRefs": [
+    {
+      "asset": {
+        "digest": null,
+        "location": "R27_B_SCHEMA_VALIDATION.json",
+        "revision": "r27-repair-1",
+        "selector": "schema validation"
+      },
+      "tag": "asset"
+    },
+    {
+      "asset": {
+        "digest": null,
+        "location": "R27_B_TYPED_TESTS.json",
+        "revision": "r27-repair-1",
+        "selector": "typed and negative tests"
+      },
+      "tag": "asset"
+    }
+  ]
+}
