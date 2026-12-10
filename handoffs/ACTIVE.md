@@ -1,4 +1,12 @@
 # GGK｜ACTIVE handoff update
+
+## Current — ready (T20/T21 NATIVE-ACCESS-RECOVERY-R28)
+- Fixed REQUEST `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/REQUEST.md` @ `8f6f52b66711f9ad1400e32000a007de8fc383bb`, blob `0bf2de8d89436c9fa567ed73c693e9908c9d9cc4`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-ACCESS-RECOVERY-R28/return/INDEX.json`.
+- R27 A checked four default locations but found no authorized native root; all 26 effective source obligations remain. Recover via the historical R25 successful locator reference in the REQUEST, then authorized local Steam configuration if needed; never republish private paths. New separate SR-ITEM-ACQUIRE-R27 obligation, total 27. Resume only actual unresolved native work; no equivalent repeated searches.
+- Receiver rechecked latest R27 return @`ad6de57c7fb988b747af50bf43ecc57fe948408b`, INDEX `a491d46d0d642d37d879bf91412aba19fff8205a`: 14/14 indexed payload files byte/hash matched; changed logs add actual recovery events, A/B payload unchanged. Receiver identified dangling object references and source-search demand targets, repaired separately as 17-record candidate `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/receiver-r1/R27_RECEIVER_CONTRIBUTION.json` @ `05c7cfd40bd8a57dd30acaf2c51a91024a16772c`, blob `316efb46dae7624365fe664f75772cbbd5f7b955`. Four effective demands remain open. No independent pass or canonical admission. R27 historical returns unchanged. User-triggered only; R3 formal.
+
+## Previous ACTIVE history
+# GGK｜ACTIVE handoff update
 ## Current — returned (T20/T21 NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27)
 - Fixed REQUEST `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/REQUEST.md` @ `fa10fc76d3a38f098b0426dc0b890fe23b9cdae2`, blob `be1d6f0ac09d5a5904ec786d8e9258643a0d3f89`; branch `handoff/arc-06`; return `handoffs/T20/NATIVE-EVIDENCE-AND-RECEIVER-REPAIR-R27/return/INDEX.json`.
 - Return commit `ad6de57c7fb988b747af50bf43ecc57fe948408b`; remote INDEX blob `a491d46d0d642d37d879bf91412aba19fff8205a`; remote readback: 15/15 JSON files parsed and normalized content matched the local payload; branch head confirmed at the same commit.
