@@ -1,0 +1,1144 @@
+{
+  "schema": "ggk.research.spatial-target-eligibility-and-allocation",
+  "authority": "bounded source observations and hypothetical assignment model, not gameplay or effective behavior",
+  "source": {
+    "path": "handoffs/T20/NATIVE-CONTEXT-AUTONOMY-R24/return/SOURCE_EXTRACT.json",
+    "ref": "e7090f97c3b85a7d3c7517a9537a77843f0d2092",
+    "collectors": [
+      {
+        "member": "entities/buildings/resources/crystal_collector.ent",
+        "sha": "c19d417d8ba45da0ccc3f35dbe9345d3b58efaac989aef98d62e8acd5e7bc9a4",
+        "level": 1,
+        "radius": 100,
+        "attachments": [
+          "att_landing",
+          "att_landing_1",
+          "att_landing_2"
+        ],
+        "perSpot": 1,
+        "lines": [
+          91,
+          93,
+          94
+        ]
+      },
+      {
+        "member": "entities/buildings/resources/crystal_collector_lvl_2.ent",
+        "sha": "8c3f2be2dff2da914c27ce51fd284949878af1693de1cadcd13c9cc23fa2eed0",
+        "level": 2,
+        "radius": 100,
+        "attachments": [
+          "att_landing",
+          "att_landing_1",
+          "att_landing_2"
+        ],
+        "perSpot": 2,
+        "lines": [
+          76,
+          78,
+          79
+        ]
+      },
+      {
+        "member": "entities/buildings/resources/crystal_collector_lvl_3.ent",
+        "sha": "8447668ca9d763c44934e402dc79a272237d2efc5c35a46df83990a6a0cd73f2",
+        "level": 3,
+        "radius": 100,
+        "attachments": [
+          "att_landing",
+          "att_landing_1",
+          "att_landing_2"
+        ],
+        "perSpot": 4,
+        "lines": [
+          75,
+          77,
+          78
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "member": "lua/units/air/resource_harvester_drone.lua",
+        "ranges": [
+          [
+            116,
+            161
+          ],
+          [
+            163,
+            182
+          ],
+          [
+            267,
+            297
+          ]
+        ],
+        "facts": [
+          "Resource vein search requests candidates within radius about resolved owner, not the drone source argument. Filters signature, lock, exclusion, OwnerLayerComponent grid mark, resource unlock. Distance to owner stored, but comparator shown uses allocation count of parent, not distance.",
+          "FindActionTarget returns invalid when cargo full, owner not alive or throttled; branch selects vegetation or vein and requests locking.",
+          "Radius uses drone_search_radius when present else search_radius."
+        ]
+      },
+      {
+        "member": "lua/buildings/drone_spawner_building.lua",
+        "ranges": [
+          [
+            16,
+            24
+          ],
+          [
+            32,
+            45
+          ],
+          [
+            105,
+            142
+          ]
+        ],
+        "facts": [
+          "Reads radius, attachment list, count per attachment; landing entity spawn/attach requests; drone spawn loop and owner target binding to attachment.",
+          "Nominal attachment count times drones per spot is derived declaration-based loop count only, not proven live drones or valid owner location."
+        ]
+      }
+    ]
+  },
+  "assumptions": [
+    "All coordinates synthetic one-dimensional positions; radius token 100 interpreted as distance in same hypothetical coordinate system. World identity must match by model choice; no actual map or metric, unit, engine spatial search/visibility or attachment location proven. All selected targets of suitable type and owner alive, cargo space available, no throttle; additional stock>0 filter is a modeling assumption, not claimed to be in native predicate.",
+    "Each available target can accept one drone in the assignment round, effective exclusion assumed. Parent allocation counts given artificial initial values; greedy increments parent count immediately and tie broken by id; actual update timing, lock success, and tie order not established. Greedy AB/BA are two synthetic invocation orders, not predictions of engine scheduling. Maximum matching is an App planning bound, not controllable behavior proven.",
+    "Each target has 10 model stock; accessible stock sum counts each eligible target once; not claimed harvest completion or credit. No actual operation time or resource throughput. Crystal collector level slot calculation assumes three attachment names resolve once each and one spawn per loop; no actual entity counts."
+  ],
+  "cases": [
+    {
+      "id": "shared-bottleneck",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "shared",
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": [
+            "shared"
+          ]
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 2,
+      "maximum": 2,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        },
+        {
+          "slot": "B:0",
+          "target": "shared"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "B:0",
+          "target": "shared"
+        },
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "totalAccessibleStock": 20
+    },
+    {
+      "id": "shared-locked",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": true,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": []
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 1,
+      "maximum": 1,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "totalAccessibleStock": 10
+    },
+    {
+      "id": "A-only-grid-marked",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": true,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "shared"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": [
+            "shared"
+          ]
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 1,
+      "maximum": 1,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "B:0",
+          "target": "shared"
+        }
+      ],
+      "totalAccessibleStock": 10
+    },
+    {
+      "id": "shared-unresearched",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": false,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": []
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 1,
+      "maximum": 1,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "totalAccessibleStock": 10
+    },
+    {
+      "id": "shared-other-world",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W2",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": []
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 1,
+      "maximum": 1,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:0",
+          "target": "A-only"
+        }
+      ],
+      "totalAccessibleStock": 10
+    },
+    {
+      "id": "relocate-B",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 1
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 225,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "shared",
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": []
+        }
+      ],
+      "slots": 2,
+      "eligibleTargetCount": 2,
+      "maximum": 1,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        }
+      ],
+      "totalAccessibleStock": 20
+    },
+    {
+      "id": "upgrade-A",
+      "owners": [
+        {
+          "id": "A",
+          "world": "W1",
+          "x": 0,
+          "slots": 3
+        },
+        {
+          "id": "B",
+          "world": "W1",
+          "x": 150,
+          "slots": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "shared",
+          "world": "W1",
+          "x": 75,
+          "parent": "P0",
+          "allocation": 0,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        },
+        {
+          "id": "A-only",
+          "world": "W1",
+          "x": -60,
+          "parent": "P1",
+          "allocation": 1,
+          "unlocked": true,
+          "gridMarked": false,
+          "locked": false,
+          "excluded": false,
+          "signature": true,
+          "stock": 10
+        }
+      ],
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "shared",
+            "A-only"
+          ]
+        },
+        {
+          "slot": "A:1",
+          "targets": [
+            "shared",
+            "A-only"
+          ]
+        },
+        {
+          "slot": "A:2",
+          "targets": [
+            "shared",
+            "A-only"
+          ]
+        },
+        {
+          "slot": "B:0",
+          "targets": [
+            "shared"
+          ]
+        }
+      ],
+      "slots": 4,
+      "eligibleTargetCount": 2,
+      "maximum": 2,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        },
+        {
+          "slot": "A:1",
+          "target": "A-only"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "shared"
+        },
+        {
+          "slot": "A:1",
+          "target": "A-only"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "B:0",
+          "target": "shared"
+        },
+        {
+          "slot": "A:2",
+          "target": "A-only"
+        }
+      ],
+      "totalAccessibleStock": 20
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "declaredSlots": 3,
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:1",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:2",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        }
+      ],
+      "slots": 3,
+      "eligibleTargetCount": 5,
+      "maximum": 3,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:2",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:0",
+          "target": "T2"
+        }
+      ],
+      "totalAccessibleStock": 50
+    },
+    {
+      "level": 2,
+      "declaredSlots": 6,
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:1",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:2",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:3",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:4",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:5",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        }
+      ],
+      "slots": 6,
+      "eligibleTargetCount": 5,
+      "maximum": 5,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        },
+        {
+          "slot": "A:3",
+          "target": "T3"
+        },
+        {
+          "slot": "A:4",
+          "target": "T4"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        },
+        {
+          "slot": "A:3",
+          "target": "T3"
+        },
+        {
+          "slot": "A:4",
+          "target": "T4"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:5",
+          "target": "T0"
+        },
+        {
+          "slot": "A:4",
+          "target": "T1"
+        },
+        {
+          "slot": "A:3",
+          "target": "T2"
+        },
+        {
+          "slot": "A:2",
+          "target": "T3"
+        },
+        {
+          "slot": "A:1",
+          "target": "T4"
+        }
+      ],
+      "totalAccessibleStock": 50
+    },
+    {
+      "level": 3,
+      "declaredSlots": 12,
+      "edges": [
+        {
+          "slot": "A:0",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:1",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:2",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:3",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:4",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:5",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:6",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:7",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:8",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:9",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:10",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "slot": "A:11",
+          "targets": [
+            "T0",
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        }
+      ],
+      "slots": 12,
+      "eligibleTargetCount": 5,
+      "maximum": 5,
+      "matching": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        },
+        {
+          "slot": "A:3",
+          "target": "T3"
+        },
+        {
+          "slot": "A:4",
+          "target": "T4"
+        }
+      ],
+      "greedyAB": [
+        {
+          "slot": "A:0",
+          "target": "T0"
+        },
+        {
+          "slot": "A:1",
+          "target": "T1"
+        },
+        {
+          "slot": "A:2",
+          "target": "T2"
+        },
+        {
+          "slot": "A:3",
+          "target": "T3"
+        },
+        {
+          "slot": "A:4",
+          "target": "T4"
+        }
+      ],
+      "greedyBA": [
+        {
+          "slot": "A:11",
+          "target": "T0"
+        },
+        {
+          "slot": "A:10",
+          "target": "T1"
+        },
+        {
+          "slot": "A:9",
+          "target": "T2"
+        },
+        {
+          "slot": "A:8",
+          "target": "T3"
+        },
+        {
+          "slot": "A:7",
+          "target": "T4"
+        }
+      ],
+      "totalAccessibleStock": 50
+    }
+  ],
+  "knowledgeImplications": [
+    {
+      "kind": "game.state_definition",
+      "selector": "object instance world/region/position and coordinate frame; separate blueprint from instance"
+    },
+    {
+      "kind": "game.relationship",
+      "selector": "owner/attachment/parent and player binding, effective source vs target spatial role"
+    },
+    {
+      "kind": "game.mechanism",
+      "selector": "spatial candidate search, eligibility predicate, ranking, lock scope/lifetime and allocator update"
+    },
+    {
+      "kind": "app.demand",
+      "selector": "actual reachable and eligible targets, required quantity, competing actors; do not infer access from distance alone"
+    }
+  ],
+  "conclusion": "Spatial coverage, eligibility and resource amount are distinct. Multiple actors can compete for shared targets; increasing declared actor count does not increase eligible targets or guarantee assignment. Greedy selection order can be inferior to a global matching bound, which is not itself proof that the game exposes control over assignments."
+}
