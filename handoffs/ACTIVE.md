@@ -1,3 +1,10 @@
+## Current — returned (user-directed GD-06 R29 receiver-review supplement)
+- Direct user authorization: implement and verify the GD-06 unified strategy model, repair R29 evidence receipt, perform actual review, and preserve the result. No separate fixed REQUEST was supplied; the scope is bounded to the existing R29 candidate projection and does not replace its fixed REQUEST.
+- Base R29 REQUEST `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/REQUEST.md` @ `8b0294516ed9cc081100ededb7a4cadc1593536b`; branch `handoff/arc-06`; supplement return `handoffs/T20/R28-RECEIVER-TRANSPORT-R29/return/GD-06/GD06_INDEX.json`.
+- Supplement final commit `1ab44af55f37ee9cfde85bfdddfd37b5e0ee5574`; remote readback: 9 files, all artifact byte/SHA-256 index checks PASS. Model: 330 transport members, 27 obligations, 99 targeted chunks, 18/18 static cross-mechanism joins, 4/4 mutation negatives rejected.
+- Repair records the stale R29 final-readback metadata (parent `82adcb1294d2941220af29197452dc08178adca9` vs final R29 head `9cb53a21afe9faca0ccda4443379b830e7a44bc1`) without rewriting historical R29 files. It also separates 8 transport-exact targets from 10 targeted-only research-tree windows; targeted-only is not treated as a transport failure.
+- Candidate-only. Static receipt/strategy verification only; no semantic finalization, runtime/gameplay observation, independent-AI acceptance, canonical admission or permission extension.
+
 # GGK｜ACTIVE handoff update
 
 ## Current — returned (T20/T21 R28-RECEIVER-TRANSPORT-R29)
