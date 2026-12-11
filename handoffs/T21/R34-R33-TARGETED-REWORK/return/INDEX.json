@@ -5,16 +5,29 @@
   "request_blob": "d7376a1a636a2f9a44e5f308b9eba44d75d44147",
   "branch": "handoff/arc-06",
   "return_location": "handoffs/T21/R34-R33-TARGETED-REWORK/return/INDEX.json",
-  "run": {
-    "run_id": "R34-TARGETED-CODEX-20261211T120659+0800",
-    "attempt": 1,
-    "event": "START_ACK",
-    "time": "2026-12-11T12:06:59.2423384+08:00",
-    "execution_state": "ACKNOWLEDGED",
-    "receiver_state": "not observed; ACK is not live status"
-  },
-  "stages": {"E01": "PENDING", "E02": "PENDING"},
-  "status": "START_ACK",
+  "run": {"run_id": "R34-TARGETED-CODEX-20261211T120659+0800", "attempt": 1, "start_ack": {"event": "START_ACK", "time": "2026-12-11T12:06:59.2423384+08:00", "execution_state": "ACKNOWLEDGED"}, "receiver_state": "not observed; ACK is not live status"},
+  "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
   "candidate_only": true,
-  "readback": {"start_ack_readback": "pending"}
+  "stages": {"E01": "PASS", "E02": "PASS"},
+  "fixed_inputs": {
+    "r33_fixed_commit": "16e82c93a6b20df42af21800aa294d158911689f",
+    "r33_fixed_index_blob": "c801e91b63d4f162580e4e5cbbca397ec1066116",
+    "r4_rc2_schema_commit": "ca167a833db2e9095d199e2c2df5d657fe151b4c",
+    "r32_projection_commit": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+    "r32_projection_blob": "933b1efa618deb2c2d0a45c2faedf250c35415e9"
+  },
+  "r33_correction": {"commit": "ed7b7b6f7ae92165f37df56e1122acddfc09a121", "manifest": "handoffs/T21/R34-R33-TARGETED-REWORK/return/CORRECTION_MANIFEST.json", "historical_objects_removed": false},
+  "artifacts": [
+    {"path": "E01.json", "blob": "899ddd05557fdb78ab8fa6ffef90351fc7b29a70", "bytes": 1164, "sha256": "bd18df7cfc497af77df4bbabbc756731a4c44a5514dc48ef957acb815530d093"},
+    {"path": "CORRECTION_MANIFEST.json", "blob": "d3d7a1b04d3250f7f3e8915b398d94d4464030fe", "bytes": 2980, "sha256": "64ab09cf98ffef42db7c3fd8ae9c0426980b3b1d5c68e7fadac5ea765475be51"},
+    {"path": "SANITIZE_SCAN.json", "blob": "e8978af1bef6239720f777f621f65aa1f8cd93d9", "bytes": 2983, "sha256": "57edcdae0e4dfa60f8877195240070983ce8ff91385f702a287d9e3ad9dcc5ef"},
+    {"path": "E02.json", "blob": "dbbb9fcbdecfec66675a60e4f9b61d0da78b8862", "bytes": 2235, "sha256": "25dd79c61fc484e4935464fec09b1db7c4d9d0fb54fbbd7710ef1de5aa23d723"},
+    {"path": "R34_E02_RECORDS.json", "blob": "3db0d421818f487da5661ff694f83d44bf348de6", "bytes": 36981, "sha256": "03ed933f9fd23323b2b0e3a5618f9efc43abe2e12abdc7b63a0e99fe5b686f37"},
+    {"path": "EXECUTION.json", "blob": "761a50b7a824968f30843e563e1e835479852c98", "bytes": 1056, "sha256": "375a8425656f8e970afc93fbecd0b9246bde13bcf51fc397344d530d96b6887b"},
+    {"path": "COLLABORATION.json", "blob": "902a73e1263baebd972f439a6f6e93e28b474c5b", "bytes": 917, "sha256": "cac17a4eb067f694fbeb7787793e525dbd6957c5719180acaaf43d5e6bf1f431"},
+    {"path": "OUTGOING_SCAN.json", "blob": "038613ef47249c7353a3b35308a6fed47f89696c", "bytes": 739, "sha256": "0f2681b37d66f94f79eca870c2ea9c50ec2b7307a8bfaa25f663007c4c4d266c"}
+  ],
+  "knowledge_consumption": {"fixed_question": "GGK/ARC-06/R33:wiki-hq7-prerequisite@r33-b01", "resolved_records": 8, "five_layer_intro": "explicit sidecar; not claimed as R4 RC2 kind", "effective_semantics": "unknown"},
+  "limitations": ["candidate-only", "no native reread or runtime/gameplay", "no separate AI context", "no historical Git object deletion", "no canonical adoption"],
+  "readback": {"status": "pending_final_commit", "start_ack_readback": "PASS"}
 }
