@@ -1,0 +1,36 @@
+{
+  "schema": "GGK-R30/execution/v1",
+  "status": "completed",
+  "method": "local authorized static read-only ZIP member extraction; derived projections only",
+  "authorizedIdentity": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveSha256": {
+      "packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"
+    }
+  },
+  "commands": [
+    "python r30_work/build_r30.py --game-root <authorized-local-root> --out r30_work/return",
+    "python -m json.tool <each generated JSON>",
+    "static assertions in build_r30.py"
+  ],
+  "outputs": [
+    "R30_ITEM_PROJECTION.json",
+    "R30_MISSION_PROJECTION.json",
+    "R30_RESOURCE_NETWORK_PROJECTION.json",
+    "R30_VERIFICATION.json",
+    "R30_INDEPENDENT_VERIFY.json"
+  ],
+  "errors": [],
+  "uncompleted": [
+    "C decisive network membership/region allocator proof remains unresolved; stopped within R30 bound"
+  ],
+  "restrictions": [
+    "no gameplay/runtime",
+    "no new access",
+    "no raw/restricted original publication",
+    "no private local paths",
+    "no semantic finalization"
+  ]
+}

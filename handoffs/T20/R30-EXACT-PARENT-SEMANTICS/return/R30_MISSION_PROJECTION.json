@@ -1,0 +1,378 @@
+{
+  "status": "candidate-derived-structural-projection",
+  "sourceMembers": [
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "missions/campaigns/story/acid_scout.mission",
+      "occurrenceIndex": 1,
+      "bytes": 12277,
+      "sha256": "b0565e91e314c8bef6a98c199723297bab8b4bafd620154b9633ae7c42738d49",
+      "compression": 8
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/missions/campaigns/story/v2/acid/acid_scout.lua",
+      "occurrenceIndex": 1,
+      "bytes": 700,
+      "sha256": "10183613b2a3f84cb1bcbeabb2b12a4adc705fe05a6001bb5e1a81fb71a45a24",
+      "compression": 8
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "logic/missions/campaigns/story/acid_scout.logic",
+      "occurrenceIndex": 1,
+      "bytes": 35403,
+      "sha256": "c7ea203fe0b5c8a46b9296896e617c6813f6fc53e45e41f7cb3e638c0218701e",
+      "compression": 8
+    },
+    {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/missions/v2/event_manager.lua",
+      "occurrenceIndex": 1,
+      "bytes": 42414,
+      "sha256": "7123e4617b2913312716e5e09ffe3eb55baf655782f0f43a9f8342e16a28504c",
+      "compression": 8
+    }
+  ],
+  "missionRoot": {
+    "type": "MissionDef",
+    "startLine": 1,
+    "endLine": 442
+  },
+  "anchors": [
+    {
+      "line": 51,
+      "text": "failed_action   \"remain\"",
+      "role": "root-terminal-field",
+      "parent": {
+        "type": "MissionDef",
+        "startLine": 1,
+        "endLine": 442
+      }
+    },
+    {
+      "line": 52,
+      "text": "success_action  \"remove\"",
+      "role": "root-terminal-field",
+      "parent": {
+        "type": "MissionDef",
+        "startLine": 1,
+        "endLine": 442
+      }
+    },
+    {
+      "line": 177,
+      "text": "// make a roll to check if blueprint can be spawned",
+      "role": "comment-only-anchor; no action/guard operand",
+      "parent": {
+        "type": "spawners/acid_spawner_standard",
+        "startLine": 175,
+        "endLine": 179
+      }
+    },
+    {
+      "line": 250,
+      "text": "// make a roll to check if blueprint can be spawned",
+      "role": "comment-only-anchor; no action/guard operand",
+      "parent": {
+        "type": "spawners/loot_container_small_acid_standard",
+        "startLine": 248,
+        "endLine": 252
+      }
+    }
+  ],
+  "scriptReferences": [
+    {
+      "line": 16,
+      "text": "MissionService:ActivateMissionFlow(\"\", \"logic/missions/campaigns/story/acid_scout.logic\", \"default\" )",
+      "role": "loader/reference"
+    },
+    {
+      "line": 18,
+      "text": "local rulesPath = GetRulesForDifficulty( \"lua/missions/campaigns/story/v2/acid/dom_acid_scout_rules_\" )",
+      "role": "loader/reference"
+    },
+    {
+      "line": 19,
+      "text": "MissionService:AddGameRule( \"lua/missions/v2/dom_manager.lua\", rulesPath )",
+      "role": "loader/reference"
+    }
+  ],
+  "logicNodes": [
+    {
+      "selfId": "mission_end_0",
+      "startLine": 36,
+      "endLine": 55,
+      "fields": [
+        {
+          "key": "mission_result",
+          "value": "win",
+          "line": 46,
+          "kind": "database"
+        }
+      ],
+      "script": "lua/graph/mission_state/mission_end.lua"
+    },
+    {
+      "selfId": "logic_event_send_1",
+      "startLine": 718,
+      "endLine": 747,
+      "fields": [
+        {
+          "key": "is_event_local",
+          "value": "0",
+          "line": 728,
+          "kind": "database"
+        },
+        {
+          "key": "event_name",
+          "value": "OnAcidFloorUnlocked",
+          "line": 738,
+          "kind": "database"
+        }
+      ],
+      "script": "lua/graph/logic/logic_event_send.lua"
+    },
+    {
+      "selfId": "mission_enable_research_0",
+      "startLine": 749,
+      "endLine": 768,
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/floor_acid",
+          "line": 759,
+          "kind": "database"
+        }
+      ],
+      "script": "lua/graph/mission_state/mission_enable_research.lua"
+    },
+    {
+      "selfId": "mission_change_creature_difficulty_0",
+      "startLine": 893,
+      "endLine": 922,
+      "fields": [
+        {
+          "key": "value",
+          "value": "0.25",
+          "line": 903,
+          "kind": "database"
+        },
+        {
+          "key": "mode",
+          "value": "increment",
+          "line": 913,
+          "kind": "database"
+        }
+      ],
+      "script": "lua/graph/mission_state/mission_change_creature_difficulty.lua"
+    }
+  ],
+  "logicConnections": [
+    {
+      "line": 2311,
+      "text": "logic_event_send_1 \"mission_end_0\"",
+      "role": "graph-connection"
+    },
+    {
+      "line": 2331,
+      "text": "logic_wait_on_event_1 \"objective_finish_1\"",
+      "role": "graph-connection"
+    },
+    {
+      "line": 2332,
+      "text": "mission_change_creature_difficulty_0 \"mission_enable_research_0\"",
+      "role": "graph-connection"
+    },
+    {
+      "line": 2333,
+      "text": "mission_enable_research_0 \"logic_event_send_1\"",
+      "role": "graph-connection"
+    },
+    {
+      "line": 2347,
+      "text": "objective_status_change_0 \"logic_wait_on_event_1\"",
+      "role": "graph-connection"
+    }
+  ],
+  "eventManager": {
+    "member": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/missions/v2/event_manager.lua",
+      "occurrenceIndex": 1,
+      "bytes": 42414,
+      "sha256": "7123e4617b2913312716e5e09ffe3eb55baf655782f0f43a9f8342e16a28504c",
+      "compression": 8
+    },
+    "variant": "v2",
+    "functionRanges": {
+      "CheckResearch": [
+        720,
+        739
+      ],
+      "SpawnEvent": [
+        1145,
+        1265
+      ],
+      "SpawnObjective": [
+        281,
+        304
+      ],
+      "CheckObjective": [
+        305,
+        383
+      ]
+    },
+    "handlerLines": [
+      {
+        "line": 47,
+        "text": "self:RegisterHandler( event_sink, \"GameStreamingActionEvent\",\t\t\"OnGameStreamingActionEvent\" )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 186,
+        "text": "function event_manager:GetResearchNameFromAction( actionName )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 189,
+        "text": "if ( data.action == actionName ) and ( data.researchName ~= nil ) then",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 190,
+        "text": "return data.researchName",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 210,
+        "text": "function event_manager:GetBindingsFromActionParams( name )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 276,
+        "text": "PlayerService:AddResourceAmount( players[i], ammoList[j], PlayerService:GetResourceLimit(players[i], ammoList[j] ) * ( percentage / 100 ), false )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 290,
+        "text": "local missionName = MissionService:ActivateMissionFlow( \"\", objectiveName, \"default\", bindingParams )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 658,
+        "text": "data.passValue\t\t= true",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 724,
+        "text": "local researchList = PlayerService:GetResearchesAvailableToUnlockList(PlayerService:GetLeadingPlayer(), true )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 726,
+        "text": "if ( #researchList > 0 ) then",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 727,
+        "text": "local researchName = researchList[RandInt( 1, #researchList )]",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 729,
+        "text": "data.passValue\t\t= true",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 730,
+        "text": "data.researchName\t= researchName",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 731,
+        "text": "data.text\t\t\t= PlayerService:GetResearchNameFromResearchId( researchName )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 788,
+        "text": "data.passValue\t\t= true",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 866,
+        "text": "MissionService:ActivateMissionFlow( \"\", logicFile, \"default\", self.data )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 914,
+        "text": "if ( ( data.passValue ~= nil ) or ( data.passValue == true ) ) then",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1130,
+        "text": "function event_manager:OnGameStreamingActionEvent( event )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1131,
+        "text": "self:SpawnEvent( event:GetActionName(), event:GetParticipantList() )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1219,
+        "text": "local bindingParams = self:GetBindingsFromActionParams( translatedEventName )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1228,
+        "text": "MissionService:ActivateMissionFlow( \"\", self.eventLogicFile, \"default\", bindingParams )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1231,
+        "text": "PlayerService:AddResourceAmount(PlayerService:GetLeadingPlayer(), self:GetResourceNameFromAction( action ), amount, false )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1233,
+        "text": "PlayerService:AddResourceAmount(PlayerService:GetLeadingPlayer(), self:GetResourceNameFromAction( action ), -amount, false )",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1259,
+        "text": "elseif ( translatedEventName == \"unlock_research\" ) then",
+        "role": "dispatch-handler-candidate"
+      },
+      {
+        "line": 1260,
+        "text": "PlayerService:UnlockResearch( self:GetResearchNameFromAction( translatedEventName ) )",
+        "role": "dispatch-handler-candidate"
+      }
+    ],
+    "variantNote": "v2 selected; old lua/missions/event_manager.lua not treated as equivalent"
+  },
+  "qualification": {
+    "positiveTerminal": "mission_result=win is a graph node operand only",
+    "spawnAnchors177_250": "comment-only; not action/guard evidence",
+    "semanticStatus": "not interpreted"
+  },
+  "fixedInputs": {
+    "requestCommit": "23d3ecd4ad57c63dcb8a3ca92dcea2c8a5e564ab",
+    "r29Commit": "9cb53a21afe9faca0ccda4443379b830e7a44bc1",
+    "r29MissionAnchors": [
+      51,
+      52,
+      177,
+      250
+    ]
+  },
+  "native": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveSha256": {
+      "packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"
+    }
+  }
+}
