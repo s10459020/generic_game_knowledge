@@ -13,7 +13,8 @@
     "R32_VERIFICATION.json",
     "R32_OUTGOING_SCAN.json",
     "R32_EXECUTION.json",
-    "R32_COLLABORATION.json"
+    "R32_COLLABORATION.json",
+    "R32_READBACK.json"
   ],
   "artifacts": [
     {
@@ -45,6 +46,12 @@
       "bytes": 383,
       "sha256": "652c23db8c63854661129d145dd1d5f0e9656b2b2a8eb040516a17f39f38f9e3",
       "selector": "three-party boundary"
+    },
+    {
+      "path": "R32_READBACK.json",
+      "bytes": 1205,
+      "sha256": "67b13386da8dacfb95834d316df232054b84e576453129febf4ff3eac1ee6050",
+      "selector": "fixed-ref remote readback of baseline return payloads"
     }
   ],
   "claims": [
@@ -61,6 +68,11 @@
   ],
   "readback": {
     "required": true,
-    "status": "pending"
+    "status": "PASS",
+    "payloadBaselineCommit": "fb9851ddd0f1bb19c59461b586341c5e57c719d3",
+    "verifiedFiles": 6,
+    "readbackArtifact": "R32_READBACK.json"
   }
 }
+
+
