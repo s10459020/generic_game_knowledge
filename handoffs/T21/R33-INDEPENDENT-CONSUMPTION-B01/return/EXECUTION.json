@@ -1,0 +1,23 @@
+{
+  "schema": "GGK/R33-execution/v1",
+  "delivery_id": "R33-INDEPENDENT-CONSUMPTION-B01",
+  "status": "completed_with_recorded_limitations",
+  "commands": [
+    {"command": "git clone --filter=blob:none --no-checkout --depth 1 --branch handoff/arc-06 https://github.com/s10459020/generic_game_knowledge.git r33_work\\inputs", "result": "fixed input checkout created"},
+    {"command": "git fetch 3cd04d16ba78486093ccd5790f195430ee2f916c and ca167a833db2e9095d199e2c2df5d657fe151b4c; checkout 3cd04d16ba78486093ccd5790f195430ee2f916c", "result": "source artifacts and fixed schema reachable"},
+    {"command": "py -3.12 -m venv r33_work\\.venv; pip install cryptography jsonschema", "result": "isolated Python 3.12.10 environment; cryptography 46.0.3 import succeeded; jsonschema 4.26.0"},
+    {"command": "r33_work\\.venv\\Scripts\\python.exe r33_work\\r33_independent_test.py", "result": "E01 PASS; E02 PASS on isolated candidate repair; E03 PASS; E04 READY_WITH_LIMITATIONS; raw JSON saved as R33_TEST_OUTPUT.json"}
+  ],
+  "fixed_original_observation": "Unmodified GGK-governance-R14.py fails on this Windows host during Broker.initialize at directory fsync (PermissionError); read() connection lifetime also prevented temporary SQLite cleanup.",
+  "candidate_repair": {
+    "scope": "local candidate only; fixed original untouched",
+    "patch": "E02_WINDOWS_CANDIDATE.patch",
+    "changes": ["gate directory fsync on os.name != nt", "explicitly close the read() SQLite connection in finally"],
+    "tested": true
+  },
+  "failures_and_unfinished": [
+    "No separate AI receiver context was available; independent-AI acceptance is not claimed.",
+    "No production security boundary, durable remote witness, runtime/gameplay or canonical adoption was attempted."
+  ],
+  "scope_stop": "Stopped after fixed input/schema verification, bounded contract tests, new knowledge consumption, consolidation and return preparation."
+}
