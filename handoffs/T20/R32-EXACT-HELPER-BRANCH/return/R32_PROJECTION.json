@@ -1,0 +1,273 @@
+{
+  "schema": "GGK-R32/exact-helper-branch/v1",
+  "status": "candidate-structural",
+  "fixedInputs": {
+    "requestCommit": "a6535b303eeb119a8e85b22d1346a45811aafdda",
+    "requestBlob": "faf0a45b5a5d244b4ec671c3f33b8e915a020c82"
+  },
+  "native": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archive": "packs/00_win_data.zip",
+    "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"
+  },
+  "helper": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/research/requirements/building_exists.lua",
+      "occurrenceIndex": 1,
+      "bytes": 558,
+      "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+    },
+    "selector": {
+      "span": "L7-L19",
+      "branchSpan": "L12-L18",
+      "initSpan": "L7-L10",
+      "invalidationSpan": "L20-L21"
+    },
+    "init": {
+      "startLine": 7,
+      "endLine": 10,
+      "reads": [
+        {
+          "line": 8,
+          "key": "building_blueprint",
+          "source": "self.data:GetString"
+        }
+      ],
+      "writes": [
+        {
+          "line": 9,
+          "field": "self.buildingBuild",
+          "value": false
+        }
+      ]
+    },
+    "isReadyForResearch": {
+      "startLine": 12,
+      "endLine": 18,
+      "controlFlow": [
+        {
+          "branch": "cached-true",
+          "condition": "self.buildingBuild",
+          "line": 13,
+          "return": true,
+          "lineEnd": 15
+        },
+        {
+          "branch": "refresh",
+          "condition": "not self.buildingBuild",
+          "line": 16,
+          "call": "BuildingService:HasBuildingWithBp(self.building_blueprint)",
+          "write": "self.buildingBuild = call result",
+          "lineEnd": 17
+        },
+        {
+          "branch": "refresh-return",
+          "line": 17,
+          "return": "self.buildingBuild"
+        }
+      ],
+      "exactStatements": [
+        {
+          "line": 13,
+          "statement": "if ( self.buildingBuild) then"
+        },
+        {
+          "line": 14,
+          "statement": "return true;"
+        },
+        {
+          "line": 16,
+          "statement": "self.buildingBuild = BuildingService:HasBuildingWithBp(self.building_blueprint)"
+        },
+        {
+          "line": 17,
+          "statement": "return self.buildingBuild"
+        }
+      ]
+    },
+    "onResearchAcquired": {
+      "startLine": 20,
+      "endLine": 21,
+      "body": "empty",
+      "writesToBuildingBuild": false
+    },
+    "memberLocalInvalidation": {
+      "observed": false,
+      "classification": "not_observed_in_selected_member; not proof of global absence",
+      "knownWrites": [
+        9,
+        16
+      ]
+    },
+    "qualification": "local helper branch and cache-like field behavior only; no effective HQ level, limit, activation or engine semantics claimed"
+  },
+  "callsite": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrenceIndex": 1,
+      "bytes": 611079,
+      "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1"
+    },
+    "selector": {
+      "literal": "script_name \"lua/research/requirements/building_exists.lua\"",
+      "anchorLine": 768,
+      "expectedAnchor": 768
+    },
+    "parent": {
+      "type": "ResearchNode",
+      "startLine": 723,
+      "endLine": 807,
+      "entryId": "gui/menu/research/name/headquarters_lvl7"
+    },
+    "hierarchy": {
+      "requirements": {
+        "type": "ResearchNodeRequirement",
+        "startLine": 729,
+        "endLine": 736,
+        "research_name": "gui/menu/research/name/headquarters_lvl6",
+        "research_category": "gui/menu/research/category_base_buildings"
+      },
+      "researchScripts": {
+        "type": "research_scripts",
+        "startLine": 764,
+        "endLine": 788
+      },
+      "researchScript": {
+        "type": "ResearchScript",
+        "startLine": 766,
+        "endLine": 786,
+        "script_name": "lua/research/requirements/building_exists.lua"
+      },
+      "scriptDatabase": {
+        "type": "script_database",
+        "startLine": 769,
+        "endLine": 784
+      },
+      "strings": {
+        "type": "Strings",
+        "startLine": 771,
+        "endLine": 779
+      },
+      "stringData": {
+        "type": "StringData",
+        "startLine": 773,
+        "endLine": 777,
+        "key": "building_blueprint",
+        "value": "buildings/main/headquarters_lvl_6"
+      }
+    },
+    "contextOperands": {
+      "costs": [
+        {
+          "resource": "carbonium",
+          "count": "12000.000",
+          "amount": "0.000"
+        },
+        {
+          "resource": "download",
+          "count": "5000.000",
+          "amount": "0.000"
+        },
+        {
+          "resource": "steel",
+          "count": "30000.000",
+          "amount": "0.000"
+        }
+      ],
+      "award": {
+        "blueprint": "buildings/main/headquarters_lvl_7",
+        "is_visible": "1"
+      },
+      "position": {
+        "x": "99.000",
+        "y": "342.000"
+      }
+    },
+    "branchBinding": {
+      "helperField": "building_blueprint",
+      "callsitePath": "ResearchNode.research_scripts.ResearchScript.script_database.Strings.StringData.value",
+      "boundValue": "buildings/main/headquarters_lvl_6",
+      "exact": true
+    },
+    "parentFields": [
+      {
+        "line": 732,
+        "statement": "research_name \"gui/menu/research/name/headquarters_lvl6\""
+      },
+      {
+        "line": 733,
+        "statement": "research_category \"gui/menu/research/category_base_buildings\""
+      },
+      {
+        "line": 738,
+        "statement": "research_name \"gui/menu/research/name/headquarters_lvl7\""
+      },
+      {
+        "line": 743,
+        "statement": "amount \"0.000\""
+      },
+      {
+        "line": 744,
+        "statement": "resource \"carbonium\""
+      },
+      {
+        "line": 745,
+        "statement": "count \"12000.000\""
+      },
+      {
+        "line": 750,
+        "statement": "amount \"0.000\""
+      },
+      {
+        "line": 751,
+        "statement": "resource \"download\""
+      },
+      {
+        "line": 752,
+        "statement": "count \"5000.000\""
+      },
+      {
+        "line": 757,
+        "statement": "amount \"0.000\""
+      },
+      {
+        "line": 758,
+        "statement": "resource \"steel\""
+      },
+      {
+        "line": 759,
+        "statement": "count \"30000.000\""
+      },
+      {
+        "line": 768,
+        "statement": "script_name \"lua/research/requirements/building_exists.lua\""
+      },
+      {
+        "line": 775,
+        "statement": "value \"buildings/main/headquarters_lvl_6\""
+      },
+      {
+        "line": 776,
+        "statement": "key \"building_blueprint\""
+      },
+      {
+        "line": 800,
+        "statement": "blueprint \"buildings/main/headquarters_lvl_7\""
+      },
+      {
+        "line": 801,
+        "statement": "is_visible \"1\""
+      }
+    ],
+    "qualification": "exact static call-site binding; requirement/cost/award context is data structure, not proof of activation, HQ level enforcement, limits or engine semantics"
+  },
+  "testsRequired": [
+    "branch omission",
+    "wrong argument nesting",
+    "stale member",
+    "absent invalidation classification"
+  ]
+}

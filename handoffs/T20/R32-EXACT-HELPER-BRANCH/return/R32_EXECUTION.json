@@ -1,0 +1,36 @@
+{
+  "schema": "GGK-R32/execution/v1",
+  "status": "completed",
+  "authorizedRead": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archive": "packs/00_win_data.zip",
+    "archiveSha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"
+  },
+  "commands": [
+    "read exact building_exists.lua member and verify bytes/SHA",
+    "read exact ResearchNode parent around L723-L807",
+    "run separate source/negative verifier",
+    "run outgoing scan"
+  ],
+  "outputs": [
+    "R32_PROJECTION.json",
+    "R32_VERIFICATION.json",
+    "R32_OUTGOING_SCAN.json",
+    "R32_EXECUTION.json",
+    "R32_COLLABORATION.json"
+  ],
+  "errors": [],
+  "uncompleted": [
+    "no concrete external invalidation handler was named by the selected member",
+    "engine activation, limits and effective HQ semantics remain outside this static proof"
+  ],
+  "restrictions": [
+    "static read-only",
+    "no runtime/gameplay",
+    "no raw original",
+    "no private path",
+    "no binary inspection",
+    "no canonical or independent-AI acceptance"
+  ]
+}

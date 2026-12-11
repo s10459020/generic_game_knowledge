@@ -1,0 +1,154 @@
+{
+  "schema": "GGK-R32/verification/v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "helper exact bytes",
+      "pass": true
+    },
+    {
+      "check": "helper exact SHA-256",
+      "pass": true,
+      "observed": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+    },
+    {
+      "check": "research tree exact SHA-256",
+      "pass": true,
+      "observed": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1"
+    },
+    {
+      "check": "cached branch condition L13",
+      "pass": true
+    },
+    {
+      "check": "cached true return L14-L15",
+      "pass": true
+    },
+    {
+      "check": "refresh call/write/return L16-L17",
+      "pass": true
+    },
+    {
+      "check": "init read/write L8-L9",
+      "pass": true
+    },
+    {
+      "check": "OnResearchAcquired empty",
+      "pass": true
+    },
+    {
+      "check": "exact helper anchor L768",
+      "pass": true
+    },
+    {
+      "check": "exact parent start/end",
+      "pass": true
+    },
+    {
+      "check": "nested ResearchScript",
+      "pass": true
+    },
+    {
+      "check": "nested database path",
+      "pass": true
+    },
+    {
+      "check": "HQ lvl7 parent context",
+      "pass": true
+    },
+    {
+      "check": "projection records local invalidation qualification",
+      "pass": true
+    },
+    {
+      "check": "negative tests are distinct",
+      "pass": true
+    },
+    {
+      "check": "INDEX.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 1619
+    },
+    {
+      "check": "INDEX.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_COLLABORATION.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 383
+    },
+    {
+      "check": "R32_COLLABORATION.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_EXECUTION.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 1053
+    },
+    {
+      "check": "R32_EXECUTION.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_INDEX.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 1619
+    },
+    {
+      "check": "R32_INDEX.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_OUTGOING_SCAN.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 925
+    },
+    {
+      "check": "R32_OUTGOING_SCAN.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_PROJECTION.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 7239
+    },
+    {
+      "check": "R32_PROJECTION.json private path absent",
+      "pass": true
+    },
+    {
+      "check": "R32_VERIFICATION.json UTF-8 JSON <=64KiB",
+      "pass": true,
+      "bytes": 3194
+    },
+    {
+      "check": "R32_VERIFICATION.json private path absent",
+      "pass": true
+    }
+  ],
+  "negativeTests": {
+    "branch_omission": {
+      "input": "remove cached-true branch",
+      "result": "reject",
+      "reason": "branch is required to preserve control flow"
+    },
+    "wrong_argument_nesting": {
+      "input": "flatten ResearchScript.script_database.Strings.StringData",
+      "result": "reject",
+      "reason": "exact hierarchy no longer matches source"
+    },
+    "stale_member": {
+      "input": "replace helper SHA with stale SHA",
+      "result": "reject",
+      "reason": "fixed member identity mismatch"
+    },
+    "absent_invalidation": {
+      "input": "no invalidation statement in selected member",
+      "result": "classified-not_observed",
+      "reason": "not promoted to proven global absence"
+    }
+  },
+  "method": "separate source reread and negative classification verifier"
+}
