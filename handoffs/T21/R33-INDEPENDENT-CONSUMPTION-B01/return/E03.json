@@ -1,0 +1,339 @@
+{
+  "answer": {
+    "answer": "Partial candidate answer: the fixed static projection shows the HQ7 ResearchNode has a building_exists.lua ResearchScript whose building_blueprint value is buildings/main/headquarters_lvl_6; the selected helper initializes a building_blueprint field, returns true on its cached-true branch, otherwise calls BuildingService:HasBuildingWithBp and stores the result. This supports a bounded static binding claim.",
+    "guide_wording": "Candidate wording only: 'Static candidate evidence associates HQ7's research node with a building_exists check for HQ6.' Do not write 'HQ6 is definitely required in play' without an effective/runtime proof.",
+    "question": "Can a RiftBreaker Wiki/Guide state that the HQ7 research node is statically bound to an HQ6 building check, and that this is an effective in-game prerequisite?",
+    "unknown": "The returned evidence does not establish that the game engine enforces the node as an effective prerequisite, how cache invalidation behaves globally, or whether the helper return is the final research admission decision. R31 also leaves the selected manufacturing network/consumer unresolved."
+  },
+  "candidate_contribution": {
+    "baseManifestRef": {
+      "digest": "62104b83e600556e81f4f0ae332b532b2e406a03",
+      "location": "handoffs/T07/AI-NATIVE-FRAMEWORK-R4/receiver-r6/R4-record-schema-RC2.json",
+      "revision": "ca167a833db2e9095d199e2c2df5d657fe151b4c",
+      "selector": "fixed RC2 schema blob"
+    },
+    "changes": [
+      {
+        "domain": "app",
+        "kind": "app.result",
+        "record": {
+          "content": {
+            "answerOrPolicy": {
+              "answer": "Partial candidate answer: the fixed static projection shows the HQ7 ResearchNode has a building_exists.lua ResearchScript whose building_blueprint value is buildings/main/headquarters_lvl_6; the selected helper initializes a building_blueprint field, returns true on its cached-true branch, otherwise calls BuildingService:HasBuildingWithBp and stores the result. This supports a bounded static binding claim.",
+              "guide_wording": "Candidate wording only: 'Static candidate evidence associates HQ7's research node with a building_exists check for HQ6.' Do not write 'HQ6 is definitely required in play' without an effective/runtime proof.",
+              "question": "Can a RiftBreaker Wiki/Guide state that the HQ7 research node is statically bound to an HQ6 building check, and that this is an effective in-game prerequisite?",
+              "unknown": "The returned evidence does not establish that the game engine enforces the node as an effective prerequisite, how cache invalidation behaves globally, or whether the helper return is the final research admission decision. R31 also leaves the selected manufacturing network/consumer unresolved."
+            },
+            "assumptions": [
+              {
+                "candidateOnly": true,
+                "noRuntime": true
+              }
+            ],
+            "goalEvaluation": {
+              "reason": "static binding is visible; effective admission is not proven",
+              "result": "partial"
+            },
+            "knowledgeRevision": "R33-B01 candidate consumption",
+            "limits": [
+              "candidate-only",
+              "no runtime/gameplay",
+              "no raw native originals",
+              "no effective semantics"
+            ],
+            "questionRef": {
+              "id": "wiki-hq7-prerequisite",
+              "revision": "r33-b01",
+              "scope": "GGK/ARC-06/R33"
+            },
+            "resultKind": "partial",
+            "resultMode": "wiki",
+            "unresolvedDemandRefs": [
+              {
+                "id": "wiki-hq7-prerequisite-demand",
+                "revision": "r33-b01",
+                "scope": "GGK/ARC-06/R33"
+              }
+            ],
+            "usedKnowledgeRefs": [
+              {
+                "id": "R30-ITEM_PROJECTION",
+                "revision": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5",
+                "scope": "GGK/T20/R30"
+              },
+              {
+                "id": "R31-SR14",
+                "revision": "04ace5efa9d4300eadb988fb592a7ed706a71e3e",
+                "scope": "GGK/T20/R31"
+              },
+              {
+                "id": "R32-PROJECTION",
+                "revision": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+                "scope": "GGK/T20/R32"
+              }
+            ],
+            "verificationRefs": [
+              {
+                "asset": {
+                  "digest": "candidate-local",
+                  "location": "local://r33/E03",
+                  "revision": "r1",
+                  "selector": "schema and fixed evidence checks"
+                },
+                "tag": "asset"
+              }
+            ]
+          },
+          "context": {
+            "applicability": {
+              "scope": "synthetic-r33"
+            },
+            "snapshot": {
+              "reason": "R33 synthetic fixture",
+              "tag": "common"
+            }
+          },
+          "coverage": {
+            "demandRefs": [
+              {
+                "id": "wiki-hq7-prerequisite-demand",
+                "revision": "r33-b01",
+                "scope": "GGK/ARC-06/R33"
+              }
+            ],
+            "limits": [
+              "effective/runtime proof absent"
+            ],
+            "state": "partial"
+          },
+          "evidence": [
+            {
+              "purpose": "trace",
+              "ref": {
+                "id": "R32-PROJECTION",
+                "revision": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+                "scope": "GGK/T20/R32"
+              },
+              "tag": "record"
+            }
+          ],
+          "id": "wiki-hq7-prerequisite-result",
+          "inputs": [
+            {
+              "purpose": "provenance",
+              "ref": {
+                "id": "R30-ITEM_PROJECTION",
+                "revision": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5",
+                "scope": "GGK/T20/R30"
+              },
+              "tag": "record"
+            },
+            {
+              "purpose": "provenance",
+              "ref": {
+                "id": "R31-SR14",
+                "revision": "04ace5efa9d4300eadb988fb592a7ed706a71e3e",
+                "scope": "GGK/T20/R31"
+              },
+              "tag": "record"
+            },
+            {
+              "purpose": "derivation",
+              "ref": {
+                "id": "R32-PROJECTION",
+                "revision": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+                "scope": "GGK/T20/R32"
+              },
+              "tag": "record"
+            }
+          ],
+          "kind": "app.result",
+          "qualification": "candidate",
+          "revision": "r33-b01",
+          "schema": "ggk.record.r4",
+          "scope": "GGK/ARC-06/R33",
+          "semanticLevel": "application",
+          "status": "ok",
+          "support": {
+            "reason": "R4 RC2 candidate contribution; no independent acceptance authority",
+            "tag": "unknown"
+          }
+        },
+        "tag": "insert"
+      }
+    ],
+    "definitionRevisionRefs": [
+      {
+        "id": "hq-research-prerequisite-candidate",
+        "revision": "r33-b01",
+        "scope": "GGK/ARC-06/R33"
+      }
+    ],
+    "executionRecordRef": {
+      "asset": {
+        "digest": "candidate-local",
+        "location": "local://r33/R33_TEST_OUTPUT.json",
+        "revision": "r1",
+        "selector": "E01/E02/E03 execution output"
+      },
+      "tag": "asset"
+    },
+    "frameworkRevision": "AI-Native-R4-RC2",
+    "id": "GGK-R33-E03-HQ7-WIKI-CANDIDATE",
+    "schema": "ggk.contribution.r4",
+    "scope": "GGK/ARC-06/R33",
+    "sourceSnapshotRefs": [
+      {
+        "id": "R30-ITEM_PROJECTION",
+        "revision": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5",
+        "scope": "GGK/T20/R30"
+      },
+      {
+        "id": "R31-SR14",
+        "revision": "04ace5efa9d4300eadb988fb592a7ed706a71e3e",
+        "scope": "GGK/T20/R31"
+      },
+      {
+        "id": "R32-PROJECTION",
+        "revision": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+        "scope": "GGK/T20/R32"
+      }
+    ],
+    "unresolvedRefs": [
+      {
+        "id": "wiki-hq7-prerequisite-demand",
+        "revision": "r33-b01",
+        "scope": "GGK/ARC-06/R33"
+      }
+    ],
+    "verificationRefs": [
+      {
+        "asset": {
+          "digest": "candidate-local",
+          "location": "local://r33/E03",
+          "revision": "r1",
+          "selector": "E03 structural validation"
+        },
+        "tag": "asset"
+      }
+    ]
+  },
+  "consumer_example": {
+    "question": "Can a RiftBreaker Wiki/Guide state that the HQ7 research node is statically bound to an HQ6 building check, and that this is an effective in-game prerequisite?",
+    "safe_answer": "Candidate wording only: 'Static candidate evidence associates HQ7's research node with a building_exists check for HQ6.' Do not write 'HQ6 is definitely required in play' without an effective/runtime proof.",
+    "unknown": "The returned evidence does not establish that the game engine enforces the node as an effective prerequisite, how cache invalidation behaves globally, or whether the helper return is the final research admission decision. R31 also leaves the selected manufacturing network/consumer unresolved."
+  },
+  "five_layers": {
+    "analyze_claim": "Exact static structure: HQ7 parent contains the building_exists helper binding to HQ6; helper has cached-true and refresh branches. R31 manufacturing evidence is used only to preserve the unresolved consumer boundary.",
+    "application_question_result_demand": "Wiki/Guide question answered as partial; demand remains open for effective admission, cache lifecycle and runtime/engine confirmation.",
+    "game_definition_instance": "Candidate definition: research prerequisite relation between HQ7 node and HQ6 blueprint; semantic level remains local/static candidate, not effective.",
+    "intro_explanation_gap": "A reader-facing sentence is provided with explicit candidate wording and the effective-semantic gap is preserved.",
+    "source_identity": "R30/R31/R32 fixed candidate return artifacts with exact remote commits, paths and local SHA readback; no raw originals were consumed."
+  },
+  "fixed_inputs": [
+    {
+      "blob": "211298d5d56cc5507f398ae5c9bfede2f2f8e6f2",
+      "bytes": 3635,
+      "commit": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5",
+      "expected_blob": "211298d5d56cc5507f398ae5c9bfede2f2f8e6f2",
+      "expected_sha256": null,
+      "name": "R30_INDEX",
+      "path": "handoffs/T20/R30-EXACT-PARENT-SEMANTICS/return/R30_INDEX.json",
+      "readback_match": true,
+      "sha256": "3ca3e91b5316b2a5d4516668fc89f6aff95270ec4c6c74eb0075104e80124743"
+    },
+    {
+      "blob": "e340ff4c9b09f4dccd95876a2e25e1e4a43eb752",
+      "bytes": 3677,
+      "commit": "04ace5efa9d4300eadb988fb592a7ed706a71e3e",
+      "expected_blob": "e340ff4c9b09f4dccd95876a2e25e1e4a43eb752",
+      "expected_sha256": null,
+      "name": "R31_INDEX",
+      "path": "handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/return/INDEX.json",
+      "readback_match": true,
+      "sha256": "244ac38b957bb9a9d2494d47e8f8cbc5c59baa2866b9c095aeeb1ff5ad391607"
+    },
+    {
+      "blob": "e2263db4e2c15e1e7d33553a58011d14f8efdcf7",
+      "bytes": 2461,
+      "commit": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+      "expected_blob": "e2263db4e2c15e1e7d33553a58011d14f8efdcf7",
+      "expected_sha256": null,
+      "name": "R32_INDEX",
+      "path": "handoffs/T20/R32-EXACT-HELPER-BRANCH/return/INDEX.json",
+      "readback_match": true,
+      "sha256": "5606f4ee162813fe47678a5e10d080b65f99f30be60f4640e2ce56e38d7999b0"
+    },
+    {
+      "blob": "c9a2f8a65e643cb683d2a2ff3c81295b5459dbd9",
+      "bytes": 25885,
+      "commit": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5",
+      "expected_blob": null,
+      "expected_sha256": "239dda32356dac59a2312fba1f96ed91d9d0cb1953dcae3b9196b113374ce63e",
+      "name": "R30_ITEM_PROJECTION",
+      "path": "handoffs/T20/R30-EXACT-PARENT-SEMANTICS/return/R30_ITEM_PROJECTION.json",
+      "readback_match": true,
+      "sha256": "239dda32356dac59a2312fba1f96ed91d9d0cb1953dcae3b9196b113374ce63e"
+    },
+    {
+      "blob": "04cf192a53e2fd94d34ad8211816193b31893d1a",
+      "bytes": 22100,
+      "commit": "04ace5efa9d4300eadb988fb592a7ed706a71e3e",
+      "expected_blob": null,
+      "expected_sha256": "313eb623a2625db707c5ea0a13ab3a594f44365d767e95ee6a019483c43347cc",
+      "name": "R31_SR14",
+      "path": "handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/return/R31_SR14.json",
+      "readback_match": true,
+      "sha256": "313eb623a2625db707c5ea0a13ab3a594f44365d767e95ee6a019483c43347cc"
+    },
+    {
+      "blob": "933b1efa618deb2c2d0a45c2faedf250c35415e9",
+      "bytes": 7239,
+      "commit": "b129c19651922d42c85cda9dffebb046dc8ae7c9",
+      "expected_blob": null,
+      "expected_sha256": "280ccc0b976bb4c45f3e65bb272d19fc4dc1b415f62031b189c70892a53633c7",
+      "name": "R32_PROJECTION",
+      "path": "handoffs/T20/R32-EXACT-HELPER-BRANCH/return/R32_PROJECTION.json",
+      "readback_match": true,
+      "sha256": "280ccc0b976bb4c45f3e65bb272d19fc4dc1b415f62031b189c70892a53633c7"
+    }
+  ],
+  "independence": {
+    "independent_ai_context": false,
+    "independent_consumption_method": true,
+    "receiver_acceptance": "not observed"
+  },
+  "question": {
+    "id": "wiki-hq7-prerequisite",
+    "revision": "r33-b01",
+    "scope": "GGK/ARC-06/R33"
+  },
+  "rc2": {
+    "contribution_errors": [],
+    "framework": "AI-Native-R4-RC2",
+    "r3_vs_r4": "This is an R4 RC2-shaped candidate contribution; it is not R3 canonical adoption and has no acceptance authority.",
+    "record_errors": [],
+    "schema_blob": "62104b83e600556e81f4f0ae332b532b2e406a03",
+    "schema_commit": "ca167a833db2e9095d199e2c2df5d657fe151b4c"
+  },
+  "stage": "E03",
+  "status": "PASS",
+  "structural_checks": {
+    "all_fixed_artifacts_readback": true,
+    "contribution_rc2_valid": true,
+    "r30_candidate_only": true,
+    "r30_no_semantic_overclaim": true,
+    "r31_scope_unresolved": true,
+    "r32_cache_branch": true,
+    "r32_helper_member": true,
+    "r32_hq6_binding": true,
+    "r32_hq7_parent": true,
+    "record_rc2_valid": true
+  },
+  "unsupported_or_adapter_needed": [
+    "effective runtime research admission",
+    "global cache invalidation/refresh semantics",
+    "compound proof beyond R13 single-effective-leaf profile",
+    "canonical R3 migration or acceptance"
+  ]
+}
