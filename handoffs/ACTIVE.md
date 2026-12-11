@@ -1,3 +1,8 @@
+## Current — ready (T20/T21 R32-EXACT-HELPER-BRANCH)
+- Fixed REQUEST `handoffs/T20/R32-EXACT-HELPER-BRANCH/REQUEST.md` @ `a6535b303eeb119a8e85b22d1346a45811aafdda`, blob `faf0a45b5a5d244b4ec671c3f33b8e915a020c82`; branch `handoff/arc-06`; return `handoffs/T20/R32-EXACT-HELPER-BRANCH/return/INDEX.json`.
+- R12 consumed all eight R11 dirty obligations (32 events); CMP-F19 precise remaining native branch L13/14 and HQ argument binding. R32 only targets this named source and necessary concrete references. No generic scans or repeated R31 work.
+- Candidate only, formal R3 / fixed RC2 / Library R8 unchanged. User-triggered, existing legal static read-only source, no new authority or runtime. ChatGPT continues 13 downstream reviews and adoption research.
+
 ## Current — returned (T20/T21 R31-REMAINING-LEADS-SEMANTICS)
 - Fixed REQUEST `handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/REQUEST.md` @ `f65e51c9d795afbbabe9842d4a5532d8238488ec`, blob `e74ed50f4b1d495ba53e8fb1a8280909386b47fd`; branch `handoff/arc-06`; return `handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/return/INDEX.json`.
 - R31 final return commit `04ace5efa9d4300eadb988fb592a7ed706a71e3e`; fixed INDEX blob `e340ff4c9b09f4dccd95876a2e25e1e4a43eb752`; `R31_READBACK.status=PASS` with 10 return files fetched, parsed and blob-checked.
