@@ -1,39 +1,129 @@
 {
-  "schema": "GGK/R33-independent-consumption-index/v1",
-  "delivery_id": "R33-INDEPENDENT-CONSUMPTION-B01",
-  "request_commit": "3cd04d16ba78486093ccd5790f195430ee2f916c",
-  "request_blob": "67c437f9a3d665c4c067f0f6d844c04311832f9f",
-  "source_manifest_blob": "6488fc0bab059b420dbd9c3bb643491d82692955",
+  "artifacts": [
+    {
+      "blob": "c86b4412cf595e189d0ca1aaa049ba03a0c53e26",
+      "bytes": 2955,
+      "path": "E01.json",
+      "sha256": "66337ef4f5644d44818947db1d7731cbb343e53b8a1c6403731ad9fd4042853d"
+    },
+    {
+      "blob": "fd3fb90aa67f35a44a89c7ee9f8e371758d53d37",
+      "bytes": 2271,
+      "path": "E02.json",
+      "sha256": "966a5a7defbaa5cb88ae504eb533015565b4029bcdec66e124280bd82e707616"
+    },
+    {
+      "blob": "e62a34c2e63930347247cdd37d362ed854aba729",
+      "bytes": 1622,
+      "path": "E02_WINDOWS_CANDIDATE.patch",
+      "sha256": "8ae574b0b2bc6ae6b7672f791542775dae1947a396f6b74fa3d6031f3742c24f"
+    },
+    {
+      "blob": "986335f6ee6f566712b4431774c27291d35fafd6",
+      "bytes": 14583,
+      "path": "E03.json",
+      "sha256": "433be530be0aa748096c9964e7a004fadc610d9ecf526d7ce83dae324e89ea06"
+    },
+    {
+      "blob": "d7c6c4c51df24ef58abac6b27f7b59db9a1ea3c8",
+      "bytes": 5508,
+      "path": "E04.json",
+      "sha256": "12e41e297c663c7efb1105826bd7b22e2d174523c5593547522db3de14aa0959"
+    },
+    {
+      "blob": "ba4adeb85b8897617b21fffd5fdda2c9d6af17f6",
+      "bytes": 26616,
+      "path": "R33_TEST_OUTPUT.json",
+      "sha256": "14b9471337b77dd8712cb875e95e97e6989724494ab0c1a79ccbce4d04aaffc1"
+    },
+    {
+      "blob": "c6ee9e6d119192fc1d600f1b478418e491dc3b9b",
+      "bytes": 2036,
+      "path": "EXECUTION.json",
+      "sha256": "760f551ca18b117210a61c021451078215ef6a829d84b84b8d8cc82bb50c8c0b"
+    },
+    {
+      "blob": "464b96a31d1ff4209bd0d38127647a3e4558b7ce",
+      "bytes": 797,
+      "path": "COLLABORATION.json",
+      "sha256": "1127bd815d24464c98de86aa875ce4435e9ab3fe844a6f3773ca74a00667a503"
+    },
+    {
+      "blob": "1d7468066af046d2829aa3662033f50ff64d8561",
+      "bytes": 833,
+      "path": "OUTGOING_SCAN.json",
+      "sha256": "02a1ccc9571a7fb49177f497c0d36f0947557aa1d42036123e31182cfb24e87d"
+    },
+    {
+      "blob": "73978ee41758214d795f14922bb728cc28f41ed8",
+      "bytes": 1678,
+      "path": "READBACK.json",
+      "sha256": "840a5fea4494f770029281c04e12065ae146587d2c24adfecaf2765694476a2e"
+    }
+  ],
   "branch": "handoff/arc-06",
+  "candidate_only": true,
+  "delivery_id": "R33-INDEPENDENT-CONSUMPTION-B01",
+  "fixed_inputs": {
+    "r30_index": {
+      "blob": "211298d5d56cc5507f398ae5c9bfede2f2f8e6f2",
+      "commit": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5"
+    },
+    "r31_index": {
+      "blob": "e340ff4c9b09f4dccd95876a2e25e1e4a43eb752",
+      "commit": "04ace5efa9d4300eadb988fb592a7ed706a71e3e"
+    },
+    "r32_index": {
+      "blob": "e2263db4e2c15e1e7d33553a58011d14f8efdcf7",
+      "commit": "b129c19651922d42c85cda9dffebb046dc8ae7c9"
+    },
+    "rc2_schema": {
+      "blob": "62104b83e600556e81f4f0ae332b532b2e406a03",
+      "commit": "ca167a833db2e9095d199e2c2df5d657fe151b4c",
+      "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R4/receiver-r6/R4-record-schema-RC2.json"
+    },
+    "source_manifest": {
+      "blob": "6488fc0bab059b420dbd9c3bb643491d82692955",
+      "commit": "3cd04d16ba78486093ccd5790f195430ee2f916c"
+    }
+  },
+  "limitations": [
+    "fixed R14 source is not Windows-runnable without the separate candidate patch",
+    "no separate AI context or receiver acceptance",
+    "no production security boundary, runtime/gameplay or canonical adoption"
+  ],
+  "readback": {
+    "artifact": "READBACK.json",
+    "start_ack_readback": "PASS",
+    "status": "PASS",
+    "verified_commit": "a51eb2d60972f9df37afa11ca903f7a0507f8860"
+  },
+  "request_blob": "67c437f9a3d665c4c067f0f6d844c04311832f9f",
+  "request_commit": "3cd04d16ba78486093ccd5790f195430ee2f916c",
   "return_location": "handoffs/T21/R33-INDEPENDENT-CONSUMPTION-B01/return/INDEX.json",
   "run": {
-    "run_id": "R33-B01-CODEX-20261211T110056+0800",
     "attempt": 1,
-    "start_ack": {"event": "START_ACK", "time": "2026-12-11T11:00:56.8831706+08:00", "execution_state": "ACKNOWLEDGED"},
-    "receiver_state": "not observed; ACK is not live status"
+    "receiver_state": "not observed; ACK is not live status",
+    "run_id": "R33-B01-CODEX-20261211T110056+0800",
+    "start_ack": {
+      "event": "START_ACK",
+      "execution_state": "ACKNOWLEDGED",
+      "time": "2026-12-11T11:00:56.8831706+08:00"
+    }
+  },
+  "schema": "GGK/R33-independent-consumption-index/v1",
+  "source_manifest_blob": "6488fc0bab059b420dbd9c3bb643491d82692955",
+  "stages": {
+    "E01": "PASS",
+    "E02": "PASS_ON_ISOLATED_CANDIDATE_REPAIR",
+    "E03": "PASS_CANDIDATE",
+    "E04": "READY_WITH_LIMITATIONS"
   },
   "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
-  "candidate_only": true,
-  "stages": {"E01": "PASS", "E02": "PASS_ON_ISOLATED_CANDIDATE_REPAIR", "E03": "PASS_CANDIDATE", "E04": "READY_WITH_LIMITATIONS"},
-  "fixed_inputs": {
-    "source_manifest": {"commit": "3cd04d16ba78486093ccd5790f195430ee2f916c", "blob": "6488fc0bab059b420dbd9c3bb643491d82692955"},
-    "rc2_schema": {"commit": "ca167a833db2e9095d199e2c2df5d657fe151b4c", "blob": "62104b83e600556e81f4f0ae332b532b2e406a03", "path": "handoffs/T07/AI-NATIVE-FRAMEWORK-R4/receiver-r6/R4-record-schema-RC2.json"},
-    "r30_index": {"commit": "cb3fefffff910d6614bdb97e354de1ef3d68a1b5", "blob": "211298d5d56cc5507f398ae5c9bfede2f2f8e6f2"},
-    "r31_index": {"commit": "04ace5efa9d4300eadb988fb592a7ed706a71e3e", "blob": "e340ff4c9b09f4dccd95876a2e25e1e4a43eb752"},
-    "r32_index": {"commit": "b129c19651922d42c85cda9dffebb046dc8ae7c9", "blob": "e2263db4e2c15e1e7d33553a58011d14f8efdcf7"}
-  },
-  "artifacts": [
-    {"path": "E01.json", "blob": "a3590d5dd12b8b8d286ac29092ef4cda8085e2a8", "bytes": 3049, "sha256": "cd21b2c2676101c10f90c185f8b8fcebccdc4c6c6c7ea6636f22394b4c07c360"},
-    {"path": "E02.json", "blob": "fd3fb90aa67f35a44a89c7ee9f8e371758d53d37", "bytes": 2271, "sha256": "966a5a7defbaa5cb88ae504eb533015565b4029bcdec66e124280bd82e707616"},
-    {"path": "E02_WINDOWS_CANDIDATE.patch", "blob": "ed6a14babb246f192d0a4af0cb5d904450b34a2e", "bytes": 1712, "sha256": "bfbe3bb2d334faaddab443181b4047f5261b27c6f1084a58f16be282a0cf3bf4"},
-    {"path": "E03.json", "blob": "351ea8387ffc39c2bc156b33e7d0c3f89f1317b8", "bytes": 14865, "sha256": "5239c768c5ed4936dff3fd873667102b48cf7a8b04f8b7f79d875a1c45cdeafd"},
-    {"path": "E04.json", "blob": "d7c6c4c51df24ef58abac6b27f7b59db9a1ea3c8", "bytes": 5508, "sha256": "12e41e297c663c7efb1105826bd7b22e2d174523c5593547522db3de14aa0959"},
-    {"path": "R33_TEST_OUTPUT.json", "blob": "12159bb9f784a11cdb9f5e0249c4aeee63331edd", "bytes": 27178, "sha256": "d08075b18145c9efb4b9044f0903750c024a1acf6805f0912fd2f29db4233665"},
-    {"path": "EXECUTION.json", "blob": "cd8bb79de972a3279911583e53c67bfc9df72281", "bytes": 1927, "sha256": "d2f079f5a582e2f97348bdab9dbf5b55918f235f96a7eec2b7a87c1c4fd95c43"},
-    {"path": "COLLABORATION.json", "blob": "464b96a31d1ff4209bd0d38127647a3e4558b7ce", "bytes": 797, "sha256": "1127bd815d24464c98de86aa875ce4435e9ab3fe844a6f3773ca74a00667a503"},
-    {"path": "OUTGOING_SCAN.json", "blob": "1d7468066af046d2829aa3662033f50ff64d8561", "bytes": 833, "sha256": "02a1ccc9571a7fb49177f497c0d36f0947557aa1d42036123e31182cfb24e87d"},
-    {"path": "READBACK.json", "blob": "73978ee41758214d795f14922bb728cc28f41ed8", "bytes": 1678, "sha256": "840a5fea4494f770029281c04e12065ae146587d2c24adfecaf2765694476a2e"}
-  ],
-  "limitations": ["fixed R14 source is not Windows-runnable without the separate candidate patch", "no separate AI context or receiver acceptance", "no production security boundary, runtime/gameplay or canonical adoption"],
-  "readback": {"status": "PASS", "start_ack_readback": "PASS", "verified_commit": "a51eb2d60972f9df37afa11ca903f7a0507f8860", "artifact": "READBACK.json"}
+  "superseding_correction": {
+    "delivery_id": "R34-R33-TARGETED-REWORK",
+    "manifest_path": "handoffs/T21/R34-R33-TARGETED-REWORK/return/CORRECTION_MANIFEST.json",
+    "note": "current branch files are sanitized replacements; original fixed blobs remain historical and are not claimed erased",
+    "original_fixed_index_blob": "c801e91b63d4f162580e4e5cbbca397ec1066116"
+  }
 }

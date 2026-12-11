@@ -1,0 +1,34 @@
+{
+  "schema": "GGK/R34-E01-hygiene/v1",
+  "stage": "E01",
+  "status": "PASS",
+  "scope": "R33 public return artifacts only; no history rewrite",
+  "fixed_r33_commit": "16e82c93a6b20df42af21800aa294d158911689f",
+  "fixed_r33_index_blob": "c801e91b63d4f162580e4e5cbbca397ec1066116",
+  "scan": {
+    "files_scanned": 11,
+    "absolute_path_hits_before": 11,
+    "secret_hits_before": 0,
+    "absolute_path_hits_after": 0,
+    "secret_hits_after": 0,
+    "nested_json_checked": true,
+    "patch_headers_checked": true,
+    "all_after_clean": true
+  },
+  "replacements": [
+    "E01.json",
+    "E02_WINDOWS_CANDIDATE.patch",
+    "R33_TEST_OUTPUT.json",
+    "E03.json",
+    "EXECUTION.json",
+    "INDEX.json"
+  ],
+  "correction_policy": {
+    "repository_relative_patch_headers": true,
+    "local_locator_redacted": true,
+    "private_values_reproduced": false,
+    "historical_git_objects_removed": false,
+    "superseding_manifest": "CORRECTION_MANIFEST.json"
+  },
+  "verification": "replacement bytes are hashed after serialization and committed; pre-serialization summaries are not used as proof"
+}
