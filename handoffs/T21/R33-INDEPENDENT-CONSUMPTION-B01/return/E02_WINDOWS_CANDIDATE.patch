@@ -1,0 +1,32 @@
+--- E:\Desktop\riftbreaker-codex\r33_work\inputs\handoffs\T21\R33-INDEPENDENT-CONSUMPTION-B01\GGK-governance-R14.py
++++ E:\Desktop\riftbreaker-codex\r33_work\inputs\handoffs\T21\R33-INDEPENDENT-CONSUMPTION-B01\GGK-governance-R14-windows-candidate.py
+@@ -52,7 +52,9 @@
+   fd,tmp=tempfile.mkstemp(dir=self.objects,prefix='staging-')
+   try:
+    with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+-   os.replace(tmp,dest);d=os.open(self.objects,os.O_RDONLY);os.fsync(d);os.close(d)
++   os.replace(tmp,dest)
++   if os.name != 'nt':
++    d=os.open(self.objects,os.O_RDONLY);os.fsync(d);os.close(d)
+   finally:
+    if os.path.exists(tmp):os.unlink(tmp)
+   return h
+@@ -71,7 +73,8 @@
+  def head(self,db):
+   r=db.execute('SELECT seq,digest FROM head WHERE slot=1').fetchone();req(r is not None,'uninitialized witness');last=db.execute('SELECT seq,digest FROM commits ORDER BY seq DESC LIMIT 1').fetchone();req(last==r,'head/commit mismatch');return {'seq':r[0],'digest':r[1]}
+  def read(self,command):
+-  with self.db() as db:
++  db=self.db()
++  try:
+    db.execute('BEGIN');h=self.head(db);s=self.get(h['digest']);op=command['op']
+    if op=='head':return h
+    req(op=='consume' and set(command)=={'op','demand'},'read operation')
+@@ -79,6 +82,8 @@
+    if r is None or r['checkpoint']!=v.checkpoint() or not A.same(r['demand'],d):return {'state':'unknown','head':h}
+    ok=v.authorize(r['decision'],r['proof'],d,d['target'],d['claim'])
+    return {'state':'supported' if ok else 'unknown','head':h}
++  finally:
++   db.close()
+  def write(self,c,fail=None):
+   req(c['op'] in ('admit','rotate'),'unsupported mutation');req(type(c['id']) is str and c['id'],'request id');ch=dig(c)
+   db=self.db()

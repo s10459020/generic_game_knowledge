@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "admission_and_consume": true,
+    "local_expression_cannot_authorize_effective": true,
+    "missing_witness_fail_closed": true,
+    "r13_authority_fixture": true,
+    "retry_after_commit_exact": true,
+    "retry_before_commit_exact": true,
+    "rotation_withdrawal_and_version": true,
+    "signed_bytes_tamper_rejected": true,
+    "target_mismatch_unknown": true,
+    "trusted_root_binding": true
+  },
+  "fixed_source_platform_observation": {
+    "candidate_file": "local candidate next to fixed input; not committed as an original",
+    "candidate_repair": "skip directory fsync on Windows; retain fsync on non-Windows; explicitly close read() SQLite connections",
+    "original_exception": "PermissionError(13, 'Permission denied')",
+    "original_r14_broker_on_windows": "PermissionError during directory fsync"
+  },
+  "independence": {
+    "independent_ai_context": false,
+    "independent_fixtures": true,
+    "independent_method": true,
+    "reason": "same Codex conversation and workspace retained prior R30-R32 context; no separate receiver context was available"
+  },
+  "known_limitations": [
+    "witness restoration/rollback is outside the local guarantee",
+    "direct R13 Authority construction and direct filesystem access remain outside the Broker process boundary",
+    "R13 profile is single-effective-leaf and does not establish compound entailment",
+    "no production trust provisioning, key custody, OS isolation, or runtime game state was used"
+  ],
+  "method": "new synthetic fixtures and independently written expected outcomes; fixed R13/R14 code exercised without replaying its historical test driver",
+  "stage": "E02",
+  "status": "PASS",
+  "tested": [
+    "RC2 Ref/Context/Proof shape through fixed RC2 validator",
+    "admit and consume current signed exact single-leaf evidence",
+    "withdrawal and epoch/version transition",
+    "target mismatch",
+    "before-commit interruption and exact retry/idempotency",
+    "after-commit response loss and exact retry/idempotency",
+    "trusted witness absence and root binding",
+    "local_expression is not accepted as bounded effective proof",
+    "signed bytes authenticate the package but do not establish native truth"
+  ]
+}
