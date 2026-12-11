@@ -1,0 +1,247 @@
+{
+  "schema": "GGK-R31/recovery/v1",
+  "status": "projection-recovered; native-lead-body-gap-preserved",
+  "fixedInputs": {
+    "requestCommit": "f65e51c9d795afbbabe9842d4a5532d8238488ec",
+    "requestBlob": "e74ed50f4b1d495ba53e8fb1a8280909386b47fd",
+    "r29Commit": "9cb53a21afe9faca0ccda4443379b830e7a44bc1"
+  },
+  "savedProjection": {
+    "logicalName": "TARGETED_WINDOWS.json",
+    "bytes": 1502726,
+    "sha256": "788be990ed258bab4ff7b790073d170fb060f6243d32bea64b90b97a611d4f95",
+    "verifiedAgainst": {
+      "bytes": 1502726,
+      "sha256": "788be990ed258bab4ff7b790073d170fb060f6243d32bea64b90b97a611d4f95"
+    },
+    "parsed": true
+  },
+  "alternateLeads": {
+    "counts": {
+      "SR09": 3,
+      "SR16": 10,
+      "SR14": 2
+    },
+    "metadataCount": 15,
+    "metadata": [
+      {
+        "obligation": "SR14",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_synthesizer.ent",
+        "sha256": "972b69f97c0f63cace0de32522a2254ef69e6d551b017aa15428962c50fb9d21",
+        "selector": "R28 current entity projection structural keys",
+        "structuralKeyLocations": [
+          {
+            "line": 5,
+            "keys": [
+              "BuildingDesc"
+            ]
+          },
+          {
+            "line": 32,
+            "keys": [
+              "ResourceConverterDesc",
+              "resource"
+            ]
+          }
+        ],
+        "coverage": "entity converter lead only; manufacturing consumer/replenish/use rules not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR14",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/carbonium_factory_lvl_2.ent",
+        "sha256": "c492480d74e769482b5480da64b1287ba9ba0269f63630e7052ead7b2e338518",
+        "selector": "R28 current entity projection structural keys",
+        "structuralKeyLocations": [
+          {
+            "line": 5,
+            "keys": [
+              "base_blueprint",
+              "resource"
+            ]
+          },
+          {
+            "line": 7,
+            "keys": [
+              "BuildingDesc"
+            ]
+          },
+          {
+            "line": 34,
+            "keys": [
+              "require",
+              "resource_requirement",
+              "resource"
+            ]
+          },
+          {
+            "line": 37,
+            "keys": [
+              "ResourceConverterDesc",
+              "resource"
+            ]
+          }
+        ],
+        "coverage": "entity converter lead only; manufacturing consumer/replenish/use rules not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR09",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/familiarity_level.lua",
+        "sha256": "72acda6d981bc7194bdedb4023f9cd9931b70dd5456941ec6a0ddd4b9f07f65c",
+        "selector": "R28 current member projection path under lua/research/requirements",
+        "coverage": "requirement helper lead only; bootstrap stock/mode/permission/payment/completion/input/operation not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR09",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/building_exists.lua",
+        "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df",
+        "selector": "R28 current member projection path under lua/research/requirements",
+        "coverage": "requirement helper lead only; bootstrap stock/mode/permission/payment/completion/input/operation not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR09",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/item_collected.lua",
+        "sha256": "bfa1693978a9a61160590e0c7a7c5a4f30eabe62130b76a15d37087d371ef728",
+        "selector": "R28 current member projection path under lua/research/requirements",
+        "coverage": "requirement helper lead only; bootstrap stock/mode/permission/payment/completion/input/operation not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/00_win_data.zip",
+        "member": "scripts/research/research_tree_survival.rt",
+        "sha256": "b09dd88bb8c75425988cb29664ec15aa225fbf320959b4c9000b231476f6dad5",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/02_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "sha256": "4613f55682b0d972d95e3bf0a725b52abf70e7b6fbedc8f562a50151ebf85729",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/02_win_data.zip",
+        "member": "scripts/research/research_tree_survival.rt",
+        "sha256": "6dccd153279e83f6385b73d0862982215690dbf152e707189c33f2acd55fdafb",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree_survival.rt",
+        "sha256": "bdf8d5da8a41dd0c7b1d56932e35bdbd6310f9ebca3fce8e48ca204dae5cbc24",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree_open_campaign.rt",
+        "sha256": "f39690bf874ef13e5874a0820f10853ab42595f5d7daf7acfb13325b230e566d",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/03_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "sha256": "9126d94b854e227b66ceacfd9bf324d830bf8eaace807da0d14ec91b7fe15d3b",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree_survival.rt",
+        "sha256": "c833501f2cdaeefd320eabb92b06fd9f33f8da475ae8d95405e93130f4ca9aff",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree.rt",
+        "sha256": "d108145f57cefe9aa7791d5fa9a35d39a23b47abbccc151ca1c160a3a0ab09f4",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      },
+      {
+        "obligation": "SR16",
+        "leadType": "alternate-selector",
+        "archive": "packs/04_win_data.zip",
+        "member": "scripts/research/research_tree_open_campaign.rt",
+        "sha256": "7e91d2f92db266e7ef0b439edcf40b7cf0d2be03715a34e777accae8e93d7818",
+        "selector": "research-tree variant member path from fixed R28 item-reference projection",
+        "coverage": "variant path lead only; mode/content/loader precedence not established",
+        "unresolved": true
+      }
+    ],
+    "bodyAvailability": {
+      "nativeBodyFieldsPresent": false,
+      "recoverableBodyCount": 0,
+      "reason": "the recovered saved projection contains selector/member metadata only; it does not contain native body text or full lead windows"
+    }
+  },
+  "boundedAlternative": {
+    "performed": true,
+    "exactNativeMembersRead": {
+      "SR14": 6,
+      "SR09": 4,
+      "SR16": 3
+    },
+    "notClaimed": [
+      "15 native lead bodies",
+      "transport reconstruction",
+      "full raw reread"
+    ]
+  },
+  "limits": [
+    "counts are not bodies",
+    "candidate-only",
+    "no private path or raw original published"
+  ]
+}

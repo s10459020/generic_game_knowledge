@@ -1,0 +1,1864 @@
+{
+  "schema": "GGK-R31/SR09-bootstrap-requirements/v1",
+  "status": "candidate-structural",
+  "sourceMembers": [
+    {
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/familiarity_level.lua",
+        "occurrenceIndex": 1,
+        "bytes": 703,
+        "sha256": "72acda6d981bc7194bdedb4023f9cd9931b70dd5456941ec6a0ddd4b9f07f65c"
+      },
+      "functions": [
+        {
+          "signature": "function familiarity_level:__init",
+          "startLine": 3,
+          "endLine": 6,
+          "selectedStatements": [
+            {
+              "line": 3,
+              "statement": "function familiarity_level:__init()"
+            }
+          ]
+        },
+        {
+          "signature": "function familiarity_level:init",
+          "startLine": 7,
+          "endLine": 12,
+          "selectedStatements": [
+            {
+              "line": 7,
+              "statement": "function familiarity_level:init()"
+            },
+            {
+              "line": 8,
+              "statement": "self.familiarity_level = self.data:GetIntOrDefault( \"familiarity_level\", 1 )"
+            },
+            {
+              "line": 9,
+              "statement": "self.species_name = self.data:GetString( \"species_name\" )"
+            },
+            {
+              "line": 10,
+              "statement": "self.subspecies_name = self.data:GetStringOrDefault( \"sub_species_name\", \"\" )"
+            }
+          ]
+        },
+        {
+          "signature": "function familiarity_level:IsReadyForResearch",
+          "startLine": 13,
+          "endLine": 20,
+          "selectedStatements": [
+            {
+              "line": 13,
+              "statement": "function familiarity_level:IsReadyForResearch()"
+            },
+            {
+              "line": 14,
+              "statement": "if PlayerService.GetFamiliarityLevel then"
+            },
+            {
+              "line": 15,
+              "statement": "return PlayerService:GetFamiliarityLevel(self.species_name, self.subspecies_name ) >= self.familiarity_level;"
+            },
+            {
+              "line": 18,
+              "statement": "return false"
+            }
+          ]
+        },
+        {
+          "signature": "function familiarity_level:OnResearchAcquired",
+          "startLine": 21,
+          "endLine": 24,
+          "selectedStatements": [
+            {
+              "line": 21,
+              "statement": "function familiarity_level:OnResearchAcquired()"
+            },
+            {
+              "line": 24,
+              "statement": "return familiarity_level"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/building_exists.lua",
+        "occurrenceIndex": 1,
+        "bytes": 558,
+        "sha256": "7377e74c2bb5bbd48a78a9c5b0a77e805ee335acdfbcae9f9a26b9b2dd05f4df"
+      },
+      "functions": [
+        {
+          "signature": "function building_exists:__init",
+          "startLine": 3,
+          "endLine": 6,
+          "selectedStatements": []
+        },
+        {
+          "signature": "function building_exists:init",
+          "startLine": 7,
+          "endLine": 11,
+          "selectedStatements": [
+            {
+              "line": 8,
+              "statement": "self.building_blueprint = self.data:GetString( \"building_blueprint\" )"
+            }
+          ]
+        },
+        {
+          "signature": "function building_exists:IsReadyForResearch",
+          "startLine": 12,
+          "endLine": 19,
+          "selectedStatements": [
+            {
+              "line": 14,
+              "statement": "return true;"
+            },
+            {
+              "line": 16,
+              "statement": "self.buildingBuild = BuildingService:HasBuildingWithBp(self.building_blueprint)"
+            },
+            {
+              "line": 17,
+              "statement": "return self.buildingBuild"
+            }
+          ]
+        },
+        {
+          "signature": "function building_exists:OnResearchAcquired",
+          "startLine": 20,
+          "endLine": 23,
+          "selectedStatements": [
+            {
+              "line": 23,
+              "statement": "return building_exists"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/research/requirements/item_collected.lua",
+        "occurrenceIndex": 1,
+        "bytes": 502,
+        "sha256": "bfa1693978a9a61160590e0c7a7c5a4f30eabe62130b76a15d37087d371ef728"
+      },
+      "functions": [
+        {
+          "signature": "function item_collected:__init",
+          "startLine": 3,
+          "endLine": 6,
+          "selectedStatements": []
+        },
+        {
+          "signature": "function item_collected:init",
+          "startLine": 7,
+          "endLine": 11,
+          "selectedStatements": [
+            {
+              "line": 8,
+              "statement": "self.item_count     = self.data:GetIntOrDefault( \"item_count\", 1 )"
+            },
+            {
+              "line": 9,
+              "statement": "self.item_blueprint = self.data:GetString( \"item_blueprint\" )"
+            }
+          ]
+        },
+        {
+          "signature": "function item_collected:IsReadyForResearch",
+          "startLine": 12,
+          "endLine": 15,
+          "selectedStatements": [
+            {
+              "line": 13,
+              "statement": "return PlayerService:GetItemNumber( 0, self.item_blueprint ) >= self.item_count;"
+            }
+          ]
+        },
+        {
+          "signature": "function item_collected:OnResearchAcquired",
+          "startLine": 16,
+          "endLine": 19,
+          "selectedStatements": [
+            {
+              "line": 19,
+              "statement": "return item_collected"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "researchTreeMember": {
+    "familiarity_level.lua": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrenceIndex": 1,
+      "bytes": 611079,
+      "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1",
+      "lineCount": 33979
+    },
+    "building_exists.lua": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrenceIndex": 1,
+      "bytes": 611079,
+      "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1",
+      "lineCount": 33979
+    },
+    "item_collected.lua": {
+      "archive": "packs/00_win_data.zip",
+      "member": "scripts/research/research_tree.rt",
+      "occurrenceIndex": 1,
+      "bytes": 611079,
+      "sha256": "dda72723eb3ba8e3625bbca3d36db7b33ae811f072531c9d89549d473af11fe1",
+      "lineCount": 33979
+    }
+  },
+  "invocationContexts": [
+    {
+      "occurrenceIndex": 1,
+      "scriptAnchor": 20529,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 20477,
+        "endLine": 20595,
+        "entryId": "gui/menu/research/name/mech_upgrade_combat_drones_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 20479,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_hazenite",
+          "line": 20486,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_upgrade_combat_drones_standard",
+          "line": 20492,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 20529,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "baxmoth",
+          "line": 20536,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 20548,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 2,
+      "scriptAnchor": 20902,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 20864,
+        "endLine": 20956,
+        "entryId": "gui/menu/research/name/mech_upgrade_pistons_and_engine_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 20866,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_ferdonite",
+          "line": 20873,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_upgrade_pistons_and_engine_standard",
+          "line": 20879,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 20902,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "krocoon",
+          "line": 20909,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 20921,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 3,
+      "scriptAnchor": 21077,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 21025,
+        "endLine": 21137,
+        "entryId": "gui/menu/research/name/mech_upgrade_alien_armor_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 21027,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_rhodonite",
+          "line": 21034,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_upgrade_alien_armor_standard",
+          "line": 21040,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 21077,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "geotrupex",
+          "line": 21084,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 21096,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 4,
+      "scriptAnchor": 21400,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 21355,
+        "endLine": 21448,
+        "entryId": "gui/menu/research/name/mech_weapons_swarm_missiles_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 21357,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_ferdonite",
+          "line": 21364,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_weapons_explosive_standard",
+          "line": 21371,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_weapons_swarm_missiles_standard",
+          "line": 21377,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 21400,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "mushbit",
+          "line": 21407,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 21419,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 5,
+      "scriptAnchor": 21896,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 21858,
+        "endLine": 21944,
+        "entryId": "gui/menu/research/name/mech_upgrade_fusion_core_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 21860,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_tanzanite",
+          "line": 21867,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_upgrade_fusion_core_standard",
+          "line": 21873,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 21896,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "spawner_canoptrix",
+          "line": 21903,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 21915,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 6,
+      "scriptAnchor": 23312,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 23260,
+        "endLine": 23360,
+        "entryId": "gui/menu/research/name/skill_invisibility"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 23262,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_hazenite",
+          "line": 23269,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/skill_invisibility",
+          "line": 23275,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 23312,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "kermon",
+          "line": 23319,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 23331,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 7,
+      "scriptAnchor": 23543,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 23498,
+        "endLine": 23597,
+        "entryId": "gui/menu/research/name/consumable_gravity_grenade_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 23500,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_ferdonite",
+          "line": 23507,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/consumable_gravity_grenade_standard",
+          "line": 23513,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 23543,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "magnetic_boulder",
+          "line": 23550,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/magnetic_boulder",
+          "line": 23556,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "2",
+          "line": 23568,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 8,
+      "scriptAnchor": 23923,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 23871,
+        "endLine": 23971,
+        "entryId": "gui/menu/research/name/towers_shockwave_lvl1"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 23873,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_tanzanite",
+          "line": 23880,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/towers_flamer_lvl1",
+          "line": 23887,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/towers_shockwave_lvl1",
+          "line": 23893,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 23923,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "gnerot",
+          "line": 23930,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 23942,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 9,
+      "scriptAnchor": 24099,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 24047,
+        "endLine": 24153,
+        "entryId": "gui/menu/research/name/supercooling"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden",
+          "line": 24049,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl2",
+          "line": 24056,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/cryo_technology",
+          "line": 24063,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/supercooling",
+          "line": 24069,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 24099,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "cryo_plant",
+          "line": 24106,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/cryo_plant",
+          "line": 24112,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "2",
+          "line": 24124,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 10,
+      "scriptAnchor": 24268,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 24223,
+        "endLine": 24322,
+        "entryId": "gui/menu/research/name/resource_handling_tanzanite"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 24225,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 24232,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_tanzanite",
+          "line": 24238,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 24268,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "cactus_pear",
+          "line": 24275,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/cactus_pear_purple",
+          "line": 24281,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 24293,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 11,
+      "scriptAnchor": 24897,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 24852,
+        "endLine": 24951,
+        "entryId": "gui/menu/research/name/resource_handling_ferdonite"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 24854,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 24861,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_ferdonite",
+          "line": 24867,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 24897,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "crystal_entwined",
+          "line": 24904,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/crystal_entwined_blue",
+          "line": 24910,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 24922,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 12,
+      "scriptAnchor": 25424,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 25372,
+        "endLine": 25472,
+        "entryId": "gui/menu/research/name/skill_teleport"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 25374,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 25381,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/skill_teleport",
+          "line": 25387,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 25424,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "lesigian",
+          "line": 25431,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 25443,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 13,
+      "scriptAnchor": 25824,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 25779,
+        "endLine": 25878,
+        "entryId": "gui/menu/research/name/resource_handling_rhodonite"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 25781,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 25788,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_rhodonite",
+          "line": 25794,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 25824,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "crystal_pure",
+          "line": 25831,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/crystal_pure_red",
+          "line": 25837,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 25849,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 14,
+      "scriptAnchor": 25932,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 25880,
+        "endLine": 25986,
+        "entryId": "gui/menu/research/name/skill_timewarp"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 25882,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_rhodonite",
+          "line": 25889,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/skill_timewarp",
+          "line": 25895,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 25932,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "mushroom_lumio",
+          "line": 25939,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/mushroom_lumio_blue",
+          "line": 25945,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "2",
+          "line": 25957,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 15,
+      "scriptAnchor": 26245,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 26200,
+        "endLine": 26299,
+        "entryId": "gui/menu/research/name/resource_handling_hazenite"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 26202,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 26209,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_hazenite",
+          "line": 26215,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 26245,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "mushroom_spiky_bulb",
+          "line": 26252,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/mushroom_spiky_bulb_red",
+          "line": 26258,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 26270,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 16,
+      "scriptAnchor": 26501,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 26456,
+        "endLine": 26549,
+        "entryId": "gui/menu/research/name/mech_weapons_mininuke_standard"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 26458,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_tanzanite",
+          "line": 26465,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_weapons_explosive_standard",
+          "line": 26472,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/mech_weapons_mininuke_standard",
+          "line": 26478,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 26501,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "bomogan",
+          "line": 26508,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "2",
+          "line": 26520,
+          "kind": "database"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 17,
+      "scriptAnchor": 26596,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 26551,
+        "endLine": 26650,
+        "entryId": "gui/menu/research/name/magnetic_stabilizer_alien"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden|hidden_requirements_visible",
+          "line": 26553,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl3",
+          "line": 26560,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/magnetic_stabilizer_alien",
+          "line": 26566,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/familiarity_level.lua",
+          "line": 26596,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "magnetic_boulder",
+          "line": 26603,
+          "kind": "direct"
+        },
+        {
+          "key": "species_name",
+          "value": "prop_name/magnetic_boulder",
+          "line": 26609,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "2",
+          "line": 26621,
+          "kind": "direct"
+        }
+      ],
+      "helper": "familiarity_level.lua"
+    },
+    {
+      "occurrenceIndex": 1,
+      "scriptAnchor": 768,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 723,
+        "endLine": 807,
+        "entryId": "gui/menu/research/name/headquarters_lvl7"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl6",
+          "line": 732,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl7",
+          "line": 738,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 768,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_6",
+          "line": 775,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 2,
+      "scriptAnchor": 1924,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 1879,
+        "endLine": 2006,
+        "entryId": "gui/menu/research/name/headquarters_lvl5"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl4",
+          "line": 1888,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl5",
+          "line": 1894,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 1924,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_4",
+          "line": 1931,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 1946,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "communications_hub",
+          "line": 1953,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 1965,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 3,
+      "scriptAnchor": 2053,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 2008,
+        "endLine": 2135,
+        "entryId": "gui/menu/research/name/headquarters_lvl6"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl5",
+          "line": 2017,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl6",
+          "line": 2023,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 2053,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_5",
+          "line": 2060,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 2075,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "communications_hub",
+          "line": 2082,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 2094,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 4,
+      "scriptAnchor": 2182,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 2137,
+        "endLine": 2264,
+        "entryId": "gui/menu/research/name/headquarters_lvl4"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl3",
+          "line": 2146,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl4",
+          "line": 2152,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 2182,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_3",
+          "line": 2189,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 2204,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "communications_hub",
+          "line": 2211,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "1",
+          "line": 2223,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 5,
+      "scriptAnchor": 6124,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 6072,
+        "endLine": 6175,
+        "entryId": "gui/menu/research/name/nuclear_energy_lvl1"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_uranium",
+          "line": 6081,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl4",
+          "line": 6088,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/nuclear_energy_lvl1",
+          "line": 6094,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 6124,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_4",
+          "line": 6131,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 6,
+      "scriptAnchor": 6229,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 6177,
+        "endLine": 6302,
+        "entryId": "gui/menu/research/name/alien_research"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/resource_handling_liquid_lvl1",
+          "line": 6186,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/orbital_scanning",
+          "line": 6193,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research",
+          "line": 6199,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 6229,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_3",
+          "line": 6236,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/add_item.lua",
+          "line": 6251,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "items/interactive/scanner_item",
+          "line": 6258,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "BIOSCANNER",
+          "line": 6264,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 7,
+      "scriptAnchor": 12169,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 12117,
+        "endLine": 12245,
+        "entryId": "gui/menu/research/name/armory_lvl4"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl3",
+          "line": 12126,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl6",
+          "line": 12133,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl4",
+          "line": 12139,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 12169,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_3",
+          "line": 12176,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 12191,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "armory",
+          "line": 12198,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "0",
+          "line": 12210,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 8,
+      "scriptAnchor": 12564,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 12512,
+        "endLine": 12640,
+        "entryId": "gui/menu/research/name/armory_lvl3"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl2",
+          "line": 12521,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl5",
+          "line": 12528,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl3",
+          "line": 12534,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 12564,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/armory_lvl_2",
+          "line": 12571,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 12586,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "armory",
+          "line": 12593,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "0",
+          "line": 12605,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 9,
+      "scriptAnchor": 13794,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 13742,
+        "endLine": 13870,
+        "entryId": "gui/menu/research/name/armory_lvl5"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl4",
+          "line": 13751,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/headquarters_lvl7",
+          "line": 13758,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/armory_lvl5",
+          "line": 13764,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 13794,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/headquarters_lvl_4",
+          "line": 13801,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/limit_increase.lua",
+          "line": 13816,
+          "kind": "direct"
+        },
+        {
+          "key": "building_blueprint",
+          "value": "armory",
+          "line": 13823,
+          "kind": "database"
+        },
+        {
+          "key": "value",
+          "value": "0",
+          "line": 13835,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 10,
+      "scriptAnchor": 26969,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 26924,
+        "endLine": 27008,
+        "entryId": "gui/menu/research/name/research_station"
+      },
+      "fields": [
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/alien_research_lvl1",
+          "line": 26933,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/research_station",
+          "line": 26939,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 26969,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/main/laboratory",
+          "line": 26976,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 11,
+      "scriptAnchor": 32526,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 32474,
+        "endLine": 32565,
+        "entryId": "gui/menu/research/name/quantum_cortex_laboratory_lvl_2"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden",
+          "line": 32476,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/quantum_cortex_laboratory",
+          "line": 32483,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/quantum_cortex_laboratory_lvl_2",
+          "line": 32489,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 32526,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/megastructures/quantum_cortex_laboratory",
+          "line": 32533,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 12,
+      "scriptAnchor": 32823,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 32771,
+        "endLine": 32862,
+        "entryId": "gui/menu/research/name/hydroponic_lab"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden",
+          "line": 32773,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/quantum_cortex_laboratory",
+          "line": 32780,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/hydroponic_lab",
+          "line": 32786,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 32823,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/megastructures/quantum_cortex_laboratory",
+          "line": 32830,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 13,
+      "scriptAnchor": 33188,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 33136,
+        "endLine": 33227,
+        "entryId": "gui/menu/research/name/nanobot_center"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden",
+          "line": 33138,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/quantum_cortex_laboratory",
+          "line": 33145,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/nanobot_center",
+          "line": 33151,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 33188,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/megastructures/quantum_cortex_laboratory",
+          "line": 33195,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    },
+    {
+      "occurrenceIndex": 14,
+      "scriptAnchor": 33656,
+      "parent": {
+        "type": "ResearchNode",
+        "startLine": 33604,
+        "endLine": 33695,
+        "entryId": "gui/menu/research/name/gravitational_hyper_lens"
+      },
+      "fields": [
+        {
+          "key": "research_flags",
+          "value": "hidden",
+          "line": 33606,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/quantum_cortex_laboratory",
+          "line": 33613,
+          "kind": "direct"
+        },
+        {
+          "key": "research_name",
+          "value": "gui/menu/research/name/gravitational_hyper_lens",
+          "line": 33619,
+          "kind": "direct"
+        },
+        {
+          "key": "script_name",
+          "value": "lua/research/requirements/building_exists.lua",
+          "line": 33656,
+          "kind": "direct"
+        },
+        {
+          "key": "value",
+          "value": "buildings/megastructures/quantum_cortex_laboratory",
+          "line": 33663,
+          "kind": "direct"
+        }
+      ],
+      "helper": "building_exists.lua"
+    }
+  ],
+  "normalizedHelpers": [
+    {
+      "helper": "familiarity_level.lua",
+      "inputs": [
+        "species_name",
+        "sub_species_name default empty",
+        "familiarity_level default 1"
+      ],
+      "readyCheck": "PlayerService:GetFamiliarityLevel(species_name, sub_species_name) >= familiarity_level when API exists",
+      "onResearchAcquired": "empty function body"
+    },
+    {
+      "helper": "building_exists.lua",
+      "inputs": [
+        "building_blueprint"
+      ],
+      "readyCheck": "BuildingService:HasBuildingWithBp(building_blueprint)",
+      "onResearchAcquired": "empty function body"
+    },
+    {
+      "helper": "item_collected.lua",
+      "inputs": [
+        "item_count default 1",
+        "item_blueprint"
+      ],
+      "readyCheck": "PlayerService:GetItemNumber(0, item_blueprint) >= item_count",
+      "onResearchAcquired": "empty function body",
+      "invocationCountInResearchTreeRt": 0
+    }
+  ],
+  "bootstrapGap": "The three exact helper bodies expose readiness inputs and API calls, but do not establish bootstrap initialization, permission, payment, completion, input routing or operation semantics. Research-tree costs/awards are preserved as context only; no starting stock inferred.",
+  "scopeStop": "stop at named helper/API boundary; next proof requires the concrete bootstrap consumer/manager, not another generic helper scan"
+}
