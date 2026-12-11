@@ -1,3 +1,9 @@
+## Current — ready / READY_NOT_STARTED (GGK-MP-B1-R3-NATIVE-KNOWLEDGE)
+- Fixed REQUEST `handoffs/T20/MP-B1-R3-NATIVE-KNOWLEDGE/REQUEST.md` @ `54415a45d0cc37efda88e02e9a7190b623e74d88`, blob `ab7796d5ac311bb1b17d1e20d2069fda87c9b83c`; branch `handoff/arc-06`; return `handoffs/T20/MP-B1-R3-NATIVE-KNOWLEDGE/return/INDEX.json`.
+- User-directed MP-B1 R3: concentrated P01–P06 native knowledge; stages A initialization/exploration, B resources/logistics, C research/endgame, D integration. Existing legal static-only scope; no new authorization, no runtime, no formal adoption. Follow concrete references until demand sufficient or actual lawful boundary; independent partial stages; no marker-only final result if further lawful evidence accessible.
+- Publish and remotely read back START_ACK before first long operation; execute independently. User-triggered `繼續 GGK`; no observed start yet. ChatGPT continues non-overlapping research. Prior R34 returned; do not rerun it. Library remains management authority.
+
+## Previous entries (historical, not active)
 ## Current — returned / CANDIDATE_COMPLETE_WITH_LIMITATIONS (T21 R34-R33-TARGETED-REWORK)
 - Fixed REQUEST `handoffs/T21/R34-R33-TARGETED-REWORK/REQUEST.md` @ `cff4e45491c8349c4e1d4bf6dad226c7aa269e45`, blob `d7376a1a636a2f9a44e5f308b9eba44d75d44147`; branch `handoff/arc-06`; final return commit `8cbc5f11b48cff1674ab6c081227b475f8b418b0`; INDEX blob `0c3a0b14ed36658ddf4550af7be7f9013045a2b2`; return `handoffs/T21/R34-R33-TARGETED-REWORK/return/INDEX.json`.
 - E01 PASS: sanitized the current R33 public artifacts and index; the 11-file scan reports 0 absolute local-path hits and 0 secret hits; the correction manifest preserves the old fixed blob identities; no history rewrite.
