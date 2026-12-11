@@ -1,3 +1,9 @@
+## Current — ready (T20/T21 R31-REMAINING-LEADS-SEMANTICS)
+- Fixed REQUEST `handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/REQUEST.md` @ `f65e51c9d795afbbabe9842d4a5532d8238488ec`, blob `e74ed50f4b1d495ba53e8fb1a8280909386b47fd`; branch `handoff/arc-06`; return `handoffs/T20/R31-REMAINING-LEADS-SEMANTICS/return/INDEX.json`.
+- R9 receiver verified R30 eight indexed payload hashes at cb3fefffff910d6614bdb97e354de1ef3d68a1b5; concurrent index-only fix 74561a22b558b403626f7a062421ce7bd3de5927 / INDEX blob 44b8ada14d3e018070b61aadae40355db6f2cac3 has identical eight artifact metadata, request and native identity. R30 accepted bounded receipt/declaration evidence, not effective semantics. R29 99/99 receipts complete.
+- R31 recovers 15 omitted alternate lead bodies SR09/SR16/SR14 from existing fixed projection, then follows concrete named proof gaps only. No duplicate R29/R30 scans; bounded network/API stop if no exact lead.
+- Candidate only; Library R8 / formal R3 and fixed R4 RC2 unchanged. User-triggered, no new permission, runtime/gameplay, raw originals or canonical admission. ChatGPT independently handles 41 remaining review frontier and architecture convergence. Preserve previous history.
+
 ## Current — returned (T20/T21 R30-EXACT-PARENT-SEMANTICS)
 - Fixed REQUEST `handoffs/T20/R30-EXACT-PARENT-SEMANTICS/REQUEST.md` @ `23d3ecd4ad57c63dcb8a3ca92dcea2c8a5e564ab`, blob `038a3cebd4a4e0c97b076d27f9e9ab08f7a4cf02`; branch `handoff/arc-06`; return `handoffs/T20/R30-EXACT-PARENT-SEMANTICS/return/INDEX.json`.
 - R30 return commit `74561a22b558b403626f7a062421ce7bd3de5927`; fixed INDEX blob `44b8ada14d3e018070b61aadae40355db6f2cac3`; remote readback `R30_READBACK.status=PASS` with 10 fixed return files fetched, parsed and blob-checked.
