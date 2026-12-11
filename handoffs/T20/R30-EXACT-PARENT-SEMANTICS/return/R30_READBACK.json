@@ -1,0 +1,24 @@
+{
+  "schema": "GGK-R30/readback/v1",
+  "status": "PASS",
+  "branch": "handoff/arc-06",
+  "commit": "2109d75e64f840bbe85fe3f1ecb93e607496c604",
+  "files": [
+    {"path": "R30_COLLABORATION.json", "gitBlobSha": "96d0d934c61c716f94c64df3797cece171342ef8", "parsed": true, "sizeChars": 511},
+    {"path": "R30_EXECUTION.json", "gitBlobSha": "15a00b80a851d286ee3b5686c3a0d2998d91cbdd", "parsed": true, "sizeChars": 1190},
+    {"path": "R30_INDEPENDENT_VERIFY.json", "gitBlobSha": "9393d2be705afbdb7fb92973be6a240cf058578f", "parsed": true, "sizeChars": 4735},
+    {"path": "R30_ITEM_PROJECTION.json", "gitBlobSha": "c9a2f8a65e643cb683d2a2ff3c81295b5459dbd9", "parsed": true, "sizeChars": 25885},
+    {"path": "R30_MISSION_PROJECTION.json", "gitBlobSha": "34e4644cc57ef8b614a573102ea66eb88db3e84d", "parsed": true, "sizeChars": 10988},
+    {"path": "R30_RESOURCE_NETWORK_PROJECTION.json", "gitBlobSha": "96e3be5576dd9992aaf8deed17f7a2f648c6bdea", "parsed": true, "sizeChars": 10332},
+    {"path": "R30_VERIFICATION.json", "gitBlobSha": "90de62f9926fcb239ad9c1e4cff3bda0b985b0de", "parsed": true, "sizeChars": 1426}
+  ],
+  "checks": [
+    "all seven non-index payload reads returned the expected Git blob SHA",
+    "all seven non-index payloads parsed as UTF-8 JSON",
+    "all payloads remained below 64 KiB",
+    "R30_INDEX artifact metadata matched the local generated payloads",
+    "R30_INDEX was separately fetched and parsed; it is not self-hashed"
+  ],
+  "indexReadback": {"path": "R30_INDEX.json", "parsed": true, "selfHash": "omitted to avoid a self-referential index"},
+  "scope": "remote readback only; candidate-only, no canonical or independent-AI acceptance"
+}

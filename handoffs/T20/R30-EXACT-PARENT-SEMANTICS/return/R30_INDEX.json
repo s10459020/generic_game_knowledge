@@ -23,7 +23,8 @@
     "R30_VERIFICATION.json",
     "R30_INDEPENDENT_VERIFY.json",
     "R30_EXECUTION.json",
-    "R30_COLLABORATION.json"
+    "R30_COLLABORATION.json",
+    "R30_READBACK.json"
   ],
   "artifacts": [
     {
@@ -67,6 +68,12 @@
       "bytes": 511,
       "sha256": "2cb14569db627304aefcde18cb9b664d545943dfaeb3a6615147a146326206a2",
       "selector": "three-party candidate handoff responsibilities and non-duplication boundary"
+    },
+    {
+      "path": "R30_READBACK.json",
+      "bytes": 1668,
+      "sha256": "46d8d7936d29ff9f5db7bd4a25cf221a706848acb74034ca2356b4f8dfd4df57",
+      "selector": "fixed-ref remote readback of all returned payloads"
     }
   ],
   "claims": [
@@ -84,6 +91,9 @@
   ],
   "readback": {
     "required": true,
-    "localGeneration": "pending remote commit"
+    "status": "PASS",
+    "payloadBaselineCommit": "2109d75e64f840bbe85fe3f1ecb93e607496c604",
+    "verifiedFiles": 9,
+    "readbackArtifact": "R30_READBACK.json"
   }
 }
