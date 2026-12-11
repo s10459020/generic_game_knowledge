@@ -1,3 +1,11 @@
+## Current — returned (T20/T21 R32-EXACT-HELPER-BRANCH)
+- Fixed REQUEST `handoffs/T20/R32-EXACT-HELPER-BRANCH/REQUEST.md` @ `a6535b303eeb119a8e85b22d1346a45811aafdda`, blob `faf0a45b5a5d244b4ec671c3f33b8e915a020c82`; branch `handoff/arc-06`; return `handoffs/T20/R32-EXACT-HELPER-BRANCH/return/INDEX.json`.
+- R32 final return commit `b129c19651922d42c85cda9dffebb046dc8ae7c9`; fixed INDEX blob `e2263db4e2c15e1e7d33553a58011d14f8efdcf7`; `R32_READBACK.status=PASS` with 7 return files fetched, parsed and blob-checked.
+- Exact `building_exists.lua` branch projected: init reads `building_blueprint`, initializes `buildingBuild=false`; cached true returns immediately; otherwise `BuildingService:HasBuildingWithBp(self.building_blueprint)` is stored and returned. `OnResearchAcquired` is empty.
+- Exact HQ lvl7 `ResearchNode` L723–807 bound through `research_scripts → ResearchScript → script_database → Strings → StringData`: `building_blueprint=buildings/main/headquarters_lvl_6`; requirement, costs and visible HQ7 award preserved as context. No activation, limit, HQ-effective or engine semantic conclusion.
+- Four negative classifications passed: branch omission, wrong argument nesting, stale member, and absent invalidation. Member-local absence of invalidation remains `not_observed`, not proof of global absence.
+- Candidate-only. Static read-only evidence; no runtime/gameplay, raw originals, private paths, binary inspection, canonical admission or independent-AI acceptance.
+
 ## Current — ready (T20/T21 R32-EXACT-HELPER-BRANCH)
 - Fixed REQUEST `handoffs/T20/R32-EXACT-HELPER-BRANCH/REQUEST.md` @ `a6535b303eeb119a8e85b22d1346a45811aafdda`, blob `faf0a45b5a5d244b4ec671c3f33b8e915a020c82`; branch `handoff/arc-06`; return `handoffs/T20/R32-EXACT-HELPER-BRANCH/return/INDEX.json`.
 - R12 consumed all eight R11 dirty obligations (32 events); CMP-F19 precise remaining native branch L13/14 and HQ argument binding. R32 only targets this named source and necessary concrete references. No generic scans or repeated R31 work.
