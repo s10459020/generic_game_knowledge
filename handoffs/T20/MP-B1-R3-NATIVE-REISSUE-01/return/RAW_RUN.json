@@ -1,0 +1,79 @@
+{
+  "schema": "GGK/MP-B1-R3/raw-run/v1",
+  "deliveryId": "GGK-MP-B1-R3-NATIVE-REISSUE-01",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "START_ACK",
+      "outcome": "PASS",
+      "evidence": "remote INDEX commit 125195ab2fa2f1bf97cb9e257be023d178fa587f; readback blob d8152666808ec0ea62ccbd35a9a13c496008dffc",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "source-recovery",
+      "outcome": "PASS",
+      "evidence": {
+        "appId": "780310",
+        "buildId": "22623738",
+        "pack00Sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+        "pack03Sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+        "packsPresent": 5
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "reuse",
+      "outcome": "PASS",
+      "evidence": {
+        "r29_r34FixedCommit": "8cbc5f11b48cff1674ab6c081227b475f8b418b0",
+        "r30Reuse": "PASS",
+        "r31Reuse": "PASS",
+        "duplicateFullExtraction": false
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "generation",
+      "outcome": "FAIL_THEN_REPAIRED",
+      "evidence": "first local run raised KeyError: source during consumer deduplication; no source read or public write was invalidated",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 5,
+      "phase": "native-extraction",
+      "outcome": "PASS",
+      "evidence": {
+        "ASelectedMembers": 18,
+        "BSelectedMembers": 20,
+        "CResearchVariants": 3,
+        "familiarityContexts": 17
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 6,
+      "phase": "independent-check",
+      "outcome": "PASS",
+      "evidence": {
+        "checks": 10,
+        "failures": 0
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 7,
+      "phase": "outgoing-scan",
+      "outcome": "PASS",
+      "evidence": "8 JSON artifacts parsed; no private path or secret hits",
+      "origin": "direct_observation"
+    }
+  ],
+  "commands": [
+    "python r30_work/build_r30.py --game-root <authorized-local-root> --out mp_b1_work/reuse_r30",
+    "python r31_work/build_r31.py --game-root <authorized-local-root> --out mp_b1_work/reuse_r31",
+    "python mp_b1_work/mp_b1_r3_reissue.py --game-root <authorized-local-root> --out mp_b1_work/return"
+  ]
+}

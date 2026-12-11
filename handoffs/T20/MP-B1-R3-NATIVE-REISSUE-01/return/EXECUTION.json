@@ -1,0 +1,58 @@
+{
+  "schema": "GGK/MP-B1-R3/execution/v1",
+  "status": "completed",
+  "method": "authorized static ZIP member reads and bounded source projections; reusable R25/R30/R31 methods plus independent nested familiarity parser",
+  "authorizedIdentity": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveSha256": {
+      "packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "packs/01_win_data.zip": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc",
+      "packs/02_win_data.zip": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b",
+      "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+      "packs/04_win_data.zip": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44"
+    }
+  },
+  "commands": [
+    "python mp_b1_work/mp_b1_r3_reissue.py --game-root <authorized-local-root> --out mp_b1_work/return",
+    "read exact selected members from packs 00/01/02/03/04",
+    "run independent nested key/value familiarity parser and structural checks",
+    "scan generated public artifacts for private paths and raw-original payloads"
+  ],
+  "outputs": [
+    "A_STAGE.json",
+    "B_STAGE.json",
+    "C_STAGE.json",
+    "D_CONSOLIDATED.json",
+    "INDEPENDENT_CHECK.json",
+    "RAW_RUN.json",
+    "EXECUTION.json",
+    "COLLABORATION.json",
+    "INDEX.json"
+  ],
+  "errors": [
+    {
+      "phase": "generation",
+      "attempt": 1,
+      "status": "FAIL",
+      "error": "KeyError: source",
+      "scope": "local consumer deduplication only",
+      "repair": "changed deduplication key to generated member metadata field and reran against the same source snapshot"
+    }
+  ],
+  "uncompleted": [
+    "effective campaign/open/survival loader and initial world stock/capability",
+    "planet scanner travel/entry/return runtime state",
+    "biome/region resource mapping and cross-region holder/allocation/payment semantics",
+    "research loader/readiness/payment/progress/completion/award effective semantics",
+    "rift-station supply/activation/terminal consumer effective behavior"
+  ],
+  "restrictions": [
+    "static read-only",
+    "no runtime/gameplay",
+    "no binary inspection",
+    "no raw original publication",
+    "no private path",
+    "no canonical adoption"
+  ]
+}

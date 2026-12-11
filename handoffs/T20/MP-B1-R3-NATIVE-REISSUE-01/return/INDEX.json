@@ -1,31 +1,38 @@
 {
-  "schema": "GGK/MP-B1-R3-native-reissue-index/v1",
-  "delivery_id": "GGK-MP-B1-R3-NATIVE-REISSUE-01",
-  "request_commit": "44fb428892119d14000a8e55d4fa826b70709f7b",
-  "request_blob": "42de253df8add762b50b2341968bd5c612533b10",
+  "schema": "GGK/MP-B1-R3/return-index/v1",
+  "deliveryId": "GGK-MP-B1-R3-NATIVE-REISSUE-01",
+  "request": {"commit": "44fb428892119d14000a8e55d4fa826b70709f7b", "blob": "42de253df8add762b50b2341968bd5c612533b10"},
   "branch": "handoff/arc-06",
-  "return_location": "handoffs/T20/MP-B1-R3-NATIVE-REISSUE-01/return/INDEX.json",
-  "run": {
-    "run_id": "MP-B1-R3-REISSUE-CODEX-20261211T160043+0800",
-    "attempt": 1,
-    "start_ack": {
-      "event": "START_ACK",
-      "time": "2026-12-11T16:00:43.1780657+08:00",
-      "execution_state": "ACKNOWLEDGED"
-    },
-    "receiver_state": "not observed; ACK is not live status"
+  "returnLocation": "handoffs/T20/MP-B1-R3-NATIVE-REISSUE-01/return/INDEX.json",
+  "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
+  "candidateOnly": true,
+  "run": {"runId": "MP-B1-R3-REISSUE-CODEX-20261211T160043+0800", "attempt": 1, "startAck": {"event": "START_ACK", "time": "2026-12-11T16:00:43.1780657+08:00", "executionState": "ACKNOWLEDGED", "commit": "125195ab2fa2f1bf97cb9e257be023d178fa587f", "blob": "d8152666808ec0ea62ccbd35a9a13c496008dffc"}, "receiverState": "not observed; ACK is not live status"},
+  "stages": {"A": "PASS_CANDIDATE", "B": "PASS_CANDIDATE", "C": "PASS_CANDIDATE", "D": "PASS_CANDIDATE"},
+  "native": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archives": {
+      "packs/00_win_data.zip": {"bytes": 7793598234, "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba", "memberCount": 67628},
+      "packs/01_win_data.zip": {"bytes": 2430645, "sha256": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc", "memberCount": 232},
+      "packs/02_win_data.zip": {"bytes": 23043495, "sha256": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b", "memberCount": 355},
+      "packs/03_win_data.zip": {"bytes": 365073836, "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6", "memberCount": 2704},
+      "packs/04_win_data.zip": {"bytes": 959096, "sha256": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44", "memberCount": 29}
+    }
   },
-  "status": "ACKNOWLEDGED",
-  "candidate_only": true,
-  "stages": {"A": "PENDING", "B": "PENDING", "C": "PENDING", "D": "PENDING"},
-  "reuse": {
-    "r29_r34_fixed_return_commit": "8cbc5f11b48cff1674ab6c081227b475f8b418b0",
-    "prior_r20_contribution_blob": "05ccbac03410ba80c57d6abed726604383e19188"
-  },
-  "constraints": [
-    "authorized installed static game data only",
-    "no runtime/gameplay or game modification",
-    "no raw native text, restricted content, private paths or secrets in public return",
-    "no canonical adoption"
-  ]
+  "reuse": {"r29_r34_fixedReturnCommit": "8cbc5f11b48cff1674ab6c081227b475f8b418b0", "historicalR25LocatorUsed": true, "r30ReuseVerification": "PASS", "r31ReuseVerification": "PASS", "duplicateFullExtraction": false},
+  "coverage": {"ASelectedMembers": 18, "BSelectedMembers": 20, "CResearchTreeVariants": 3, "familiarityContexts": 17, "independentChecks": 10},
+  "artifacts": [
+    {"path": "A_STAGE.json", "blob": "f402a765fe7b58300c8c18b0af70f6e14fb0a0f3", "bytes": 71654, "sha256": "7f2b333cb716ad632fcd4934766b2d66dd774332a88778a0a6c525fe1d1f6905"},
+    {"path": "B_STAGE.json", "blob": "02e57721302b481464a96187f2f984588f4259f6", "bytes": 131276, "sha256": "4e575ad60e48f6ca2419fa22e4fe0b3fffe3ef7e3fefe0e5b1b9f4695a25e043"},
+    {"path": "C_STAGE.json", "blob": "14bce76bd45db856d0bc79962967202dd1e327cf", "bytes": 226721, "sha256": "81d601394073267c593e859a81f1d94d6b9fd23ad4b567384f35822d0c15b38b"},
+    {"path": "D_CONSOLIDATED.json", "blob": "7a29829354ca1bd619319fdfc232c7cef6d15223", "bytes": 1647, "sha256": "2726bf5c59eb78a62cdfea0039f5c2a90d6f742c17ef29ca0c5e6e3f8809695c"},
+    {"path": "INDEPENDENT_CHECK.json", "blob": "ca6dd29795d83efd5df9da21d7ab01ac626cbdd7", "bytes": 1352, "sha256": "1cc4ed74c4c959a01bc6a1a8da59017940ff0b60e86d056faf4255d5c8ec6387"},
+    {"path": "RAW_RUN.json", "blob": "ee622219e44ca98db91d21bad9a34a5b7b5f6107", "bytes": 2386, "sha256": "fff71fcd5098daf3fdb65519cebae2ae4893f0a88edb27dd5dd7f028feeef033"},
+    {"path": "EXECUTION.json", "blob": "a6dd1998ba26ac0b17a747eb73f1f748c354383d", "bytes": 2315, "sha256": "4bfc309807a0267b9d972b6fdfb4773fbe319804a12628fa4a9da0e30975dccd"},
+    {"path": "COLLABORATION.json", "blob": "36b5152c1417538724a2083dcdc0e500363accda", "bytes": 609, "sha256": "c5e7a0c570594e93ab649045d4ac8799a526f164c3497613c16a754de4ddb3a3"}
+  ],
+  "tests": {"independentCheck": "PASS", "outgoingScan": "PASS", "jsonParse": "PASS", "privatePathOrSecretHits": 0, "sourceWithdrawalMissingRefWrongContext": "unknown controls preserved"},
+  "errorsAndRepairs": [{"phase": "generation", "attempt": 1, "error": "KeyError: source", "repaired": true, "scope": "local consumer deduplication only"}],
+  "readback": {"status": "pending", "required": true, "expectedFiles": 9},
+  "limits": ["candidate-only", "no raw native originals, restricted content or private paths", "no runtime/gameplay or binary inspection", "no independent AI observation or receiver acceptance", "no canonical adoption", "effective loader, initial state, cross-region allocation, research semantics and terminal runtime effects remain unresolved"]
 }
