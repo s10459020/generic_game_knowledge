@@ -24,7 +24,8 @@
     "R31_VERIFICATION.json",
     "R31_OUTGOING_SCAN.json",
     "R31_EXECUTION.json",
-    "R31_COLLABORATION.json"
+    "R31_COLLABORATION.json",
+    "R31_READBACK.json"
   ],
   "artifacts": [
     {
@@ -74,6 +75,12 @@
       "bytes": 470,
       "sha256": "399d98e24cec7b3dc72cc584c72316845d523e6517897f564b571bcaa23bf4e8",
       "selector": "three-party work boundary"
+    },
+    {
+      "path": "R31_READBACK.json",
+      "bytes": 1652,
+      "sha256": "d58947d0e0f6173d295674894ff37624a9b101193cc0fbba17880e525bb2e6e5",
+      "selector": "fixed-ref remote readback of baseline return payloads"
     }
   ],
   "claims": [
@@ -93,6 +100,11 @@
   ],
   "readback": {
     "required": true,
-    "status": "pending"
+    "status": "PASS",
+    "payloadBaselineCommit": "39557bb1618313197e04f358e54e609190a99bde",
+    "verifiedFiles": 9,
+    "readbackArtifact": "R31_READBACK.json"
   }
 }
+
+
