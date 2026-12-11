@@ -28,3 +28,8 @@ Normal research includes a brief stage review after three substantive completed 
 - 依 REQUEST 分階段回傳，小型 INDEX 可分別列 PENDING/RUNNING/PARTIAL/PASS/BLOCKED/FAIL，附固定成果、證據、未決、方法、環境及續接點。PASS 是執行端結果，接收端 VERIFIED/REWORK/ADOPTED 分開。保留已完成部分，不因局部缺件重跑全部，不自動合併/發布/正式採用。
 - ChatGPT 於正常接續起始及實質成果節點查核小型 INDEX/RETURN，消費未驗收的新階段而不重派；不背景監控。只有確需人工啟動的新交付（READY_NOT_STARTED）才顯示「複製 Codex 指令」＋「繼續研究」；有效 START_ACK/RUNNING/已接單待回傳/已回傳待驗收隱藏複製；阻礙只有必要人工介入時提供精確操作。ACK 非即時活性，查詢失敗保留最後已知狀態，無回執不等於未執行/失敗。使用者回報啟動可先隱藏並標待核對；不補造歷史。逐交付判定，無交付亦合法。
 - GGK 只規範最小可信宿主能力與知識有效性；權限隔離/私鑰/防回退服務屬工作環境，無實際需求不繼續擴張安全工程。研究重新集中實際 Wiki/Guide、獨立 AI 消費、證據裁決與真正必要相容修正。
+
+## 2026-12-11｜SG 實證適配：遠端回執與續作裁決（使用者核可）
+- ACTIVE 是定位及派發基準，不是執行狀態權威。接收端實讀遠端 main HEAD/ACTIVE 和指定工作分支 HEAD，以固定 commit 讀 INDEX，核對 delivery_id、request_commit、run/attempt；可接受等價巢狀 START_ACK。分支讀取失敗以固定 HEAD 交叉查核，不要求獨立 START_ACK.json。
+- 同一交付有效 START_ACK 或使用者明示已啟動即隱藏複製指令；ACKNOWLEDGED 不等於 RUNNING。ACTIVE 仍 ready、無階段回傳或暫時讀取失敗，不能推翻最後已知接單狀態、推定停止或觸發重派。錯交付/版本/attempt 不覆蓋有效狀態。只有確需人工啟動的新交付或已確認需重新啟動才顯示複製；具體阻礙才要求必要人工操作。
+- Codex ACK 後直接執行集中交付，ChatGPT 在正常研究起始及實質成果節點查核並消費新成果，並行完成其他研究。不逐步等待、不背景監控、不重做已完成工程。保留原固定 REQUEST、合法來源及正式知識採用邊界。本規則補強 /ggk/collaboration.md 的既有 SG 規則，不新增模組、Task 或權限。
