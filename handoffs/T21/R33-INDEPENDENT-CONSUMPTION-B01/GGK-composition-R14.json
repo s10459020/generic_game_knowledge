@@ -1,0 +1,58 @@
+{
+  "id": "GGK-COMPOSITION-R14",
+  "authority": "candidate; isolated synthetic authority and local SQLite witness only",
+  "inputPins": {
+    "GGK-admission-R11.py": "8ace6062048ee8004da25288aead5e165a91c8c147b580e9d5b61b9e699bd397",
+    "GGK-admission-R13.py": "c0e9143bbab5baa5295531b87c05b06bf83116d64e4fa0423ea56e89029780a9",
+    "GGK-composition-R13.json": "8fd704cf231a4e54fbb1e54de1af45ad2f31ac85aa52d46e784854fdee07dd32",
+    "GGK-state-R1.py": "9b3c6dc5b690e00d2cee5679849d500381db2f501745e22131a4ff95944c9f87",
+    "GGK-state-R2.py": "6969cac4d1afd869379333224f856150ca267719f75552713d370a2853f67ed9",
+    "R32-receipts.json": "05637b1ee319e0da9ca5d92d2452ccffc82d8a3924ed24cadfd5fcab9ba0b675",
+    "riftbreaker-state-composition-R13.json": "1b2d3f0c3f51493e6ff18a38aa6d52cfb274081c4c7234b758020fe2c833a13e"
+  },
+  "engineSHA256": "f524202c937d157f59f7b8ba7acdefe4fd0047a1e53afdfe25fdc2770da34ca1",
+  "contracts": {
+    "ADMIT-17": "trusted genesis and monotonic epoch; old and new roots sign exact transition bound to previous head; retired roots and revoked issuer/public key history persist",
+    "ADMIT-18": "exact Ref content history independent of epoch; removed Ref cannot be silently reissued, new revision required",
+    "ADMIT-19": "content-addressed immutable objects, durable object-before-witness commit, CAS, fail closed on absent or corrupt current object, idempotent exact requests",
+    "ADMIT-20": "separate process request interface admits and consumes only current signed exact single-leaf evidence, rotation invalidates admissions; no raw state or legacy stop accepted through interface"
+  },
+  "scope": "R13 narrow RC2 Ref/Context/Proof profile; no additional common wire migration; admission projection separate from full legacy research-state storage",
+  "findings": {
+    "CMP-F26": "rollback protection depends on independently protected witness; authentic old full checkpoint accepted if witness itself restored",
+    "CMP-F27": "single API rejects legacy stop but direct code invocation and direct filesystem access remain outside boundary"
+  },
+  "adoptionBlockers": [
+    "external durable trusted witness, key custody, permission isolation and bootstrap recovery policy not deployed",
+    "full historical research-state and schema migration not integrated with broker; demand target freshness relative to actual research state not enforced by standalone broker",
+    "R13 common Proof policy differences, compound entailment and coverage still open",
+    "independent AI full consumption/acceptance not performed"
+  ],
+  "handoff": {
+    "R32": "receipt accepted for named local branch and callsite only; no new targeted source or Codex request identified"
+  },
+  "summary": {
+    "checks": 198,
+    "passed": 198,
+    "expectedLimitationReproductions": [
+      "rollback of trusted witness itself remains outside local guarantee",
+      "direct R13 authority construction accepts historical signed package outside broker"
+    ],
+    "helperTraceCount": 126,
+    "reviewed": 6,
+    "dirtyBefore": 0,
+    "dirtyAfter": 4,
+    "dirty": [
+      "AD-PAY-HQ-RUN02",
+      "AD20",
+      "AG-PAYMENT-OVERFLOW-R2",
+      "Q-BOOTSTRAP"
+    ],
+    "eventsBefore": 1645,
+    "eventsAfter": 1669,
+    "issues": 173,
+    "routes": 247,
+    "effectiveAdded": 0,
+    "state": "PENDING_INPUT_OR_CAPABILITY"
+  }
+}
