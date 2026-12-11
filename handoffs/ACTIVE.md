@@ -1,4 +1,10 @@
-## Current — ready / READY_NOT_STARTED (GGK-MP-B1-R3-NATIVE-KNOWLEDGE)
+## Current — ready / READY_NOT_STARTED (GGK-MP-B1-R3-NATIVE-REISSUE-01)
+- Fixed REQUEST `handoffs/T20/MP-B1-R3-NATIVE-REISSUE-01/REQUEST.md` @ `44fb428892119d14000a8e55d4fa826b70709f7b`, blob `42de253df8add762b50b2341968bd5c612533b10`; branch `handoff/arc-06`; return `handoffs/T20/MP-B1-R3-NATIVE-REISSUE-01/return/INDEX.json`.
+- User reports previous Codex execution stopped; no old START_ACK/INDEX observed, actual cause unknown. Supersedes only prior delivery attempt, not P01–P06 obligations or approved plan. No new scope/Task/Check/adoption.
+- User-triggered `繼續 GGK`: read this remote entry and pinned request, publish/read back START_ACK in new INDEX before long operation, then execute directly. Retain existing local verified partial results. Independently return A opening/exploration, B acquisition/logistics, C research/terminal plus targeted familiarity parameter repair, D consolidation. No need for receiver confirmation. Existing legal static-only scope. If blocked report concrete error; no silent stop.
+- ChatGPT continues independent research. Library remains management authority.
+
+## Historical — superseded attempt / user-reported no longer executing (GGK-MP-B1-R3-NATIVE-KNOWLEDGE)
 - Fixed REQUEST `handoffs/T20/MP-B1-R3-NATIVE-KNOWLEDGE/REQUEST.md` @ `54415a45d0cc37efda88e02e9a7190b623e74d88`, blob `ab7796d5ac311bb1b17d1e20d2069fda87c9b83c`; branch `handoff/arc-06`; return `handoffs/T20/MP-B1-R3-NATIVE-KNOWLEDGE/return/INDEX.json`.
 - User-directed MP-B1 R3: concentrated P01–P06 native knowledge; stages A initialization/exploration, B resources/logistics, C research/endgame, D integration. Existing legal static-only scope; no new authorization, no runtime, no formal adoption. Follow concrete references until demand sufficient or actual lawful boundary; independent partial stages; no marker-only final result if further lawful evidence accessible.
 - Publish and remotely read back START_ACK before first long operation; execute independently. User-triggered `繼續 GGK`; no observed start yet. ChatGPT continues non-overlapping research. Prior R34 returned; do not rerun it. Library remains management authority.
