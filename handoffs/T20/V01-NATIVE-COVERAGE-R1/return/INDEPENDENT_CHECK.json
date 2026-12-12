@@ -1,0 +1,94 @@
+{
+  "schema": "GGK/V01/independent-check/v1",
+  "status": "PASS",
+  "checkCount": 16,
+  "checks": [
+    {
+      "name": "actual_root_enumeration",
+      "status": "PASS",
+      "observed": 169
+    },
+    {
+      "name": "archive_denominator_read",
+      "status": "PASS",
+      "observed": {
+        "readable": 36,
+        "total": 36
+      }
+    },
+    {
+      "name": "pack00_anchor",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "name": "pack03_anchor",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "name": "family_census_nonempty",
+      "status": "PASS",
+      "observed": 10
+    },
+    {
+      "name": "f1_context_count",
+      "status": "PASS",
+      "observed": 17
+    },
+    {
+      "name": "f1_legacy_negative_controls",
+      "status": "PASS",
+      "observed": 25
+    },
+    {
+      "name": "f1_no_legacy_pair_accepted",
+      "status": "PASS",
+      "observed": {
+        "rejected": 25,
+        "total": 25
+      }
+    },
+    {
+      "name": "f2_variants",
+      "status": "PASS",
+      "observed": 3
+    },
+    {
+      "name": "f3_operations_present",
+      "status": "PASS",
+      "observed": 4
+    },
+    {
+      "name": "new_information_result",
+      "status": "PASS",
+      "observed": "PASS_CANDIDATE"
+    },
+    {
+      "name": "missing_ref_control",
+      "status": "PASS",
+      "observed": "unknown"
+    },
+    {
+      "name": "wrong_version_control",
+      "status": "PASS",
+      "observed": "rejected/unknown"
+    },
+    {
+      "name": "wrong_parent_control",
+      "status": "PASS",
+      "observed": "rejected"
+    },
+    {
+      "name": "cross_file_loss_control",
+      "status": "PASS",
+      "observed": "unknown after reference removal"
+    },
+    {
+      "name": "unrecognized_family_control",
+      "status": "PASS",
+      "observed": "blocked_or_unknown"
+    }
+  ],
+  "method": "independent metadata traversal, bounded structural parser, exact source identity checks and negative controls; no output-derived denominator"
+}

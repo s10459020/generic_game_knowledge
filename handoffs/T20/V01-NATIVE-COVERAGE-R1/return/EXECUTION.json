@@ -1,0 +1,41 @@
+{
+  "schema": "GGK/V01/execution/v1",
+  "status": "completed",
+  "sourceIdentity": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "pack00Sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+    "pack03Sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"
+  },
+  "commands": [
+    "python v01_work/v01_coverage.py --game-root <authorized-local-root> --out v01_work/return",
+    "os.walk root metadata traversal",
+    "zipfile archive metadata and bounded prefix signatures",
+    "exact member projections and F1/F2/F3 independent checks"
+  ],
+  "results": {
+    "rootFiles": 169,
+    "archiveFiles": 36,
+    "archiveMembers": 76742,
+    "families": 10,
+    "f1Contexts": 17,
+    "f1HistoricalNegativePairs": 25,
+    "independentChecks": 16,
+    "independentStatus": "PASS"
+  },
+  "failuresAndFixes": [{"phase": "F1 helper projection", "attempt": 1, "error": "TypeError: project_member() missing 1 required positional argument: fields", "scope": "local output assembly only", "repair": "added the explicit function-marker argument and reran the same source snapshot", "status": "repaired"}],
+  "uncompleted": [
+    "effective loader/mode/runtime semantics",
+    "cross-region allocation/payment",
+    "initial player stock/capability effective state",
+    "terminal/effective victory behavior",
+    "unreadable/binary/unknown families beyond permitted static signatures"
+  ],
+  "restrictions": [
+    "candidate-only",
+    "no raw originals/private paths/secrets",
+    "no gameplay/runtime/binary inspection",
+    "no independent AI or receiver acceptance",
+    "no canonical adoption"
+  ]
+}

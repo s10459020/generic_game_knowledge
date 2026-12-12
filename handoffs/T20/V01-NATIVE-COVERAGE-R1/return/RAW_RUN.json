@@ -1,0 +1,61 @@
+{
+  "schema": "GGK/V01/raw-run/v1",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "START_ACK",
+      "outcome": "PASS",
+      "evidence": "commit 558fad8384b7d9c141d5c1701c9b7171c084658a; blob bad9113555399b39ff4c1cd75850aa69f2b2a587",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "source-census",
+      "outcome": "PASS",
+      "evidence": {
+        "rootFiles": 169,
+        "archiveFiles": 36,
+        "archiveMembers": 76742
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "structure-discovery",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "families": 10,
+        "representativesPerFamily": 5
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "F1-F3",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "f1Contexts": 17,
+        "historicalNegativePairs": 25,
+        "f2Variants": 3,
+        "f3Operations": 4
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 5,
+      "phase": "independent-check",
+      "outcome": "PASS",
+      "evidence": {
+        "checks": 16
+      },
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 6,
+      "phase": "repair",
+      "outcome": "PASS",
+      "evidence": "First V01 run raised TypeError during F1 helper projection; added the missing marker argument and reran without changing source inputs.",
+      "origin": "direct_observation"
+    }
+  ]
+}

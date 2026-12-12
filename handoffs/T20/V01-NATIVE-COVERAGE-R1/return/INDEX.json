@@ -1,33 +1,136 @@
 {
-  "schema":"GGK/V01-native-coverage-index/v1",
-  "deliveryId":"GGK-V01-NATIVE-COVERAGE-R1",
-  "requestCommit":"43e9640afc0d794545c951f51829901e60576f2e",
-  "requestBlob":"ad320e78dc11edabfd6978ee1eca1d9c14322fe1",
-  "branch":"handoff/arc-06",
-  "returnLocation":"handoffs/T20/V01-NATIVE-COVERAGE-R1/return/INDEX.json",
-  "run":{
-    "runId":"V01-NATIVE-COVERAGE-CODEX-20261212T082149+0800",
-    "attempt":1,
-    "startAck":{
-      "event":"START_ACK",
-      "time":"2026-12-12T08:21:49.4060552+08:00",
-      "executionState":"ACKNOWLEDGED"
+  "schema": "GGK/V01/return-index/v1",
+  "deliveryId": "GGK-V01-NATIVE-COVERAGE-R1",
+  "request": {
+    "commit": "43e9640afc0d794545c951f51829901e60576f2e",
+    "blob": "ad320e78dc11edabfd6978ee1eca1d9c14322fe1"
+  },
+  "repairRequest": {
+    "commit": "be14ff71686878db06d2031aed2bfcd1a53f8016",
+    "blob": "f1a87dc7736218663a5f46f7556610f51f0706c1"
+  },
+  "startAck": {
+    "commit": "558fad8384b7d9c141d5c1701c9b7171c084658a",
+    "blob": "bad9113555399b39ff4c1cd75850aa69f2b2a587"
+  },
+  "branch": "handoff/arc-06",
+  "returnLocation": "handoffs/T20/V01-NATIVE-COVERAGE-R1/return/INDEX.json",
+  "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
+  "candidateOnly": true,
+  "stages": {
+    "A": "PASS_CANDIDATE",
+    "B": "PASS_CANDIDATE",
+    "C": "PASS_CANDIDATE",
+    "D": "PASS_CANDIDATE",
+    "E": "PASS"
+  },
+  "source": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "rootFiles": 169,
+    "archiveFiles": 36,
+    "archiveMembers": 76742,
+    "families": 10,
+    "identity": {
+      "pack00Sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "pack03Sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"
+    }
+  },
+  "coverage": {
+    "f1Contexts": 17,
+    "f1HistoricalNegativePairs": 25,
+    "f1NegativeRejected": 25,
+    "f2Variants": 3,
+    "f3Operations": 4,
+    "independentChecks": 16
+  },
+  "artifacts": [
+    {
+      "path": "COLLABORATION.json",
+      "blob": "255c368b2ab9da859fa7eef50a2b81638bbad4c4",
+      "bytes": 514,
+      "sha256": "f5eba566d5f0441a66bd9ba943b16e06fbe02e8dbafc52f1a46f47e11c71922e"
     },
-    "receiverState":"not observed; ACK is not live status"
+    {
+      "path": "D_CONSOLIDATED.json",
+      "blob": "59dcb53d31a8267c720a219183416efb9d51308a",
+      "bytes": 1220,
+      "sha256": "800ea4ef6d27dc95d1fc71f41fd2d02ee983c3e23f30394b7df3f435a6f694f2"
+    },
+    {
+      "path": "EXECUTION.json",
+      "blob": "2ab1a2a387cebc8d42f05c8c6cf33957c9b22694",
+      "bytes": 1644,
+      "sha256": "59a3b57e7bd97b5316cc6f9263b415dd428ad976c1d9d21a2dcbbf9dacdf747c"
+    },
+    {
+      "path": "F1_REPAIR.json",
+      "blob": "fb0563dc913456a876a25f249d2f5d1fb78a6c47",
+      "bytes": 47034,
+      "sha256": "19e87b1e048aefc9f3e65bb172ae0dc3f6673eed1a7959c470138e152f15c883"
+    },
+    {
+      "path": "F2_TECH_DEFINITIONS.json",
+      "blob": "650f6f711a61208009616ddcf61fe54c28649e3d",
+      "bytes": 504080,
+      "sha256": "8dff07938aef936f27abb9b1c8bee00ed8ab8bc17294a5a0dd1a6ef7fdd5eb52"
+    },
+    {
+      "path": "F3_OPERATIONS.json",
+      "blob": "e895e96f0ae963945ced4bd3708d2056e93882c9",
+      "bytes": 214486,
+      "sha256": "2c0f02a261e561343a7c2ee389509208c79ece52402114ea9648b2fd97418edb"
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json",
+      "blob": "ead324b2ecdc428cd99a50ce9fb941bc23412aa9",
+      "bytes": 2004,
+      "sha256": "35147e1e830acc7e32c52369fc64689d0dc270c4917d4d08423a38cf4fdb483a"
+    },
+    {
+      "path": "INFORMATION_RELATIONS.json",
+      "blob": "7b11e7066421a9756441856f64445ed18c457d1b",
+      "bytes": 4724,
+      "sha256": "e5163b808ddbab6bec08f24843b6ea2b0642c52aa5e62e215631d88c76f9c17f"
+    },
+    {
+      "path": "RAW_RUN.json",
+      "blob": "ea3c6a5b0cff2e3fee093da57eca7ec3e3f66db8",
+      "bytes": 1478,
+      "sha256": "4b1dc9ecc82e7c668912d6db13e9838e27728c8ff0d40ac7bf10ed0f441f1774"
+    },
+    {
+      "path": "SOURCE_UNIVERSE.json",
+      "blob": "bb5c28ae2fb6b32d9a695732e1a5de222882d830",
+      "bytes": 43104,
+      "sha256": "3391be87daeab916bb86e87e953d910f448d72cb0b4f766548b3be9fce2a9c7b"
+    },
+    {
+      "path": "STRUCTURE_FAMILIES.json",
+      "blob": "31b2a567ed707daf2e17a70ef7650800b5c0b394",
+      "bytes": 32384,
+      "sha256": "c8660f18b18c5c153aa7bea6abcebde42685b9087d87c171903221148b5b4d55"
+    }
+  ],
+  "readback": {
+    "status": "pending",
+    "required": true
   },
-  "status":"ACKNOWLEDGED",
-  "candidateOnly":true,
-  "stages":{"A":"PENDING","B":"PENDING","C":"PENDING","D":"PENDING","E":"PENDING"},
-  "consolidates":{
-    "repairRequestCommit":"be14ff71686878db06d2031aed2bfcd1a53f8016",
-    "repairRequestBlob":"f1a87dc7736218663a5f46f7556610f51f0706c1",
-    "priorReturnCommit":"4a99d22bd42e962e3216a3f54587fcc79f8b98cd"
+  "executionRepair": {
+    "firstRun": "TypeError: project_member() missing 1 required positional argument: fields",
+    "repair": "Added the required function marker argument; reran against the same source snapshot; no source input changed.",
+    "result": "PASS"
   },
-  "constraints":[
-    "authorized installed static source only",
-    "no game execution or modification",
-    "no binary inspection or permissions expansion",
-    "no raw native bodies, private paths or secrets in public return",
-    "no canonical adoption"
+  "limits": [
+    "candidate-only",
+    "no raw originals/private paths/secrets",
+    "no gameplay/runtime/binary inspection",
+    "no independent AI or receiver acceptance",
+    "no canonical adoption",
+    "effective loader/mode/runtime semantics",
+    "cross-region allocation/payment",
+    "initial player stock/capability effective state",
+    "terminal/effective victory behavior",
+    "unreadable/binary/unknown families beyond permitted static signatures"
   ]
 }
