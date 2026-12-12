@@ -1,4 +1,11 @@
-## Current — returned / CANDIDATE_COMPLETE_WITH_LIMITATIONS (GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01)
+## Current — ready / READY_NOT_STARTED (GGK-V01-G04-SPAWNER-EGG-CHAIN-R1)
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/71acc9bf09fb0e18d86153405d1b263e24c4bda1/handoffs/V01/GGK-V01-G04-SPAWNER-EGG-CHAIN-R1/REQUEST.md) @ `71acc9bf09fb0e18d86153405d1b263e24c4bda1`, blob `cf21ed84ba7d96bbaaf0a2ba4b1068889c0d4e4b`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-SPAWNER-EGG-CHAIN-R1/return/INDEX.json`, initial INDEX blob `5c9428c472bc6b25b5e3fe7e1002491146c5e1c4`.
+- Targeted existing-snapshot extraction for the V01 G04 ice spawner → egg → unit candidate chain, shared egg/spawner scripts, and path/name join controls. Existing Tasks only: V01-06, V01-07, V01-11. No new Task/Check/Goal or plan change.
+- Fixed AppID/BuildID `780310/22623738`; reuses source commit `8cbc5f11b48cff1674ab6c081227b475f8b418b0`, UNITS_01 blob `57c8d1fa086c0e314f2801bbd174a176fc3c09c9`, T20 catalog blob `ee201773cc2e5d1447e7461e899ec13a0e6df1b6`, and frozen R14 methods `M-NATIVE-BRACE-TEXT-v1` / `M-LUA-STATIC-TEXT-v1`.
+- Initial state is `READY_NOT_STARTED`, attempt 0; **no START_ACK or Codex execution observed**. On user-triggered continuation, publish/read back the matching START_ACK in this delivery's INDEX before local work. No background execution, full re-enumeration, game execution/modification, or raw proprietary body transfer.
+- Prior R1/R14 returns and all existing limitations remain preserved; this request is not a reissue of either delivery.
+
+## Previous — returned / CANDIDATE_COMPLETE_WITH_LIMITATIONS (GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01)
 - Fixed REQUEST [handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/d8e6d38cc650425b885b45cc741654c0fac1b27c/handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/REQUEST.md) @ `d8e6d38cc650425b885b45cc741654c0fac1b27c`, blob `23f7eb516bc0645f03f367106cf5fde9c0317bae`; branch `handoff/arc-06`; final return commit [`33dba796bbb4ac4ca605fc243d755585e8af8058`](https://github.com/s10459020/generic_game_knowledge/commit/33dba796bbb4ac4ca605fc243d755585e8af8058); INDEX blob `90dc8c1e43f51b203877c5239239d01a908373f4`; READBACK blob `227435f80478db85c1137234dbca08567da69f11`; return [`handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/return/INDEX.json`](https://github.com/s10459020/generic_game_knowledge/blob/33dba796bbb4ac4ca605fc243d755585e8af8058/handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/return/INDEX.json).
 - START_ACK was published/read back before long work at commit [`b57fd953737bb072833cd4ce677b3514297c979b`](https://github.com/s10459020/generic_game_knowledge/commit/b57fd953737bb072833cd4ce677b3514297c979b), blob `ade49bda480fee14035577180fb874640b73b51f`; run `R14-NATIVE-B01-CODEX-20261212T155844+0800`.
 - Actual source build manifest confirmed AppID `780310`, BuildID `22623738`; selected 6 bounded records across one root ZIP JSON, native Entity/Research text, Lua, direct Python, and a cross-pack same-name pair. No full corpus re-enumeration.
@@ -7,11 +14,6 @@
 - Negative fixtures: 6/6 rejected, including wrong build, wrong member, invalid UTF-8, ambiguous cross-pack occurrence, unsupported format and wrong JSON shape. Independent checks 10/10 PASS.
 - Final readback fetched 9/9 JSON return paths; all published blob SHA matches, JSON parsing and no-private-path/secret scan PASS.
 - Candidate only; no game execution/modification, binary reverse engineering, effective game semantics inference, raw proprietary bodies, private paths, receiver acceptance or canonical adoption. Cold baseline and equivalent AI authoring cost remain unknown.
-
-## Current — ready / READY_NOT_STARTED (GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01)
-- Fixed REQUEST `handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/REQUEST.md` @ `d8e6d38cc650425b885b45cc741654c0fac1b27c`, blob `23f7eb516bc0645f03f367106cf5fde9c0317bae`; work branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/return/INDEX.json`.
-- R14 bounded new native acquisition, format applicability, method composition and holdout reuse on lawful Rift originals; GGK/V01-02/03/04/11, existing checks unchanged. Preserve all old obligations. No re-enumeration, full originals transfer, game execution/modification, or formal adoption. Previous native coverage return remains candidate evidence, not a new dispatch.
-- User-triggered `繼續 GGK`: main AGENTS + fixed request; publish/read back matching START_ACK before long operation. Then execute independently and return useful bounded stages; no background invocation by this publication. No ACK observed at dispatch.
 
 ## Prior dispatch and return history (not active; evidence and unresolved obligations retained)
 
