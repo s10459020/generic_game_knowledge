@@ -1,0 +1,39 @@
+{
+  "schema": "GGK/V01/spawner-egg-chain-r1/execution/v1",
+  "status": "PASS",
+  "commands": [
+    "python chain_work/spawner_egg_chain.py",
+    "zipfile exact-member lookup only for REQUEST members",
+    "M-NATIVE-BRACE-TEXT-v1 projection and independent brace/line pass",
+    "M-LUA-STATIC-TEXT-v1 function/branch/field/call projection; Lua not executed"
+  ],
+  "environment": {
+    "platform": "Windows",
+    "rootAlias": "<authorized-local-root>",
+    "appId": "780310",
+    "buildId": "22623738"
+  },
+  "results": {
+    "nativeMembers": 17,
+    "scriptOccurrences": 2,
+    "relations": 9,
+    "pathNameControls": 12,
+    "checks": 15,
+    "failures": 0,
+    "elapsedSeconds": 5.273487
+  },
+  "errors": [
+    {
+      "attempt": 1,
+      "operation": "one-hop target lookup",
+      "error": "LookupError: occurrence 1 unavailable for packs/00_win_data.zip::entities/units/ground/kermon_ice.ent",
+      "repair": "verified exact archive membership and moved kermon_ice/plutrodon_ice target reads to packs/03_win_data.zip; no method registry change",
+      "rerun": "PASS"
+    }
+  ],
+  "notCompleted": [
+    "runtime loader/inheritance/hatch behavior",
+    "full corpus census",
+    "raw member transfer"
+  ]
+}

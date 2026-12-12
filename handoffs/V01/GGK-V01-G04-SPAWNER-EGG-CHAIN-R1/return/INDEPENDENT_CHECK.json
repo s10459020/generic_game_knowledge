@@ -1,0 +1,802 @@
+{
+  "schema": "GGK/V01/spawner-egg-chain-r1/check/v1",
+  "status": "PASS",
+  "checkCount": 15,
+  "failureCount": 0,
+  "checks": [
+    {
+      "name": "all_targeted_native_members_utf8_and_balanced",
+      "pass": true,
+      "evidence": 17
+    },
+    {
+      "name": "all_native_sha_and_crc_present",
+      "pass": true,
+      "evidence": 17
+    },
+    {
+      "name": "spawner_child_blueprints_body_verified",
+      "pass": true,
+      "evidence": [
+        {
+          "from": "units/ground/spawner_kermon_ice",
+          "to": "units/ground/egg_kermon_ice",
+          "fieldLine": 8,
+          "parentSpan": {
+            "startLine": 6,
+            "endLine": 19
+          },
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "from": "units/ground/spawner_plutrodon_ice",
+          "to": "units/ground/egg_plutrodon_ice",
+          "fieldLine": 8,
+          "parentSpan": {
+            "startLine": 6,
+            "endLine": 19
+          },
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "from": "units/ground/spawner_granan_ice",
+          "to": "units/ground/egg_granan_ice",
+          "fieldLine": 121,
+          "parentSpan": {
+            "startLine": 119,
+            "endLine": 132
+          },
+          "qualification": "body-verified-static-reference"
+        }
+      ]
+    },
+    {
+      "name": "egg_unit_blueprints_body_verified",
+      "pass": true,
+      "evidence": [
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/kermon_ice",
+          "eggDescBlock": {
+            "startLine": 7,
+            "endLine": 12
+          },
+          "fieldLines": [
+            9
+          ],
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/kermon_ice_alpha",
+          "eggDescBlock": {
+            "startLine": 21,
+            "endLine": 26
+          },
+          "fieldLines": [
+            23
+          ],
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/kermon_ice_ultra",
+          "eggDescBlock": {
+            "startLine": 35,
+            "endLine": 40
+          },
+          "fieldLines": [
+            37
+          ],
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/plutrodon_ice",
+          "eggDescBlock": {
+            "startLine": 7,
+            "endLine": 12
+          },
+          "fieldLines": [
+            9
+          ],
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/plutrodon_ice_alpha",
+          "eggDescBlock": {
+            "startLine": 21,
+            "endLine": 26
+          },
+          "fieldLines": [
+            23
+          ],
+          "qualification": "body-verified-static-reference"
+        },
+        {
+          "eggDefinition": null,
+          "toUnitToken": "units/ground/plutrodon_ice_ultra",
+          "eggDescBlock": {
+            "startLine": 35,
+            "endLine": 40
+          },
+          "fieldLines": [
+            37
+          ],
+          "qualification": "body-verified-static-reference"
+        }
+      ]
+    },
+    {
+      "name": "base_blueprint_comparison_preserved",
+      "pass": true,
+      "evidence": [
+        {
+          "childMember": "entities/units/ground/spawner_kermon_ice.ent",
+          "childName": "units/ground/spawner_kermon_ice",
+          "childBaseBlueprint": [
+            "units/ground/spawner_granan_ice"
+          ],
+          "childOwnSpawnerFields": [
+            {
+              "key": "blueprint",
+              "valueTokens": [
+                "\"units/ground/egg_kermon_ice\""
+              ],
+              "value": "units/ground/egg_kermon_ice",
+              "line": 8,
+              "parentBlockId": 1,
+              "raw": "blueprint\t\t\t\t\"units/ground/egg_kermon_ice\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "amount_on_single_spawn",
+              "valueTokens": [
+                "\"2\""
+              ],
+              "value": "2",
+              "line": 9,
+              "parentBlockId": 1,
+              "raw": "amount_on_single_spawn\t\"2\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "max_spawn",
+              "valueTokens": [
+                "\"20\""
+              ],
+              "value": "20",
+              "line": 10,
+              "parentBlockId": 1,
+              "raw": "max_spawn\t\t\t\t\"20\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "time_to_spawn",
+              "valueTokens": [
+                "\"10\""
+              ],
+              "value": "10",
+              "line": 11,
+              "parentBlockId": 1,
+              "raw": "time_to_spawn\t\t\t\"10\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "unit_state_spawn",
+              "valueTokens": [
+                "\"1\""
+              ],
+              "value": "1",
+              "line": 12,
+              "parentBlockId": 1,
+              "raw": "unit_state_spawn\t\t\"1\"  // do not touch",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "max_spawn_distance",
+              "valueTokens": [
+                "\"30\""
+              ],
+              "value": "30",
+              "line": 13,
+              "parentBlockId": 1,
+              "raw": "max_spawn_distance\t\t\"30\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_type",
+              "valueTokens": [
+                "\"egg\""
+              ],
+              "value": "egg",
+              "line": 14,
+              "parentBlockId": 1,
+              "raw": "spawn_type\t\t\t\t\"egg\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_marker_bp",
+              "valueTokens": [
+                "\"effects/messages_and_markers/wave_marker_nest\""
+              ],
+              "value": "effects/messages_and_markers/wave_marker_nest",
+              "line": 15,
+              "parentBlockId": 1,
+              "raw": "spawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_marker_life_time",
+              "valueTokens": [
+                "\"30\""
+              ],
+              "value": "30",
+              "line": 16,
+              "parentBlockId": 1,
+              "raw": "spawn_marker_life_time\t\"30\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "can_spawn_when_visible",
+              "valueTokens": [
+                "\"1\""
+              ],
+              "value": "1",
+              "line": 17,
+              "parentBlockId": 1,
+              "raw": "can_spawn_when_visible\t\"1\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "defend_radius",
+              "valueTokens": [
+                "\"40\""
+              ],
+              "value": "40",
+              "line": 18,
+              "parentBlockId": 1,
+              "raw": "defend_radius\t\t\t\"40\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            }
+          ],
+          "comparisonBase": "entities/units/ground/spawner_granan_ice.ent",
+          "inheritanceConclusion": "not inferred; explicit child fields only"
+        },
+        {
+          "childMember": "entities/units/ground/spawner_plutrodon_ice.ent",
+          "childName": "units/ground/spawner_plutrodon_ice",
+          "childBaseBlueprint": [
+            "units/ground/spawner_granan_ice"
+          ],
+          "childOwnSpawnerFields": [
+            {
+              "key": "blueprint",
+              "valueTokens": [
+                "\"units/ground/egg_plutrodon_ice\""
+              ],
+              "value": "units/ground/egg_plutrodon_ice",
+              "line": 8,
+              "parentBlockId": 1,
+              "raw": "blueprint\t\t\t\t\"units/ground/egg_plutrodon_ice\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "amount_on_single_spawn",
+              "valueTokens": [
+                "\"2\""
+              ],
+              "value": "2",
+              "line": 9,
+              "parentBlockId": 1,
+              "raw": "amount_on_single_spawn\t\"2\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "max_spawn",
+              "valueTokens": [
+                "\"20\""
+              ],
+              "value": "20",
+              "line": 10,
+              "parentBlockId": 1,
+              "raw": "max_spawn\t\t\t\t\"20\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "time_to_spawn",
+              "valueTokens": [
+                "\"10\""
+              ],
+              "value": "10",
+              "line": 11,
+              "parentBlockId": 1,
+              "raw": "time_to_spawn\t\t\t\"10\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "unit_state_spawn",
+              "valueTokens": [
+                "\"1\""
+              ],
+              "value": "1",
+              "line": 12,
+              "parentBlockId": 1,
+              "raw": "unit_state_spawn\t\t\"1\"  // do not touch",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "max_spawn_distance",
+              "valueTokens": [
+                "\"30\""
+              ],
+              "value": "30",
+              "line": 13,
+              "parentBlockId": 1,
+              "raw": "max_spawn_distance\t\t\"30\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_type",
+              "valueTokens": [
+                "\"egg\""
+              ],
+              "value": "egg",
+              "line": 14,
+              "parentBlockId": 1,
+              "raw": "spawn_type\t\t\t\t\"egg\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_marker_bp",
+              "valueTokens": [
+                "\"effects/messages_and_markers/wave_marker_nest\""
+              ],
+              "value": "effects/messages_and_markers/wave_marker_nest",
+              "line": 15,
+              "parentBlockId": 1,
+              "raw": "spawn_marker_bp\t\t\t\"effects/messages_and_markers/wave_marker_nest\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "spawn_marker_life_time",
+              "valueTokens": [
+                "\"30\""
+              ],
+              "value": "30",
+              "line": 16,
+              "parentBlockId": 1,
+              "raw": "spawn_marker_life_time\t\"30\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "can_spawn_when_visible",
+              "valueTokens": [
+                "\"1\""
+              ],
+              "value": "1",
+              "line": 17,
+              "parentBlockId": 1,
+              "raw": "can_spawn_when_visible\t\"1\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            },
+            {
+              "key": "defend_radius",
+              "valueTokens": [
+                "\"40\""
+              ],
+              "value": "40",
+              "line": 18,
+              "parentBlockId": 1,
+              "raw": "defend_radius\t\t\t\"40\"",
+              "parentLabel": "UnitsSpawnerDesc",
+              "parentSpan": {
+                "startLine": 6,
+                "endLine": 19
+              }
+            }
+          ],
+          "comparisonBase": "entities/units/ground/spawner_granan_ice.ent",
+          "inheritanceConclusion": "not inferred; explicit child fields only"
+        }
+      ]
+    },
+    {
+      "name": "egg_lua_found_exactly_once",
+      "pass": true,
+      "evidence": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/egg.lua",
+        "centralDirectoryIndex0": 9804,
+        "centralDirectoryIndex1": 9805,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 1246,
+        "compressedBytes": 496,
+        "crc32": "1868e44c",
+        "sha256": "e7e311773dd989c3bf976c514ce0589ed1a7dbfbb09a7a84f79c85d3c84ff5cf",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      }
+    },
+    {
+      "name": "spawner_lua_found_exactly_once",
+      "pass": true,
+      "evidence": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "centralDirectoryIndex0": 57115,
+        "centralDirectoryIndex1": 57116,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 2355,
+        "compressedBytes": 796,
+        "crc32": "2c2cc780",
+        "sha256": "d1c3ba5cebe2b0654b0442b4a3ac5955093c3d8d9b66fcb75f4493fbac8ecadf",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      }
+    },
+    {
+      "name": "lua_static_not_executed",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "canoptrix_and_arachnoid_controls_resolved",
+      "pass": true,
+      "evidence": [
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix.ent",
+          "candidateUnitRootName": "units/ground/canoptrix",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_base"
+          ],
+          "memberStem": "canoptrix",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix_alpha",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix_alpha.ent",
+          "candidateUnitRootName": "units/ground/canoptrix_alpha",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix_alpha",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_alpha_base"
+          ],
+          "memberStem": "canoptrix_alpha",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix_ultra",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix_ultra.ent",
+          "candidateUnitRootName": "units/ground/canoptrix_ultra",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix_ultra",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_ultra_base"
+          ],
+          "memberStem": "canoptrix_ultra",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_base"
+          ],
+          "memberStem": "arachnoid_sentinel",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel_alpha.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_alpha_base"
+          ],
+          "memberStem": "arachnoid_sentinel_alpha",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/00_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel_ultra.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_ultra_base"
+          ],
+          "memberStem": "arachnoid_sentinel_ultra",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "same-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix.ent",
+          "candidateUnitRootName": "units/ground/canoptrix",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_base"
+          ],
+          "memberStem": "canoptrix",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix_alpha",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix_alpha.ent",
+          "candidateUnitRootName": "units/ground/canoptrix_alpha",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix_alpha",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_alpha_base"
+          ],
+          "memberStem": "canoptrix_alpha",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_canoptrix.ent",
+          "eggDefinition": "units/ground/egg_canoptrix",
+          "eggTargetToken": "units/ground/canoptrix_ultra",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/canoptrix_ultra.ent",
+          "candidateUnitRootName": "units/ground/canoptrix_ultra",
+          "candidateUnitExactNamedBlock": "units/ground/canoptrix_ultra",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/canoptrix_ultra_base"
+          ],
+          "memberStem": "canoptrix_ultra",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_base"
+          ],
+          "memberStem": "arachnoid_sentinel",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel_alpha.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel_alpha",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_alpha_base"
+          ],
+          "memberStem": "arachnoid_sentinel_alpha",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        },
+        {
+          "eggArchive": "packs/03_win_data.zip",
+          "eggMember": "entities/units/ground/egg_arachnoid_sentinel.ent",
+          "eggDefinition": "units/ground/egg_arachnoid_sentinel",
+          "eggTargetToken": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitArchive": "packs/00_win_data.zip",
+          "candidateUnitMember": "entities/units/ground/arachnoid_sentinel_ultra.ent",
+          "candidateUnitRootName": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitExactNamedBlock": "units/ground/arachnoid_sentinel_ultra",
+          "candidateUnitNestedBaseNames": [
+            "units/ground/arachnoid_sentinel_ultra_base"
+          ],
+          "memberStem": "arachnoid_sentinel_ultra",
+          "pathStemMatchesRootName": true,
+          "baseNameIsSeparateNestedDefinition": true,
+          "qualification": "cross-archive-body-verified-static-reference",
+          "causeOfPriorJoinMiss": "name-only join can select nested *_base while native member/root identity is stem/root token"
+        }
+      ]
+    },
+    {
+      "name": "wrong_archive_negative",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "wrong_member_negative",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "wrong_occurrence_negative",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "same_path_different_declared_name_control",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "emitted_line_refs_valid",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "no_private_path_or_raw_body",
+      "pass": true,
+      "evidence": true
+    }
+  ],
+  "method": "second bounded brace pass + exact line/parent validation + targeted negative fixtures"
+}

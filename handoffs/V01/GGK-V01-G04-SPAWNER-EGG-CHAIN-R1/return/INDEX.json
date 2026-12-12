@@ -10,12 +10,10 @@
   "run": {
     "runId": "G04-SPAWNER-EGG-CHAIN-R1-CODEX-20261213T001312+0800",
     "attempt": 1,
-    "event": "START_ACK",
-    "time": "2026-12-13T00:13:12.9731396+08:00",
-    "timezone": "Asia/Taipei",
-    "executionState": "ACKNOWLEDGED"
+    "event": "RUN_COMPLETE",
+    "executionState": "COMPLETED"
   },
-  "status": "ACKNOWLEDGED",
+  "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
   "candidateOnly": true,
   "fixedInputs": {
     "appId": "780310",
@@ -24,26 +22,64 @@
     "unitsProjectionBlob": "57c8d1fa086c0e314f2801bbd174a176fc3c09c9",
     "objectCatalogBlob": "ee201773cc2e5d1447e7461e899ec13a0e6df1b6",
     "frozenMethodsBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
-    "experienceFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
+    "experienceFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "startAckCommit": "1d359bfdf423bcb534cff6f2633282937e3353f0",
+    "startAckBlob": "93c9e82c2a1ae0d733bbc524d3870f7ab594e428"
   },
   "stages": {
-    "nativeMemberAcquisition": "PENDING",
-    "typedParentAndFieldEvidence": "PENDING",
-    "scriptStaticAnalysis": "PENDING",
-    "pathNameReconciliation": "PENDING",
-    "independentChecks": "PENDING"
+    "nativeMemberAcquisition": "PASS_CANDIDATE",
+    "typedParentAndFieldEvidence": "PASS_CANDIDATE",
+    "scriptStaticAnalysis": "PASS_CANDIDATE",
+    "pathNameReconciliation": "PASS_CANDIDATE",
+    "independentChecks": "PASS"
   },
-  "artifacts": [],
+  "results": {
+    "nativeMembers": 17,
+    "scripts": 2,
+    "spawnerToEggRelations": 3,
+    "eggToUnitRelations": 6,
+    "pathNameControls": 12,
+    "independentChecks": 15,
+    "independentFailures": 0,
+    "methodRegistryModified": false,
+    "fullCensusRerun": false,
+    "executionRepairs": [
+      {
+        "attempt": 1,
+        "operation": "one-hop target lookup",
+        "error": "LookupError: occurrence 1 unavailable for packs/00_win_data.zip::entities/units/ground/kermon_ice.ent",
+        "repair": "verified exact archive membership and moved kermon_ice/plutrodon_ice target reads to packs/03_win_data.zip; no method registry change",
+        "rerun": "PASS"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "SPAWNER_EGG_CHAIN.json"
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json"
+    },
+    {
+      "path": "EXECUTION.json"
+    },
+    {
+      "path": "COLLABORATION.json"
+    },
+    {
+      "path": "RAW_RUN.json"
+    }
+  ],
   "readback": {
-    "status": "PENDING",
+    "status": "pending",
     "required": true
   },
   "limits": [
-    "no full census or full catalog rerun",
-    "no game execution or modification",
-    "no runtime, loader, inheritance, hatch or gameplay inference",
+    "candidate-only",
+    "no runtime/loader/inheritance/hatch/gameplay inference",
+    "no game execution/modification",
     "no binary reverse engineering",
-    "no raw proprietary member bodies or private paths in public return",
-    "no formal Check closure or canonical knowledge adoption"
+    "no raw proprietary bodies/private paths/secrets",
+    "no formal Check closure or canonical adoption"
   ]
 }
