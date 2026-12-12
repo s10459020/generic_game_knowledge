@@ -1,4 +1,11 @@
-## Current — returned / CANDIDATE_COMPLETE_WITH_LIMITATIONS (GGK-V01-NATIVE-COVERAGE-R1)
+## Current — ready / READY_NOT_STARTED (GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01)
+- Fixed REQUEST `handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/REQUEST.md` @ `d8e6d38cc650425b885b45cc741654c0fac1b27c`, blob `23f7eb516bc0645f03f367106cf5fde9c0317bae`; work branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-SOURCE-ACQUISITION-R14-NATIVE-B01/return/INDEX.json`.
+- R14 bounded new native acquisition, format applicability, method composition and holdout reuse on lawful Rift originals; GGK/V01-02/03/04/11, existing checks unchanged. Preserve all old obligations. No re-enumeration, full originals transfer, game execution/modification, or formal adoption. Previous native coverage return remains candidate evidence, not a new dispatch.
+- User-triggered `繼續 GGK`: main AGENTS + fixed request; publish/read back matching START_ACK before long operation. Then execute independently and return useful bounded stages; no background invocation by this publication. No ACK observed at dispatch.
+
+## Prior dispatch and return history (not active; evidence and unresolved obligations retained)
+
+## Historical — returned / CANDIDATE_COMPLETE_WITH_LIMITATIONS (GGK-V01-NATIVE-COVERAGE-R1)
 - Fixed REQUEST [handoffs/T20/V01-NATIVE-COVERAGE-R1/REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/43e9640afc0d794545c951f51829901e60576f2e/handoffs/T20/V01-NATIVE-COVERAGE-R1/REQUEST.md) @ `43e9640afc0d794545c951f51829901e60576f2e`, blob `ad320e78dc11edabfd6978ee1eca1d9c14322fe1`; branch `handoff/arc-06`; final return commit [`b613e1842bea4c6f9b5e4aabbb930ef55769e93e`](https://github.com/s10459020/generic_game_knowledge/commit/b613e1842bea4c6f9b5e4aabbb930ef55769e93e); INDEX blob `4f5894366f3c027bdbd0f0223155c583dbfc786e`; READBACK blob `2e8eb171b352b889b533550c039aa00c10c74925`; return [`handoffs/T20/V01-NATIVE-COVERAGE-R1/return/INDEX.json`](https://github.com/s10459020/generic_game_knowledge/blob/b613e1842bea4c6f9b5e4aabbb930ef55769e9/handoffs/T20/V01-NATIVE-COVERAGE-R1/return/INDEX.json).
 - START_ACK was published/read back before long work at commit [`558fad8384b7d9c141d5c1701c9b7171c084658a`](https://github.com/s10459020/generic_game_knowledge/commit/558fad8384b7d9c141d5c1701c9b7171c084658a), blob `bad9113555399b39ff4c1cd75850aa69f2b2a587`.
 - Actual authorized historical source: AppID `780310`, BuildID `22623738`; 169 root files, 36 ZIP containers, 76,742 member occurrences, 10 bounded structure families; pack 00/03 historical SHA-256 anchors matched.
@@ -8,7 +15,7 @@
 - E PASS: 16 independent checks; final GitHub readback fetched 13/13 return paths and all published blob SHA comparisons matched. The first local TypeError was repaired and recorded in EXECUTION/RAW_RUN.
 - Candidate only; no runtime/gameplay/binary inspection, raw originals, private paths, secrets, independent-AI/receiver acceptance or canonical adoption. Effective loader/runtime semantics and other listed limits remain unresolved.
 
-## Current — ready / READY_NOT_STARTED (GGK-V01-NATIVE-COVERAGE-R1)
+## Historical — ready / READY_NOT_STARTED (GGK-V01-NATIVE-COVERAGE-R1)
 - Fixed REQUEST [handoffs/T20/V01-NATIVE-COVERAGE-R1/REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/43e9640afc0d794545c951f51829901e60576f2e/handoffs/T20/V01-NATIVE-COVERAGE-R1/REQUEST.md) @ `43e9640afc0d794545c951f51829901e60576f2e`, blob `ad320e78dc11edabfd6978ee1eca1d9c14322fe1`; branch `handoff/arc-06`; return `handoffs/T20/V01-NATIVE-COVERAGE-R1/return/INDEX.json`.
 - User-authorized 2026-12-12 consolidation, R9/G04/FC1-a,b,c/V01 ACTIVE, T20/T24; independently return A source universe, B native structure discovery, C actual information/relationships, D preserved REPAIR-02 F1–F4/P01–P06, E independent verification. No new Task/Check, no canonical adoption, no mid-Version Review. Existing R26/R4 RC2 and other separate fixed obligations retained.
 - Previous REPAIR-02 dispatch is consolidated, not erased or declared completed; old fixed REQUEST and all criteria incorporated. No observed old INDEX/ACK at checked branch head; local execution unknown. Reconcile existing local runs/valid partial returns first; never duplicate overlapping in-flight operations or claim cancellation. Reuse fixed accepted evidence.
