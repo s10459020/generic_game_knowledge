@@ -10,32 +10,109 @@
   "run": {
     "runId": "R14-NATIVE-B01-CODEX-20261212T155844+0800",
     "attempt": 1,
-    "event": "START_ACK",
-    "time": "2026-12-12T15:58:44.3906839+08:00",
-    "timezone": "Asia/Taipei",
-    "executionState": "ACKNOWLEDGED"
+    "event": "RUN_COMPLETE",
+    "executionState": "COMPLETED"
   },
-  "status": "ACKNOWLEDGED",
+  "status": "CANDIDATE_COMPLETE_WITH_LIMITATIONS",
   "candidateOnly": true,
-  "stages": {
-    "A": "PENDING",
-    "B": "PENDING",
-    "C": "PENDING",
-    "D": "PENDING"
-  },
   "fixedInputs": {
-    "priorReturnCommit": "b613e1842bea4c6f9b5e4aabbb930ef55769e",
+    "priorReturnCommit": "b613e1842bea4c6f9b5e4aabbb930ef55769e93e",
     "priorReturnIndexBlob": "4f5894366f3c027bdbd0f0223155c583dbfc786e",
     "appId": "780310",
     "historicalBuildId": "22623738",
-    "sourcePolicy": "lawful local static acquisition only; raw proprietary bodies and private paths remain local"
+    "sourceBuildManifestConfirmed": true,
+    "sourceArchives": [
+      {
+        "archive": "Riftbreaker_Game_Content_Data.zip",
+        "bytes": 34113,
+        "sha256": "0d1614bb48877d0faf57e3b020787a45c52df8e72204f0e8f34143b7ebfcfab3",
+        "digestSource": "direct local hash",
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "bytes": 7793598234,
+        "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+        "digestSource": "fixed R1 actual source anchor",
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      {
+        "archive": "packs/03_win_data.zip",
+        "bytes": 365073836,
+        "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+        "digestSource": "fixed R1 actual source anchor",
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      {
+        "archive": "packs/04_win_data.zip",
+        "bytes": 959096,
+        "sha256": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44",
+        "digestSource": "direct local hash",
+        "appId": "780310",
+        "buildId": "22623738"
+      }
+    ]
   },
-  "limitations": [
-    "no game execution or modification",
-    "no binary reverse engineering",
+  "stages": {
+    "A": "PASS_CANDIDATE",
+    "B": "PASS_CANDIDATE",
+    "C": "PASS_CANDIDATE_WITH_UNKNOWN_COLD_BASELINE",
+    "D": "PASS_CANDIDATE"
+  },
+  "results": {
+    "selectedRecords": 6,
+    "distinctMethodsUsed": 4,
+    "crossPackReversedPair": {
+      "sameMemberName": true,
+      "separateArchiveIdentities": true,
+      "sha256Equal": false,
+      "sha256Different": true,
+      "semanticInterpretation": "not inferred; source occurrences retained separately"
+    },
+    "negativeFixturesRejected": 6,
+    "independentChecks": 10,
+    "independentFailures": 0,
+    "experienceFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "newRuleEdits": 0,
+    "architectureChange": false,
+    "coldBaseline": "UNKNOWN"
+  },
+  "artifacts": [
+    {
+      "path": "METHODS.json"
+    },
+    {
+      "path": "EVIDENCE.json"
+    },
+    {
+      "path": "COMPARISON.json"
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json"
+    },
+    {
+      "path": "EXECUTION.json"
+    },
+    {
+      "path": "COLLABORATION.json"
+    },
+    {
+      "path": "RAW_RUN.json"
+    }
+  ],
+  "readback": {
+    "status": "pending",
+    "required": true
+  },
+  "limits": [
+    "candidate-only; no receiver acceptance or canonical adoption",
+    "no game execution/modification or binary reverse engineering",
     "no effective game semantics inference",
+    "raw proprietary bodies, private paths and secrets withheld",
     "no full corpus re-enumeration",
-    "no raw proprietary bodies/private paths/secrets in public return",
-    "no formal adoption or receiver acceptance"
+    "cold baseline and equivalent AI authoring cost unknown"
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "schema": "GGK/V01/R14/methods/v1",
+  "status": "PASS_CANDIDATE",
+  "experienceFreeze": {
+    "sha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "beforeHoldoutBody": true
+  },
+  "methods": [
+    {
+      "id": "M-JSON-STRICT-UTF8-v1",
+      "revision": 1,
+      "requires": [
+        "pinned source identity",
+        "exact member",
+        "strict UTF-8"
+      ],
+      "provides": [
+        "ordered JSON object/array projection",
+        "duplicate-key observation"
+      ],
+      "applicability": "UTF-8 JSON object with an items array",
+      "validation": "json.loads with ordered-pair hook; no execution"
+    },
+    {
+      "id": "M-NATIVE-BRACE-TEXT-v1",
+      "revision": 1,
+      "requires": [
+        "pinned source identity",
+        "exact member",
+        "strict UTF-8"
+      ],
+      "provides": [
+        "balanced brace structure",
+        "ordered labels",
+        "parent-depth proof"
+      ],
+      "applicability": "EntityBlueprint or Research native brace text",
+      "validation": "independent token/brace balance"
+    },
+    {
+      "id": "M-LUA-STATIC-TEXT-v1",
+      "revision": 1,
+      "requires": [
+        "pinned source identity",
+        "exact member",
+        "strict UTF-8"
+      ],
+      "provides": [
+        "require/class/function/handler projection"
+      ],
+      "applicability": "Lua source text",
+      "validation": "line/token scan only; never executed"
+    },
+    {
+      "id": "M-PYTHON-AST-STATIC-v1",
+      "revision": 1,
+      "requires": [
+        "pinned direct file",
+        "strict UTF-8"
+      ],
+      "provides": [
+        "AST shape and top-level definition projection"
+      ],
+      "applicability": "Python source text",
+      "validation": "ast.parse only; never executed"
+    }
+  ],
+  "usedCounts": {
+    "M-JSON-STRICT-UTF8-v1": 1,
+    "M-NATIVE-BRACE-TEXT-v1": 3,
+    "M-LUA-STATIC-TEXT-v1": 1,
+    "M-PYTHON-AST-STATIC-v1": 1
+  },
+  "architectureChange": false,
+  "newRuleEdits": 0
+}
