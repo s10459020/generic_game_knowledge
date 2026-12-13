@@ -1,0 +1,65 @@
+{
+  "schema": "GGK/V01/drone-base-helper-r1/raw-run/v1",
+  "deliveryId": "GGK-V01-G04-DRONE-BASE-HELPER-R1",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "local-reconcile",
+      "outcome": "PASS",
+      "evidence": "no dedicated local result; prior projections available"
+    },
+    {
+      "seq": 2,
+      "phase": "START_ACK",
+      "outcome": "PASS",
+      "evidence": {
+        "commit": "495b059de227aa5411ae24962d06726851caa7bb",
+        "blob": "5ef72983919baa9e9e4dd0a3148092250a05cb4f",
+        "runId": "drone-base-helper-r1-20261213-193414+0800"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "exact-target-acquisition",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "newNativeMembers": 1,
+        "newLuaMembers": 1,
+        "helperReads": 0
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "execution-repair",
+      "outcome": "PASS",
+      "evidence": {
+        "attempt": 1,
+        "phase": "independent-check-generation",
+        "outcome": "FAILED",
+        "error": "KeyError: module while reading reused lifecycle literalStrings",
+        "repair": "changed the reused-source assertion to read literalStrings.value and reran the full bounded projection",
+        "rerun": "PASS"
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "typed-projection-and-relations",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "repellentOccurrences": 2,
+        "baseFields": 34,
+        "baseComponents": 21
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "independent-check",
+      "outcome": "PASS",
+      "evidence": {
+        "checks": 13,
+        "failures": 0
+      }
+    }
+  ]
+}
+
