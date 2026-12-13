@@ -7,7 +7,7 @@
     "commit": "e695bbad9c929a84499952b5f1e042e558d6adab",
     "blob": "afc2299e6645d2b03b3939abc3e1ebd9ebce4f58"
   },
-  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
+  "status": "CANDIDATE_COMPLETE_READBACK_VERIFIED",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -45,7 +45,7 @@
     "directRequireProjection": "PENDING",
     "crossSystemRelationMap": "PENDING",
     "independentValidation": "PENDING",
-    "readback": "PENDING"
+    "readback": "PASS"
   },
   "scope": {
     "exactDroneBaseMemberOnly": true,
@@ -99,6 +99,11 @@
       "path": "VERIFY.json",
       "sha256": "e5455adce6c206b2c7a8e3559a2c5a28bc4e085060885f41ddc4568713c02aa2",
       "bytes": 888
+    },
+    {
+      "path": "READBACK.json",
+      "sha256": "0877a618318ab4fc45616db8a9c8c3d1ddc0ac28b8e6e1e2c27e51c315d2129d",
+      "bytes": 1667
     }
   ],
   "unknowns": [
@@ -113,5 +118,12 @@
     "no loader/inheritance conclusion",
     "no raw body publication",
     "no new Goal/Task/Check/Target/Version"
-  ]
+  ],
+  "readback": {
+    "status": "PASS",
+    "allFilesFetched": true,
+    "allJsonParsed": true,
+    "deliveryIdsMatched": true,
+    "remoteReadbackBlob": "5f7cc9ef1b814e6c905aea7506cb1a2b78e67a67"
+  }
 }
