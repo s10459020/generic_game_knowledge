@@ -3,7 +3,7 @@
 **Delivery ID:** `GGK-V01-G04-NUCLEAR-RESEARCH-ROLE-R1`  
 **Project contract:** GGK.RESEARCH/CONTRACT/AR-01@1.3; TWINMOD v3.5.3  
 **Version / Goal:** V01 ACTIVE / G04 — RiftBreaker source and information coverage  
-**Existing Task consumers:** GGK/V01-03 (typed parent evidence), GGK/V01-06 (static knowledge slice), GGK/V01-07 (static mechanism/condition slice where evidenced), GGK/V01-11 (local analysis-rule candidate). The resulting projection may later support V01-09, but does not prove independent new-context consumption.  
+**Existing Task scope:** GGK/V01-03 (typed parent evidence), GGK/V01-06 (static knowledge slice), GGK/V01-11 (local analysis-rule candidate). The structured result may become an input to V01-09, but this delivery does not perform independent new-context consumption and cannot close CK-V01-09.  
 **Change policy:** This is one bounded handoff within existing Tasks. Do not create, rename, split, close, reweight, or replace any Goal, Task, Check, Target, dependency, Version, or Review. No formal Check closure or canonical knowledge adoption.
 
 ## 1. Research question
