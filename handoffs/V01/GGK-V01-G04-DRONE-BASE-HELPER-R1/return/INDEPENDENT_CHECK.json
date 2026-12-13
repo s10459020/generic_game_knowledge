@@ -1,0 +1,238 @@
+{
+  "schema": "GGK/V01/drone-base-helper-r1/check/v1",
+  "status": "PASS",
+  "method": "independent exact-pin, span, identity and bounded-negative controls",
+  "checkCount": 13,
+  "failureCount": 0,
+  "checks": [
+    {
+      "name": "drone_base_exact_pin",
+      "pass": true,
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/drones/drone_base.ent",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "centralDirectoryIndex0": 45958,
+        "centralDirectoryIndex1": 45959,
+        "uncompressedBytes": 1703,
+        "compressedBytes": 720,
+        "crc32": "3b5e9f15",
+        "sha256": "9f55ee2fd05516def90bbdb6fabbc5c7cc02417e388c7f93c721f3ad2a37f22f"
+      }
+    },
+    {
+      "name": "drone_base_native_balanced_and_spanned",
+      "pass": true,
+      "evidence": {
+        "blocks": 21,
+        "fields": 34
+      }
+    },
+    {
+      "name": "base_drone_exact_pin",
+      "pass": true,
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/base_drone.lua",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "centralDirectoryIndex0": 17538,
+        "centralDirectoryIndex1": 17539,
+        "uncompressedBytes": 9465,
+        "compressedBytes": 2169,
+        "crc32": "55270930",
+        "sha256": "a9b4881b59683796aa19c49df3cf348bc748fd43d04a7bbde0706013c12428ec"
+      }
+    },
+    {
+      "name": "base_drone_requires_preserved",
+      "pass": true,
+      "evidence": [
+        {
+          "line": 1,
+          "module": "lua/utils/table_utils.lua",
+          "context": "require(\"lua/utils/table_utils.lua\")"
+        },
+        {
+          "line": 2,
+          "module": "lua/units/units_utils.lua",
+          "context": "require(\"lua/units/units_utils.lua\")"
+        },
+        {
+          "line": 3,
+          "module": "lua/utils/throttler_utils.lua",
+          "context": "require(\"lua/utils/throttler_utils.lua\")"
+        }
+      ]
+    },
+    {
+      "name": "base_drone_helper_lookup_stops_without_index",
+      "pass": true,
+      "evidence": [
+        {
+          "module": "lua/utils/table_utils.lua",
+          "line": 1,
+          "context": "require(\"lua/utils/table_utils.lua\")",
+          "indexedExactCandidates": [],
+          "resolution": "UNKNOWN_NO_INDEXED_EXACT_MEMBER"
+        },
+        {
+          "module": "lua/units/units_utils.lua",
+          "line": 2,
+          "context": "require(\"lua/units/units_utils.lua\")",
+          "indexedExactCandidates": [],
+          "resolution": "UNKNOWN_NO_INDEXED_EXACT_MEMBER"
+        },
+        {
+          "module": "lua/utils/throttler_utils.lua",
+          "line": 3,
+          "context": "require(\"lua/utils/throttler_utils.lua\")",
+          "indexedExactCandidates": [],
+          "resolution": "UNKNOWN_NO_INDEXED_EXACT_MEMBER"
+        }
+      ]
+    },
+    {
+      "name": "repellent_p00_p03_separate_identities",
+      "pass": true,
+      "evidence": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/units/drones/drone_repellent.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 27640,
+          "centralDirectoryIndex1": 27641,
+          "uncompressedBytes": 1484,
+          "compressedBytes": 589,
+          "crc32": "bccff8f5",
+          "sha256": "de4ed723e59e5c73741abf4770d8b9981438b8730fd3c6caa7c971657bf84576",
+          "archiveIdentity": {
+            "archive": "packs/00_win_data.zip",
+            "bytes": 7793598234,
+            "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+            "digestSource": "fixed R14/source anchor; no full archive rehash",
+            "appId": "780310",
+            "buildId": "22623738"
+          }
+        },
+        {
+          "archive": "packs/03_win_data.zip",
+          "member": "entities/units/drones/drone_repellent.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 1380,
+          "centralDirectoryIndex1": 1381,
+          "uncompressedBytes": 1523,
+          "compressedBytes": 607,
+          "crc32": "d2295d3d",
+          "sha256": "5d2390d07d7c31940ce37ad3ef774d3f6ec704ad016b690edb7c147fdeea3425",
+          "archiveIdentity": {
+            "archive": "packs/03_win_data.zip",
+            "bytes": 365073836,
+            "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+            "digestSource": "fixed R14/source anchor; no full archive rehash",
+            "appId": "780310",
+            "buildId": "22623738"
+          }
+        }
+      ]
+    },
+    {
+      "name": "repellent_base_link_exact",
+      "pass": true,
+      "evidence": [
+        {
+          "source": {
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/drones/drone_repellent.ent",
+            "occurrence": 1,
+            "sha256": "de4ed723e59e5c73741abf4770d8b9981438b8730fd3c6caa7c971657bf84576",
+            "field": "base_blueprint",
+            "value": "units/drones/drone_base",
+            "line": 4,
+            "ownerPath": [
+              "EntityBlueprint"
+            ],
+            "ownerSpan": {
+              "startLine": 1,
+              "endLine": 92
+            }
+          },
+          "target": "units/drones/drone_base",
+          "qualification": "exact_declared_base_blueprint_only"
+        },
+        {
+          "source": {
+            "archive": "packs/03_win_data.zip",
+            "member": "entities/units/drones/drone_repellent.ent",
+            "occurrence": 1,
+            "sha256": "5d2390d07d7c31940ce37ad3ef774d3f6ec704ad016b690edb7c147fdeea3425",
+            "field": "base_blueprint",
+            "value": "units/drones/drone_base",
+            "line": 4,
+            "ownerPath": [
+              "EntityBlueprint"
+            ],
+            "ownerSpan": {
+              "startLine": 1,
+              "endLine": 93
+            }
+          },
+          "target": "units/drones/drone_base",
+          "qualification": "exact_declared_base_blueprint_only"
+        }
+      ]
+    },
+    {
+      "name": "repellent_lua_reused_not_reread",
+      "pass": true,
+      "evidence": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/air/repellent_drone.lua",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "centralDirectoryIndex0": 2487,
+        "uncompressedBytes": 2770,
+        "compressedBytes": 883,
+        "crc32": "27fe994b",
+        "sha256": "c16c5cc66bb4328cd4d40d0d9ec3d2390f2bfc447392114f6c41770bd342bb2c"
+      }
+    },
+    {
+      "name": "direct_require_base_drone_exact",
+      "pass": true,
+      "evidence": {
+        "module": "lua/units/air/base_drone.lua",
+        "line": 5,
+        "sourceSha": "c16c5cc66bb4328cd4d40d0d9ec3d2390f2bfc447392114f6c41770bd342bb2c"
+      }
+    },
+    {
+      "name": "prior_native_and_lua_members_not_reread",
+      "pass": true,
+      "evidence": {
+        "priorNativeOccurrences": 12,
+        "priorLuaMembers": 6,
+        "reread": false
+      }
+    },
+    {
+      "name": "wrong_occurrence_negative",
+      "pass": true,
+      "evidence": "occurrence 2 rejected for a single-occurrence member"
+    },
+    {
+      "name": "wrong_member_negative",
+      "pass": true,
+      "evidence": "nonexistent exact member rejected"
+    },
+    {
+      "name": "static_only_no_raw_or_runtime",
+      "pass": true,
+      "evidence": true
+    }
+  ]
+}
+
