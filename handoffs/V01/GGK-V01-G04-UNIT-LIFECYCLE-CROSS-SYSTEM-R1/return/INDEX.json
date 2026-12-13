@@ -7,11 +7,23 @@
     "commit": "eb368d24f603478164b0a1e329361b72310237b1",
     "blob": "c886e58275a44e8d29664617b0d41240f81a7ee3"
   },
-  "status": "READY_NOT_STARTED",
+  "status": "RUNNING",
   "candidateOnly": true,
-  "attempt": 0,
-  "startAck": null,
-  "run": null,
+  "attempt": 1,
+  "startAck": {
+    "event": "START_ACK",
+    "runId": "unit-lifecycle-cross-system-r1-20261213-180942+0800",
+    "attempt": 1,
+    "acknowledgedAt": "2026-12-13T18:09:42.7154294+08:00",
+    "timezone": "Asia/Taipei",
+    "executionState": "RUNNING",
+    "returnLocator": "handoffs/V01/GGK-V01-G04-UNIT-LIFECYCLE-CROSS-SYSTEM-R1/return/INDEX.json"
+  },
+  "run": {
+    "runId": "unit-lifecycle-cross-system-r1-20261213-180942+0800",
+    "attempt": 1,
+    "executionState": "RUNNING"
+  },
   "fixedInputs": {
     "appId": "780310",
     "buildId": "22623738",
@@ -20,7 +32,10 @@
     "priorPayloadCommit": "2ef4a751b36e1f103066d7b908133b1b6cb19748",
     "catalogCommit": "94b7a1e23baf1fb25a9b8838d08840aa85765950",
     "catalogIndexBlob": "92b771662f2a9ded60607ac73ec76ab7c025425d",
-    "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f"
+    "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
+    "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "mainAgentsBlob": "50a81d28f9e28aad8356c087bfae2103738f8913",
+    "mainActiveBlob": "5a4c87189c682b507f8aafd7a21ea6ec1aea971b"
   },
   "scope": {
     "directScripts": 6,
@@ -34,7 +49,7 @@
     "rawMemberPublication": false
   },
   "stages": {
-    "sourceReconciliation": "PENDING",
+    "sourceReconciliation": "RUNNING",
     "directLuaScriptAnalysis": "PENDING",
     "exactBaseAndTargetResolution": "PENDING",
     "crossSystemRelationMap": "PENDING",
@@ -53,5 +68,6 @@
     "no raw member publication",
     "no new Goal/Task/Check/Target/Version",
     "no formal Check closure or canonical adoption"
-  ]
+  ],
+  "readback": {"status": "PENDING"}
 }
