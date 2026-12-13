@@ -1,33 +1,39 @@
 {
   "schema": "GGK/V01/tech-role-closure-b01/index/v1",
   "deliveryId": "GGK-V01-G04-TECH-ROLE-CLOSURE-B01",
-  "request": {
-    "commit": "eb4ff6cf362ab8f6a1c88c803c0ce2aba92265c6",
-    "blob": "ceb7c56d6c86579b7f398a8fce29bc837888340e"
-  },
+  "request": {"commit": "eb4ff6cf362ab8f6a1c88c803c0ce2aba92265c6", "blob": "ceb7c56d6c86579b7f398a8fce29bc837888340e"},
   "branch": "handoff/arc-06",
   "returnLocation": "handoffs/V01/GGK-V01-G04-TECH-ROLE-CLOSURE-B01/return/INDEX.json",
-  "run": {
-    "runId": "tech-role-closure-b01-20261213-r1",
-    "attempt": 1,
-    "event": "START_ACK",
-    "executionState": "RUNNING",
-    "acknowledgedAt": "2026-12-13T09:25:56.1307992+08:00"
-  },
-  "status": "IN_PROGRESS",
+  "run": {"runId": "tech-role-closure-b01-20261213-r1", "attempt": 1, "event": "COMPLETED", "executionState": "COMPLETED", "startAckCommit": "f57e0e9a09a6652d2beab437a0f214dbbd75f88e"},
+  "status": "PASS_CANDIDATE",
   "candidateOnly": true,
-  "stages": {
-    "supercoolingVariants": "PENDING",
-    "familiarityAncestry": "PENDING",
-    "bioscannerControls": "PENDING",
-    "independentChecks": "PENDING"
+  "fixedInputs": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveSha256": {"packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba", "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"},
+    "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
+    "methodFreeze": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
   },
-  "artifacts": [],
-  "limits": [
-    "native static only",
-    "no runtime/gameplay",
-    "no raw native originals or private paths",
-    "no formal Check closure or canonical adoption"
-  ]
+  "scope": {
+    "supercoolingWindows": {"base": [24047, 24153], "survival": [17851, 17896], "open_campaign": [24653, 24759]},
+    "bioscannerWindows": {"base": [6177, 6302], "survival": [4733, 4799], "open_campaign": [6115, 6240]},
+    "familiarityContexts": 17,
+    "sourceMembers": 3,
+    "noFullCensus": true
+  },
+  "stages": {"supercoolingVariants": "PASS_CANDIDATE", "familiarityAncestry": "PASS_CANDIDATE", "bioscannerControls": "PASS_CANDIDATE", "independentChecks": "PASS_CANDIDATE"},
+  "results": {"f1ExactMatches": "17/17", "bioscannerSameChildVariants": "3/3", "bioscannerControls": "PASS", "independentStaticMethod": "PASS", "runtime": "NOT_EXECUTED"},
+  "artifacts": [
+    {"path": "ROLE_ANCESTRY.json", "bytes": 102315, "sha256": "e67d687b8bfe658a392373183d7421d4d7201518ac5816bf71d4456c6704fa70"},
+    {"path": "BINDINGS.json", "bytes": 45128, "sha256": "7a5867a5309af6a70dc99f149352e3bfa086e7530b2350eec71cc1abdc614ea2"},
+    {"path": "VARIANT_AND_PAIR_CONTROLS.json", "bytes": 110112, "sha256": "e2b9bd37cecac8c9302a55eb20dac75b0376e35ca6182d6705422fb1d6e22f84"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 3483, "sha256": "1bed914c0a3a52e1ed607133bb4be636136e04ab17c86de98a671a53f4d79b8d"},
+    {"path": "EXECUTION.json", "bytes": 5628, "sha256": "6e071c24174863d3c97f2e372db31c5ce752d16cd367cb16e867ad912eeadb9b"},
+    {"path": "COLLABORATION.json", "bytes": 727, "sha256": "bfabc3ca886dcbac6a2d7cbf5841bc59a21cde7a4f2e450fcb2b89557e803560"},
+    {"path": "RAW_RUN.json", "bytes": 408, "sha256": "35545e8d3c8133e7037467c7475de58ed8778e288212d2591fb5562946c1a810"},
+    {"path": "VERIFY.json", "bytes": 1419, "sha256": "9f60c1cb1da2888f2d179c1a0094bf685b89329657cab9061cb661269d22e9f4"}
+  ],
+  "readback": {"required": true, "status": "PENDING_PUBLICATION", "artifact": "READBACK.json"},
+  "limits": ["candidate-only", "native static only", "no raw native originals", "no private paths", "no runtime/gameplay", "no full census", "no semantic/runtime inference", "no formal Check closure or canonical adoption"]
 }
 
