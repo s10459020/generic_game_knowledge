@@ -1,0 +1,39 @@
+{
+  "schema": "GGK/V01/entity-mods-relations/v1",
+  "status": "PASS_CANDIDATE",
+  "provenLinks": [],
+  "exactTypedRelationCandidates": [],
+  "rejectedCandidates": [
+    {
+      "kind": "fieldNameOverlap",
+      "sharedFieldNames": [
+        "health"
+      ],
+      "relationEstablished": false,
+      "reason": "field-name overlap lacks a typed reference/owner relation"
+    },
+    {
+      "kind": "samePathOrSuffixName",
+      "candidateCount": 0,
+      "relationEstablished": false,
+      "reason": "no exact selected-unit literal matched a modifier row key or literal"
+    }
+  ],
+  "unjoinedRows": {
+    "count": 76,
+    "reason": "each selected table row lacks an exact typed relation to selected unit entity literals within this bounded scope"
+  },
+  "directConsumerScope": {
+    "scriptsRead": [],
+    "preindexedConsumersUsed": [],
+    "searchExpanded": false,
+    "reason": "no direct entity_mods reference was present in the selected native members; no unbounded helper search was added"
+  },
+  "result": "UNKNOWN_WITHIN_FIXED_SCOPE",
+  "unknowns": [
+    "entity_mods applicability to selected units",
+    "loader/consumer path",
+    "effective modifier application",
+    "whether another unit family references this table"
+  ]
+}

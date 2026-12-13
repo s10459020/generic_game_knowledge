@@ -7,7 +7,7 @@
     "commit": "ae829d6aa3b280126b3882868c0bbaf5232c2f0f",
     "blob": "690d47aec044239b92512da9972c5e907b21b1fc"
   },
-  "status": "RUNNING",
+  "status": "PASS_CANDIDATE",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -17,12 +17,16 @@
     "acknowledgedAt": "2026-12-13T17:25:36.9908231+08:00",
     "timezone": "Asia/Taipei",
     "executionState": "RUNNING",
-    "returnLocator": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/INDEX.json"
+    "returnLocator": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/INDEX.json",
+    "ackCommit": "0f15df94f439d22a2df314211bba3a03fb99ec83"
   },
   "run": {
     "runId": "unit-entity-modifier-r1-20261213-172536+0800",
     "attempt": 1,
-    "executionState": "RUNNING"
+    "executionState": "COMPLETED_CANDIDATE",
+    "completedAt": "2026-12-13T17:36:19.8373322+08:00",
+    "researchAttempts": 3,
+    "retries": 2
   },
   "fixedInputs": {
     "appId": "780310",
@@ -43,10 +47,11 @@
     "priorSpawnerEggReturnCommit": "9a9711a2002a7786e9bc27d52c25f90d18d2f120"
   },
   "scope": {
-    "exactMembersOnly": true,
     "selectedUnitMemberPaths": 7,
     "selectedUnitArchiveOccurrences": 12,
-    "entityModsTable": true,
+    "entityModsMembers": 1,
+    "entityModsRows": 76,
+    "fixedNativeMembersRead": 13,
     "noFullArchiveScan": true,
     "noAllUnitCensus": true,
     "noRuntime": true,
@@ -55,18 +60,40 @@
     "noReextractSpawnerEggChain": true
   },
   "stages": {
-    "nativeUnitProjections": "RUNNING",
-    "entityModsTable": "PENDING",
-    "exactRelationAnalysis": "PENDING",
-    "independentValidation": "PENDING",
+    "nativeUnitProjections": "PASS_CANDIDATE",
+    "entityModsTable": "PASS_CANDIDATE",
+    "exactRelationAnalysis": "PASS_CANDIDATE",
+    "independentValidation": "PASS_CANDIDATE",
     "readback": "PENDING"
   },
-  "artifacts": [],
-  "readback": {
-    "status": "PENDING"
+  "results": {
+    "selectedPaths": 7,
+    "archiveOccurrences": 12,
+    "entityModsRows": 76,
+    "provenLinks": 0,
+    "relationResult": "UNKNOWN_WITHIN_FIXED_SCOPE",
+    "independentControls": 10,
+    "independentControlsPass": true,
+    "verifyChecksPass": true,
+    "methodFreezeUnchanged": true
   },
-  "notes": [
-    "This delivery is a bounded new G04 unit/entity research slice; it does not supersede or close the separate nuclear resolver delivery.",
-    "R14 methods are applied selectively by evidence shape; no method registry mutation or canonical adoption."
-  ]
+  "artifacts": [
+    {"name": "UNIT_ENTITY_PROJECTIONS.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/UNIT_ENTITY_PROJECTIONS.json", "bytes": 622598, "sha256": "ca4e1025965271984d55a9da9996f736084b48cf715a52ead34a4df50fcba022"},
+    {"name": "ENTITY_MODS_TABLE.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/ENTITY_MODS_TABLE.json", "bytes": 656102, "sha256": "d26441118c62c2f39814fd66c3858d10e425a1a787f0db2079d5265e64de0c92"},
+    {"name": "ENTITY_MODS_RELATIONS.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/ENTITY_MODS_RELATIONS.json", "bytes": 1239, "sha256": "02b49102a487ce28ca94f7f358340e8814387eed08a036e7b339c9fedce984b5"},
+    {"name": "INDEPENDENT_CHECK.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/INDEPENDENT_CHECK.json", "bytes": 20153, "sha256": "20ec36c18dc72611ba8399fb82df26278d0ec5ecb7d6ccd9deef0f36ac085c19"},
+    {"name": "EXECUTION.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/EXECUTION.json", "bytes": 10803, "sha256": "c641975eaa4e41256b0ace2713ca9df89c77ea69cb3b402c39ccce501334dd2f"},
+    {"name": "COLLABORATION.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/COLLABORATION.json", "bytes": 832, "sha256": "bcd2dae9a0141a558a5f9699af97962805eac374283028afaba4bfc12fb04fa8"},
+    {"name": "RAW_RUN.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/RAW_RUN.json", "bytes": 1309, "sha256": "43fbdd7cc64734233fdd7881408a4472404091ad586a10ed63bb7c3945148901"},
+    {"name": "VERIFY.json", "path": "handoffs/V01/GGK-V01-G04-UNIT-ENTITY-MODIFIER-R1/return/VERIFY.json", "bytes": 7197, "sha256": "475546aa1b4a110289fea8ad9d762946531e0f5c7adbc22de137411656b59ffa"}
+  ],
+  "unknowns": [
+    "entity_mods.dat applicability to selected units is UNKNOWN_WITHIN_FIXED_SCOPE",
+    "no direct consumer script or exact typed entity_mods reference was identified; no helper search expansion performed",
+    "loader precedence, effective modifier application, runtime identity and other unit-family relations remain unresolved",
+    "entity_stats.dat is a fixed catalog zero-byte record only; it was not read as a populated table",
+    "local Steam appmanifest is absent; fixed REQUEST/source-anchor/archive pins were used without making a new version claim"
+  ],
+  "limits": ["candidate-only", "no raw native member publication", "no private paths", "no full archive scan", "no all-unit census", "no runtime/gameplay", "no binary inspection", "no new Goal/Task/Check/Target/Version", "no formal Check closure or canonical adoption"],
+  "readback": {"required": true, "status": "PENDING", "payloadCommit": null, "readbackArtifact": null}
 }
