@@ -1,0 +1,75 @@
+{
+  "schema": "GGK/V01/nuclear-supply-chain-raw-run/v1",
+  "runId": "nuclear-supply-chain-r2-20261213-144841+0800",
+  "command": "python supply_work/supply_chain.py",
+  "stdoutSummary": {
+    "nativeMembers": 14,
+    "luaMembers": 4,
+    "rareLevels": 3,
+    "missionDefinitions": 2,
+    "buildingLevels": 12,
+    "resourceJoins": 12,
+    "independentControls": 7,
+    "controlsPass": true,
+    "runtime": false
+  },
+  "attemptHistory": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "error": "FileNotFoundError",
+      "detail": "appmanifest_780310.acf absent in authorized snapshot; no source member read completed"
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "error": "NameError",
+      "detail": "independent parser result variable typo; corrected before rerun"
+    },
+    {
+      "attempt": 3,
+      "status": "FAILED",
+      "error": "KeyError",
+      "detail": "independent owner-control lookup used a non-emitted owner key; corrected before rerun"
+    },
+    {
+      "attempt": 4,
+      "status": "FAILED_ACCEPTANCE",
+      "error": "control_failure",
+      "detail": "wrong-parent control initially compared converter parents instead of child GameplayResource owners; no output was published"
+    },
+    {
+      "attempt": 5,
+      "status": "PASS_CANDIDATE",
+      "error": null,
+      "detail": "fixed member reads, projections, independent parser and controls completed"
+    }
+  ],
+  "failures": [
+    {
+      "attempt": 1,
+      "status": "FAILED",
+      "error": "FileNotFoundError",
+      "detail": "appmanifest_780310.acf absent in authorized snapshot; no source member read completed"
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED",
+      "error": "NameError",
+      "detail": "independent parser result variable typo; corrected before rerun"
+    },
+    {
+      "attempt": 3,
+      "status": "FAILED",
+      "error": "KeyError",
+      "detail": "independent owner-control lookup used a non-emitted owner key; corrected before rerun"
+    },
+    {
+      "attempt": 4,
+      "status": "FAILED_ACCEPTANCE",
+      "error": "control_failure",
+      "detail": "wrong-parent control initially compared converter parents instead of child GameplayResource owners; no output was published"
+    }
+  ],
+  "unpublishedRawNative": true
+}

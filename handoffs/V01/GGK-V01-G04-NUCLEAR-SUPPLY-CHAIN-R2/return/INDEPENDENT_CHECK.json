@@ -1,0 +1,5130 @@
+{
+  "schema": "GGK/V01/nuclear-supply-chain-independent-check/v1",
+  "status": "PASS_CANDIDATE",
+  "method": "independent brace/block ownership parser",
+  "buildingMemberChecks": {
+    "rare-lvl1": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 437,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/rare_element_mine",
+              "line": 3
+            },
+            {
+              "key": "//AnimationGraphDesc",
+              "value": null,
+              "line": 45
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 5,
+          "endLine": 41,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "rare_element_mine",
+              "line": 7
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/rare_element_mine",
+              "line": 8
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 9
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/rare_element_mine",
+              "line": 10
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/rare_element_mine",
+              "line": 11
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/rare_element_mine",
+              "line": 12
+            },
+            {
+              "key": "order",
+              "value": "3",
+              "line": 13
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/rare_element_mine_lvl_2",
+              "line": 14
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 15
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 16
+            },
+            {
+              "key": "resource_requirement",
+              "value": "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein",
+              "line": 40
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 20,
+          "endLine": 28,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 22
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 24,
+          "endLine": 27,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "500",
+              "line": 26
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 29,
+          "endLine": 37,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 31
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 33,
+          "endLine": 36,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "250",
+              "line": 35
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 50,
+          "endLine": 117,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "one_vein_mode",
+              "value": "1",
+              "line": 116
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 52,
+          "endLine": 85,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 54,
+          "endLine": 58,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 56
+            },
+            {
+              "key": "value",
+              "value": "50",
+              "line": 57
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 60,
+          "endLine": 65,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore_vein",
+              "line": 62
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 63
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 64
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "GameplayResource",
+          "startLine": 67,
+          "endLine": 72,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium_vein",
+              "line": 69
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 70
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 71
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 73,
+          "endLine": 78,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 75
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 76
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 77
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "GameplayResource",
+          "startLine": 79,
+          "endLine": 84,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 81
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 82
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 83
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I14",
+          "label": "out",
+          "startLine": 87,
+          "endLine": 113,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "GameplayResource",
+          "startLine": 89,
+          "endLine": 94,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 91
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 92
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 93
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I16",
+          "label": "GameplayResource",
+          "startLine": 95,
+          "endLine": 100,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium",
+              "line": 97
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 98
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 99
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I17",
+          "label": "GameplayResource",
+          "startLine": 101,
+          "endLine": 106,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 103
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 104
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 105
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I18",
+          "label": "GameplayResource",
+          "startLine": 107,
+          "endLine": 112,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt",
+              "line": 109
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 110
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 111
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 9
+    },
+    "rare-lvl2": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 211,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/rare_element_mine_lvl_2",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/resources/rare_element_mine",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 43,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "rare_element_mine_lvl_2",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/rare_element_mine_lvl_2",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/rare_element_mine",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/rare_element_mine",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/rare_element_mine_lvl2",
+              "line": 14
+            },
+            {
+              "key": "order",
+              "value": "3",
+              "line": 15
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/rare_element_mine_lvl_3",
+              "line": 16
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 17
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            },
+            {
+              "key": "resource_requirement",
+              "value": "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein",
+              "line": 42
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 23,
+          "endLine": 31,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 25
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 27,
+          "endLine": 30,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "750",
+              "line": 29
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 32,
+          "endLine": 40,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 34
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 36,
+          "endLine": 39,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "350",
+              "line": 38
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 45,
+          "endLine": 112,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "one_vein_mode",
+              "value": "1",
+              "line": 111
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 47,
+          "endLine": 80,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 49,
+          "endLine": 53,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 51
+            },
+            {
+              "key": "value",
+              "value": "85",
+              "line": 52
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 55,
+          "endLine": 60,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore_vein",
+              "line": 57
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 58
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 59
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "GameplayResource",
+          "startLine": 62,
+          "endLine": 67,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium_vein",
+              "line": 64
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 65
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 66
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 68,
+          "endLine": 73,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 70
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 71
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 72
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "GameplayResource",
+          "startLine": 74,
+          "endLine": 79,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 76
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 77
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 78
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I14",
+          "label": "out",
+          "startLine": 82,
+          "endLine": 108,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "GameplayResource",
+          "startLine": 84,
+          "endLine": 89,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 86
+            },
+            {
+              "key": "value",
+              "value": "1.5",
+              "line": 87
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 88
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I16",
+          "label": "GameplayResource",
+          "startLine": 90,
+          "endLine": 95,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium",
+              "line": 92
+            },
+            {
+              "key": "value",
+              "value": "1.5",
+              "line": 93
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 94
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I17",
+          "label": "GameplayResource",
+          "startLine": 96,
+          "endLine": 101,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 98
+            },
+            {
+              "key": "value",
+              "value": "1.5",
+              "line": 99
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 100
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I18",
+          "label": "GameplayResource",
+          "startLine": 102,
+          "endLine": 107,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt",
+              "line": 104
+            },
+            {
+              "key": "value",
+              "value": "1.5",
+              "line": 105
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 106
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 9
+    },
+    "rare-lvl3": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 210,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/rare_element_mine_lvl_3",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/resources/rare_element_mine_lvl_2",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 43,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "rare_element_mine_lvl_3",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/rare_element_mine_lvl_3",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/rare_element_mine",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/rare_element_mine",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/rare_element_mine_lvl3",
+              "line": 14
+            },
+            {
+              "key": "order",
+              "value": "3",
+              "line": 15
+            },
+            {
+              "key": "//upgrade",
+              "value": "buildings/resources/rare_element_mine_lvl_4",
+              "line": 16
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 17
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            },
+            {
+              "key": "resource_requirement",
+              "value": "uranium_ore_vein|titanium_vein|palladium_vein|cobalt_vein",
+              "line": 42
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 23,
+          "endLine": 31,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 25
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 27,
+          "endLine": 30,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1000",
+              "line": 29
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 32,
+          "endLine": 40,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 34
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 36,
+          "endLine": 39,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "500",
+              "line": 38
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 45,
+          "endLine": 112,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "one_vein_mode",
+              "value": "1",
+              "line": 111
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 47,
+          "endLine": 80,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 49,
+          "endLine": 53,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 51
+            },
+            {
+              "key": "value",
+              "value": "125",
+              "line": 52
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 55,
+          "endLine": 60,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore_vein",
+              "line": 57
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 58
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 59
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "GameplayResource",
+          "startLine": 62,
+          "endLine": 67,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium_vein",
+              "line": 64
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 65
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 66
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 68,
+          "endLine": 73,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 70
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 71
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 72
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "GameplayResource",
+          "startLine": 74,
+          "endLine": 79,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 76
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 77
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 78
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I14",
+          "label": "out",
+          "startLine": 82,
+          "endLine": 108,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "GameplayResource",
+          "startLine": 84,
+          "endLine": 89,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 86
+            },
+            {
+              "key": "value",
+              "value": "2",
+              "line": 87
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 88
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I16",
+          "label": "GameplayResource",
+          "startLine": 90,
+          "endLine": 95,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium",
+              "line": 92
+            },
+            {
+              "key": "value",
+              "value": "2",
+              "line": 93
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 94
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I17",
+          "label": "GameplayResource",
+          "startLine": 96,
+          "endLine": 101,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 98
+            },
+            {
+              "key": "value",
+              "value": "2",
+              "line": 99
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 100
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I18",
+          "label": "GameplayResource",
+          "startLine": 102,
+          "endLine": 107,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt",
+              "line": 104
+            },
+            {
+              "key": "value",
+              "value": "2",
+              "line": 105
+            },
+            {
+              "key": "family",
+              "value": "rare",
+              "line": 106
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 9
+    },
+    "centrifuge-lvl1": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 306,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/uranium_centrifuge",
+              "line": 3
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 5,
+          "endLine": 41,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "uranium_centrifuge",
+              "line": 7
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/uranium_centrifuge",
+              "line": 8
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 9
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/uranium_centrifuge",
+              "line": 10
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/uranium_centrifuge",
+              "line": 11
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/uranium_centrifuge",
+              "line": 12
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 13
+            },
+            {
+              "key": "order",
+              "value": "20",
+              "line": 14
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/uranium_centrifuge_lvl_2",
+              "line": 15
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 16
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 20,
+          "endLine": 29,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 22
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 24,
+          "endLine": 28,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "500",
+              "line": 26
+            },
+            {
+              "key": "steel",
+              "value": "350",
+              "line": 27
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 30,
+          "endLine": 39,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 32
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 34,
+          "endLine": 38,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "500",
+              "line": 36
+            },
+            {
+              "key": "steel",
+              "value": "350",
+              "line": 37
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 43,
+          "endLine": 68,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 45,
+          "endLine": 57,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 47,
+          "endLine": 51,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 49
+            },
+            {
+              "key": "value",
+              "value": "100",
+              "line": 50
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 52,
+          "endLine": 56,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 54
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 55
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 58,
+          "endLine": 66,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 60,
+          "endLine": 64,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium",
+              "line": 62
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 63
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "centrifuge-lvl2": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 123,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/uranium_centrifuge_lvl_2",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/resources/uranium_centrifuge",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 46,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "uranium_centrifuge_lvl_2",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/uranium_centrifuge_lvl_2",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/uranium_centrifuge",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/uranium_centrifuge",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/uranium_centrifuge_lvl2",
+              "line": 14
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 15
+            },
+            {
+              "key": "order",
+              "value": "4",
+              "line": 16
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/uranium_centrifuge_lvl_3",
+              "line": 17
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 23,
+          "endLine": 33,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 25
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 27,
+          "endLine": 32,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1000",
+              "line": 29
+            },
+            {
+              "key": "steel",
+              "value": "700",
+              "line": 30
+            },
+            {
+              "key": "palladium",
+              "value": "50",
+              "line": 31
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 34,
+          "endLine": 44,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 36
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 38,
+          "endLine": 43,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "750",
+              "line": 40
+            },
+            {
+              "key": "steel",
+              "value": "500",
+              "line": 41
+            },
+            {
+              "key": "palladium",
+              "value": "50",
+              "line": 42
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 48,
+          "endLine": 73,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 50,
+          "endLine": 62,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 52,
+          "endLine": 56,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 54
+            },
+            {
+              "key": "value",
+              "value": "200",
+              "line": 55
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 57,
+          "endLine": 61,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 59
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 63,
+          "endLine": 71,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 65,
+          "endLine": 69,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium",
+              "line": 67
+            },
+            {
+              "key": "value",
+              "value": "1.25",
+              "line": 68
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "centrifuge-lvl3": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 125,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/uranium_centrifuge_lvl_3",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/resources/uranium_centrifuge_lvl_2",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 46,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "uranium_centrifuge_lvl_3",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/uranium_centrifuge_lvl_3",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/uranium_centrifuge",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/uranium_centrifuge",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/uranium_centrifuge_lvl3",
+              "line": 14
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 15
+            },
+            {
+              "key": "order",
+              "value": "4",
+              "line": 16
+            },
+            {
+              "key": "//upgrade",
+              "value": "buildings/resources/uranium_centrifuge_lvl_4",
+              "line": 17
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 23,
+          "endLine": 33,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 25
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 27,
+          "endLine": 32,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "2000",
+              "line": 29
+            },
+            {
+              "key": "steel",
+              "value": "1400",
+              "line": 30
+            },
+            {
+              "key": "palladium",
+              "value": "200",
+              "line": 31
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 34,
+          "endLine": 44,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 36
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 38,
+          "endLine": 43,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1000",
+              "line": 40
+            },
+            {
+              "key": "steel",
+              "value": "750",
+              "line": 41
+            },
+            {
+              "key": "palladium",
+              "value": "200",
+              "line": 42
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 48,
+          "endLine": 73,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 50,
+          "endLine": 62,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 52,
+          "endLine": 56,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 54
+            },
+            {
+              "key": "value",
+              "value": "400",
+              "line": 55
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 57,
+          "endLine": 61,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore",
+              "line": 59
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 63,
+          "endLine": 71,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 65,
+          "endLine": 69,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium",
+              "line": 67
+            },
+            {
+              "key": "value",
+              "value": "1.5",
+              "line": 68
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "plant-lvl1": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 557,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/energy/nuclear_powerplant",
+              "line": 3
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 5,
+          "endLine": 46,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "nuclear_powerplant",
+              "line": 7
+            },
+            {
+              "key": "bp",
+              "value": "buildings/energy/nuclear_powerplant",
+              "line": 8
+            },
+            {
+              "key": "category",
+              "value": "energy",
+              "line": 9
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/nuclear_powerplant",
+              "line": 10
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/nuclear_powerplant",
+              "line": 11
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/nuclear_powerplant",
+              "line": 12
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/energy/nuclear_powerplant_lvl_2",
+              "line": 13
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 14
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 15
+            },
+            {
+              "key": "order",
+              "value": "10",
+              "line": 16
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 17
+            },
+            {
+              "key": "going_green_state",
+              "value": "1",
+              "line": 18
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 19
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 23,
+          "endLine": 33,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 25
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 27,
+          "endLine": 32,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "3000",
+              "line": 29
+            },
+            {
+              "key": "steel",
+              "value": "1500",
+              "line": 30
+            },
+            {
+              "key": "uranium",
+              "value": "1000",
+              "line": 31
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 34,
+          "endLine": 44,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 36
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 38,
+          "endLine": 43,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1500",
+              "line": 40
+            },
+            {
+              "key": "steel",
+              "value": "750",
+              "line": 41
+            },
+            {
+              "key": "uranium",
+              "value": "500",
+              "line": 42
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 48,
+          "endLine": 78,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 50,
+          "endLine": 66,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 52,
+          "endLine": 58,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "water",
+              "line": 54
+            },
+            {
+              "key": "value",
+              "value": "50",
+              "line": 55
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 56
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 57
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 59,
+          "endLine": 65,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 61
+            },
+            {
+              "key": "value",
+              "value": "25",
+              "line": 62
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 63
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 64
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 68,
+          "endLine": 75,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 70,
+          "endLine": 74,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 72
+            },
+            {
+              "key": "value",
+              "value": "1500",
+              "line": 73
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "Storage",
+          "startLine": 84,
+          "endLine": 88,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 86
+            },
+            {
+              "key": "max",
+              "value": "1500",
+              "line": 87
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "plant-lvl2": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 325,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/energy/nuclear_powerplant_lvl_2",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/energy/nuclear_powerplant",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 49,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "nuclear_powerplant_lvl_2",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/energy/nuclear_powerplant_lvl_2",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "energy",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/nuclear_powerplant",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/nuclear_powerplant",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/nuclear_powerplant_lvl2",
+              "line": 14
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/energy/nuclear_powerplant_lvl_3",
+              "line": 15
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 16
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 17
+            },
+            {
+              "key": "order",
+              "value": "6",
+              "line": 18
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 19
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 20
+            },
+            {
+              "key": "going_green_state",
+              "value": "1",
+              "line": 21
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 22
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 26,
+          "endLine": 36,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 28
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 30,
+          "endLine": 35,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "3000",
+              "line": 32
+            },
+            {
+              "key": "steel",
+              "value": "1500",
+              "line": 33
+            },
+            {
+              "key": "uranium",
+              "value": "1000",
+              "line": 34
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 37,
+          "endLine": 47,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 39
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 41,
+          "endLine": 46,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1500",
+              "line": 43
+            },
+            {
+              "key": "steel",
+              "value": "750",
+              "line": 44
+            },
+            {
+              "key": "uranium",
+              "value": "500",
+              "line": 45
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 51,
+          "endLine": 81,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 53,
+          "endLine": 69,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 55,
+          "endLine": 61,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "water",
+              "line": 57
+            },
+            {
+              "key": "value",
+              "value": "50",
+              "line": 58
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 59
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 62,
+          "endLine": 68,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 64
+            },
+            {
+              "key": "value",
+              "value": "25",
+              "line": 65
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 66
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 67
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 71,
+          "endLine": 78,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 73,
+          "endLine": 77,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 75
+            },
+            {
+              "key": "value",
+              "value": "2250",
+              "line": 76
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "Storage",
+          "startLine": 87,
+          "endLine": 91,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 89
+            },
+            {
+              "key": "max",
+              "value": "2250",
+              "line": 90
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "plant-lvl3": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 325,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/energy/nuclear_powerplant_lvl_3",
+              "line": 3
+            },
+            {
+              "key": "base_blueprint",
+              "value": "buildings/energy/nuclear_powerplant_lvl_2",
+              "line": 5
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 7,
+          "endLine": 49,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "nuclear_powerplant_lvl_3",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/energy/nuclear_powerplant_lvl_3",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "energy",
+              "line": 11
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/nuclear_powerplant",
+              "line": 12
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/nuclear_powerplant",
+              "line": 13
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/nuclear_powerplant_lvl3",
+              "line": 14
+            },
+            {
+              "key": "//upgrade",
+              "value": "buildings/energy/nuclear_powerplant_lvl_4",
+              "line": 15
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 16
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 17
+            },
+            {
+              "key": "order",
+              "value": "6",
+              "line": 18
+            },
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 19
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 20
+            },
+            {
+              "key": "going_green_state",
+              "value": "1",
+              "line": 21
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 22
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 26,
+          "endLine": 36,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 28
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 30,
+          "endLine": 35,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "3000",
+              "line": 32
+            },
+            {
+              "key": "steel",
+              "value": "1500",
+              "line": 33
+            },
+            {
+              "key": "uranium",
+              "value": "1000",
+              "line": 34
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "BuildingCostInfo",
+          "startLine": 37,
+          "endLine": 47,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "survival",
+              "line": 39
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "building_cost",
+          "startLine": 41,
+          "endLine": 46,
+          "parentId": "I5",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1500",
+              "line": 43
+            },
+            {
+              "key": "steel",
+              "value": "750",
+              "line": 44
+            },
+            {
+              "key": "uranium",
+              "value": "500",
+              "line": 45
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "ResourceConverterDesc",
+          "startLine": 51,
+          "endLine": 81,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "in",
+          "startLine": 53,
+          "endLine": 69,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "GameplayResource",
+          "startLine": 55,
+          "endLine": 61,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "water",
+              "line": 57
+            },
+            {
+              "key": "value",
+              "value": "50",
+              "line": 58
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 59
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 62,
+          "endLine": 68,
+          "parentId": "I8",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 64
+            },
+            {
+              "key": "value",
+              "value": "25",
+              "line": 65
+            },
+            {
+              "key": "attachment",
+              "value": "att_in_1",
+              "line": 66
+            },
+            {
+              "key": "family",
+              "value": "coolant",
+              "line": 67
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I11",
+          "label": "out",
+          "startLine": 71,
+          "endLine": 78,
+          "parentId": "I7",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I12",
+          "label": "GameplayResource",
+          "startLine": 73,
+          "endLine": 77,
+          "parentId": "I11",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 75
+            },
+            {
+              "key": "value",
+              "value": "3000",
+              "line": 76
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I15",
+          "label": "Storage",
+          "startLine": 87,
+          "endLine": 91,
+          "parentId": "I14",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 89
+            },
+            {
+              "key": "max",
+              "value": "3000",
+              "line": 90
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "refinery-lvl1": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 378,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/supercoolant_refinery",
+              "line": 3
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 5,
+          "endLine": 34,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "name",
+              "value": "supercoolant_refinery",
+              "line": 7
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/supercoolant_refinery",
+              "line": 8
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 9
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 10
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/supercoolant_refinery",
+              "line": 11
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/supercoolant_refinery",
+              "line": 12
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/supercoolant_refinery",
+              "line": 13
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 14
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/supercoolant_refinery_lvl_2",
+              "line": 15
+            },
+            {
+              "key": "order",
+              "value": "16",
+              "line": 16
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 17
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 18
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 22,
+          "endLine": 32,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 24
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 26,
+          "endLine": 31,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "500",
+              "line": 28
+            },
+            {
+              "key": "steel",
+              "value": "2000",
+              "line": 29
+            },
+            {
+              "key": "titanium",
+              "value": "1000",
+              "line": 30
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "ResourceConverterDesc",
+          "startLine": 36,
+          "endLine": 62,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "in",
+          "startLine": 38,
+          "endLine": 50,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "GameplayResource",
+          "startLine": 40,
+          "endLine": 44,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 42
+            },
+            {
+              "key": "value",
+              "value": "250",
+              "line": 43
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "GameplayResource",
+          "startLine": 45,
+          "endLine": 49,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 47
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 48
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "out",
+          "startLine": 52,
+          "endLine": 60,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 54,
+          "endLine": 59,
+          "parentId": "I9",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 56
+            },
+            {
+              "key": "value",
+              "value": "25",
+              "line": 57
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 58
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "Storage",
+          "startLine": 68,
+          "endLine": 73,
+          "parentId": "I12",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 70
+            },
+            {
+              "key": "max",
+              "value": "100",
+              "line": 71
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 72
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "refinery-lvl2": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 173,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/supercoolant_refinery_lvl_2",
+              "line": 3
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 6,
+          "endLine": 36,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 8
+            },
+            {
+              "key": "name",
+              "value": "supercoolant_refinery_lvl_2",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/supercoolant_refinery_lvl_2",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 12
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/supercoolant_refinery",
+              "line": 13
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/supercoolant_refinery",
+              "line": 14
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/supercoolant_refinery_lvl2",
+              "line": 15
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 16
+            },
+            {
+              "key": "upgrade",
+              "value": "buildings/resources/supercoolant_refinery_lvl_3",
+              "line": 17
+            },
+            {
+              "key": "order",
+              "value": "16",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 20
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 24,
+          "endLine": 34,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 26
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 28,
+          "endLine": 33,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1000",
+              "line": 30
+            },
+            {
+              "key": "steel",
+              "value": "3000",
+              "line": 31
+            },
+            {
+              "key": "titanium",
+              "value": "1500",
+              "line": 32
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "ResourceConverterDesc",
+          "startLine": 38,
+          "endLine": 64,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "in",
+          "startLine": 40,
+          "endLine": 52,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "GameplayResource",
+          "startLine": 42,
+          "endLine": 46,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 44
+            },
+            {
+              "key": "value",
+              "value": "500",
+              "line": 45
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "GameplayResource",
+          "startLine": 47,
+          "endLine": 51,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 49
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 50
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "out",
+          "startLine": 54,
+          "endLine": 62,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 56,
+          "endLine": 61,
+          "parentId": "I9",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 58
+            },
+            {
+              "key": "value",
+              "value": "50",
+              "line": 59
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "Storage",
+          "startLine": 70,
+          "endLine": 75,
+          "parentId": "I12",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 72
+            },
+            {
+              "key": "max",
+              "value": "100",
+              "line": 73
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 74
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    },
+    "refinery-lvl3": {
+      "balanced": true,
+      "blocks": [
+        {
+          "id": "I0",
+          "label": "EntityBlueprint",
+          "startLine": 1,
+          "endLine": 173,
+          "parentId": null,
+          "fields": [
+            {
+              "key": "name",
+              "value": "buildings/resources/supercoolant_refinery_lvl_3",
+              "line": 3
+            }
+          ],
+          "path": [
+            "EntityBlueprint"
+          ]
+        },
+        {
+          "id": "I1",
+          "label": "BuildingDesc",
+          "startLine": 6,
+          "endLine": 36,
+          "parentId": "I0",
+          "fields": [
+            {
+              "key": "buildable",
+              "value": "0",
+              "line": 8
+            },
+            {
+              "key": "name",
+              "value": "supercoolant_refinery_lvl_3",
+              "line": 9
+            },
+            {
+              "key": "bp",
+              "value": "buildings/resources/supercoolant_refinery_lvl_3",
+              "line": 10
+            },
+            {
+              "key": "category",
+              "value": "resources",
+              "line": 11
+            },
+            {
+              "key": "type",
+              "value": "pipe",
+              "line": 12
+            },
+            {
+              "key": "localization_id",
+              "value": "gui/hud/building_name/supercoolant_refinery",
+              "line": 13
+            },
+            {
+              "key": "description",
+              "value": "gui/hud/building_description/supercoolant_refinery",
+              "line": 14
+            },
+            {
+              "key": "menu_icon",
+              "value": "gui/hud/building_icons/supercoolant_refinery_lvl3",
+              "line": 15
+            },
+            {
+              "key": "require",
+              "value": "headquarters",
+              "line": 16
+            },
+            {
+              "key": "//upgrade",
+              "value": "buildings/resources/supercoolant_refinery_lvl_4",
+              "line": 17
+            },
+            {
+              "key": "order",
+              "value": "16",
+              "line": 18
+            },
+            {
+              "key": "exclude_terrain_types",
+              "value": "magma_hot_ground,magma_very_hot_ground",
+              "line": 19
+            },
+            {
+              "key": "overrides",
+              "value": "pipe_ground,pipe_connector_t,pipe_connector_x,pipe_corner,pipeline,pipe_straight_windowless",
+              "line": 20
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc"
+          ]
+        },
+        {
+          "id": "I3",
+          "label": "BuildingCostInfo",
+          "startLine": 24,
+          "endLine": 34,
+          "parentId": "I2",
+          "fields": [
+            {
+              "key": "name",
+              "value": "default",
+              "line": 26
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo"
+          ]
+        },
+        {
+          "id": "I4",
+          "label": "building_cost",
+          "startLine": 28,
+          "endLine": 33,
+          "parentId": "I3",
+          "fields": [
+            {
+              "key": "carbonium",
+              "value": "1500",
+              "line": 30
+            },
+            {
+              "key": "steel",
+              "value": "4000",
+              "line": 31
+            },
+            {
+              "key": "titanium",
+              "value": "2000",
+              "line": 32
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "BuildingDesc",
+            "costs",
+            "BuildingCostInfo",
+            "building_cost"
+          ]
+        },
+        {
+          "id": "I5",
+          "label": "ResourceConverterDesc",
+          "startLine": 38,
+          "endLine": 64,
+          "parentId": "I0",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc"
+          ]
+        },
+        {
+          "id": "I6",
+          "label": "in",
+          "startLine": 40,
+          "endLine": 52,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in"
+          ]
+        },
+        {
+          "id": "I7",
+          "label": "GameplayResource",
+          "startLine": 42,
+          "endLine": 46,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "energy",
+              "line": 44
+            },
+            {
+              "key": "value",
+              "value": "1000",
+              "line": 45
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I8",
+          "label": "GameplayResource",
+          "startLine": 47,
+          "endLine": 51,
+          "parentId": "I6",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium",
+              "line": 49
+            },
+            {
+              "key": "value",
+              "value": "1",
+              "line": 50
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "in",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I9",
+          "label": "out",
+          "startLine": 54,
+          "endLine": 62,
+          "parentId": "I5",
+          "fields": [],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out"
+          ]
+        },
+        {
+          "id": "I10",
+          "label": "GameplayResource",
+          "startLine": 56,
+          "endLine": 61,
+          "parentId": "I9",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 58
+            },
+            {
+              "key": "value",
+              "value": "75",
+              "line": 59
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 60
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceConverterDesc",
+            "out",
+            "GameplayResource"
+          ]
+        },
+        {
+          "id": "I13",
+          "label": "Storage",
+          "startLine": 70,
+          "endLine": 75,
+          "parentId": "I12",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "supercoolant",
+              "line": 72
+            },
+            {
+              "key": "max",
+              "value": "100",
+              "line": 73
+            },
+            {
+              "key": "attachment",
+              "value": "att_out_1",
+              "line": 74
+            }
+          ],
+          "path": [
+            "EntityBlueprint",
+            "ResourceStorageDesc",
+            "Storages",
+            "Storage"
+          ]
+        }
+      ],
+      "entityCount": 1,
+      "converterCount": 1,
+      "gameplayCount": 3
+    }
+  },
+  "missionMemberChecks": {
+    "survival_acid": {
+      "balanced": true,
+      "missionCount": 1,
+      "rareSiteCount": 8,
+      "sites": [
+        {
+          "id": "I99",
+          "label": "ResourceVolume",
+          "startLine": 591,
+          "endLine": 600,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore_vein",
+              "line": 593
+            },
+            {
+              "key": "min_resources",
+              "value": "1500",
+              "line": 595
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 596
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 598
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 599
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I100",
+          "label": "ResourceVolume",
+          "startLine": 602,
+          "endLine": 613,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "uranium_ore_vein",
+              "line": 604
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 606
+            },
+            {
+              "key": "min_resources",
+              "value": "2000",
+              "line": 608
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 609
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 611
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 612
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I101",
+          "label": "ResourceVolume",
+          "startLine": 615,
+          "endLine": 624,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium_vein",
+              "line": 617
+            },
+            {
+              "key": "min_resources",
+              "value": "1500",
+              "line": 619
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 620
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 622
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 623
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I102",
+          "label": "ResourceVolume",
+          "startLine": 626,
+          "endLine": 637,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "titanium_vein",
+              "line": 628
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 630
+            },
+            {
+              "key": "min_resources",
+              "value": "2000",
+              "line": 632
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 633
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 635
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 636
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I103",
+          "label": "ResourceVolume",
+          "startLine": 639,
+          "endLine": 648,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 641
+            },
+            {
+              "key": "min_resources",
+              "value": "1500",
+              "line": 643
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 644
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 646
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 647
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I104",
+          "label": "ResourceVolume",
+          "startLine": 650,
+          "endLine": 661,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 652
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 654
+            },
+            {
+              "key": "min_resources",
+              "value": "2000",
+              "line": 656
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 657
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 659
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 660
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I105",
+          "label": "ResourceVolume",
+          "startLine": 663,
+          "endLine": 672,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 665
+            },
+            {
+              "key": "min_resources",
+              "value": "1500",
+              "line": 667
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 668
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 670
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 671
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I106",
+          "label": "ResourceVolume",
+          "startLine": 674,
+          "endLine": 685,
+          "parentId": "I90",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 676
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 678
+            },
+            {
+              "key": "min_resources",
+              "value": "2000",
+              "line": 680
+            },
+            {
+              "key": "max_resources",
+              "value": "4000",
+              "line": 681
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "2",
+              "line": 683
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "4",
+              "line": 684
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        }
+      ]
+    },
+    "open_acid": {
+      "balanced": true,
+      "missionCount": 1,
+      "rareSiteCount": 5,
+      "sites": [
+        {
+          "id": "I95",
+          "label": "ResourceVolume",
+          "startLine": 527,
+          "endLine": 536,
+          "parentId": "I94",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 529
+            },
+            {
+              "key": "min_resources",
+              "value": "9000",
+              "line": 531
+            },
+            {
+              "key": "max_resources",
+              "value": "18000",
+              "line": 532
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "5",
+              "line": 534
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "10",
+              "line": 535
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I96",
+          "label": "ResourceVolume",
+          "startLine": 537,
+          "endLine": 547,
+          "parentId": "I94",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "palladium_vein",
+              "line": 539
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 540
+            },
+            {
+              "key": "min_resources",
+              "value": "12000",
+              "line": 542
+            },
+            {
+              "key": "max_resources",
+              "value": "25000",
+              "line": 543
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "3",
+              "line": 545
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "5",
+              "line": 546
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I97",
+          "label": "ResourceVolume",
+          "startLine": 548,
+          "endLine": 557,
+          "parentId": "I94",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 550
+            },
+            {
+              "key": "min_resources",
+              "value": "8000",
+              "line": 552
+            },
+            {
+              "key": "max_resources",
+              "value": "18000",
+              "line": 553
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "3",
+              "line": 555
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "5",
+              "line": 556
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I98",
+          "label": "ResourceVolume",
+          "startLine": 558,
+          "endLine": 568,
+          "parentId": "I94",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 560
+            },
+            {
+              "key": "required_discovery_lvl",
+              "value": "1",
+              "line": 561
+            },
+            {
+              "key": "min_resources",
+              "value": "8000",
+              "line": 563
+            },
+            {
+              "key": "max_resources",
+              "value": "18000",
+              "line": 564
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "3",
+              "line": 566
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "5",
+              "line": 567
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "random_resources",
+            "ResourceVolume"
+          ]
+        },
+        {
+          "id": "I114",
+          "label": "ResourceVolume",
+          "startLine": 722,
+          "endLine": 731,
+          "parentId": "I111",
+          "fields": [
+            {
+              "key": "resource",
+              "value": "cobalt_vein",
+              "line": 724
+            },
+            {
+              "key": "min_resources",
+              "value": "5000",
+              "line": 726
+            },
+            {
+              "key": "max_resources",
+              "value": "10000",
+              "line": 727
+            },
+            {
+              "key": "min_spawned_volumes",
+              "value": "1",
+              "line": 729
+            },
+            {
+              "key": "max_spawned_volumes",
+              "value": "1",
+              "line": 730
+            }
+          ],
+          "path": [
+            "MissionDef",
+            "starting_resources",
+            "ResourceVolume"
+          ]
+        }
+      ]
+    }
+  },
+  "controls": [
+    {
+      "control": "positive:all-building-roots",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "reason": "independent parser found one EntityBlueprint and one ResourceConverterDesc per target",
+      "inputs": {
+        "members": 12
+      }
+    },
+    {
+      "control": "positive:mission-rare-site-owners",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "reason": "ResourceVolume rare tokens have bounded MissionDef ancestry",
+      "inputs": {
+        "missions": {
+          "survival_acid": 8,
+          "open_acid": 5
+        }
+      }
+    },
+    {
+      "control": "negative:wrong-parent-in-out",
+      "observed": false,
+      "expected": false,
+      "pass": true,
+      "reason": "in and out are sibling branches with distinct GameplayResource owners; they are not one GameplayResource group",
+      "inputs": {
+        "inGroup": "I8",
+        "outGroup": "I14",
+        "inResourceParent": "I8",
+        "outResourceParent": "I14"
+      }
+    },
+    {
+      "control": "negative:same-token-different-owner",
+      "observed": false,
+      "expected": false,
+      "pass": true,
+      "reason": "same/related resource literal is not accepted as same object across mission ResourceVolume and entity GameplayResource owners",
+      "inputs": {
+        "missionOwner": 99,
+        "entityOwner": 14
+      }
+    },
+    {
+      "control": "negative:wrong-archive-variant",
+      "observed": false,
+      "expected": false,
+      "pass": true,
+      "reason": "rare entity and open mission retain distinct source identities",
+      "inputs": {
+        "rare": {
+          "kind": "zip-member",
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/rare_element_mine.ent",
+          "centralDirectoryIndex0": 25436,
+          "centralDirectoryIndex1": 25437,
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "uncompressedBytes": 9007,
+          "compressedBytes": 1789,
+          "crc32": "df143a43",
+          "sha256": "700aff84a0fbf9ad7557fb07b1efc07529c2e8811c4d76ba9116b4ddc15d2e1c",
+          "archiveIdentity": {
+            "archive": "packs/00_win_data.zip",
+            "bytes": 7793598234,
+            "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+            "digestSource": "fixed R14/source anchor; no full archive rehash",
+            "appId": "780310",
+            "buildId": "22623738"
+          },
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "open": {
+          "kind": "zip-member",
+          "archive": "packs/03_win_data.zip",
+          "member": "missions/campaigns/open/headquarters_acid.mission",
+          "centralDirectoryIndex0": 128,
+          "centralDirectoryIndex1": 129,
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "uncompressedBytes": 19855,
+          "compressedBytes": 2572,
+          "crc32": "49ed4edd",
+          "sha256": "ba8a41fd9ebab9cf0bb731513e00fc0a94a67404728e31e6eb3ef0d475b38a9d",
+          "archiveIdentity": {
+            "archive": "packs/03_win_data.zip",
+            "bytes": 365073836,
+            "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+            "digestSource": "fixed R14/source anchor; no full archive rehash",
+            "appId": "780310",
+            "buildId": "22623738"
+          },
+          "appId": "780310",
+          "buildId": "22623738"
+        }
+      }
+    },
+    {
+      "control": "negative:missing-survival-script-other-archives",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "reason": "bounded five-archive lookup found the exact survival script in one archive only",
+      "inputs": {
+        "lookup": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/missions/survival/survival_acid.lua",
+            "occurrences": [
+              [
+                48910,
+                1197
+              ]
+            ],
+            "found": true,
+            "sha256": "62f5cff3c8bb8a8c3f9ab58b5a995528ce111737700971a6eee4515675acf0e5"
+          },
+          {
+            "archive": "packs/01_win_data.zip",
+            "member": "lua/missions/survival/survival_acid.lua",
+            "occurrences": [],
+            "found": false
+          },
+          {
+            "archive": "packs/02_win_data.zip",
+            "member": "lua/missions/survival/survival_acid.lua",
+            "occurrences": [],
+            "found": false
+          },
+          {
+            "archive": "packs/03_win_data.zip",
+            "member": "lua/missions/survival/survival_acid.lua",
+            "occurrences": [],
+            "found": false
+          },
+          {
+            "archive": "packs/04_win_data.zip",
+            "member": "lua/missions/survival/survival_acid.lua",
+            "occurrences": [],
+            "found": false
+          }
+        ]
+      }
+    },
+    {
+      "control": "unknown:positional-input-output-mapping",
+      "observed": false,
+      "expected": "UNKNOWN",
+      "pass": true,
+      "reason": "no explicit mapping/resolver field in selected native member; positional pairing rejected",
+      "inputs": {
+        "rareConverter": "ResourceConverterDesc",
+        "method": "no exact mapping candidate"
+      }
+    }
+  ],
+  "allControlsPass": true,
+  "methodRegistryChanged": false
+}

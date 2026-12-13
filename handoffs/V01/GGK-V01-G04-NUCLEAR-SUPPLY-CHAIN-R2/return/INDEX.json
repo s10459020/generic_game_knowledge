@@ -1,17 +1,91 @@
 {
   "schema": "GGK/V01-G04/nuclear-supply-chain-return-index/v1",
   "deliveryId": "GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2",
-  "request": {"path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/REQUEST.md", "commit": "f8fc98729372a599981513d1264d803e64b11ff4", "blob": "648965045a985ca879e4909ee6083edce0b57dbf"},
+  "request": {
+    "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/REQUEST.md",
+    "commit": "f8fc98729372a599981513d1264d803e64b11ff4",
+    "blob": "648965045a985ca879e4909ee6083edce0b57dbf"
+  },
   "branch": "handoff/arc-06",
   "returnLocation": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/INDEX.json",
-  "run": {"runId": "nuclear-supply-chain-r2-20261213-144841+0800", "attempt": 1, "event": "START_ACK", "acknowledgedAt": "2026-12-13T14:48:41.4691160+08:00", "executionState": "RUNNING"},
-  "status": "IN_PROGRESS",
+  "run": {
+    "runId": "nuclear-supply-chain-r2-20261213-144841+0800",
+    "startAckAttempt": 1,
+    "startAckCommit": "0384fe8b7b8d5983cb2e26b59e09821688b38db1",
+    "acknowledgedAt": "2026-12-13T14:48:41.4691160+08:00",
+    "executionState": "COMPLETED_CANDIDATE",
+    "completedAt": "2026-12-13T15:08:00+08:00",
+    "researchAttempts": 5,
+    "retries": 4
+  },
+  "status": "PASS_CANDIDATE",
   "candidateOnly": true,
-  "fixedInputs": {"appId": "780310", "buildId": "22623738", "sourceAnchor": "8cbc5f11b48cff1674ab6c081227b475f8b418b0", "priorNativeExtractionCommit": "91671ced7c5e997ea8ac950efa6fdaa103758993", "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f", "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"},
-  "scope": {"rareMineLevels": 3, "acidMissionDefinitions": 2, "uraniumCentrifugeLevels": 3, "nuclearPowerplantLevels": 3, "supercoolantRefineryLevels": 3, "fullTreeScan": false},
-  "stages": {"rareMineTypedStructure": "RUNNING", "acidMissionResourceSites": "PENDING", "uraniumNuclearCrossSystemChain": "PENDING", "staticHelperBoundary": "PENDING", "independentValidation": "PENDING", "readback": "PENDING"},
-  "artifacts": [],
-  "readback": {"required": true, "status": "PENDING"},
-  "limits": ["candidate-only", "native static projections only", "no raw native originals", "no private paths", "no runtime/gameplay", "no full census", "no binary inspection", "no effective unlock/payment/loader inference", "no formal Check closure or canonical adoption"]
+  "fixedInputs": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "sourceAnchor": "8cbc5f11b48cff1674ab6c081227b475f8b418b0",
+    "priorNativeExtractionCommit": "91671ced7c5e997ea8ac950efa6fdaa103758993",
+    "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
+    "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "archivePins": {
+      "packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "packs/01_win_data.zip": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc",
+      "packs/02_win_data.zip": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b",
+      "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+      "packs/04_win_data.zip": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44"
+    }
+  },
+  "scope": {
+    "uniqueNativeMembers": 14,
+    "luaMembers": 4,
+    "rareMineLevels": 3,
+    "acidMissionDefinitions": 2,
+    "uraniumCentrifugeLevels": 3,
+    "nuclearPowerplantLevels": 3,
+    "supercoolantRefineryLevels": 3,
+    "joins": 12,
+    "survivalPathLookupArchives": 5,
+    "fullTreeScan": false,
+    "runtime": false,
+    "binaryInspection": false
+  },
+  "stages": {
+    "rareMineTypedStructure": "PASS_CANDIDATE",
+    "acidMissionResourceSites": "PASS_CANDIDATE",
+    "uraniumNuclearCrossSystemChain": "PASS_CANDIDATE",
+    "staticHelperBoundary": "PASS_CANDIDATE",
+    "independentValidation": "PASS_CANDIDATE",
+    "readback": "PENDING"
+  },
+  "results": {
+    "rareLevels": 3,
+    "acidMissionDefinitions": 2,
+    "buildingEntries": 12,
+    "crossSystemJoins": 12,
+    "independentControls": 7,
+    "independentControlsPass": true,
+    "fixedNativeShaPass": true,
+    "survivalScriptSingleArchiveMatch": true,
+    "methodFreezeUnchanged": true
+  },
+  "artifacts": [
+    {"name": "RARE_MINE_TYPED_STRUCTURE.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/RARE_MINE_TYPED_STRUCTURE.json", "bytes": 95073, "sha256": "e3f93d9e83499ac8322ff92b8794be290b12be4fa0c90810680e667dbc076c0e"},
+    {"name": "ACID_MISSION_RESOURCE_SITES.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/ACID_MISSION_RESOURCE_SITES.json", "bytes": 60906, "sha256": "621460322bafc25c48c7a846f99b5af6aa2f741079615c1c98dd154d3fba7554"},
+    {"name": "NUCLEAR_SUPPLY_CHAIN.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/NUCLEAR_SUPPLY_CHAIN.json", "bytes": 288362, "sha256": "4ae0ed13a692888773c714d3485297c0acc688bc2cedecab2630c6163863a8dc"},
+    {"name": "INDEPENDENT_CHECK.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/INDEPENDENT_CHECK.json", "bytes": 125061, "sha256": "f0b955619e9f3cca0e6fa51b60924555355946b0e250e1172c57c74afe7ad24f"},
+    {"name": "EXECUTION.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/EXECUTION.json", "bytes": 22968, "sha256": "db6d77e67c543e2309217f61df19a757e59cc9ac4190cfc7b3d771eb77d65350"},
+    {"name": "COLLABORATION.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/COLLABORATION.json", "bytes": 886, "sha256": "1e8323db9bc902d2bd144471c4ba5b443477913668a242c28652088ad17ca1c2"},
+    {"name": "RAW_RUN.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/RAW_RUN.json", "bytes": 2285, "sha256": "2ce7a99d0c4a1835f3a1a6df95905225380fc0f0c6a0db71692e729aa1842262"},
+    {"name": "VERIFY.json", "path": "handoffs/V01/GGK-V01-G04-NUCLEAR-SUPPLY-CHAIN-R2/return/VERIFY.json", "bytes": 7369, "sha256": "8bf6e588e21e0d78281adf0eda0805823cb86294aac1fbbe67d1eb4bcc03224e"}
+  ],
+  "unknowns": [
+    "resource_requirement literal retained; AND/OR/alternative/ordered semantics unresolved",
+    "one_vein_mode literal retained; resolver behavior unresolved",
+    "input/output mapping is not inferred positionally",
+    "building_time/reset_interval common unit and throughput are unresolved",
+    "loader, active mode, runtime reachability, effective unlock/payment and net energy are not claimed",
+    "local Steam appmanifest was absent; fixed REQUEST/source-anchor/archive pins were used for version identity"
+  ],
+  "limits": ["candidate-only", "no raw native originals", "no private paths", "no runtime/gameplay", "no full census", "no binary inspection", "no formal Check closure or canonical adoption"],
+  "readback": {"required": true, "status": "PENDING", "payloadCommit": null, "readbackArtifact": null}
 }
-
