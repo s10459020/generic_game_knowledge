@@ -32,7 +32,7 @@ Use the authorized historical snapshot only:
 - `packs/03_win_data.zip` SHA-256 `d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6`.
 - `packs/04_win_data.zip` SHA-256 `ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44`.
 - Source anchor: `8cbc5f11b48cff1674ab6c081227b475f8b418b0`.
-- Existing bounded R3 extraction commit: `91671ced7c5e997ea8ac950efa6fdaa103758993`; A_STAGE blob `f402a765fe7b58300c8c18b0af70f6e14fb0a0f3`; B_STAGE blob `02e57721302b481464a96d7e2e3b5c3187fb7a153c13d185da8bd0c15f427911` (if the supplied blob differs from the remote fixed path, use the remote path's actual SHA and report the discrepancy).
+- Existing bounded R3 extraction commit: `91671ced7c5e997ea8ac950efa6fdaa103758993`; A_STAGE blob `f402a765fe7b58300c8c18b0af70f6e14fb0a0f3`; B_STAGE blob `02e57721302b481464a96187f2f984588f4259f6` (if the supplied blob differs from the remote fixed path, use the remote path's actual SHA and report the discrepancy).
 - Existing industrial projection: `GGK-MP-B1-INDUSTRIAL-R1.json`; use as a locator/candidate only and re-read exact native members only where this request requires role/ancestry confirmation.
 - Existing rare-mine receiver projection: `GGK-MP-B1-NATIVE-REISSUE-01-RECEIVER-R1.json`, derived from the R3 reissue; candidate only.
 - Existing nuclear typed-role return: `GGK-V01-G04-NUCLEAR-RESEARCH-ROLE-R1`, payload commit `9fa74852c16f5d62147f794de98cda91acdbc39d`; receiver assessment `/ggk/GGK-V01-G04-NUCLEAR-CHAIN-R2-RECEIVER-REVIEW.json`.
