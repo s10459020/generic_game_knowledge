@@ -4,14 +4,33 @@
   "request": {"commit": "66b70ee3441728259e2e3ad53181938291da7bcd", "blob": "54ab6573fed48733eb51521525216a3e583fa20b"},
   "branch": "handoff/arc-06",
   "returnLocation": "handoffs/V01/GGK-V01-G04-NUCLEAR-RESEARCH-ROLE-R1/return/INDEX.json",
-  "run": {"runId": "nuclear-research-role-r1-20261213-124207+0800", "attempt": 1, "event": "START_ACK", "acknowledgedAt": "2026-12-13T12:42:07.7943908+08:00", "executionState": "RUNNING"},
-  "status": "IN_PROGRESS",
+  "run": {"runId": "nuclear-research-role-r1-20261213-124207+0800", "attempt": 1, "event": "COMPLETED", "executionState": "COMPLETED", "startAckCommit": "1236cfe3e1d4b35f04b27cafc628bc385e56c53a"},
+  "status": "PASS_CANDIDATE",
   "candidateOnly": true,
-  "fixedInputs": {"appId": "780310", "buildId": "22623738", "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f", "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2", "f2Blob": "650f6f711a61208009616ddcf61fe54c28649e3d", "sourceAnchor": "8cbc5f11b48cff1674ab6c081227b475f8b418b0"},
-  "scope": {"exactWindows": 9, "variants": ["base", "survival", "open_campaign"], "levels": ["lvl1", "lvl2", "lvl3"], "sourceMembers": 3, "fullTreeScan": false},
-  "stages": {"sourceIdentity": "RUNNING", "nodeAndPrerequisiteRoles": "PENDING", "costGrouping": "PENDING", "awardMembership": "PENDING", "scriptParameterBinding": "PENDING", "variantControls": "PENDING", "independentStaticCheck": "PENDING"},
-  "artifacts": [],
-  "readback": {"required": true, "status": "PENDING"},
+  "fixedInputs": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveSha256": {"packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba", "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"},
+    "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
+    "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2",
+    "f2Blob": "650f6f711a61208009616ddcf61fe54c28649e3d",
+    "priorB01IndexBlob": "df089fe55f7a9c33fc9063e4e88fef185e7a030f",
+    "priorB01ReadbackBlob": "6be1f0e81a905e3a459af4f65649dfc3df82a2a0"
+  },
+  "scope": {"exactWindows": 9, "variants": ["base", "survival", "open_campaign"], "levels": ["lvl1", "lvl2", "lvl3"], "sourceMembers": 3, "helperMembers": 1, "fullTreeScan": false},
+  "stages": {"sourceIdentity": "PASS_CANDIDATE", "nodeAndPrerequisiteRoles": "PASS_CANDIDATE", "costGrouping": "PASS_CANDIDATE", "awardMembership": "PASS_CANDIDATE", "scriptParameterBinding": "PASS_CANDIDATE", "variantControls": "PASS_CANDIDATE", "independentStaticCheck": "PASS_CANDIDATE"},
+  "results": {"windows": 9, "costGroups": 21, "awardGroups": 20, "scriptWindows": 2, "independentControls": 41, "controls": "PASS", "runtime": "NOT_EXECUTED", "lua": "NOT_EXECUTED"},
+  "artifacts": [
+    {"path": "NUCLEAR_RESEARCH_ROLE_ANCESTRY.json", "bytes": 108835, "sha256": "33cb59562d49b5bb02ef105e80c28ec7662c404d2f15fd13d0b7eaa8a8437391"},
+    {"path": "NUCLEAR_SCRIPT_PARAMETER_BINDINGS.json", "bytes": 5694, "sha256": "77358e799e2528039055dedbadd269f8910977210df63ba359a2d3fcc4afe977"},
+    {"path": "VARIANT_ROLE_CONTROLS.json", "bytes": 14022, "sha256": "833590250749d6fa9af62e725462059f632c54d0019571762623b373594699e2"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 1658, "sha256": "62fa71f791c1f89902114c9e4a613dbdf8664ee909bdd89a648a770fdd4386ce"},
+    {"path": "EXECUTION.json", "bytes": 2621, "sha256": "b6e0445f29d8f5ef220dbe689d7f45fc15ed8e66d98f2de1fc0354480034bb6e"},
+    {"path": "COLLABORATION.json", "bytes": 809, "sha256": "9ce143cb4d25d1f7d1feeae18a73aca039f4b668326fa612973c0e173cb12ae4"},
+    {"path": "RAW_RUN.json", "bytes": 536, "sha256": "e43066a9682f5f3f9bd563e2eb5d92e1131210c7ca843fea59d7e63109e6e07b"},
+    {"path": "VERIFY.json", "bytes": 1602, "sha256": "17a40aab56aecae308ac1278adbaeb16d2859163c3a55833a4aa381a4e29cc5c"}
+  ],
+  "readback": {"required": true, "status": "PENDING", "artifact": "READBACK.json"},
   "limits": ["candidate-only", "native static projections only", "no raw native originals", "no private paths", "no runtime/gameplay", "no full census", "no effective unlock/payment/loader inference", "no formal Check closure or canonical adoption"]
 }
 
