@@ -1,0 +1,45 @@
+{
+  "schema": "GGK/V01/drone-base-helper-r1/execution/v1",
+  "status": "PASS",
+  "commands": [
+    "python drone_base_work/drone_base_helper.py",
+    "exact read packs/00_win_data.zip::entities/units/drones/drone_base.ent",
+    "exact read packs/00_win_data.zip::lua/units/air/base_drone.lua",
+    "reuse local Unit Entity and Unit Lifecycle projections",
+    "catalog-only one-hop helper lookup; no recursive helper read"
+  ],
+  "environment": {
+    "platform": "Windows",
+    "authorizedRoot": "<authorized-local-root>",
+    "appId": "780310",
+    "buildId": "22623738"
+  },
+  "results": {
+    "newNativeMembers": 1,
+    "newLuaMembers": 1,
+    "reusedRepellentOccurrences": 2,
+    "baseDroneRequires": 3,
+    "helperReads": 0,
+    "checks": 13,
+    "failures": 0,
+    "elapsedSeconds": 1.565223
+  },
+  "errors": [
+    {
+      "attempt": 1,
+      "phase": "independent-check-generation",
+      "outcome": "FAILED",
+      "error": "KeyError: module while reading reused lifecycle literalStrings",
+      "repair": "changed the reused-source assertion to read literalStrings.value and reran the full bounded projection",
+      "rerun": "PASS"
+    }
+  ],
+  "retryCount": 1,
+  "notCompleted": [
+    "effective inheritance/loader precedence",
+    "runtime/gameplay behavior",
+    "recursive helper tree",
+    "raw proprietary body publication"
+  ]
+}
+
