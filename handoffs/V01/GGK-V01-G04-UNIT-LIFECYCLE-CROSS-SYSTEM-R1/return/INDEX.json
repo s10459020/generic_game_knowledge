@@ -7,7 +7,7 @@
     "commit": "eb368d24f603478164b0a1e329361b72310237b1",
     "blob": "c886e58275a44e8d29664617b0d41240f81a7ee3"
   },
-  "status": "RUNNING",
+  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -49,16 +49,38 @@
     "rawMemberPublication": false
   },
   "stages": {
-    "sourceReconciliation": "RUNNING",
-    "directLuaScriptAnalysis": "PENDING",
-    "exactBaseAndTargetResolution": "PENDING",
-    "crossSystemRelationMap": "PENDING",
-    "independentValidation": "PENDING",
+    "sourceReconciliation": "PASS",
+    "directLuaScriptAnalysis": "PASS_CANDIDATE",
+    "exactBaseAndTargetResolution": "PASS_CANDIDATE_WITH_UNKNOWNS",
+    "crossSystemRelationMap": "PASS_CANDIDATE",
+    "independentValidation": "PASS",
     "readback": "PENDING"
   },
-  "results": null,
-  "artifacts": [],
-  "unknowns": [],
+  "results": {
+    "directLuaMembers": 6,
+    "priorNativeOccurrencesReused": 12,
+    "priorNativeMembersReread": 0,
+    "scriptReferences": 14,
+    "directReferences": 109,
+    "exactTargetMembersRead": 1,
+    "independentChecks": 12,
+    "independentFailures": 0,
+    "methodRegistryModified": false
+  },
+  "artifacts": [
+    {"path": "UNIT_LIFECYCLE_CROSS_SYSTEM.json", "sha256": "20472596a2bc11bd0f74a000c0152284dffbc100aa9d025a16a8e5e62a6f9db1", "bytes": 383862},
+    {"path": "INDEPENDENT_CHECK.json", "sha256": "67ca2305b949e871e442a9635f37849dc1e9b3ca10a6c724c0234f4597810ad9", "bytes": 2139},
+    {"path": "EXECUTION.json", "sha256": "d719e5e5b4b547144cb7207674a8bc2538274355ba64fec26b1b6b2a8a571b19", "bytes": 879},
+    {"path": "COLLABORATION.json", "sha256": "2c070dba10f7a81ae8b286d3b649baed2eada7571821bae9f98285bfe203f814", "bytes": 1228},
+    {"path": "RAW_RUN.json", "sha256": "caa6ef0b5fe922424a233983808dd80f7903ffb8dd8ac13bcb3bf7bc18445a00", "bytes": 1104},
+    {"path": "VERIFY.json", "sha256": "d1ea994b20dbce8c279a2125c3f8c55528f25b752fc3fa7a89b7522cc73329c6", "bytes": 699}
+  ],
+  "unknowns": [
+    "phirian_base and darnot_base remain direct literals after bounded exact-member lookup; no full scan was performed",
+    "static source does not establish loader selection, inheritance precedence, runtime timing, actual spawn/resurrection, or gameplay outcome",
+    "template_name and state names are static strings only",
+    "entity_mods applicability remains UNKNOWN; no new consumer evidence was collected"
+  ],
   "limits": [
     "candidate-only",
     "no full archive scan",
@@ -69,5 +91,6 @@
     "no new Goal/Task/Check/Target/Version",
     "no formal Check closure or canonical adoption"
   ],
-  "readback": {"status": "PENDING"}
+  "readback": {"status": "PENDING", "required": true}
 }
+

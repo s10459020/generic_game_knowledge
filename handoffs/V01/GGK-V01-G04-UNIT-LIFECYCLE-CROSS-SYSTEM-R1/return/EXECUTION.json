@@ -1,0 +1,34 @@
+{
+  "schema": "GGK/V01/unit-lifecycle-cross-system-r1/execution/v1",
+  "status": "PASS",
+  "commands": [
+    "python lifecycle_work/lifecycle.py",
+    "six exact zip-member reads from packs/00_win_data.zip",
+    "bounded exact target lookups across packs/00..04",
+    "static Lua line/function/reference projection; Lua not executed"
+  ],
+  "environment": {
+    "platform": "Windows",
+    "appId": "780310",
+    "buildId": "22623738",
+    "authorizedRoot": "<authorized-local-root>"
+  },
+  "results": {
+    "luaMembers": 6,
+    "priorNativeOccurrencesReused": 12,
+    "scriptRefs": 14,
+    "directReferences": 109,
+    "exactTargets": 1,
+    "checks": 12,
+    "failures": 0,
+    "elapsedSeconds": 4.055362
+  },
+  "errors": [],
+  "notCompleted": [
+    "runtime behavior",
+    "loader/inheritance precedence",
+    "full archive census",
+    "raw native/Lua body publication"
+  ]
+}
+

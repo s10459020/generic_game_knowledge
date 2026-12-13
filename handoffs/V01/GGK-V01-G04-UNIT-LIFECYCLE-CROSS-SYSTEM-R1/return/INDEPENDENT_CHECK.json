@@ -1,0 +1,85 @@
+{
+  "schema": "GGK/V01/unit-lifecycle-cross-system-r1/check/v1",
+  "status": "PASS",
+  "method": "independent metadata/count/span checks plus bounded negative resolution controls",
+  "checkCount": 12,
+  "failureCount": 0,
+  "checks": [
+    {
+      "name": "six_direct_lua_members_read_exactly_once",
+      "pass": true,
+      "evidence": 6
+    },
+    {
+      "name": "lua_sha_crc_and_line_metadata_present",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "prior_native_projection_reused",
+      "pass": true,
+      "evidence": 12
+    },
+    {
+      "name": "prior_native_members_not_reread",
+      "pass": true,
+      "evidence": {
+        "reusedOccurrences": 12,
+        "readOperation": "none"
+      }
+    },
+    {
+      "name": "script_refs_preserve_archive_and_owner_spans",
+      "pass": true,
+      "evidence": 14
+    },
+    {
+      "name": "direct_base_resolution_does_not_promote_missing_targets",
+      "pass": true,
+      "evidence": 45
+    },
+    {
+      "name": "drone_base_exact_target_if_present",
+      "pass": true,
+      "evidence": {
+        "units/drones/drone_base": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/units/drones/drone_base.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 45958,
+          "uncompressedBytes": 1703,
+          "compressedBytes": 720,
+          "crc32": "3b5e9f15",
+          "sha256": "9f55ee2fd05516def90bbdb6fabbc5c7cc02417e388c7f93c721f3ad2a37f22f"
+        }
+      }
+    },
+    {
+      "name": "summon_target_reuses_earlier_arachnoid_projection",
+      "pass": true,
+      "evidence": 8
+    },
+    {
+      "name": "projectile_child_refs_resolve_only_from_prior_projection",
+      "pass": true,
+      "evidence": 56
+    },
+    {
+      "name": "entity_mods_applicability_not_reopened",
+      "pass": true,
+      "evidence": "not in scope; no new consumer evidence"
+    },
+    {
+      "name": "static_only_no_runtime_claim",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "no_raw_body_or_private_path",
+      "pass": true,
+      "evidence": true
+    }
+  ]
+}
+

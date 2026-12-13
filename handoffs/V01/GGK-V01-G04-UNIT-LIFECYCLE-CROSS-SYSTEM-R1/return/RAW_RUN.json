@@ -1,0 +1,52 @@
+{
+  "schema": "GGK/V01/unit-lifecycle-cross-system-r1/raw-run/v1",
+  "deliveryId": "GGK-V01-G04-UNIT-LIFECYCLE-CROSS-SYSTEM-R1",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "local-reconcile",
+      "outcome": "PASS",
+      "evidence": "START_ACK existed; prior unit projection reused"
+    },
+    {
+      "seq": 2,
+      "phase": "direct-lua-acquisition",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "members": 6,
+        "archives": [
+          "packs/00_win_data.zip"
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "bounded-target-resolution",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "attempts": 11,
+        "exactTargets": 1,
+        "unresolvedDirectLiterals": 2
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "cross-system-projection",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "scriptRefs": 14,
+        "directReferences": 109
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "independent-check",
+      "outcome": "PASS",
+      "evidence": {
+        "checks": 12,
+        "failures": 0
+      }
+    }
+  ]
+}
+
