@@ -40,11 +40,11 @@
   },
   "stages": {
     "sourceReconciliation": "PASS",
-    "droneBaseTypedProjection": "PENDING",
-    "exactBaseDroneLuaLookup": "PENDING",
-    "directRequireProjection": "PENDING",
-    "crossSystemRelationMap": "PENDING",
-    "independentValidation": "PENDING",
+    "droneBaseTypedProjection": "PASS",
+    "exactBaseDroneLuaLookup": "PASS",
+    "directRequireProjection": "PASS",
+    "crossSystemRelationMap": "PASS_WITH_RECEIVER_SUPPLEMENT",
+    "independentValidation": "PASS",
     "readback": "PASS"
   },
   "scope": {
@@ -61,13 +61,22 @@
   "results": {
     "droneBaseTypedBlocks": 21,
     "droneBaseTypedFields": 34,
+    "baseDroneLuaFunctions": 27,
     "baseDroneLuaRequires": 3,
     "helperMembersRead": 0,
     "reusedRepellentOccurrences": 2,
     "independentChecks": 13,
     "independentFailures": 0,
     "executionRetries": 1,
-    "methodRegistryModified": false
+    "methodRegistryModified": false,
+    "receiverComponentComparison": {
+      "producerReturnedBaseFields": 34,
+      "producerRepellentSideValues": 0,
+      "receiverSharedTypedFields": 6,
+      "receiverBaseOnlyComponentGroups": 7,
+      "receiverRepellentOnlyComponentGroups": 5,
+      "qualification": "RECEIVER_SUPPLEMENTED_FROM_PRIOR_TYPED_PROJECTION"
+    }
   },
   "artifacts": [
     {
@@ -124,6 +133,14 @@
     "allFilesFetched": true,
     "allJsonParsed": true,
     "deliveryIdsMatched": true,
-    "remoteReadbackBlob": "5f7cc9ef1b814e6c905aea7506cb1a2b78e67a67"
+    "candidateOnlyPreserved": true,
+    "remoteReadbackBlob": "bdc6473ad8ff0cb02f3199f29ad0b39ce62f7c3c",
+    "receiverCorrection": "INDEPENDENT_CHECK.json Git blob transcription corrected; INDEX.json readback entry is a pre-final status snapshot."
+  },
+  "receiverSupplement": {
+    "libraryPath": "/ggk/GGK-V01-G04-DRONE-BASE-REPELLENT-INTEGRATION-R1.json",
+    "sha256": "90abfb415d2c1a7f64b0202f9570b2da05e4b07de5ba439963a5ba954c619558",
+    "qualification": "CANDIDATE_RECEIVER_INTEGRATION",
+    "note": "Completes the repellent-side typed field comparison from the prior Unit Entity projection and integrates base_drone.lua helper control flow. No source member reread."
   }
 }
