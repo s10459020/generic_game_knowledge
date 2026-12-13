@@ -7,7 +7,7 @@
     "commit": "e695bbad9c929a84499952b5f1e042e558d6adab",
     "blob": "afc2299e6645d2b03b3939abc3e1ebd9ebce4f58"
   },
-  "status": "RUNNING",
+  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -22,7 +22,7 @@
   "run": {
     "runId": "drone-base-helper-r1-20261213-193414+0800",
     "attempt": 1,
-    "executionState": "ACKNOWLEDGED"
+    "executionState": "COMPLETED_CANDIDATE"
   },
   "fixedInputs": {
     "appId": "780310",
@@ -58,9 +58,54 @@
     "binaryInspection": false,
     "rawBodyPublication": false
   },
-  "results": null,
-  "artifacts": [],
-  "unknowns": [],
+  "results": {
+    "droneBaseTypedBlocks": 21,
+    "droneBaseTypedFields": 34,
+    "baseDroneLuaRequires": 3,
+    "helperMembersRead": 0,
+    "reusedRepellentOccurrences": 2,
+    "independentChecks": 13,
+    "independentFailures": 0,
+    "executionRetries": 1,
+    "methodRegistryModified": false
+  },
+  "artifacts": [
+    {
+      "path": "DRONE_BASE_HELPER.json",
+      "sha256": "59f06fa2b2d3278604a404fabaafa67383c006d1dc588c081cfe486a7fdb5de0",
+      "bytes": 64917
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json",
+      "sha256": "b3c1c9f0c7bd77418f54cf2c734ea6a19e8a568f67013d2f6f6b7f37fe34af80",
+      "bytes": 7442
+    },
+    {
+      "path": "EXECUTION.json",
+      "sha256": "8c169ab6fe1e5efdcd43c55a8f355a8ec18678dcd01a5a41012fb583f476eafb",
+      "bytes": 1346
+    },
+    {
+      "path": "COLLABORATION.json",
+      "sha256": "8be384547eb067cda5ca1db1dd10cb6b8cb38b451abbd7e2f16aa374c20f399e",
+      "bytes": 1350
+    },
+    {
+      "path": "RAW_RUN.json",
+      "sha256": "0151867356c64377b1247d9f149fb3c9b169b0a2287103c8ff7c666398ddf01a",
+      "bytes": 1644
+    },
+    {
+      "path": "VERIFY.json",
+      "sha256": "e5455adce6c206b2c7a8e3559a2c5a28bc4e085060885f41ddc4568713c02aa2",
+      "bytes": 888
+    }
+  ],
+  "unknowns": [
+    "base_blueprint is a declaration only; effective inheritance and loader precedence remain unknown",
+    "base_drone.lua helper modules have no exact candidates in the reused catalog, so recursive helper reads stopped",
+    "static evidence does not establish runtime drone movement, targeting, work timing or gameplay effects"
+  ],
   "limits": [
     "candidate-only",
     "no full archive scan",
@@ -70,4 +115,3 @@
     "no new Goal/Task/Check/Target/Version"
   ]
 }
-
