@@ -1,0 +1,115 @@
+{
+  "schema": "GGK/V01/liquid-resource-resolution-r1/raw-run/v1",
+  "deliveryId": "GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1",
+  "events": [
+    {
+      "seq": 1,
+      "phase": "local-reconcile",
+      "outcome": "PASS",
+      "evidence": "no dedicated return; prior R25/R26/R6 evidence reused"
+    },
+    {
+      "seq": 2,
+      "phase": "START_ACK",
+      "outcome": "PASS",
+      "evidence": {
+        "commit": "008d371e909fdc33f334fe289f5490106576c9f1",
+        "blob": "4b95af1c3df132f5c1398ac6675d794c220a57c1",
+        "runId": "liquid-resource-resolution-r1-20261214-093406+0800"
+      }
+    },
+    {
+      "seq": 3,
+      "phase": "bounded-native-acquisition",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "namedDefinitions": 5,
+        "directTarget": "entities/resources/volume_template_resource.ent",
+        "archive": "packs/00_win_data.zip"
+      }
+    },
+    {
+      "seq": 4,
+      "phase": "bounded-lua-trace",
+      "outcome": "PASS_CANDIDATE",
+      "evidence": {
+        "missionGenerator": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/missions/mission_generator.lua",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 3884,
+          "centralDirectoryIndex1": 3885,
+          "uncompressedBytes": 12961,
+          "compressedBytes": 2508,
+          "crc32": "3c24366d",
+          "sha256": "b503721a530b6d25c6997e96923460b7039821dbe03a7a491bfa392777469ff7"
+        },
+        "resourceSpawner": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/spawners/resource_spawner.lua",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 43578,
+          "centralDirectoryIndex1": 43579,
+          "uncompressedBytes": 1350,
+          "compressedBytes": 458,
+          "crc32": "18b6b360",
+          "sha256": "baa7aa07f93ca7c9176f725886811056f83ad256364cde9a67d96ff4aa61b5e1"
+        },
+        "building": {
+          "archive": "packs/00_win_data.zip",
+          "member": "lua/buildings/building.lua",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 30884,
+          "centralDirectoryIndex1": 30885,
+          "uncompressedBytes": 744,
+          "compressedBytes": 281,
+          "crc32": "f95edf71",
+          "sha256": "149bd19155f3e99ffdb87df413f17c2f21aab9a552ca92c79fc4def71133e041"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "execution-repair",
+      "outcome": "PASS",
+      "evidence": {
+        "attempt": 1,
+        "phase": "independent-check-classification",
+        "outcome": "FAILED",
+        "error": "building.lua resourceMissing state field was included as parser evidence",
+        "repair": "restricted parser-evidence matching to ResourceService/resource_requirement/one_vein_mode/GameplayResource/explicit resource access terms",
+        "rerun": "PASS"
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "independent-check",
+      "outcome": "PASS",
+      "evidence": {
+        "checks": 18,
+        "failures": 0
+      }
+    }
+  ],
+  "readSet": [
+    "entities/resources/resource_magma.ent",
+    "entities/resources/volume_resource_magma.ent",
+    "entities/resources/resource_morphium.ent",
+    "entities/resources/volume_resource_morphium.ent",
+    "entities/resources/volume_random_resources_liquid.ent",
+    "entities/resources/volume_template_resource.ent",
+    "lua/missions/mission_generator.lua",
+    "lua/spawners/resource_spawner.lua",
+    "lua/buildings/building.lua"
+  ],
+  "notRead": [
+    "all other archive members",
+    "engine binaries",
+    "unrelated scripts",
+    "recursive helper trees"
+  ]
+}
+
