@@ -1,0 +1,87 @@
+{
+  "runId": "compressed-item-lifecycle-r1-20261214-153122+0800",
+  "command": "python compressed_item_work/compressed_item_lifecycle.py",
+  "status": "PASS",
+  "attemptHistory": [
+    {
+      "attempt": 1,
+      "status": "PASS",
+      "itemOccurrences": 263
+    },
+    {
+      "attempt": 2,
+      "status": "PASS",
+      "scopeCorrection": "logic/ denominator and generic item token reduction"
+    },
+    {
+      "attempt": 3,
+      "status": "FAIL",
+      "errorType": "FileNotFoundError",
+      "repaired": true
+    },
+    {
+      "attempt": 4,
+      "status": "PASS",
+      "sourceBinding": "manifest path corrected"
+    },
+    {
+      "attempt": 5,
+      "status": "FAIL",
+      "stage": "independent_validation",
+      "errorType": "FileNotFoundError",
+      "repaired": true
+    },
+    {
+      "attempt": 6,
+      "status": "FAIL",
+      "stage": "independent_validation",
+      "errorType": "AssertionMismatch",
+      "repaired": true
+    },
+    {
+      "attempt": 7,
+      "status": "PASS",
+      "stage": "independent_validation",
+      "checks": 9
+    }
+  ],
+  "events": [
+    {
+      "stage": "source_binding",
+      "status": "PASS",
+      "rootExists": true
+    },
+    {
+      "stage": "item_denominator",
+      "status": "PASS",
+      "occurrences": 263,
+      "uniqueArchiveMemberPairs": 263
+    },
+    {
+      "stage": "item_candidate_search",
+      "status": "PASS",
+      "hitCount": 4639,
+      "termCounts": {
+        "InventoryItemDesc": 1108,
+        "base_blueprint": 838,
+        "TypeDesc": 15,
+        "volume": 10,
+        "resource": 2211,
+        "item_bp": 775,
+        "amount": 372
+      }
+    },
+    {
+      "stage": "bounded_lua_logic",
+      "status": "PASS",
+      "luaHitMembers": 82,
+      "logicHits": 539
+    }
+  ],
+  "stdoutSummary": {
+    "itemOccurrences": 263,
+    "candidateHits": 4639,
+    "bridgeReferences": 3
+  }
+}
+
