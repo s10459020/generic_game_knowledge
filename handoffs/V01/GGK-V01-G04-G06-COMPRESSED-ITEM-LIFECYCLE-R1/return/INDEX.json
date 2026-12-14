@@ -7,7 +7,7 @@
     "commit": "931808aebf9c34250518499a0854867645734950",
     "blob": "83606f9adf10c783b76152373cfbafaeb61c683f"
   },
-  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
+  "status": "CANDIDATE_COMPLETE_READBACK_VERIFIED",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -66,7 +66,7 @@
     "creationAcquisitionEquipTrace": "PASS_BOUNDED_UNKNOWN_CREATION_EDGE",
     "decompressorBridge": "PASS_OPAQUE_ENGINE_BOUNDARY",
     "independentValidation": "PASS_9_CHECKS",
-    "readback": "PENDING"
+    "readback": "PASS"
   },
   "results": {
     "itemOccurrenceCount": 263,
@@ -85,8 +85,15 @@
     {"path": "INDEPENDENT_CHECK.json", "bytes": 2541, "sha256": "54c3ec4ac2df30951a5cb7457b75aca4af36dab8731591bb62cde802e9a2a4aa"},
     {"path": "EXECUTION.json", "bytes": 3018, "sha256": "8cbf75e54330bae0b28478bdf05aa8ec0035e7784eba96567c00bc7e11e3f04a"},
     {"path": "RAW_RUN.json", "bytes": 1866, "sha256": "7c50150e10c2651be179747b129239f8a87e266976b8915dd581939d5af4b652"},
-    {"path": "COLLABORATION.json", "bytes": 764, "sha256": "272b3172b340285e2f04e67162374c0b41cb00ce4a91c1d89f8efc1dcc557296"}
+    {"path": "COLLABORATION.json", "bytes": 764, "sha256": "272b3172b340285e2f04e67162374c0b41cb00ce4a91c1d89f8efc1dcc557296"},
+    {"path": "READBACK.json", "bytes": 2909, "sha256": "c1956b75623e392eb858c7c773a52c93202e01328fd68c4843b66f2b8443b6e4"}
   ],
+  "readback": {
+    "path": "READBACK.json",
+    "status": "PASS",
+    "remoteWriteCommit": "7f642ff2319228f7050a9cb9c11960071661be92",
+    "remoteReadbackBlobBeforeFinalIndex": "af6fbd1a48b1cdfc6668103a0b4a5e241936cb33"
+  },
   "unknowns": [
     "No compressed-resource Item Blueprint was found in the complete bounded item denominator; static generator/acquisition edge remains UNKNOWN.",
     "BuildingService:ReplaceProductionByCompressedItem is observed in three liquid_decompressor.lua variants but its implementation is outside accessible script/native scope.",
