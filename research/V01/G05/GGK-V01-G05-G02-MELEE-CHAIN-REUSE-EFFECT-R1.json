@@ -1,0 +1,598 @@
+{
+  "id": "GGK-V01-G05-G02-MELEE-CHAIN-REUSE-EFFECT-R1",
+  "date": "2026-12-14",
+  "status": "BOUNDED_RESEARCH_CANDIDATE_NOT_ADMITTED",
+  "scope": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "sources": {
+      "raw": "19e837e2674cc1231d5fcb70c02ff4519da32885",
+      "prior": "8670628ebd13017742057d515abe2c1ca7f2f616"
+    },
+    "demand": "For both selected Bomogan variants and both source occurrences, bind root melee attack declaration to named attack and damage entry, compare timing and damage literals without runtime inference."
+  },
+  "results": {
+    "Bomogan": {
+      "occurrences": [
+        {
+          "source": {
+            "id": "bomogan-p00",
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/bomogan.ent",
+            "sha256": "b9389cb08ce1fbd42d546fafaaf38a1199bb3485c8be54b6a5b3c45027f5da6a",
+            "occurrence": 1
+          },
+          "fields": {
+            "max_health": {
+              "value": "250",
+              "tokens": [
+                "\"250\""
+              ],
+              "line": 51,
+              "blockId": 6,
+              "selector": "/occurrences/0/fields/26"
+            },
+            "melee_ref": {
+              "value": " attack_1",
+              "tokens": [
+                "string:",
+                "\"attack_1\""
+              ],
+              "line": 20,
+              "blockId": 2,
+              "selector": "/occurrences/0/fields/11"
+            },
+            "melee_name": {
+              "value": "attack_1",
+              "tokens": [
+                "\"attack_1\""
+              ],
+              "line": 129,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/52"
+            },
+            "melee_value": {
+              "value": "25.0",
+              "tokens": [
+                "\"25.0\""
+              ],
+              "line": 161,
+              "blockId": 27,
+              "selector": "/occurrences/0/fields/66"
+            },
+            "melee_type": {
+              "value": "physical",
+              "tokens": [
+                "\"physical\""
+              ],
+              "line": 162,
+              "blockId": 27,
+              "selector": "/occurrences/0/fields/67"
+            },
+            "damage_ref": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 131,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/54"
+            },
+            "damage_name": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 143,
+              "blockId": 23,
+              "selector": "/occurrences/0/fields/59"
+            },
+            "speed_param": {
+              "value": "attack_speed",
+              "tokens": [
+                "\"attack_speed\""
+              ],
+              "line": 130,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/53"
+            },
+            "start": {
+              "value": "0.55",
+              "tokens": [
+                "\"0.55\""
+              ],
+              "line": 133,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/56"
+            },
+            "end": {
+              "value": "0.80",
+              "tokens": [
+                "\"0.80\""
+              ],
+              "line": 134,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/57"
+            },
+            "duration": {
+              "value": "1.33",
+              "tokens": [
+                "\"1.33\""
+              ],
+              "line": 135,
+              "blockId": 21,
+              "selector": "/occurrences/0/fields/58"
+            }
+          },
+          "links": {
+            "rootToAttack": true,
+            "attackToDamage": true,
+            "damageSameBlock": true,
+            "damageOwnerBlock": true,
+            "attackSameBlock": true,
+            "sameWeaponOwner": true
+          },
+          "quality": {
+            "directVsMethod": true,
+            "directVsKnowledge": true
+          }
+        },
+        {
+          "source": {
+            "id": "bomogan-p03",
+            "archive": "packs/03_win_data.zip",
+            "member": "entities/units/ground/bomogan.ent",
+            "sha256": "006a6a78c3a61091d527facbc4ee271c9dd4439fa0132bf805870ccff6568614",
+            "occurrence": 1
+          },
+          "fields": {
+            "max_health": {
+              "value": "250",
+              "tokens": [
+                "\"250\""
+              ],
+              "line": 51,
+              "blockId": 6,
+              "selector": "/occurrences/1/fields/26"
+            },
+            "melee_ref": {
+              "value": " attack_1",
+              "tokens": [
+                "string:",
+                "\"attack_1\""
+              ],
+              "line": 20,
+              "blockId": 2,
+              "selector": "/occurrences/1/fields/11"
+            },
+            "melee_name": {
+              "value": "attack_1",
+              "tokens": [
+                "\"attack_1\""
+              ],
+              "line": 129,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/52"
+            },
+            "melee_value": {
+              "value": "25.0",
+              "tokens": [
+                "\"25.0\""
+              ],
+              "line": 161,
+              "blockId": 27,
+              "selector": "/occurrences/1/fields/66"
+            },
+            "melee_type": {
+              "value": "physical",
+              "tokens": [
+                "\"physical\""
+              ],
+              "line": 162,
+              "blockId": 27,
+              "selector": "/occurrences/1/fields/67"
+            },
+            "damage_ref": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 131,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/54"
+            },
+            "damage_name": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 143,
+              "blockId": 23,
+              "selector": "/occurrences/1/fields/59"
+            },
+            "speed_param": {
+              "value": "attack_speed",
+              "tokens": [
+                "\"attack_speed\""
+              ],
+              "line": 130,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/53"
+            },
+            "start": {
+              "value": "0.55",
+              "tokens": [
+                "\"0.55\""
+              ],
+              "line": 133,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/56"
+            },
+            "end": {
+              "value": "0.80",
+              "tokens": [
+                "\"0.80\""
+              ],
+              "line": 134,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/57"
+            },
+            "duration": {
+              "value": "1.33",
+              "tokens": [
+                "\"1.33\""
+              ],
+              "line": 135,
+              "blockId": 21,
+              "selector": "/occurrences/1/fields/58"
+            }
+          },
+          "links": {
+            "rootToAttack": true,
+            "attackToDamage": true,
+            "damageSameBlock": true,
+            "damageOwnerBlock": true,
+            "attackSameBlock": true,
+            "sameWeaponOwner": true
+          },
+          "quality": {
+            "directVsMethod": true,
+            "directVsKnowledge": true
+          }
+        }
+      ],
+      "common": {
+        "max_health": "250",
+        "melee_ref": " attack_1",
+        "melee_name": "attack_1",
+        "melee_value": "25.0",
+        "melee_type": "physical",
+        "damage_ref": "close_attack",
+        "damage_name": "close_attack",
+        "speed_param": "attack_speed",
+        "start": "0.55",
+        "end": "0.80",
+        "duration": "1.33"
+      }
+    },
+    "Bomogan Ultra": {
+      "occurrences": [
+        {
+          "source": {
+            "id": "bomogan-ultra-p00",
+            "archive": "packs/00_win_data.zip",
+            "member": "entities/units/ground/bomogan_ultra.ent",
+            "sha256": "d8d903a32b2d46cc38452d561ef4676a2d7135f899a4899b2b45c8e4daf54e3f",
+            "occurrence": 1
+          },
+          "fields": {
+            "max_health": {
+              "value": "400",
+              "tokens": [
+                "\"400\""
+              ],
+              "line": 167,
+              "blockId": 27,
+              "selector": "/occurrences/2/fields/68"
+            },
+            "melee_ref": {
+              "value": " attack_1",
+              "tokens": [
+                "string:",
+                "\"attack_1\""
+              ],
+              "line": 141,
+              "blockId": 24,
+              "selector": "/occurrences/2/fields/54"
+            },
+            "melee_name": {
+              "value": "attack_1",
+              "tokens": [
+                "\"attack_1\""
+              ],
+              "line": 251,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/96"
+            },
+            "melee_value": {
+              "value": "45",
+              "tokens": [
+                "\"45\""
+              ],
+              "line": 283,
+              "blockId": 49,
+              "selector": "/occurrences/2/fields/110"
+            },
+            "melee_type": {
+              "value": "physical",
+              "tokens": [
+                "\"physical\""
+              ],
+              "line": 284,
+              "blockId": 49,
+              "selector": "/occurrences/2/fields/111"
+            },
+            "damage_ref": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 253,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/98"
+            },
+            "damage_name": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 265,
+              "blockId": 45,
+              "selector": "/occurrences/2/fields/103"
+            },
+            "speed_param": {
+              "value": "attack_speed",
+              "tokens": [
+                "\"attack_speed\""
+              ],
+              "line": 252,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/97"
+            },
+            "start": {
+              "value": "0.55",
+              "tokens": [
+                "\"0.55\""
+              ],
+              "line": 255,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/100"
+            },
+            "end": {
+              "value": "0.80",
+              "tokens": [
+                "\"0.80\""
+              ],
+              "line": 256,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/101"
+            },
+            "duration": {
+              "value": "1.33",
+              "tokens": [
+                "\"1.33\""
+              ],
+              "line": 257,
+              "blockId": 43,
+              "selector": "/occurrences/2/fields/102"
+            }
+          },
+          "links": {
+            "rootToAttack": true,
+            "attackToDamage": true,
+            "damageSameBlock": true,
+            "damageOwnerBlock": true,
+            "attackSameBlock": true,
+            "sameWeaponOwner": true
+          },
+          "quality": {
+            "directVsMethod": true,
+            "directVsKnowledge": true
+          }
+        },
+        {
+          "source": {
+            "id": "bomogan-ultra-p03",
+            "archive": "packs/03_win_data.zip",
+            "member": "entities/units/ground/bomogan_ultra.ent",
+            "sha256": "0a149f981a503c5927560175ee469f56cacac11568684f84964ee5be34b31ad7",
+            "occurrence": 1
+          },
+          "fields": {
+            "max_health": {
+              "value": "400",
+              "tokens": [
+                "\"400\""
+              ],
+              "line": 167,
+              "blockId": 27,
+              "selector": "/occurrences/3/fields/68"
+            },
+            "melee_ref": {
+              "value": " attack_1",
+              "tokens": [
+                "string:",
+                "\"attack_1\""
+              ],
+              "line": 141,
+              "blockId": 24,
+              "selector": "/occurrences/3/fields/54"
+            },
+            "melee_name": {
+              "value": "attack_1",
+              "tokens": [
+                "\"attack_1\""
+              ],
+              "line": 251,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/96"
+            },
+            "melee_value": {
+              "value": "45",
+              "tokens": [
+                "\"45\""
+              ],
+              "line": 283,
+              "blockId": 49,
+              "selector": "/occurrences/3/fields/110"
+            },
+            "melee_type": {
+              "value": "physical",
+              "tokens": [
+                "\"physical\""
+              ],
+              "line": 284,
+              "blockId": 49,
+              "selector": "/occurrences/3/fields/111"
+            },
+            "damage_ref": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 253,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/98"
+            },
+            "damage_name": {
+              "value": "close_attack",
+              "tokens": [
+                "\"close_attack\""
+              ],
+              "line": 265,
+              "blockId": 45,
+              "selector": "/occurrences/3/fields/103"
+            },
+            "speed_param": {
+              "value": "attack_speed",
+              "tokens": [
+                "\"attack_speed\""
+              ],
+              "line": 252,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/97"
+            },
+            "start": {
+              "value": "0.55",
+              "tokens": [
+                "\"0.55\""
+              ],
+              "line": 255,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/100"
+            },
+            "end": {
+              "value": "0.80",
+              "tokens": [
+                "\"0.80\""
+              ],
+              "line": 256,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/101"
+            },
+            "duration": {
+              "value": "1.33",
+              "tokens": [
+                "\"1.33\""
+              ],
+              "line": 257,
+              "blockId": 43,
+              "selector": "/occurrences/3/fields/102"
+            }
+          },
+          "links": {
+            "rootToAttack": true,
+            "attackToDamage": true,
+            "damageSameBlock": true,
+            "damageOwnerBlock": true,
+            "attackSameBlock": true,
+            "sameWeaponOwner": true
+          },
+          "quality": {
+            "directVsMethod": true,
+            "directVsKnowledge": true
+          }
+        }
+      ],
+      "common": {
+        "max_health": "400",
+        "melee_ref": " attack_1",
+        "melee_name": "attack_1",
+        "melee_value": "45",
+        "melee_type": "physical",
+        "damage_ref": "close_attack",
+        "damage_name": "close_attack",
+        "speed_param": "attack_speed",
+        "start": "0.55",
+        "end": "0.80",
+        "duration": "1.33"
+      }
+    }
+  },
+  "workload": {
+    "direct": {
+      "fieldVisits": 784,
+      "parentSteps": 222,
+      "ownerLookupFieldVisits": 0,
+      "storedEvidenceReads": 0,
+      "sourcePinChecks": 0,
+      "selectorsReused": 0
+    },
+    "method": {
+      "fieldVisits": 784,
+      "parentSteps": 106,
+      "ownerLookupFieldVisits": 0,
+      "storedEvidenceReads": 0,
+      "sourcePinChecks": 0,
+      "selectorsReused": 20
+    },
+    "knowledge": {
+      "fieldVisits": 784,
+      "parentSteps": 30,
+      "ownerLookupFieldVisits": 0,
+      "storedEvidenceReads": 20,
+      "sourcePinChecks": 20,
+      "selectorsReused": 20
+    },
+    "quality": {
+      "occurrences": 4,
+      "fieldsPerOccurrence": 11,
+      "exactEvidenceMatches": 44,
+      "allEqual": true,
+      "linkChecks": 24
+    },
+    "payloadChars": {
+      "raw": 622598,
+      "prior": 95063,
+      "directFullDemand": 622598,
+      "methodFullDemand": 717661,
+      "knowledgeFullDemand": 717661,
+      "knownOnlyDirect": 622598,
+      "knownOnlyReuse": 95063
+    }
+  },
+  "method": {
+    "direct": "one batched field scan per occurrence, filter requested keys and traverse typed ancestry for each qualifying field; manually specified selectors",
+    "methodReuse": "reuse five previously qualified role selectors per occurrence, add six new selectors; same one-pass scan, memoize ancestry by block; measure separately as implementation optimization, not causal proof of method savings",
+    "knowledgeReuse": "use previously stored five exact qualified field records per occurrence with fixed source identity check; obtain only six new field queries in same one-pass raw scan; compare entire result offline against direct route. No claim independent consumer or production invalidation.",
+    "quality": "exact source-pinned evidence values/tokens/lines/blockIds/selectors and six role-link checks per occurrence; common declaration only across two specified occurrences per variant",
+    "accounting": "counts field visits and parent steps in query kernel only; does not measure model deliberation, wall clock, code creation, remote transfer overhead, validation beyond named checks, maintenance or storage. Payload character lengths of fetched content are not measured network bytes. The raw input is still required for new fields; both reuse paths fetch prior asset. Known-only subset is a separate narrower demand, not the full demand."
+  },
+  "decision": {
+    "g05": "Existing E02/E03/E04/E06 reusable for the new role-chain demand; memoization is a local execution optimization, not proof of same-quality total experience cost reduction. No new experience or governance revision.",
+    "g02": "Twenty prior field observations reused and exact matched; full demand still incurs raw fetch and additional saved asset, so no net source transport reduction demonstrated. Existing asset supports known-only subset without raw retrieval under fixed trusted revision.",
+    "g04": "Four occurrence-specific root-to-attack-to-damage declaration chains, timing and typed same-owner associations now recorded; actual attack scheduling, hit windows, units, damage application, loader/override and effective runtime unknown.",
+    "g06": "Bounded static scope; no full coverage, formal admission or Check closure."
+  },
+  "next": "For a genuinely new demand, consume only qualified prior knowledge when sufficient; measure actual savings without full raw read except when needed or for separate verification. Preserve negative and unknown cost terms."
+}
