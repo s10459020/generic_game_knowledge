@@ -1,6 +1,6 @@
 ## Newly authorized fixed handoff — READY_NOT_STARTED (GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1)
 - User direction (2026-12-14): obtain the five exact native Magma/Morphium liquid-resource definitions and trace mission/resource generation plus Liquid Pump resource resolution.
-- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ `b5b531518a03bd8563967d1a71aac5549dd78ec7`, blob `a5a810243e10d6ab99b93b67e450e151f66eae11`; branch `handoff/arc-06`; return path `handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/return/INDEX.json`.
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ `d79b6761ace7308da4a0e0dcddac9a8e8ce28af9`, blob `c488443c82dfc70f5325bc3b5150ecec704ec56f`; branch `handoff/arc-06`; return path `handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/return/INDEX.json`.
 - Existing Task scope only: V01-03/04/06/07/11. No new Goal/Task/Check/Target/dependency/Version/Review, no formal Check closure or canonical admission.
 - Reuses R25 Liquid Pump declarations, R26 bounded consumer result, and R6 `resource_spawner.lua` locator; do not repeat their completed extraction/consumer work.
 - Exact source boundary: AppID 780310 / BuildID 22623738, source anchor and five archive pins are fixed in REQUEST. Exact basename lookup only; no full archive scan.
