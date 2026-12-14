@@ -1,3 +1,13 @@
+## Newly authorized fixed handoff — READY_NOT_STARTED (GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1)
+- User direction (2026-12-14): obtain the five exact native Magma/Morphium liquid-resource definitions and trace mission/resource generation plus Liquid Pump resource resolution.
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ \`b5b531518a03bd8563967d1a71aac5549dd78ec7\`, blob \`a5a810243e10d6ab99b93b67e450e151f66eae11\`; branch \`handoff/arc-06\`; return path \`handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/return/INDEX.json\`.
+- Existing Task scope only: V01-03/04/06/07/11. No new Goal/Task/Check/Target/dependency/Version/Review, no formal Check closure or canonical admission.
+- Reuses R25 Liquid Pump declarations, R26 bounded consumer result, and R6 \`resource_spawner.lua\` locator; do not repeat their completed extraction/consumer work.
+- Exact source boundary: AppID 780310 / BuildID 22623738, source anchor and five archive pins are fixed in REQUEST. Exact basename lookup only; no full archive scan.
+- Public return is projection-only; restricted native bodies and private local paths remain local. Static read-only only; no game/runtime/binary work.
+- Codex state: READY_NOT_STARTED / attempt 0 / no START_ACK. User-triggered only; in Codex use the existing short trigger \`繼續 GGK\`. ChatGPT continues independent analysis from existing evidence and will receive/reconcile the fixed return when available.
+- This handoff does not resume the cancelled nuclear resolver/shard delivery; that cancellation remains in force.
+
 ## Latest returned — candidate complete / CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-DRONE-BASE-HELPER-R1)
 - Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-DRONE-BASE-HELPER-R1/REQUEST.md) @ `e695bbad9c929a84499952b5f1e042e558d6adab`, blob `afc2299e6645d2b03b3939abc3e1ebd9ebce4f58`; branch `handoff/arc-06`; current return INDEX [INDEX.json](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-DRONE-BASE-HELPER-R1/return/INDEX.json), blob `49435e33db3be588b01e2bd7ef58ec8b3246479a`.
 - Run `drone-base-helper-r1-20261213-193414+0800`, attempt 1; START_ACK commit `495b059de227aa5411ae24962d06726851caa7bb`; main payload `DRONE_BASE_HELPER.json` blob `9db9002705b732ab93db01e21a31d75d002817f0`.
