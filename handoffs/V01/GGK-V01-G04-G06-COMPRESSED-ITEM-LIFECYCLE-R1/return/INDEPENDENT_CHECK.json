@@ -1,0 +1,95 @@
+{
+  "schema": "GGK/V01/compressed-item-lifecycle-independent-check/v1",
+  "deliveryId": "GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1",
+  "method": "separate verifier; re-opened fixed archives and recomputed counts/hashes/joins",
+  "checks": [
+    {
+      "check": "item-denominator-per-archive",
+      "status": "PASS",
+      "observed": {
+        "packs/00_win_data.zip": 233,
+        "packs/01_win_data.zip": 1,
+        "packs/02_win_data.zip": 17,
+        "packs/03_win_data.zip": 12,
+        "packs/04_win_data.zip": 0
+      }
+    },
+    {
+      "check": "item-denominator-member-identity",
+      "status": "PASS",
+      "records": 263
+    },
+    {
+      "check": "item-hash-size-crc-central-index",
+      "status": "PASS",
+      "records": 263
+    },
+    {
+      "check": "complete-item-denominator-no-compressed-literal",
+      "status": "PASS",
+      "observed": {
+        "compressed_resource": 0,
+        "compress": 0,
+        "_compressed": 0
+      }
+    },
+    {
+      "check": "logic-denominator",
+      "status": "PASS",
+      "observed": {
+        "packs/00_win_data.zip": 822,
+        "packs/01_win_data.zip": 19,
+        "packs/02_win_data.zip": 35,
+        "packs/03_win_data.zip": 175,
+        "packs/04_win_data.zip": 1
+      }
+    },
+    {
+      "check": "exact-graph-helper-logic-callers",
+      "status": "PASS",
+      "records": 539
+    },
+    {
+      "check": "targeted-lua-source-hashes",
+      "status": "PASS",
+      "records": 8
+    },
+    {
+      "check": "decompressor-bridge-three-variants",
+      "status": "PASS",
+      "records": [
+        [
+          "packs/00_win_data.zip",
+          "lua/buildings/resources/liquid_decompressor.lua",
+          "30c4862f3091481684b66915b51cbe653b14f8e92285056dd72b19f86c4ae1fd"
+        ],
+        [
+          "packs/01_win_data.zip",
+          "lua/buildings/resources/liquid_decompressor.lua",
+          "b0939c8dbc92fe471e317bf0a042c5d7e53bea3347588ebe5d5b126bf9340673"
+        ],
+        [
+          "packs/03_win_data.zip",
+          "lua/buildings/resources/liquid_decompressor.lua",
+          "fa2e0972bee4222440ef2dabe424a1e29f1fc79a35a4858f4a67d4605c1b0b47"
+        ]
+      ]
+    },
+    {
+      "check": "raw-original-publication-boundary",
+      "status": "PASS",
+      "detail": "metadata/windows only; complete bodies not embedded"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "limitations": [
+    "No runtime or engine implementation inspection",
+    "No full archive rehash",
+    "No raw body publication"
+  ]
+}
+
