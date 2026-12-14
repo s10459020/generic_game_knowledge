@@ -1,0 +1,2215 @@
+{
+  "schema": "GGK/V01/liquid-resource-resolution-r1/trace/v1",
+  "status": "PASS_CANDIDATE",
+  "deliveryId": "GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1",
+  "missionGenerator": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/missions/mission_generator.lua",
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "centralDirectoryIndex0": 3884,
+      "centralDirectoryIndex1": 3885,
+      "uncompressedBytes": 12961,
+      "compressedBytes": 2508,
+      "crc32": "3c24366d",
+      "sha256": "b503721a530b6d25c6997e96923460b7039821dbe03a7a491bfa392777469ff7"
+    },
+    "projection": {
+      "format": "lua-static-text",
+      "method": {
+        "id": "M-LUA-STATIC-TEXT-v1",
+        "revision": 1,
+        "freeze": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
+      },
+      "lineCount": 374,
+      "functionSpans": [
+        {
+          "name": "TableToObjectParams",
+          "startLine": 84,
+          "endLine": 110
+        },
+        {
+          "name": "mission_generator:CreateTileSpawnRules",
+          "startLine": 111,
+          "endLine": 131
+        },
+        {
+          "name": "mission_generator:CreateLightMaskMaterialsRules",
+          "startLine": 132,
+          "endLine": 152
+        },
+        {
+          "name": "mission_generator:CreateDestructibleVolumePatternRules",
+          "startLine": 153,
+          "endLine": 176
+        },
+        {
+          "name": "mission_generator:CreateCreatureSpawnRules",
+          "startLine": 177,
+          "endLine": 185
+        },
+        {
+          "name": "mission_generator:CreateAmbientCreatureSpawnRules",
+          "startLine": 186,
+          "endLine": 236
+        },
+        {
+          "name": "mission_generator:CreateMissionObjectSpawnRules",
+          "startLine": 237,
+          "endLine": 269
+        },
+        {
+          "name": "mission_generator:CreateRandomResourcesSpawnRules",
+          "startLine": 270,
+          "endLine": 278
+        },
+        {
+          "name": "mission_generator:CreateStartupResourcesSpawnRules",
+          "startLine": 279,
+          "endLine": 291
+        },
+        {
+          "name": "mission_generator:__init",
+          "startLine": 292,
+          "endLine": 307
+        },
+        {
+          "name": "mission_generator:PrepareMapGenerator",
+          "startLine": 308,
+          "endLine": 318
+        },
+        {
+          "name": "mission_generator:PrepareMissionTilesPool",
+          "startLine": 319,
+          "endLine": 325
+        },
+        {
+          "name": "mission_generator:init",
+          "startLine": 326,
+          "endLine": 335
+        },
+        {
+          "name": "mission_generator:PrepareSpawnPoints",
+          "startLine": 336,
+          "endLine": 356
+        },
+        {
+          "name": "mission_generator:PrepareMissionObjects",
+          "startLine": 357,
+          "endLine": 369
+        },
+        {
+          "name": "mission_generator:Activated",
+          "startLine": 370,
+          "endLine": 374
+        }
+      ],
+      "directRequires": [
+        {
+          "line": 1,
+          "module": "lua/utils/table_utils.lua",
+          "context": "require(\"lua/utils/table_utils.lua\")"
+        },
+        {
+          "line": 3,
+          "module": "lua/missions/mission_base.lua",
+          "context": "local mission_base = require(\"lua/missions/mission_base.lua\")"
+        }
+      ],
+      "selectedEvidence": [
+        {
+          "line": 7,
+          "text": "-- TileSpawnRule"
+        },
+        {
+          "line": 8,
+          "text": "tile_coords = function( object, coords )"
+        },
+        {
+          "line": 14,
+          "text": "-- ObjectSpawner"
+        },
+        {
+          "line": 15,
+          "text": "spawner_type = function() end,"
+        },
+        {
+          "line": 17,
+          "text": "spawn_pool = function( object, pools )"
+        },
+        {
+          "line": 23,
+          "text": "object:AddSpawnPool( pool_name )"
+        },
+        {
+          "line": 27,
+          "text": "spawn_min_distance_from_pools = function( object, pool_distances )"
+        },
+        {
+          "line": 29,
+          "text": "object:AddSpawnMinDistanceFromPools(pool_name, distance)"
+        },
+        {
+          "line": 33,
+          "text": "spawn_max_distance_from_pools = function( object, pool_distances )"
+        },
+        {
+          "line": 35,
+          "text": "object:AddSpawnMaxDistanceFromPools(pool_name, distance)"
+        },
+        {
+          "line": 39,
+          "text": "-- ObjectSpawner"
+        },
+        {
+          "line": 40,
+          "text": "spawn_blueprints = function( object, object_spawns, path )"
+        },
+        {
+          "line": 41,
+          "text": "for index, object_spawn in ipairs(object_spawns) do"
+        },
+        {
+          "line": 42,
+          "text": "local spawn = object:AddObjectToSpawn()"
+        },
+        {
+          "line": 43,
+          "text": "TableToObjectParams( spawn, object_spawn, path .. \"[\" .. tostring(index) .. \"]\" )"
+        },
+        {
+          "line": 47,
+          "text": "-- ObjectSpawn"
+        },
+        {
+          "line": 48,
+          "text": "spawn_species = function( object, value )"
+        },
+        {
+          "line": 49,
+          "text": "object.spawn_blueprint = value;"
+        },
+        {
+          "line": 50,
+          "text": "object.spawn_type = 1"
+        },
+        {
+          "line": 52,
+          "text": "database = function( object, values, path )"
+        },
+        {
+          "line": 74,
+          "text": "-- AmbientCreatureVolume"
+        },
+        {
+          "line": 75,
+          "text": "species = function( object, value, path )"
+        },
+        {
+          "line": 77,
+          "text": "local spawn = object:CreateCreatureVolume()"
+        },
+        {
+          "line": 78,
+          "text": "TableToObjectParams( spawn, species, path .. \"[\" .. tostring(index) .. \"]\" )"
+        },
+        {
+          "line": 84,
+          "text": "function TableToObjectParams( object, params, path )"
+        },
+        {
+          "line": 103,
+          "text": "local tile_spawn_rules = ["
+        },
+        {
+          "line": 111,
+          "text": "function mission_generator:CreateTileSpawnRules( tile_spawn_rules )"
+        },
+        {
+          "line": 112,
+          "text": "if not Assert( type( tile_spawn_rules ) == 'table', \"ERROR: table expected as an argument!\") then return end"
+        },
+        {
+          "line": 114,
+          "text": "for index,rule in ipairs(tile_spawn_rules) do"
+        },
+        {
+          "line": 118,
+          "text": "local tile_spawn = MapGenerator:CreateTileSpawnRule(tile_name)"
+        },
+        {
+          "line": 119,
+          "text": "TableToObjectParams( tile_spawn, rule, \"CreateTileSpawnRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 132,
+          "text": "function mission_generator:CreateLightMaskMaterialsRules( light_mask_material )"
+        },
+        {
+          "line": 139,
+          "text": "local tile_spawn = MapGenerator:CreateLightMaskMaterialsRule(tile_name)"
+        },
+        {
+          "line": 140,
+          "text": "TableToObjectParams( tile_spawn, rule, \"CreateLightMaskMaterialsRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 145,
+          "text": "local destructible_volume_texture_patterns = ["
+        },
+        {
+          "line": 153,
+          "text": "function mission_generator:CreateDestructibleVolumePatternRules( destructible_volume_pattern )"
+        },
+        {
+          "line": 154,
+          "text": "if not Assert( type( destructible_volume_pattern ) == 'table', \"ERROR: table expected as an argument!\") then return end"
+        },
+        {
+          "line": 156,
+          "text": "for index,rule in ipairs(destructible_volume_pattern) do"
+        },
+        {
+          "line": 160,
+          "text": "local tile_spawn = MapGenerator:CreateDestructibleVolumePatternRule(tile_name)"
+        },
+        {
+          "line": 161,
+          "text": "TableToObjectParams( tile_spawn, rule, \"CreateDestructibleVolumePatternRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 167,
+          "text": "local creature_volumes_species = {"
+        },
+        {
+          "line": 171,
+          "text": "volume_spawn_ratio = 3"
+        },
+        {
+          "line": 177,
+          "text": "function mission_generator:CreateCreatureSpawnRules(creature_volumes_species)"
+        },
+        {
+          "line": 178,
+          "text": "for volume_type, spawner_params in pairs(creature_volumes_species) do"
+        },
+        {
+          "line": 179,
+          "text": "for index, params in ipairs( spawner_params ) do"
+        },
+        {
+          "line": 180,
+          "text": "local spawner = MapGenerator:CreateCreatureSpawnRule( volume_type )"
+        },
+        {
+          "line": 181,
+          "text": "TableToObjectParams( spawner, params, \"CreateCreatureSpawnRules[\" .. volume_type .. \"][\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 186,
+          "text": "function mission_generator:CreateAmbientCreatureSpawnRules(creature_volumes_species)"
+        },
+        {
+          "line": 187,
+          "text": "for volume_type, params in pairs(creature_volumes_species) do"
+        },
+        {
+          "line": 188,
+          "text": "local spawner = MapGenerator:CreateAmbientCreatureSpawnRule( volume_type )"
+        },
+        {
+          "line": 189,
+          "text": "TableToObjectParams( spawner, params, \"CreateAmbientCreatureSpawnRules[\" .. volume_type .. \"][\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 195,
+          "text": "local mission_object_spawners = ["
+        },
+        {
+          "line": 197,
+          "text": "spawner_type    = \"MarkerBlueprintSpawner\","
+        },
+        {
+          "line": 198,
+          "text": "spawn_pool      = { \"loot_containers\", \"random_pols\" },"
+        },
+        {
+          "line": 199,
+          "text": "spawn_at_marker = \"logic/spawn_objective\","
+        },
+        {
+          "line": 201,
+          "text": "spawn_min_distance_from_pools ="
+        },
+        {
+          "line": 203,
+          "text": "player_spawn_point = 250.0,"
+        },
+        {
+          "line": 205,
+          "text": "resource_volumes   = 10"
+        },
+        {
+          "line": 208,
+          "text": "spawn_instances_minmax = { min = 15, max = 20 },"
+        },
+        {
+          "line": 210,
+          "text": "spawn_blueprints ="
+        },
+        {
+          "line": 213,
+          "text": "--spawn_species         = \"canoptrix\","
+        },
+        {
+          "line": 214,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_standard\","
+        },
+        {
+          "line": 215,
+          "text": "spawn_chance            = 0.5"
+        },
+        {
+          "line": 218,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_advanced\","
+        },
+        {
+          "line": 219,
+          "text": "spawn_instances_minmax  = { min = 3, max = 5 }"
+        },
+        {
+          "line": 220,
+          "text": "spawn_chance            = 0.2"
+        },
+        {
+          "line": 223,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_superior\","
+        },
+        {
+          "line": 224,
+          "text": "spawn_instances_minmax  = { min = 2, max = 3 }"
+        },
+        {
+          "line": 225,
+          "text": "spawn_chance            = 0.2"
+        },
+        {
+          "line": 228,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_extreme\","
+        },
+        {
+          "line": 229,
+          "text": "spawn_instances_minmax  = { min = 1, max = 2 },"
+        },
+        {
+          "line": 230,
+          "text": "spawn_chance            = 0.1,"
+        },
+        {
+          "line": 237,
+          "text": "function mission_generator:CreateMissionObjectSpawnRules(mission_object_spawners)"
+        },
+        {
+          "line": 238,
+          "text": "if not Assert( type( mission_object_spawners ) == 'table', \"ERROR: table expected as an argument!\") then return end"
+        },
+        {
+          "line": 240,
+          "text": "for index, spawner_params in ipairs(mission_object_spawners) do"
+        },
+        {
+          "line": 241,
+          "text": "local object_spawner = nil"
+        },
+        {
+          "line": 242,
+          "text": "if spawner_params.spawner_type == \"MarkerBlueprintSpawner\" then"
+        },
+        {
+          "line": 243,
+          "text": "object_spawner = MapGenerator:CreateObjectMarkerSpawnRule()"
+        },
+        {
+          "line": 244,
+          "text": "elseif spawner_params.spawner_type == \"GridSpawner\" then"
+        },
+        {
+          "line": 245,
+          "text": "object_spawner = MapGenerator:CreateObjectGridSpawnRule()"
+        },
+        {
+          "line": 248,
+          "text": "if Assert( object_spawner ~= nil, \"ERROR: unknown spawner_type='\" .. tostring(object_spawner.spawner_type) .. \"'\") then"
+        },
+        {
+          "line": 249,
+          "text": "TableToObjectParams( object_spawner, spawner_params, \"CreateMissionObjectSpawnRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 255,
+          "text": "local starting_resources ="
+        },
+        {
+          "line": 258,
+          "text": "resource                = \"titanium_vein\","
+        },
+        {
+          "line": 260,
+          "text": "min_resources           = 6000,"
+        },
+        {
+          "line": 261,
+          "text": "max_resources           = 12000,"
+        },
+        {
+          "line": 265,
+          "text": "min_spawned_volumes     = 1,"
+        },
+        {
+          "line": 266,
+          "text": "max_spawned_volumes     = 2,"
+        },
+        {
+          "line": 270,
+          "text": "function mission_generator:CreateRandomResourcesSpawnRules( resources )"
+        },
+        {
+          "line": 271,
+          "text": "if not Assert( type( resources ) == 'table', \"ERROR: table expected as an argument!\") then return end"
+        },
+        {
+          "line": 273,
+          "text": "for index,spawner_params in ipairs(resources) do"
+        },
+        {
+          "line": 274,
+          "text": "local spawner = MapGenerator:CreateRandomResourceSpawnRule( spawner_params.resource )"
+        },
+        {
+          "line": 275,
+          "text": "TableToObjectParams( spawner, spawner_params, \"CreateRandomResourcesSpawnRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 279,
+          "text": "function mission_generator:CreateStartupResourcesSpawnRules( resources )"
+        },
+        {
+          "line": 280,
+          "text": "if not Assert( type( resources ) == 'table', \"ERROR: table expected as an argument!\") then return end"
+        },
+        {
+          "line": 282,
+          "text": "for index, spawner_params in ipairs(resources) do"
+        },
+        {
+          "line": 283,
+          "text": "local spawner = MapGenerator:CreateStartupResourceSpawnRule( spawner_params.resource )"
+        },
+        {
+          "line": 284,
+          "text": "TableToObjectParams( spawner, spawner_params, \"CreateStartupResourcesSpawnRules[\" .. tostring(index) ..\"]\"  )"
+        },
+        {
+          "line": 288,
+          "text": "--[[ FUNCTIONS ARE DEFINED HERE IN ORDER OF EXECUTION ]]"
+        },
+        {
+          "line": 292,
+          "text": "function mission_generator:__init()"
+        },
+        {
+          "line": 297,
+          "text": "MapGenerator:SetMapSize( width, height )"
+        },
+        {
+          "line": 298,
+          "text": "MapGenerator:SetMission( mission_name )"
+        },
+        {
+          "line": 299,
+          "text": "MapGenerator:SetBiome( biome_name )"
+        },
+        {
+          "line": 300,
+          "text": "MapGenerator:SetGeneratorSeed( seed )"
+        },
+        {
+          "line": 304,
+          "text": "MapGenerator:SetPlayerDetectorEnabled"
+        },
+        {
+          "line": 305,
+          "text": "MapGenerator:SetNavigationCullingEnabled"
+        },
+        {
+          "line": 308,
+          "text": "function mission_generator:PrepareMapGenerator()"
+        },
+        {
+          "line": 309,
+          "text": "mission_base.PrepareMapGenerator( self )"
+        },
+        {
+          "line": 315,
+          "text": "MapGenerator:ClearTileSpawnRules"
+        },
+        {
+          "line": 316,
+          "text": "MapGenerator:CreateTileSpawnRule( tile_name ) : TileSpawnRule"
+        },
+        {
+          "line": 319,
+          "text": "function mission_generator:PrepareMissionTilesPool()"
+        },
+        {
+          "line": 324,
+          "text": "--[[ Game: SpawnTileSceneEntities ]]"
+        },
+        {
+          "line": 326,
+          "text": "function mission_generator:init()"
+        },
+        {
+          "line": 333,
+          "text": "MapGenerator:SetInitialSpawnPoint"
+        },
+        {
+          "line": 336,
+          "text": "function mission_generator:PrepareSpawnPoints()"
+        },
+        {
+          "line": 337,
+          "text": "mission_base.PrepareSpawnPoints( self )"
+        },
+        {
+          "line": 341,
+          "text": "MapGenerator:ClearRandomResourceSpawnRules"
+        },
+        {
+          "line": 342,
+          "text": "MapGenerator:CreateRandomResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+        },
+        {
+          "line": 343,
+          "text": "MapGenerator:SetStartupResourceSpawnDistance( min, max )"
+        },
+        {
+          "line": 344,
+          "text": "MapGenerator:ClearStartupResourceSpawnRules"
+        },
+        {
+          "line": 345,
+          "text": "MapGenerator:CreateStartupResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+        },
+        {
+          "line": 346,
+          "text": "MapGenerator:CreateObjectGridSpawnRule"
+        },
+        {
+          "line": 347,
+          "text": "MapGenerator:ClearObjectSpawnRules"
+        },
+        {
+          "line": 348,
+          "text": "MapGenerator:CreateObjectMarkerSpawnRule"
+        },
+        {
+          "line": 349,
+          "text": "MapGenerator:SetCreatureVolumesDistanceFromPlayerSpawn"
+        },
+        {
+          "line": 350,
+          "text": "MapGenerator:SetCreatureVolumesDensity"
+        },
+        {
+          "line": 351,
+          "text": "MapGenerator:ClearCreatureSpawnRules"
+        },
+        {
+          "line": 352,
+          "text": "MapGenerator:CreateCreatureSpawnRule( volume_type ) : CreatureVolume"
+        },
+        {
+          "line": 353,
+          "text": "MapGenerator:ClearAmbientCreatureSpawnRules"
+        },
+        {
+          "line": 354,
+          "text": "MapGenerator:CreateAmbientCreatureSpawnRule( volume_type ) : AmbientCreatureVolume"
+        },
+        {
+          "line": 357,
+          "text": "function mission_generator:PrepareMissionObjects()"
+        },
+        {
+          "line": 361,
+          "text": "--[[ Game: SpawnResourceVolumes ]]"
+        },
+        {
+          "line": 362,
+          "text": "--[[ Game: SpawnMissionObjects ]]"
+        },
+        {
+          "line": 363,
+          "text": "--[[ Game: SpawnCreatureVolumes ]]"
+        },
+        {
+          "line": 370,
+          "text": "function mission_generator:Activated()"
+        }
+      ],
+      "executed": false,
+      "rawBodyPublished": false
+    }
+  },
+  "resourceSpawner": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/spawners/resource_spawner.lua",
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "centralDirectoryIndex0": 43578,
+      "centralDirectoryIndex1": 43579,
+      "uncompressedBytes": 1350,
+      "compressedBytes": 458,
+      "crc32": "18b6b360",
+      "sha256": "baa7aa07f93ca7c9176f725886811056f83ad256364cde9a67d96ff4aa61b5e1"
+    },
+    "projection": {
+      "format": "lua-static-text",
+      "method": {
+        "id": "M-LUA-STATIC-TEXT-v1",
+        "revision": 1,
+        "freeze": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
+      },
+      "lineCount": 45,
+      "functionSpans": [
+        {
+          "name": "resource_spawner:__init",
+          "startLine": 6,
+          "endLine": 9
+        },
+        {
+          "name": "resource_spawner:init",
+          "startLine": 10,
+          "endLine": 45
+        }
+      ],
+      "directRequires": [
+        {
+          "line": 2,
+          "module": "lua/spawners/loot_spawner.lua",
+          "context": "local loot_spawner = require( \"lua/spawners/loot_spawner.lua\")"
+        }
+      ],
+      "selectedEvidence": [
+        {
+          "line": 2,
+          "text": "local loot_spawner = require( \"lua/spawners/loot_spawner.lua\")"
+        },
+        {
+          "line": 4,
+          "text": "class 'resource_spawner' ( loot_spawner )"
+        },
+        {
+          "line": 6,
+          "text": "function resource_spawner:__init()"
+        },
+        {
+          "line": 10,
+          "text": "function resource_spawner:init()"
+        },
+        {
+          "line": 17,
+          "text": "local target_blueprint = \"resources/volume_template_resource\""
+        },
+        {
+          "line": 19,
+          "text": "if self.data:HasInt( \"volume_entity\" ) then"
+        },
+        {
+          "line": 20,
+          "text": "target_entity = self.data:GetInt(\"volume_entity\")"
+        },
+        {
+          "line": 21,
+          "text": "target_blueprint = \"\""
+        },
+        {
+          "line": 24,
+          "text": "local resource_name = self.data:GetString( \"resource\" )"
+        },
+        {
+          "line": 26,
+          "text": "local is_infinite = self.data:GetStringOrDefault( \"is_infinite\", \"0\" )"
+        },
+        {
+          "line": 27,
+          "text": "if is_infinite ~= \"1\" then"
+        },
+        {
+          "line": 28,
+          "text": "local volume_amount_min = math.floor(self.data:GetFloatOrDefault( \"min_resources\", 0.0 ));"
+        },
+        {
+          "line": 29,
+          "text": "local volume_amount_max = math.floor(self.data:GetFloatOrDefault( \"max_resources\", 0.0 ));"
+        },
+        {
+          "line": 31,
+          "text": "ResourceService:SpawnResources( target_entity, target_blueprint, resource_name, volume_amount_min, volume_amount_max )"
+        },
+        {
+          "line": 33,
+          "text": "ResourceService:SpawnResourcesInfinite( target_entity, target_blueprint, resource_name  )"
+        },
+        {
+          "line": 45,
+          "text": "return resource_spawner"
+        }
+      ],
+      "executed": false,
+      "rawBodyPublished": false
+    }
+  },
+  "buildingScript": {
+    "source": {
+      "archive": "packs/00_win_data.zip",
+      "member": "lua/buildings/building.lua",
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "centralDirectoryIndex0": 30884,
+      "centralDirectoryIndex1": 30885,
+      "uncompressedBytes": 744,
+      "compressedBytes": 281,
+      "crc32": "f95edf71",
+      "sha256": "149bd19155f3e99ffdb87df413f17c2f21aab9a552ca92c79fc4def71133e041"
+    },
+    "projection": {
+      "format": "lua-static-text",
+      "method": {
+        "id": "M-LUA-STATIC-TEXT-v1",
+        "revision": 1,
+        "freeze": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
+      },
+      "lineCount": 34,
+      "functionSpans": [
+        {
+          "name": "building:__init",
+          "startLine": 5,
+          "endLine": 8
+        },
+        {
+          "name": "building:init",
+          "startLine": 9,
+          "endLine": 16
+        },
+        {
+          "name": "building:OnAnimationMarker",
+          "startLine": 17,
+          "endLine": 20
+        },
+        {
+          "name": "building:OnAnimationMarkerReached",
+          "startLine": 21,
+          "endLine": 25
+        },
+        {
+          "name": "building:OnDamage",
+          "startLine": 26,
+          "endLine": 28
+        },
+        {
+          "name": "building:OnDamageEvent",
+          "startLine": 29,
+          "endLine": 34
+        }
+      ],
+      "directRequires": [
+        {
+          "line": 1,
+          "module": "lua/buildings/building_base.lua",
+          "context": "local building_base = require(\"lua/buildings/building_base.lua\");"
+        }
+      ],
+      "selectedEvidence": [
+        {
+          "line": 1,
+          "text": "local building_base = require(\"lua/buildings/building_base.lua\");"
+        },
+        {
+          "line": 5,
+          "text": "function building:__init()"
+        },
+        {
+          "line": 9,
+          "text": "function building:init()"
+        },
+        {
+          "line": 11,
+          "text": "self:RegisterHandler( self.entity, \"AnimationMarkerReached\", \"OnAnimationMarkerReached\" )"
+        },
+        {
+          "line": 12,
+          "text": "self:RegisterHandler( self.entity, \"DamageEvent\", \"OnDamageEvent\" )"
+        },
+        {
+          "line": 14,
+          "text": "self.resourceMissing = {}"
+        },
+        {
+          "line": 17,
+          "text": "function building:OnAnimationMarker( markerName )"
+        },
+        {
+          "line": 21,
+          "text": "function building:OnAnimationMarkerReached(evt)"
+        },
+        {
+          "line": 26,
+          "text": "function building:OnDamage( evt )"
+        },
+        {
+          "line": 29,
+          "text": "function building:OnDamageEvent(evt)"
+        }
+      ],
+      "executed": false,
+      "rawBodyPublished": false
+    }
+  },
+  "missionRelevantEvidence": [
+    {
+      "line": 40,
+      "text": "spawn_blueprints = function( object, object_spawns, path )"
+    },
+    {
+      "line": 49,
+      "text": "object.spawn_blueprint = value;"
+    },
+    {
+      "line": 118,
+      "text": "local tile_spawn = MapGenerator:CreateTileSpawnRule(tile_name)"
+    },
+    {
+      "line": 139,
+      "text": "local tile_spawn = MapGenerator:CreateLightMaskMaterialsRule(tile_name)"
+    },
+    {
+      "line": 160,
+      "text": "local tile_spawn = MapGenerator:CreateDestructibleVolumePatternRule(tile_name)"
+    },
+    {
+      "line": 180,
+      "text": "local spawner = MapGenerator:CreateCreatureSpawnRule( volume_type )"
+    },
+    {
+      "line": 188,
+      "text": "local spawner = MapGenerator:CreateAmbientCreatureSpawnRule( volume_type )"
+    },
+    {
+      "line": 205,
+      "text": "resource_volumes   = 10"
+    },
+    {
+      "line": 210,
+      "text": "spawn_blueprints ="
+    },
+    {
+      "line": 214,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_standard\","
+    },
+    {
+      "line": 218,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_advanced\","
+    },
+    {
+      "line": 223,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_superior\","
+    },
+    {
+      "line": 228,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_extreme\","
+    },
+    {
+      "line": 243,
+      "text": "object_spawner = MapGenerator:CreateObjectMarkerSpawnRule()"
+    },
+    {
+      "line": 245,
+      "text": "object_spawner = MapGenerator:CreateObjectGridSpawnRule()"
+    },
+    {
+      "line": 270,
+      "text": "function mission_generator:CreateRandomResourcesSpawnRules( resources )"
+    },
+    {
+      "line": 274,
+      "text": "local spawner = MapGenerator:CreateRandomResourceSpawnRule( spawner_params.resource )"
+    },
+    {
+      "line": 275,
+      "text": "TableToObjectParams( spawner, spawner_params, \"CreateRandomResourcesSpawnRules[\" .. tostring(index) ..\"]\" )"
+    },
+    {
+      "line": 279,
+      "text": "function mission_generator:CreateStartupResourcesSpawnRules( resources )"
+    },
+    {
+      "line": 283,
+      "text": "local spawner = MapGenerator:CreateStartupResourceSpawnRule( spawner_params.resource )"
+    },
+    {
+      "line": 284,
+      "text": "TableToObjectParams( spawner, spawner_params, \"CreateStartupResourcesSpawnRules[\" .. tostring(index) ..\"]\"  )"
+    },
+    {
+      "line": 297,
+      "text": "MapGenerator:SetMapSize( width, height )"
+    },
+    {
+      "line": 298,
+      "text": "MapGenerator:SetMission( mission_name )"
+    },
+    {
+      "line": 299,
+      "text": "MapGenerator:SetBiome( biome_name )"
+    },
+    {
+      "line": 300,
+      "text": "MapGenerator:SetGeneratorSeed( seed )"
+    },
+    {
+      "line": 304,
+      "text": "MapGenerator:SetPlayerDetectorEnabled"
+    },
+    {
+      "line": 305,
+      "text": "MapGenerator:SetNavigationCullingEnabled"
+    },
+    {
+      "line": 308,
+      "text": "function mission_generator:PrepareMapGenerator()"
+    },
+    {
+      "line": 309,
+      "text": "mission_base.PrepareMapGenerator( self )"
+    },
+    {
+      "line": 315,
+      "text": "MapGenerator:ClearTileSpawnRules"
+    },
+    {
+      "line": 316,
+      "text": "MapGenerator:CreateTileSpawnRule( tile_name ) : TileSpawnRule"
+    },
+    {
+      "line": 333,
+      "text": "MapGenerator:SetInitialSpawnPoint"
+    },
+    {
+      "line": 341,
+      "text": "MapGenerator:ClearRandomResourceSpawnRules"
+    },
+    {
+      "line": 342,
+      "text": "MapGenerator:CreateRandomResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+    },
+    {
+      "line": 343,
+      "text": "MapGenerator:SetStartupResourceSpawnDistance( min, max )"
+    },
+    {
+      "line": 344,
+      "text": "MapGenerator:ClearStartupResourceSpawnRules"
+    },
+    {
+      "line": 345,
+      "text": "MapGenerator:CreateStartupResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+    },
+    {
+      "line": 346,
+      "text": "MapGenerator:CreateObjectGridSpawnRule"
+    },
+    {
+      "line": 347,
+      "text": "MapGenerator:ClearObjectSpawnRules"
+    },
+    {
+      "line": 348,
+      "text": "MapGenerator:CreateObjectMarkerSpawnRule"
+    },
+    {
+      "line": 349,
+      "text": "MapGenerator:SetCreatureVolumesDistanceFromPlayerSpawn"
+    },
+    {
+      "line": 350,
+      "text": "MapGenerator:SetCreatureVolumesDensity"
+    },
+    {
+      "line": 351,
+      "text": "MapGenerator:ClearCreatureSpawnRules"
+    },
+    {
+      "line": 352,
+      "text": "MapGenerator:CreateCreatureSpawnRule( volume_type ) : CreatureVolume"
+    },
+    {
+      "line": 353,
+      "text": "MapGenerator:ClearAmbientCreatureSpawnRules"
+    },
+    {
+      "line": 354,
+      "text": "MapGenerator:CreateAmbientCreatureSpawnRule( volume_type ) : AmbientCreatureVolume"
+    }
+  ],
+  "resourceSpawnerRelevantEvidence": [
+    {
+      "line": 17,
+      "text": "local target_blueprint = \"resources/volume_template_resource\""
+    },
+    {
+      "line": 19,
+      "text": "if self.data:HasInt( \"volume_entity\" ) then"
+    },
+    {
+      "line": 20,
+      "text": "target_entity = self.data:GetInt(\"volume_entity\")"
+    },
+    {
+      "line": 21,
+      "text": "target_blueprint = \"\""
+    },
+    {
+      "line": 24,
+      "text": "local resource_name = self.data:GetString( \"resource\" )"
+    },
+    {
+      "line": 26,
+      "text": "local is_infinite = self.data:GetStringOrDefault( \"is_infinite\", \"0\" )"
+    },
+    {
+      "line": 27,
+      "text": "if is_infinite ~= \"1\" then"
+    },
+    {
+      "line": 31,
+      "text": "ResourceService:SpawnResources( target_entity, target_blueprint, resource_name, volume_amount_min, volume_amount_max )"
+    },
+    {
+      "line": 33,
+      "text": "ResourceService:SpawnResourcesInfinite( target_entity, target_blueprint, resource_name  )"
+    }
+  ],
+  "buildingResourceEvidence": [],
+  "magmaSpawnerLiterals": [
+    {
+      "line": 214,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_standard\","
+    },
+    {
+      "line": 218,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_advanced\","
+    },
+    {
+      "line": 223,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_superior\","
+    },
+    {
+      "line": 228,
+      "text": "spawn_blueprint         = \"spawners/magma_spawner_extreme\","
+    }
+  ],
+  "pumpScriptReference": {
+    "archive": "packs/00_win_data.zip",
+    "member": "entities/buildings/resources/liquid_pump.ent",
+    "sha256": "3ab471bf25023f57ecd1546d834282e0fc31b8ae4397ec259107fcec3dfb8226",
+    "field": "script",
+    "line": 88,
+    "value": "lua/buildings/building.lua",
+    "qualification": "reused_prior_exact_projection"
+  },
+  "reusedR25Pump": {
+    "source": "mp_b1_work/return/B_STAGE.json; reused R25-compatible typed pump evidence",
+    "members": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/liquid_pump.ent",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "bytes": 6531,
+        "sha256": "3ab471bf25023f57ecd1546d834282e0fc31b8ae4397ec259107fcec3dfb8226",
+        "lineCount": 351,
+        "structuralParents": [
+          {
+            "type": "EntityBlueprint",
+            "startLine": 1,
+            "endLine": 350,
+            "fields": [
+              {
+                "key": "name",
+                "value": "buildings/resources/liquid_pump",
+                "line": 3,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "liquid_pump",
+                "line": 7,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 14,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 19,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 27,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 41,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 50,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 51,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 52,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 53,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 61,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 62,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 63,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 64,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 65,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 69,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 70,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 79,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "400",
+                "line": 80,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 81,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "BuildingDesc",
+            "startLine": 5,
+            "endLine": 42,
+            "fields": [
+              {
+                "key": "name",
+                "value": "liquid_pump",
+                "line": 7,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 14,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 19,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 27,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 41,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceConverterDesc",
+            "startLine": 44,
+            "endLine": 71,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 50,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 51,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 52,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 53,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 61,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 62,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 63,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 64,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 65,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 69,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 70,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 48,
+            "endLine": 54,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 50,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 51,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 52,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 53,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 59,
+            "endLine": 66,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 61,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 62,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 63,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "100",
+                "line": 64,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 65,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceStorageDesc",
+            "startLine": 73,
+            "endLine": 84,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 79,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "400",
+                "line": 80,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 81,
+                "kind": "direct"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/liquid_pump_lvl_2.ent",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "bytes": 2896,
+        "sha256": "5d2202bf2bd22102f0e5e37b936ac761158287ce3577464cf1d5e73ddeecca10",
+        "lineCount": 159,
+        "structuralParents": [
+          {
+            "type": "EntityBlueprint",
+            "startLine": 1,
+            "endLine": 159,
+            "fields": [
+              {
+                "key": "name",
+                "value": "buildings/resources/liquid_pump_lvl_2",
+                "line": 3,
+                "kind": "direct"
+              },
+              {
+                "key": "base_blueprint",
+                "value": "buildings/resources/liquid_pump",
+                "line": 5,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "liquid_pump_lvl_2",
+                "line": 10,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 17,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 20,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 27,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 35,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 44,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 45,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 47,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 55,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 56,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 59,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 62,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 63,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 72,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "600",
+                "line": 73,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "BuildingDesc",
+            "startLine": 7,
+            "endLine": 36,
+            "fields": [
+              {
+                "key": "name",
+                "value": "liquid_pump_lvl_2",
+                "line": 10,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 17,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 20,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 27,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 35,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceConverterDesc",
+            "startLine": 38,
+            "endLine": 64,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 44,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 45,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 47,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 55,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 56,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 59,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 62,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 63,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 42,
+            "endLine": 48,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 44,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 45,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 47,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 53,
+            "endLine": 60,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 55,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 56,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "150",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 59,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceStorageDesc",
+            "startLine": 66,
+            "endLine": 77,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 72,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "600",
+                "line": 73,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 74,
+                "kind": "direct"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/buildings/resources/liquid_pump_lvl_3.ent",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "bytes": 2909,
+        "sha256": "a9faeb371d36d10d5f8e9f0061623fd50877a51ae281986645915ccb7f09f5ec",
+        "lineCount": 161,
+        "structuralParents": [
+          {
+            "type": "EntityBlueprint",
+            "startLine": 1,
+            "endLine": 161,
+            "fields": [
+              {
+                "key": "name",
+                "value": "buildings/resources/liquid_pump_lvl_3",
+                "line": 3,
+                "kind": "direct"
+              },
+              {
+                "key": "base_blueprint",
+                "value": "buildings/resources/liquid_pump_lvl_2",
+                "line": 5,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "liquid_pump_lvl_3",
+                "line": 10,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 17,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 20,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 28,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 37,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 47,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 48,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 49,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 59,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 60,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 61,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 64,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 65,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 74,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "800",
+                "line": 75,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "BuildingDesc",
+            "startLine": 7,
+            "endLine": 38,
+            "fields": [
+              {
+                "key": "name",
+                "value": "liquid_pump_lvl_3",
+                "line": 10,
+                "kind": "direct"
+              },
+              {
+                "key": "require",
+                "value": "headquarters",
+                "line": 17,
+                "kind": "direct"
+              },
+              {
+                "key": "min_radius",
+                "value": "20",
+                "line": 20,
+                "kind": "direct"
+              },
+              {
+                "key": "name",
+                "value": "default",
+                "line": 28,
+                "kind": "direct"
+              },
+              {
+                "key": "resource_requirement",
+                "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                "line": 37,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceConverterDesc",
+            "startLine": 40,
+            "endLine": 66,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 47,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 48,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 49,
+                "kind": "direct"
+              },
+              {
+                "key": "group",
+                "value": "local",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 59,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 60,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 61,
+                "kind": "direct"
+              },
+              {
+                "key": "priority",
+                "value": "4",
+                "line": 64,
+                "kind": "direct"
+              },
+              {
+                "key": "one_vein_mode",
+                "value": "1",
+                "line": 65,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 44,
+            "endLine": 50,
+            "fields": [
+              {
+                "key": "group",
+                "value": "vein",
+                "line": 46,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 47,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "local",
+                "line": 48,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 49,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "GameplayResource",
+            "startLine": 55,
+            "endLine": 62,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 57,
+                "kind": "direct"
+              },
+              {
+                "key": "specific_group",
+                "value": "vein",
+                "line": 58,
+                "kind": "direct"
+              },
+              {
+                "key": "value",
+                "value": "200",
+                "line": 59,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 60,
+                "kind": "direct"
+              },
+              {
+                "key": "family",
+                "value": "production",
+                "line": 61,
+                "kind": "direct"
+              }
+            ]
+          },
+          {
+            "type": "ResourceStorageDesc",
+            "startLine": 68,
+            "endLine": 79,
+            "fields": [
+              {
+                "key": "group",
+                "value": "local",
+                "line": 74,
+                "kind": "direct"
+              },
+              {
+                "key": "max",
+                "value": "800",
+                "line": 75,
+                "kind": "direct"
+              },
+              {
+                "key": "attachment",
+                "value": "att_out_1",
+                "line": 76,
+                "kind": "direct"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stagedPath": [
+    {
+      "stage": "mission/task selection",
+      "status": "static MapGenerator rule APIs and commented example only"
+    },
+    {
+      "stage": "resource token/definition",
+      "status": "resource_name/resource token literals observed; effective identity UNKNOWN"
+    },
+    {
+      "stage": "volume/template selection",
+      "status": "resource_spawner default target exact"
+    },
+    {
+      "stage": "volume spawning",
+      "status": "finite/infinite ResourceService calls exact"
+    },
+    {
+      "stage": "world resource identity",
+      "status": "UNKNOWN"
+    },
+    {
+      "stage": "Liquid Pump eligibility lookup",
+      "status": "declared tokens only; parser UNKNOWN"
+    },
+    {
+      "stage": "converter input/output",
+      "status": "reused typed declarations only"
+    },
+    {
+      "stage": "local storage",
+      "status": "reused storage declarations only"
+    },
+    {
+      "stage": "player stock/credit",
+      "status": "not evidenced"
+    }
+  ],
+  "qualification": {
+    "resourceDefinitionToVolume": "explicit material/type fields are reported; effective identity mapping remains UNKNOWN",
+    "missionToResourceSpawner": "no direct static edge found",
+    "resourceSpawnerToVolumeTemplate": "exact static default target plus exact native target projection",
+    "pumpSelectionParser": "UNKNOWN at authorized text boundary; building.lua contains no parser/consumer evidence",
+    "randomLiquidPath": "separate native component/blueprint path; no direct selected-source edge to magma/morphium"
+  },
+  "unknowns": [
+    "engine/native resolution of resource_name to resource object is outside accessible static Lua/native text",
+    "resource_requirement parsing and OR/AND semantics are not exposed by building.lua",
+    "one_vein_mode and priority effective selection are not proven",
+    "spawned volume identity, quantity realization, player stock/credit and throughput are not proven",
+    "mission generator MapGenerator rules and resource_spawner ResourceService calls are not proven to be one runtime chain"
+  ]
+}
+
