@@ -1,11 +1,11 @@
 ## Newly authorized fixed handoff — READY_NOT_STARTED (GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1)
 - User direction (2026-12-14): obtain the five exact native Magma/Morphium liquid-resource definitions and trace mission/resource generation plus Liquid Pump resource resolution.
-- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ \`b5b531518a03bd8563967d1a71aac5549dd78ec7\`, blob \`a5a810243e10d6ab99b93b67e450e151f66eae11\`; branch \`handoff/arc-06\`; return path \`handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/return/INDEX.json\`.
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ `b5b531518a03bd8563967d1a71aac5549dd78ec7`, blob `a5a810243e10d6ab99b93b67e450e151f66eae11`; branch `handoff/arc-06`; return path `handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/return/INDEX.json`.
 - Existing Task scope only: V01-03/04/06/07/11. No new Goal/Task/Check/Target/dependency/Version/Review, no formal Check closure or canonical admission.
-- Reuses R25 Liquid Pump declarations, R26 bounded consumer result, and R6 \`resource_spawner.lua\` locator; do not repeat their completed extraction/consumer work.
+- Reuses R25 Liquid Pump declarations, R26 bounded consumer result, and R6 `resource_spawner.lua` locator; do not repeat their completed extraction/consumer work.
 - Exact source boundary: AppID 780310 / BuildID 22623738, source anchor and five archive pins are fixed in REQUEST. Exact basename lookup only; no full archive scan.
 - Public return is projection-only; restricted native bodies and private local paths remain local. Static read-only only; no game/runtime/binary work.
-- Codex state: READY_NOT_STARTED / attempt 0 / no START_ACK. User-triggered only; in Codex use the existing short trigger \`繼續 GGK\`. ChatGPT continues independent analysis from existing evidence and will receive/reconcile the fixed return when available.
+- Codex state: READY_NOT_STARTED / attempt 0 / no START_ACK. User-triggered only; in Codex use the existing short trigger `繼續 GGK`. ChatGPT continues independent analysis from existing evidence and will receive/reconcile the fixed return when available.
 - This handoff does not resume the cancelled nuclear resolver/shard delivery; that cancellation remains in force.
 
 ## Latest returned — candidate complete / CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-DRONE-BASE-HELPER-R1)
