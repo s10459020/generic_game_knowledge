@@ -1,0 +1,37 @@
+{
+  "schema": "GGK/V01/compressed-item-lifecycle-readback/v1",
+  "deliveryId": "GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1",
+  "branch": "handoff/arc-06",
+  "verifiedAt": "2026-12-14T16:02:00+08:00",
+  "status": "PASS",
+  "method": "GitHub fetch_file readback plus local git hash-object Git-blob identity comparison; content lengths and fixed artifact references checked",
+  "remoteIndex": {
+    "path": "handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/return/INDEX.json",
+    "blobSha": "926725f2da4974a1c863a61f5b01054301b4a7e5",
+    "writeCommit": "3f0d42eba8eb551d19f69d19f4294c31f048cb93",
+    "bytes": 5356,
+    "localGitBlobSha": "926725f2da4974a1c863a61f5b01054301b4a7e5",
+    "matches": true
+  },
+  "files": [
+    {"path": "COMPRESSED_ITEM_LIFECYCLE.json", "remoteBlobSha": "ba2cb7f363062182860ebf52b4e5303659712a1f", "localGitBlobSha": "ba2cb7f363062182860ebf52b4e5303659712a1f", "remoteBytes": 5414763, "localBytes": 5414763, "matches": true, "writeCommit": "8ccba00264b179e4bc6bce75871ae8cfb45be9b4"},
+    {"path": "INDEPENDENT_CHECK.json", "remoteBlobSha": "eb927fbe56a822eaa78d90b4504ba9a2d3a8e20f", "localGitBlobSha": "eb927fbe56a822eaa78d90b4504ba9a2d3a8e20f", "remoteBytes": 2541, "localBytes": 2541, "matches": true, "writeCommit": "eff0f98346ae5cdaa1152041b27b3ce0226a6252"},
+    {"path": "EXECUTION.json", "remoteBlobSha": "78f980fd573772d2e48ce313ca1f276e19e1720c", "localGitBlobSha": "78f980fd573772d2e48ce313ca1f276e19e1720c", "remoteBytes": 3018, "localBytes": 3018, "matches": true, "writeCommit": "12ea6efae149d37031101b0e39f880fcf769e700"},
+    {"path": "RAW_RUN.json", "remoteBlobSha": "3482776e5c9e9679387cb4e727dbdefd89ab4579", "localGitBlobSha": "3482776e5c9e9679387cb4e727dbdefd89ab4579", "remoteBytes": 1866, "localBytes": 1866, "matches": true, "writeCommit": "74be3c0a5b873c55f51fbfecec5b89712db38356"},
+    {"path": "COLLABORATION.json", "remoteBlobSha": "9f3ce4b8225695567957481a8cfe90f2dbcf02fc", "localGitBlobSha": "9f3ce4b8225695567957481a8cfe90f2dbcf02fc", "remoteBytes": 764, "localBytes": 764, "matches": true, "writeCommit": "4fc0961c1826c75eef52fa347c1ab341ae3ea909"}
+  ],
+  "independentCheck": {"path": "INDEPENDENT_CHECK.json", "passed": 9, "failed": 0},
+  "readbackChecks": {
+    "fixedFilesFetched": 6,
+    "missingFiles": [],
+    "blobShaMatches": 6,
+    "byteLengthMatches": 6,
+    "indexArtifactReferencesPresent": true,
+    "candidateOnlyPreserved": true
+  },
+  "notes": [
+    "The first small-file write used shell text output and introduced a newline-length discrepancy; all affected files were rewritten from exact local bytes before this readback.",
+    "The original manifest path and independent verifier zero-occurrence comparison defects were repaired and preserved in EXECUTION.json and RAW_RUN.json.",
+    "No raw native/Lua body was uploaded; only metadata, source-line windows, hashes, and bounded projections were returned."
+  ]
+}
