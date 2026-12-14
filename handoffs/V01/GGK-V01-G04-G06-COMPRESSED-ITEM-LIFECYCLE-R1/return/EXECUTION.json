@@ -1,0 +1,104 @@
+{
+  "schema": "GGK/V01/compressed-item-lifecycle-execution/v1",
+  "deliveryId": "GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1",
+  "runId": "compressed-item-lifecycle-r1-20261214-153122+0800",
+  "attempt": 1,
+  "startedAt": "2026-12-14T15:31:22+08:00",
+  "finishedAtLocal": "2026-12-14T15:42:25+0800",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "command": "python compressed_item_work/compressed_item_lifecycle.py",
+  "events": [
+    {
+      "stage": "source_binding",
+      "status": "PASS",
+      "rootExists": true
+    },
+    {
+      "stage": "item_denominator",
+      "status": "PASS",
+      "occurrences": 263,
+      "uniqueArchiveMemberPairs": 263
+    },
+    {
+      "stage": "item_candidate_search",
+      "status": "PASS",
+      "hitCount": 4639,
+      "termCounts": {
+        "InventoryItemDesc": 1108,
+        "base_blueprint": 838,
+        "TypeDesc": 15,
+        "volume": 10,
+        "resource": 2211,
+        "item_bp": 775,
+        "amount": 372
+      }
+    },
+    {
+      "stage": "bounded_lua_logic",
+      "status": "PASS",
+      "luaHitMembers": 82,
+      "logicHits": 539
+    }
+  ],
+  "actualFailures": [
+    {
+      "attempt": 3,
+      "stage": "source_binding",
+      "errorType": "FileNotFoundError",
+      "error": "installation_metadata initially resolved manifest from ROOT.parent instead of ROOT.parents[1]",
+      "repaired": true
+    },
+    {
+      "attempt": 1,
+      "stage": "independent_validation",
+      "errorType": "FileNotFoundError",
+      "error": "verifier initially resolved compressed_item_work twice",
+      "repaired": true
+    },
+    {
+      "attempt": 2,
+      "stage": "independent_validation",
+      "errorType": "AssertionMismatch",
+      "error": "zero-occurrence pack04 key omitted by Counter comparison",
+      "repaired": true
+    }
+  ],
+  "repairs": [
+    {
+      "type": "scope-correction",
+      "description": "Initial successful pass used entities/ as the .logic prefix; rerun widened only to the authorized bounded logic/ denominator and removed generic item token noise from the published hit set."
+    },
+    {
+      "type": "source-binding-path",
+      "description": "Resolved appmanifest from the Steam parent of common rather than from common itself."
+    },
+    {
+      "type": "independent-verifier-path",
+      "description": "Verifier now reads the sibling return directory."
+    },
+    {
+      "type": "independent-verifier-zero-key",
+      "description": "Verifier normalizes zero-occurrence pack keys before comparing per-archive counts."
+    }
+  ],
+  "scope": {
+    "archives": [
+      "packs/00_win_data.zip",
+      "packs/01_win_data.zip",
+      "packs/02_win_data.zip",
+      "packs/03_win_data.zip",
+      "packs/04_win_data.zip"
+    ],
+    "itemPrefix": "entities/items/",
+    "luaPrefixes": [
+      "lua/graph/",
+      "lua/buildings/",
+      "lua/items/"
+    ],
+    "fullArchiveScan": false,
+    "runtime": false,
+    "rawOriginalPublication": false
+  },
+  "elapsedSeconds": 2.351
+}
+
