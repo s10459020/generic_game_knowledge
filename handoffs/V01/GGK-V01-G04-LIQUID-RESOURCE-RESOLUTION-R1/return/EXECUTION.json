@@ -1,0 +1,45 @@
+{
+  "schema": "GGK/V01/liquid-resource-resolution-r1/execution/v1",
+  "status": "PASS",
+  "commands": [
+    "python liquid_resource_work/liquid_resource_resolution.py",
+    "bounded exact member lookup across packs/00..04 for five named definitions",
+    "exact read of direct resource_spawner target volume_template_resource",
+    "static projection of mission_generator.lua, resource_spawner.lua and building.lua",
+    "reuse prior R25 pump and R26 consumer projections"
+  ],
+  "environment": {
+    "platform": "Windows",
+    "authorizedRoot": "<authorized-local-root>",
+    "appId": "780310",
+    "buildId": "22623738"
+  },
+  "results": {
+    "namedDefinitions": 5,
+    "directNativeTarget": 1,
+    "luaMembers": 3,
+    "pumpMembersReused": 3,
+    "checks": 18,
+    "failures": 0,
+    "elapsedSeconds": 3.903891
+  },
+  "errors": [
+    {
+      "attempt": 1,
+      "phase": "independent-check-classification",
+      "outcome": "FAILED",
+      "error": "building.lua resourceMissing state field was included as parser evidence",
+      "repair": "restricted parser-evidence matching to ResourceService/resource_requirement/one_vein_mode/GameplayResource/explicit resource access terms",
+      "rerun": "PASS"
+    }
+  ],
+  "retries": 1,
+  "notCompleted": [
+    "engine/native resolution of resource_name to resource object is outside accessible static Lua/native text",
+    "resource_requirement parsing and OR/AND semantics are not exposed by building.lua",
+    "one_vein_mode and priority effective selection are not proven",
+    "spawned volume identity, quantity realization, player stock/credit and throughput are not proven",
+    "mission generator MapGenerator rules and resource_spawner ResourceService calls are not proven to be one runtime chain"
+  ]
+}
+
