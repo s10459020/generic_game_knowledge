@@ -7,7 +7,7 @@
     "commit": "931808aebf9c34250518499a0854867645734950",
     "blob": "83606f9adf10c783b76152373cfbafaeb61c683f"
   },
-  "status": "RUNNING",
+  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -17,12 +17,13 @@
     "acknowledgedAt": "2026-12-14T15:31:22.017+08:00",
     "timezone": "Asia/Taipei",
     "executionState": "ACKNOWLEDGED",
-    "returnLocator": "handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/return/INDEX.json"
+    "returnLocator": "handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/return/INDEX.json",
+    "remoteStartAckBlob": "234bc4c9101f780be092bd58b8f993a0c8533533"
   },
   "run": {
     "runId": "compressed-item-lifecycle-r1-20261214-153122+0800",
     "attempt": 1,
-    "executionState": "ACKNOWLEDGED"
+    "executionState": "COMPLETED_CANDIDATE"
   },
   "fixedInputs": {
     "appId": "780310",
@@ -33,8 +34,23 @@
     "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
     "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
   },
+  "sourceBinding": {
+    "manifestAppId": "780310",
+    "manifestBuildId": "22623738",
+    "manifestTargetBuildId": "22623738",
+    "manifestStateFlags": "4",
+    "archives": {
+      "packs/00_win_data.zip": {"bytes": 7793598234, "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"},
+      "packs/01_win_data.zip": {"bytes": 2430645, "sha256": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc"},
+      "packs/02_win_data.zip": {"bytes": 23043495, "sha256": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b"},
+      "packs/03_win_data.zip": {"bytes": 365073836, "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"},
+      "packs/04_win_data.zip": {"bytes": 959096, "sha256": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44"}
+    }
+  },
   "scope": {
     "itemDefinitionDenominator": "entities/items/**/*.ent across packs/00..04",
+    "logicDenominator": "logic/**/*.logic across packs/00..04",
+    "relevantLuaDirectories": ["lua/graph/", "lua/buildings/", "lua/items/"],
     "reuseHistoricalItemProjection": true,
     "reuseR9R25R28R29Windows": true,
     "fullArchiveScan": false,
@@ -45,19 +61,41 @@
   },
   "stages": {
     "sourceBinding": "PASS",
-    "itemDenominator": "PENDING",
-    "compressedItemCandidates": "PENDING",
-    "creationAcquisitionEquipTrace": "PENDING",
-    "decompressorBridge": "PENDING",
-    "independentValidation": "PENDING",
+    "itemDenominator": "PASS",
+    "compressedItemCandidates": "PASS_NO_COMPRESSED_RESOURCE_ITEM_BLUEPRINT",
+    "creationAcquisitionEquipTrace": "PASS_BOUNDED_UNKNOWN_CREATION_EDGE",
+    "decompressorBridge": "PASS_OPAQUE_ENGINE_BOUNDARY",
+    "independentValidation": "PASS_9_CHECKS",
     "readback": "PENDING"
   },
-  "results": null,
-  "artifacts": [],
-  "unknowns": [],
+  "results": {
+    "itemOccurrenceCount": 263,
+    "uniqueArchiveMemberPairs": 263,
+    "uniqueMemberPathsAcrossArchives": 236,
+    "perArchiveItemOccurrences": {"packs/00_win_data.zip": 233, "packs/01_win_data.zip": 1, "packs/02_win_data.zip": 17, "packs/03_win_data.zip": 12, "packs/04_win_data.zip": 0},
+    "compressedResourceLiteralInCompleteItemDenominator": false,
+    "exactGraphHelperLogicCallerCount": 539,
+    "liquidDecompressorVariantCount": 3,
+    "replaceProductionByCompressedItemReferences": 3,
+    "replaceProductionByCompressedItemImplementation": "OPAQUE_ENGINE_API",
+    "independentChecks": {"passed": 9, "failed": 0}
+  },
+  "artifacts": [
+    {"path": "COMPRESSED_ITEM_LIFECYCLE.json", "bytes": 5414763, "sha256": "648ac485df118bda3ee71513c527ec2538ef765b0001b5f64f3916f52b1f1ac0"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 2541, "sha256": "54c3ec4ac2df30951a5cb7457b75aca4af36dab8731591bb62cde802e9a2a4aa"},
+    {"path": "EXECUTION.json", "bytes": 3018, "sha256": "8cbf75e54330bae0b28478bdf05aa8ec0035e7784eba96567c00bc7e11e3f04a"},
+    {"path": "RAW_RUN.json", "bytes": 1866, "sha256": "7c50150e10c2651be179747b129239f8a87e266976b8915dd581939d5af4b652"},
+    {"path": "COLLABORATION.json", "bytes": 764, "sha256": "272b3172b340285e2f04e67162374c0b41cb00ce4a91c1d89f8efc1dcc557296"}
+  ],
+  "unknowns": [
+    "No compressed-resource Item Blueprint was found in the complete bounded item denominator; static generator/acquisition edge remains UNKNOWN.",
+    "BuildingService:ReplaceProductionByCompressedItem is observed in three liquid_decompressor.lua variants but its implementation is outside accessible script/native scope.",
+    "No runtime creation, inventory, transfer, equip, loader selection, or actual decompression behavior was observed or inferred.",
+    "No typed source edge proves an Item Blueprint identity equals MOD_1.allow_types=compressed_resource."
+  ],
   "limits": [
     "candidate-only",
-    "no full archive scan outside bounded item member set",
+    "no full archive scan outside bounded item and relevant Lua/logic scopes",
     "no runtime/gameplay or executable inspection",
     "no raw native/Lua body publication",
     "no new Goal/Task/Check/Target/Version/Review",
