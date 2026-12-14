@@ -1,0 +1,1463 @@
+{
+  "schema": "GGK/V01/liquid-resource-resolution-r1/check/v1",
+  "status": "PASS",
+  "method": "independent exact pin/parent/span checks, negative exact lookups, and non-promotion controls",
+  "checkCount": 18,
+  "failureCount": 0,
+  "checks": [
+    {
+      "name": "five_named_native_members_found_once",
+      "pass": true,
+      "evidence": {
+        "entities/resources/resource_magma.ent": 1,
+        "entities/resources/volume_resource_magma.ent": 1,
+        "entities/resources/resource_morphium.ent": 1,
+        "entities/resources/volume_resource_morphium.ent": 1,
+        "entities/resources/volume_random_resources_liquid.ent": 1
+      }
+    },
+    {
+      "name": "five_native_pins_match",
+      "pass": true,
+      "evidence": {
+        "entities/resources/resource_magma.ent": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/resources/resource_magma.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 58851,
+          "centralDirectoryIndex1": 58852,
+          "uncompressedBytes": 470,
+          "compressedBytes": 237,
+          "crc32": "d4ffe4dc",
+          "sha256": "42094b5dca20fa900e7ae857a0b451e719414fc8cb02097efc17350096c60ac4"
+        },
+        "entities/resources/volume_resource_magma.ent": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/resources/volume_resource_magma.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 8249,
+          "centralDirectoryIndex1": 8250,
+          "uncompressedBytes": 1896,
+          "compressedBytes": 502,
+          "crc32": "afa57d79",
+          "sha256": "06da5a8442b177beb6731b9a8396e5f3bf982f445a9cbb0a6b30ae4f5e9a7e0a"
+        },
+        "entities/resources/resource_morphium.ent": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/resources/resource_morphium.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 25673,
+          "centralDirectoryIndex1": 25674,
+          "uncompressedBytes": 341,
+          "compressedBytes": 186,
+          "crc32": "edf28259",
+          "sha256": "3709ccd38bc41f781a978aa18434ef3e1289795000be5ef77e439fca6caefe0d"
+        },
+        "entities/resources/volume_resource_morphium.ent": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/resources/volume_resource_morphium.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 36912,
+          "centralDirectoryIndex1": 36913,
+          "uncompressedBytes": 1537,
+          "compressedBytes": 454,
+          "crc32": "5ca19e31",
+          "sha256": "e6af2297acb02bc28043f1f14ee1b2e7a8d2f4bcd45841e29d3be3b24cb44182"
+        },
+        "entities/resources/volume_random_resources_liquid.ent": {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/resources/volume_random_resources_liquid.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "centralDirectoryIndex0": 20924,
+          "centralDirectoryIndex1": 20925,
+          "uncompressedBytes": 1983,
+          "compressedBytes": 418,
+          "crc32": "baf511ad",
+          "sha256": "323eb0de50497fe49541844987dc2f8a89bd7e44d85a156358c00eef99b9fa4f"
+        }
+      }
+    },
+    {
+      "name": "archive_pin_matches",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "native_projections_balanced_and_spanned",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "magma_morphium_material_links_are_explicit_only",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "resource_volume_tokens_are_preserved",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "random_liquid_native_edges_are_separate",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "resource_spawner_finite_infinite_branch_present",
+      "pass": true,
+      "evidence": [
+        {
+          "line": 17,
+          "text": "local target_blueprint = \"resources/volume_template_resource\""
+        },
+        {
+          "line": 19,
+          "text": "if self.data:HasInt( \"volume_entity\" ) then"
+        },
+        {
+          "line": 20,
+          "text": "target_entity = self.data:GetInt(\"volume_entity\")"
+        },
+        {
+          "line": 21,
+          "text": "target_blueprint = \"\""
+        },
+        {
+          "line": 24,
+          "text": "local resource_name = self.data:GetString( \"resource\" )"
+        },
+        {
+          "line": 26,
+          "text": "local is_infinite = self.data:GetStringOrDefault( \"is_infinite\", \"0\" )"
+        },
+        {
+          "line": 27,
+          "text": "if is_infinite ~= \"1\" then"
+        },
+        {
+          "line": 31,
+          "text": "ResourceService:SpawnResources( target_entity, target_blueprint, resource_name, volume_amount_min, volume_amount_max )"
+        },
+        {
+          "line": 33,
+          "text": "ResourceService:SpawnResourcesInfinite( target_entity, target_blueprint, resource_name  )"
+        }
+      ]
+    },
+    {
+      "name": "resource_spawner_default_target_exactly_resolved",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "mission_generator_has_resource_volume_api_evidence",
+      "pass": true,
+      "evidence": [
+        {
+          "line": 40,
+          "text": "spawn_blueprints = function( object, object_spawns, path )"
+        },
+        {
+          "line": 49,
+          "text": "object.spawn_blueprint = value;"
+        },
+        {
+          "line": 118,
+          "text": "local tile_spawn = MapGenerator:CreateTileSpawnRule(tile_name)"
+        },
+        {
+          "line": 139,
+          "text": "local tile_spawn = MapGenerator:CreateLightMaskMaterialsRule(tile_name)"
+        },
+        {
+          "line": 160,
+          "text": "local tile_spawn = MapGenerator:CreateDestructibleVolumePatternRule(tile_name)"
+        },
+        {
+          "line": 180,
+          "text": "local spawner = MapGenerator:CreateCreatureSpawnRule( volume_type )"
+        },
+        {
+          "line": 188,
+          "text": "local spawner = MapGenerator:CreateAmbientCreatureSpawnRule( volume_type )"
+        },
+        {
+          "line": 205,
+          "text": "resource_volumes   = 10"
+        },
+        {
+          "line": 210,
+          "text": "spawn_blueprints ="
+        },
+        {
+          "line": 214,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_standard\","
+        },
+        {
+          "line": 218,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_advanced\","
+        },
+        {
+          "line": 223,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_superior\","
+        },
+        {
+          "line": 228,
+          "text": "spawn_blueprint         = \"spawners/magma_spawner_extreme\","
+        },
+        {
+          "line": 243,
+          "text": "object_spawner = MapGenerator:CreateObjectMarkerSpawnRule()"
+        },
+        {
+          "line": 245,
+          "text": "object_spawner = MapGenerator:CreateObjectGridSpawnRule()"
+        },
+        {
+          "line": 270,
+          "text": "function mission_generator:CreateRandomResourcesSpawnRules( resources )"
+        },
+        {
+          "line": 274,
+          "text": "local spawner = MapGenerator:CreateRandomResourceSpawnRule( spawner_params.resource )"
+        },
+        {
+          "line": 275,
+          "text": "TableToObjectParams( spawner, spawner_params, \"CreateRandomResourcesSpawnRules[\" .. tostring(index) ..\"]\" )"
+        },
+        {
+          "line": 279,
+          "text": "function mission_generator:CreateStartupResourcesSpawnRules( resources )"
+        },
+        {
+          "line": 283,
+          "text": "local spawner = MapGenerator:CreateStartupResourceSpawnRule( spawner_params.resource )"
+        },
+        {
+          "line": 284,
+          "text": "TableToObjectParams( spawner, spawner_params, \"CreateStartupResourcesSpawnRules[\" .. tostring(index) ..\"]\"  )"
+        },
+        {
+          "line": 297,
+          "text": "MapGenerator:SetMapSize( width, height )"
+        },
+        {
+          "line": 298,
+          "text": "MapGenerator:SetMission( mission_name )"
+        },
+        {
+          "line": 299,
+          "text": "MapGenerator:SetBiome( biome_name )"
+        },
+        {
+          "line": 300,
+          "text": "MapGenerator:SetGeneratorSeed( seed )"
+        },
+        {
+          "line": 304,
+          "text": "MapGenerator:SetPlayerDetectorEnabled"
+        },
+        {
+          "line": 305,
+          "text": "MapGenerator:SetNavigationCullingEnabled"
+        },
+        {
+          "line": 308,
+          "text": "function mission_generator:PrepareMapGenerator()"
+        },
+        {
+          "line": 309,
+          "text": "mission_base.PrepareMapGenerator( self )"
+        },
+        {
+          "line": 315,
+          "text": "MapGenerator:ClearTileSpawnRules"
+        },
+        {
+          "line": 316,
+          "text": "MapGenerator:CreateTileSpawnRule( tile_name ) : TileSpawnRule"
+        },
+        {
+          "line": 333,
+          "text": "MapGenerator:SetInitialSpawnPoint"
+        },
+        {
+          "line": 341,
+          "text": "MapGenerator:ClearRandomResourceSpawnRules"
+        },
+        {
+          "line": 342,
+          "text": "MapGenerator:CreateRandomResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+        },
+        {
+          "line": 343,
+          "text": "MapGenerator:SetStartupResourceSpawnDistance( min, max )"
+        },
+        {
+          "line": 344,
+          "text": "MapGenerator:ClearStartupResourceSpawnRules"
+        },
+        {
+          "line": 345,
+          "text": "MapGenerator:CreateStartupResourceVolumeSpawnRule( resource_type ) : ResourceVolume"
+        },
+        {
+          "line": 346,
+          "text": "MapGenerator:CreateObjectGridSpawnRule"
+        },
+        {
+          "line": 347,
+          "text": "MapGenerator:ClearObjectSpawnRules"
+        },
+        {
+          "line": 348,
+          "text": "MapGenerator:CreateObjectMarkerSpawnRule"
+        },
+        {
+          "line": 349,
+          "text": "MapGenerator:SetCreatureVolumesDistanceFromPlayerSpawn"
+        },
+        {
+          "line": 350,
+          "text": "MapGenerator:SetCreatureVolumesDensity"
+        },
+        {
+          "line": 351,
+          "text": "MapGenerator:ClearCreatureSpawnRules"
+        },
+        {
+          "line": 352,
+          "text": "MapGenerator:CreateCreatureSpawnRule( volume_type ) : CreatureVolume"
+        },
+        {
+          "line": 353,
+          "text": "MapGenerator:ClearAmbientCreatureSpawnRules"
+        },
+        {
+          "line": 354,
+          "text": "MapGenerator:CreateAmbientCreatureSpawnRule( volume_type ) : AmbientCreatureVolume"
+        }
+      ]
+    },
+    {
+      "name": "mission_generator_to_resource_spawner_direct_edge_absent",
+      "pass": true,
+      "evidence": "no direct static edge found in selected mission generator text"
+    },
+    {
+      "name": "building_script_has_no_resource_parser_evidence",
+      "pass": true,
+      "evidence": [
+        {
+          "line": 1,
+          "text": "local building_base = require(\"lua/buildings/building_base.lua\");"
+        },
+        {
+          "line": 5,
+          "text": "function building:__init()"
+        },
+        {
+          "line": 9,
+          "text": "function building:init()"
+        },
+        {
+          "line": 11,
+          "text": "self:RegisterHandler( self.entity, \"AnimationMarkerReached\", \"OnAnimationMarkerReached\" )"
+        },
+        {
+          "line": 12,
+          "text": "self:RegisterHandler( self.entity, \"DamageEvent\", \"OnDamageEvent\" )"
+        },
+        {
+          "line": 14,
+          "text": "self.resourceMissing = {}"
+        },
+        {
+          "line": 17,
+          "text": "function building:OnAnimationMarker( markerName )"
+        },
+        {
+          "line": 21,
+          "text": "function building:OnAnimationMarkerReached(evt)"
+        },
+        {
+          "line": 26,
+          "text": "function building:OnDamage( evt )"
+        },
+        {
+          "line": 29,
+          "text": "function building:OnDamageEvent(evt)"
+        }
+      ]
+    },
+    {
+      "name": "pump_reuse_preserves_three_source_identities",
+      "pass": true,
+      "evidence": [
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/liquid_pump.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "bytes": 6531,
+          "sha256": "3ab471bf25023f57ecd1546d834282e0fc31b8ae4397ec259107fcec3dfb8226",
+          "lineCount": 351,
+          "structuralParents": [
+            {
+              "type": "EntityBlueprint",
+              "startLine": 1,
+              "endLine": 350,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "buildings/resources/liquid_pump",
+                  "line": 3,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "liquid_pump",
+                  "line": 7,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 14,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 19,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 27,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 41,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 50,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 51,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 52,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 53,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 61,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 62,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 63,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 64,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 65,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 69,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 70,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 79,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "400",
+                  "line": 80,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 81,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "BuildingDesc",
+              "startLine": 5,
+              "endLine": 42,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "liquid_pump",
+                  "line": 7,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 14,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 19,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 27,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 41,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceConverterDesc",
+              "startLine": 44,
+              "endLine": 71,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 50,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 51,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 52,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 53,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 61,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 62,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 63,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 64,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 65,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 69,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 70,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 48,
+              "endLine": 54,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 50,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 51,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 52,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 53,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 59,
+              "endLine": 66,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 61,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 62,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 63,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "100",
+                  "line": 64,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 65,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceStorageDesc",
+              "startLine": 73,
+              "endLine": 84,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 79,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "400",
+                  "line": 80,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 81,
+                  "kind": "direct"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/liquid_pump_lvl_2.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "bytes": 2896,
+          "sha256": "5d2202bf2bd22102f0e5e37b936ac761158287ce3577464cf1d5e73ddeecca10",
+          "lineCount": 159,
+          "structuralParents": [
+            {
+              "type": "EntityBlueprint",
+              "startLine": 1,
+              "endLine": 159,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "buildings/resources/liquid_pump_lvl_2",
+                  "line": 3,
+                  "kind": "direct"
+                },
+                {
+                  "key": "base_blueprint",
+                  "value": "buildings/resources/liquid_pump",
+                  "line": 5,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "liquid_pump_lvl_2",
+                  "line": 10,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 17,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 20,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 27,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 35,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 44,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 45,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 47,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 55,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 56,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 59,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 62,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 63,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 72,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "600",
+                  "line": 73,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "BuildingDesc",
+              "startLine": 7,
+              "endLine": 36,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "liquid_pump_lvl_2",
+                  "line": 10,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 17,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 20,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 27,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 35,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceConverterDesc",
+              "startLine": 38,
+              "endLine": 64,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 44,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 45,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 47,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 55,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 56,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 59,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 62,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 63,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 42,
+              "endLine": 48,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 44,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 45,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 47,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 53,
+              "endLine": 60,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 55,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 56,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "150",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 59,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceStorageDesc",
+              "startLine": 66,
+              "endLine": 77,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 72,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "600",
+                  "line": 73,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 74,
+                  "kind": "direct"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "archive": "packs/00_win_data.zip",
+          "member": "entities/buildings/resources/liquid_pump_lvl_3.ent",
+          "occurrence": 1,
+          "occurrenceCount": 1,
+          "bytes": 2909,
+          "sha256": "a9faeb371d36d10d5f8e9f0061623fd50877a51ae281986645915ccb7f09f5ec",
+          "lineCount": 161,
+          "structuralParents": [
+            {
+              "type": "EntityBlueprint",
+              "startLine": 1,
+              "endLine": 161,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "buildings/resources/liquid_pump_lvl_3",
+                  "line": 3,
+                  "kind": "direct"
+                },
+                {
+                  "key": "base_blueprint",
+                  "value": "buildings/resources/liquid_pump_lvl_2",
+                  "line": 5,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "liquid_pump_lvl_3",
+                  "line": 10,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 17,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 20,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 28,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 37,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 47,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 48,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 49,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 59,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 60,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 61,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 64,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 65,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 74,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "800",
+                  "line": 75,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "BuildingDesc",
+              "startLine": 7,
+              "endLine": 38,
+              "fields": [
+                {
+                  "key": "name",
+                  "value": "liquid_pump_lvl_3",
+                  "line": 10,
+                  "kind": "direct"
+                },
+                {
+                  "key": "require",
+                  "value": "headquarters",
+                  "line": 17,
+                  "kind": "direct"
+                },
+                {
+                  "key": "min_radius",
+                  "value": "20",
+                  "line": 20,
+                  "kind": "direct"
+                },
+                {
+                  "key": "name",
+                  "value": "default",
+                  "line": 28,
+                  "kind": "direct"
+                },
+                {
+                  "key": "resource_requirement",
+                  "value": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+                  "line": 37,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceConverterDesc",
+              "startLine": 40,
+              "endLine": 66,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 47,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 48,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 49,
+                  "kind": "direct"
+                },
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 59,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 60,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 61,
+                  "kind": "direct"
+                },
+                {
+                  "key": "priority",
+                  "value": "4",
+                  "line": 64,
+                  "kind": "direct"
+                },
+                {
+                  "key": "one_vein_mode",
+                  "value": "1",
+                  "line": 65,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 44,
+              "endLine": 50,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "vein",
+                  "line": 46,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 47,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "local",
+                  "line": 48,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 49,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "GameplayResource",
+              "startLine": 55,
+              "endLine": 62,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 57,
+                  "kind": "direct"
+                },
+                {
+                  "key": "specific_group",
+                  "value": "vein",
+                  "line": 58,
+                  "kind": "direct"
+                },
+                {
+                  "key": "value",
+                  "value": "200",
+                  "line": 59,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 60,
+                  "kind": "direct"
+                },
+                {
+                  "key": "family",
+                  "value": "production",
+                  "line": 61,
+                  "kind": "direct"
+                }
+              ]
+            },
+            {
+              "type": "ResourceStorageDesc",
+              "startLine": 68,
+              "endLine": 79,
+              "fields": [
+                {
+                  "key": "group",
+                  "value": "local",
+                  "line": 74,
+                  "kind": "direct"
+                },
+                {
+                  "key": "max",
+                  "value": "800",
+                  "line": 75,
+                  "kind": "direct"
+                },
+                {
+                  "key": "attachment",
+                  "value": "att_out_1",
+                  "line": 76,
+                  "kind": "direct"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pump_requirement_tokens_reused_without_semantic_promotion",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "r26_consumer_is_candidate_nonisolated",
+      "pass": true,
+      "evidence": {
+        "schema": "ggk.r26.independent-candidate-consumption.result",
+        "status": "useful_bounded_result_nonisolated",
+        "qualification": "candidate consumption only; no canonical admission and no effective semantics",
+        "counts": {
+          "checks": 34,
+          "selectedRecords": 12,
+          "requirementRecords": 2
+        }
+      }
+    },
+    {
+      "name": "wrong_exact_member_negative",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "wrong_archive_negative",
+      "pass": true,
+      "evidence": true
+    },
+    {
+      "name": "static_only_and_no_raw_body",
+      "pass": true,
+      "evidence": true
+    }
+  ]
+}
+
