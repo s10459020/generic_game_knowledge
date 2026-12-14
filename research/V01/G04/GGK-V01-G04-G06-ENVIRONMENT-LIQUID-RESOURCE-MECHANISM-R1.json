@@ -1,0 +1,673 @@
+{
+  "id": "GGK-V01-G04-G06-ENVIRONMENT-LIQUID-RESOURCE-MECHANISM-R1",
+  "date": "2026-12-14",
+  "status": "BOUNDED_RESEARCH_CANDIDATE_NOT_ADMITTED",
+  "authority": "Research candidate only. No formal Source admission, Game truth promotion, Check closure, or Library authority migration.",
+  "scope": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "archiveFocus": "packs/00_win_data.zip",
+    "comparisonArchive": "packs/03_win_data.zip; retain as a separate archive variant",
+    "priorResearch": "GGK-V01-G04-G06-WORLD-RESOURCE-ORIGIN-MAP-R1",
+    "repository": "s10459020/generic_game_knowledge",
+    "branch": "handoff/arc-06",
+    "sourcePins": {
+      "R25_source": "a6f1178561f1f1e32e066ab3104b83308ed726b2",
+      "R10_windows": "3cb3ed36081f42d4661c88f0dfb9e3260631c9c0",
+      "networkProjection": "a1b7f464f13c7ceab6daa96be24d8519d776213c",
+      "resourceVolumeCandidateProjection": "02e57721302b481464a96187f2f984588f4259f6",
+      "catalogChunks": {
+        "chunk2": "2f45148a3596bbfe7881055bdfaed647796a8937",
+        "chunk5": "e644e92344dbb82c0d5fa16d328f2d65bc7c4e32",
+        "chunk6": "84d324f284bcb6026bf0434eba6ff6bbbe9f3a12",
+        "chunk8": "253eeb3338d95382f0f43341aa37b135fa428de3",
+        "chunk9": "56341eb6b0c06c8dc43359b90db3b6bc9b5535ee",
+        "chunk13": "ed4e7d55e686d0e7452eb96ab2fa12c4dfbe0ab4"
+      }
+    }
+  },
+  "researchQuestion": "How Magma, Morphium and other environmental liquid resources are represented as world sites, generated, extracted, transported and consumed by production facilities.",
+  "findings": {
+    "resourceClasses": {
+      "liquidSiteTokensInPack00": [
+        "water_vein",
+        "sludge_vein",
+        "mud_vein",
+        "magma_vein",
+        "morphium_vein"
+      ],
+      "laterPack03AdditionalSiteToken": [
+        "supercoolant_vein"
+      ],
+      "separateNonLiquidSiteExamples": [
+        "geothermal_vent",
+        "flammable_gas_vent"
+      ],
+      "distinction": "Geothermal and flammable-gas vents are not listed as Liquid Pump site requirements in the inspected pack00 pump declaration. Do not collapse vent extraction and liquid-pool pumping into one mechanism."
+    },
+    "liquidPump": {
+      "role": "Generic vein-to-local liquid extraction candidate",
+      "pack00Levels": [
+        {
+          "level": 1,
+          "member": "entities/buildings/resources/liquid_pump.ent",
+          "sha256": "3ab471bf25023f57ecd1546d834282e0fc31b8ae4397ec259107fcec3dfb8226",
+          "parentRange": [
+            44,
+            84
+          ],
+          "siteRequirementLine": 41,
+          "siteRequirement": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+          "converterInput": {
+            "group": "vein",
+            "value": "100",
+            "specific_group": "local",
+            "family": "production"
+          },
+          "converterOutput": {
+            "group": "local",
+            "specific_group": "vein",
+            "family": "production",
+            "value": "100",
+            "attachment": "att_out_1"
+          },
+          "one_vein_mode": "1",
+          "storageMax": "400"
+        },
+        {
+          "level": 2,
+          "member": "entities/buildings/resources/liquid_pump_lvl_2.ent",
+          "sha256": "5d2202bf2bd22102f0e5e37b936ac761158287ce3577464cf1d5e73ddeecca10",
+          "parentRange": [
+            38,
+            77
+          ],
+          "siteRequirementLine": 35,
+          "siteRequirement": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+          "converterInput": {
+            "group": "vein",
+            "value": "150",
+            "specific_group": "local",
+            "family": "production"
+          },
+          "converterOutput": {
+            "group": "local",
+            "specific_group": "vein",
+            "family": "production",
+            "value": "150",
+            "attachment": "att_out_1"
+          },
+          "one_vein_mode": "1",
+          "storageMax": "600"
+        },
+        {
+          "level": 3,
+          "member": "entities/buildings/resources/liquid_pump_lvl_3.ent",
+          "sha256": "a9faeb371d36d10d5f8e9f0061623fd50877a51ae281986645915ccb7f09f5ec",
+          "parentRange": [
+            40,
+            79
+          ],
+          "siteRequirementLine": 37,
+          "siteRequirement": "water_vein|sludge_vein|mud_vein|magma_vein|morphium_vein",
+          "converterInput": {
+            "group": "vein",
+            "value": "200",
+            "specific_group": "local",
+            "family": "production"
+          },
+          "converterOutput": {
+            "group": "local",
+            "specific_group": "vein",
+            "family": "production",
+            "value": "200",
+            "attachment": "att_out_1"
+          },
+          "one_vein_mode": "1",
+          "storageMax": "800"
+        }
+      ],
+      "basePlacement": {
+        "member": "entities/buildings/resources/liquid_pump.ent",
+        "lines": {
+          "buildingFunctionality": 21,
+          "resourceRequirement": 41,
+          "converter": 44,
+          "storage": 73
+        },
+        "buildingFunctionality": "BUILD_ON_WATER|PIPE_MODE|NO_FOUNDATION"
+      },
+      "interpretation": "The static declaration accepts five liquid vein site tokens and declares a generic vein/local conversion. It is strong evidence that Magma and Morphium use the shared Liquid Pump path, but does not independently prove which site resource is resolved into which concrete local resource at runtime.",
+      "unresolved": [
+        "Meaning and enforcement of one_vein_mode",
+        "Whether resource_requirement alternatives are OR, selector eligibility, or another engine-specific rule",
+        "Concrete site-token-to-local-resource resolution",
+        "Whether converter values are amounts, ticks, rates, or another quantity basis",
+        "Effective depletion, storage and transfer behavior"
+      ]
+    },
+    "powerGeneration": {
+      "source": "networkProjection",
+      "qualification": "Selected-field transcription of a historical parsed projection; not a fresh raw native member read. Exact member identity/hash retained in each row.",
+      "magma": [
+        {
+          "member": "entities/buildings/energy/magma_powerplant.ent",
+          "sha256": "fc0d73f5fe28cbe2e5467a4e44839488b5612d224506f9c01b58433d55732999",
+          "input": {
+            "resource": "magma",
+            "value": "300"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "500"
+          },
+          "storageMax": "500"
+        },
+        {
+          "member": "entities/buildings/energy/magma_powerplant_lvl_2.ent",
+          "sha256": "04ace96196d633042e0f43cb877ccf528caa08e4cc93d3ce403017ccfa6e3024",
+          "input": {
+            "resource": "magma",
+            "value": "300"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "750"
+          },
+          "storageMax": "750"
+        },
+        {
+          "member": "entities/buildings/energy/magma_powerplant_lvl_3.ent",
+          "sha256": "69e38e1bf87f7314b0539ac6327771d6a02d76050e95237806a4638b8786a0a4",
+          "input": {
+            "resource": "magma",
+            "value": "300"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "1000"
+          },
+          "storageMax": "1000"
+        }
+      ],
+      "morphium": [
+        {
+          "member": "entities/buildings/energy/morphium_powerplant.ent",
+          "sha256": "5c3711b7e14d397c34fb9b6147df42d1a97f292e5aacf6e8f7c4cef7fa539532",
+          "input": {
+            "resource": "morphium",
+            "value": "200"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "500"
+          },
+          "storageMax": "500"
+        },
+        {
+          "member": "entities/buildings/energy/morphium_powerplant_lvl_2.ent",
+          "sha256": "8acef1b46df70009b93811e12a9531780a9bbf8d3b7b636d585c51d264054e07",
+          "input": {
+            "resource": "morphium",
+            "value": "200"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "750"
+          },
+          "storageMax": "750"
+        },
+        {
+          "member": "entities/buildings/energy/morphium_powerplant_lvl_3.ent",
+          "sha256": "89a2f4df15f08f22afef798193637bcc951801343f13b9ca428aa32254a944b8",
+          "input": {
+            "resource": "morphium",
+            "value": "200"
+          },
+          "output": {
+            "resource": "energy",
+            "value": "1000"
+          },
+          "storageMax": "1000"
+        }
+      ],
+      "conclusion": "Both liquids are direct power-plant inputs in the selected projection. The declared input tokens are magma and morphium, whereas the Liquid Pump site requirements are magma_vein and morphium_vein. Their exact resolution link remains a static cross-projection relation, not an engine-proven transfer."
+    },
+    "worldGeneration": {
+      "resourceSpawner": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/spawners/resource_spawner.lua",
+        "sha256": "baa7aa07f93ca7c9176f725886811056f83ad256364cde9a67d96ff4aa61b5e1",
+        "lineCount": 45,
+        "observedLines": {
+          "targetBlueprint": [
+            16,
+            17
+          ],
+          "resourceName": [
+            24
+          ],
+          "infiniteFlag": [
+            26
+          ],
+          "maximumAmount": [
+            29
+          ],
+          "finiteSpawnCall": [
+            31
+          ],
+          "infiniteSpawnCall": [
+            33
+          ]
+        },
+        "observedFields": {
+          "targetBlueprint": "resources/volume_template_resource",
+          "resourceName": "self.data:GetString(\"resource\")",
+          "infiniteFlag": "self.data:GetStringOrDefault(\"is_infinite\", \"0\")",
+          "maximumAmount": "self.data:GetFloatOrDefault(\"max_resources\", 0.0)"
+        },
+        "observedCalls": [
+          "ResourceService:SpawnResources(target_entity, target_blueprint, resource_name, volume_amount_min, volume_amount_max)",
+          "ResourceService:SpawnResourcesInfinite(target_entity, target_blueprint, resource_name)"
+        ],
+        "qualification": "Partial saved source windows. The minimum amount assignment, caller binding, mission/map invocation and effective spawn behavior are not present in the returned projection."
+      },
+      "resourceAndVolumePathCandidates": [
+        {
+          "member": "entities/resources/resource_magma.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 470,
+          "centralIndex": 58851,
+          "crc32": "d4ffe4dc",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_magma.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1896,
+          "centralIndex": 8249,
+          "crc32": "afa57d79",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/resource_morphium.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 341,
+          "centralIndex": 25673,
+          "crc32": "edf28259",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_morphium.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1537,
+          "centralIndex": 36912,
+          "crc32": "5ca19e31",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_random_resources_liquid.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1983,
+          "centralIndex": 20924,
+          "crc32": "baf511ad",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_random_geothermal_resources.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 579,
+          "centralIndex": 6947,
+          "crc32": "d6546327",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/resource_geothermal.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1482,
+          "centralIndex": 50642,
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_geothermal.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1071,
+          "centralIndex": 41392,
+          "crc32": "9520bd46",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/resource_mud.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 649,
+          "centralIndex": 16251,
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_mud.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1500,
+          "centralIndex": 17014,
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/resource_sludge.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 744,
+          "centralIndex": 39441,
+          "crc32": "3bedf69e",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_sludge.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1898,
+          "centralIndex": 45386,
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/resource_water.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 530,
+          "centralIndex": 42225,
+          "crc32": "aeaa7a48",
+          "qualification": "catalog path candidate; body not read"
+        },
+        {
+          "member": "entities/resources/volume_resource_water.ent",
+          "archive": "packs/00_win_data.zip",
+          "bytes": 1520,
+          "centralIndex": 18258,
+          "qualification": "catalog path candidate; body not read"
+        }
+      ],
+      "priorVolumeSidecar": {
+        "id": "GGK-MP-B1-WIKI-RESOURCE-R1",
+        "sourceRef": "turn316file0",
+        "observedTypes": [
+          "flammable_gas_vent",
+          "sludge_vein",
+          "water_vein",
+          "mud_vein"
+        ],
+        "interpretation": "The saved R20 volume sidecar covers four volume types and does not include Magma or Morphium. This is a bounded omission in that sidecar, not evidence of global absence."
+      },
+      "missionAndBiomeCandidatePaths": {
+        "pack00": [
+          "lua/missions/campaigns/story/v2/magma/dom_magma_resource_outpost_rules_default.lua",
+          "lua/missions/campaigns/story/v2/magma/dom_magma_resource_outpost_rules_hard.lua",
+          "lua/missions/campaigns/story/v2/magma/dom_magma_resource_outpost_rules_custom.lua",
+          "logic/missions/campaigns/story/magma_find_new_resource.logic",
+          "logic/missions/campaigns/story/magma_find_rare_resource.logic",
+          "missions/campaigns/story/magma_find_new_resource.mission",
+          "missions/campaigns/story/magma_find_rare_resource.mission",
+          "missions/campaigns/story/magma_resource_outpost.mission"
+        ],
+        "pack03Sample": [
+          "lua/missions/campaigns/story/v2/metallic/dom_template_metallic_resource_rules_brutal.lua"
+        ],
+        "qualification": "Catalog candidate paths only; these mission and rule bodies were not acquired. Pack03 sample is not an exhaustive path list."
+      }
+    },
+    "logistics": {
+      "compressor": {
+        "entity": {
+          "member": "entities/buildings/resources/liquid_compressor.ent",
+          "sha256": "35fb375793b7969ddaec9f4ac282d8ed325c4a20de9680ec88c75d2a1b63db94",
+          "lines": [
+            35,
+            68
+          ]
+        },
+        "script": {
+          "member": "lua/buildings/resources/compressor.lua",
+          "sha256": "2bbb88c9f9055c7c562051e14db9b4211f73ab54f42655d62061ea2e03f4b0d5",
+          "lines": [
+            9,
+            10,
+            16,
+            20,
+            21,
+            25,
+            43,
+            44
+          ]
+        },
+        "declaredFlow": "local liquid + energy -> local_compressed",
+        "declaredLevels": [
+          {
+            "level": 1,
+            "liquid": "100",
+            "energy": "500",
+            "compressed": "100"
+          },
+          {
+            "level": 2,
+            "liquid": "150",
+            "energy": "750",
+            "compressed": "150"
+          },
+          {
+            "level": 3,
+            "liquid": "200",
+            "energy": "1000",
+            "compressed": "200"
+          }
+        ],
+        "scriptObservation": "compressor.lua reads ResourceConverterComponent.last_ore_produced into self.resource after building modification; this is not proof of complete compressed-item creation or effective transport."
+      },
+      "decompressor": {
+        "entity": {
+          "member": "entities/buildings/resources/liquid_decompressor.ent",
+          "sha256": "76638da65cccc1263712b3ec47391253850e8aa3b874d5ed08b8bbee4e8affad",
+          "lines": [
+            36,
+            70
+          ]
+        },
+        "script": {
+          "member": "lua/buildings/resources/liquid_decompressor.lua",
+          "sha256": "30c4862f3091481684b66915b51cbe653b14f8e92285056dd72b19f86c4ae1fd",
+          "lines": [
+            19,
+            21,
+            22,
+            41,
+            42,
+            57,
+            58,
+            59,
+            61,
+            62,
+            63,
+            73,
+            74,
+            75,
+            78,
+            79,
+            80,
+            84
+          ]
+        },
+        "declaredFlow": "local_compressed + energy -> local liquid",
+        "declaredLevels": [
+          {
+            "level": 1,
+            "compressed": "100",
+            "energy": "50",
+            "liquid": "100"
+          },
+          {
+            "level": 2,
+            "compressed": "150",
+            "energy": "75",
+            "liquid": "150"
+          },
+          {
+            "level": 3,
+            "compressed": "200",
+            "energy": "100",
+            "liquid": "200"
+          }
+        ],
+        "scriptObservation": "On item equip/unequip, the script refreshes the decompressor; it reads the equipped item's resource name, strips the _compressed suffix and calls BuildingService:ReplaceProductionByCompressedItem. Effective transfer still depends on engine behavior."
+      },
+      "qualification": "Converter values are literal declaration tokens. No time unit, rate, mass/volume basis or effective throughput is established."
+    }
+  },
+  "relatedEnvironmentalLoops": {
+    "swamp": {
+      "nativeProjection": "GGK-MP-B1-WIKI-RESOURCE-R1",
+      "declaredChain": [
+        {
+          "facility": "Bio-Condenser",
+          "site": "mud_vein",
+          "output": "sludge"
+        },
+        {
+          "facility": "Gas Filtering Plant",
+          "input": "sludge",
+          "output": "flammable_gas"
+        },
+        {
+          "facility": "Gas Extractor",
+          "site": "flammable_gas_vent",
+          "output": "flammable_gas"
+        }
+      ],
+      "qualification": "R20 selected-field sidecar; official developer description independently explains mud-pool biomass fermentation to sludge and gas extraction from gas vents. Do not treat mud/sludge pools and gas vents as the same source type."
+    },
+    "geothermal": {
+      "declaredChain": "Geothermal Vent -> Geothermal Power Plant -> Energy + Mud",
+      "qualification": "Existing selected converter projection; Geothermal Vent is not a Liquid Pump site token in the inspected pack00 pump."
+    }
+  },
+  "externalEvidence": [
+    {
+      "source": "EXOR Studios official Steam announcement",
+      "date": "2022-05-30",
+      "url": "https://store.steampowered.com/news/posts/?appids=780310&enddate=1657638483&feed=steam_community_announcements",
+      "claims": [
+        "Morphium is a new liquid resource found only in Metallic Valley",
+        "Liquid Compressor accepts any liquid and allows long-distance transport without pipelines using a Decompressor at the destination"
+      ],
+      "qualification": "Official developer description; not a native member body."
+    },
+    {
+      "source": "EXOR Studios official Steam announcement",
+      "date": "2024-02-29",
+      "url": "https://store.steampowered.com/news/posts/?appids=780310&enddate=1712328999&feed=steam_community_announcements",
+      "claims": [
+        "Magma is associated with the Volcanic Zone",
+        "Morphium is associated with the Metallic Valley",
+        "Mud-pool Bio-Condenser turns swamp biomass into sludge, which can be refined into flammable gas",
+        "Gas Extractor is built on a Flammable Gas Vent"
+      ],
+      "qualification": "Official developer description; biome-level context."
+    },
+    {
+      "source": "EXOR Studios official Steam announcement",
+      "date": "2024-03-15",
+      "url": "https://store.steampowered.com/news/posts/?appids=780310&enddate=1712328999&feed=steam_community_announcements",
+      "claims": [
+        "Floating tower can be placed on liquid pools of any type, explicitly including magma"
+      ],
+      "qualification": "Confirms magma as a surface liquid-pool context; not a pump execution trace."
+    },
+    {
+      "source": "EXOR Studios official Steam announcement",
+      "date": "2019-12-06",
+      "url": "https://store.steampowered.com/oldnews/?appgroupname=The+Riftbreaker&appids=780310&enddate=1577865600&feed=steam_community_announcements",
+      "claims": [
+        "Survival map tiles contain resource spawn points",
+        "Resource types and deposits are randomized subject to min/max and deposit-size constraints",
+        "Starting areas are guaranteed nearby access to necessary resources"
+      ],
+      "qualification": "Historical general Survival map-generation description; do not automatically extend to all campaign mission generators or later builds."
+    }
+  ],
+  "synthesizedModel": [
+    {
+      "step": 1,
+      "role": "Biome/world context",
+      "claim": "Magma and Morphium are biome-associated environmental liquid resources: Volcanic Zone and Metallic Valley respectively.",
+      "evidence": "Official developer descriptions plus separate native resource/volume path candidates.",
+      "status": "SUPPORTED_CONTEXT"
+    },
+    {
+      "step": 2,
+      "role": "World deposit representation",
+      "claim": "Distinct resource and volume entity paths exist for Magma and Morphium in pack00.",
+      "evidence": "Catalog member path/size/central-index candidates.",
+      "status": "PATH_ONLY_BODY_MISSING"
+    },
+    {
+      "step": 3,
+      "role": "World generation",
+      "claim": "A generic resource_spawner can invoke finite or infinite resource spawning through ResourceService and uses a generic volume template by default.",
+      "evidence": "Partial native Lua projection.",
+      "status": "PARTIAL_STATIC_MECHANISM"
+    },
+    {
+      "step": 4,
+      "role": "Site eligibility and extraction",
+      "claim": "Liquid Pump explicitly lists magma_vein and morphium_vein as eligible site tokens and declares generic vein-to-local conversion.",
+      "evidence": "Three pump level projections.",
+      "status": "DECLARED_NOT_EFFECTIVE"
+    },
+    {
+      "step": 5,
+      "role": "Production",
+      "claim": "Magma and Morphium are direct inputs to their respective power plants.",
+      "evidence": "Six selected-field converter rows.",
+      "status": "DECLARED_NOT_EFFECTIVE"
+    },
+    {
+      "step": 6,
+      "role": "Long-distance logistics",
+      "claim": "Liquid can pass from local to local_compressed and back to local through compressor/decompressor declarations; official description says any liquid can be transported between maps without pipes.",
+      "evidence": "Native converter/script projections and official developer description.",
+      "status": "DECLARED_PLUS_OFFICIAL_CONTEXT"
+    }
+  ],
+  "unresolved": {
+    "critical": [
+      "Acquire full native bodies for resource_magma.ent, volume_resource_magma.ent, resource_morphium.ent and volume_resource_morphium.ent.",
+      "Acquire full volume_random_resources_liquid.ent and volume_random_geothermal_resources.ent bodies and identify their exact callers.",
+      "Read magma resource outpost and find-new/find-rare mission/rule bodies; read Metallic Valley resource-rule body and connect it to map tile/mission generation.",
+      "Prove magma_vein -> magma and morphium_vein -> morphium resolution from exact source, not name similarity or converter grouping.",
+      "Establish finite/infinite deposit defaults, min/max assignments, random selection, biome filters and effective availability.",
+      "Establish Liquid Pump site selection, one_vein_mode semantics, depletion and effective extraction/transfer.",
+      "Establish compressor/decompressor item creation, resource identity, cross-map persistence and effective transfer."
+    ],
+    "secondary": [
+      "Compare pack00 and pack03 pump variants without merging them; pack03 adds supercoolant_vein.",
+      "Determine whether resource pool availability differs between Survival, Story Campaign and Open Campaign."
+    ]
+  },
+  "relationToExistingWork": {
+    "priorArtifactCommit": "884581a3810e53aecd03f6e838f5f67f9ab45b7a",
+    "previousResearchContribution": "This artifact extends the prior 14-token source map with the generic liquid-pump site model, Magma/Morphium power consumers, resource-spawner calls, volume-template candidates and liquid compression/decompression.",
+    "R10_SR07": "Remains unresolved. Existing request asks for site/group selection and resolver semantics; current pump declarations add evidence but do not establish engine AND/OR or effective site selection.",
+    "R10_SR19": "Remains unresolved. Existing request concerns exact compressed-item/port and missing script evidence; current saved projections add bounded script relations but do not close the original proof obligations.",
+    "formalStateChanges": [],
+    "noClaimedActions": [
+      "No formal Task/Check status change",
+      "No Codex dispatch",
+      "No original ZIP member byte acquisition",
+      "No Library authority migration",
+      "No Source or Game truth admission"
+    ]
+  },
+  "contribution": "New cross-source integration of biome identity, resource/volume member candidates, resource-spawner code, liquid-pump site declarations, direct Magma/Morphium energy consumers, and liquid compressor/decompressor logistics. No effective game execution is asserted.",
+  "limits": [
+    "Catalog member paths, byte sizes, central indices and CRCs are locator metadata, not body evidence or runtime identity.",
+    "R25/R10 source data are historical bounded projections; no current local native ZIP access was verified.",
+    "The network projection is a selected-field transcription, not raw native bytes.",
+    "Official developer articles provide public game context, not proof of the pinned build's internal implementation.",
+    "Resource token equality, suffix similarity, shared pump eligibility and group names do not by themselves prove a runtime transfer edge.",
+    "Declared values are not rates or physical units without scheduler/time-basis evidence.",
+    "Survival procedural-generation explanation is historical and mode-scoped; no global absence or universal campaign rule is inferred."
+  ],
+  "nextResearch": "Acquire the four Magma/Morphium resource and volume entity bodies plus the random-liquid volume template, then trace the exact mission/biome caller into resource_spawner and the Liquid Pump site resolver. Preserve SR07/SR19 obligations and do not mark them closed from this partial evidence."
+}
