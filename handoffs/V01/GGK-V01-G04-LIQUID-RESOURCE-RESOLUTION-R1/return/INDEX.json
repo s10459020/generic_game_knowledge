@@ -7,7 +7,7 @@
     "commit": "d79b6761ace7308da4a0e0dcddac9a8e8ce28af9",
     "blob": "c488443c82dfc70f5325bc3b5150ecec704ec56f"
   },
-  "status": "RUNNING",
+  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -22,7 +22,7 @@
   "run": {
     "runId": "liquid-resource-resolution-r1-20261214-093406+0800",
     "attempt": 1,
-    "executionState": "ACKNOWLEDGED"
+    "executionState": "COMPLETED_CANDIDATE"
   },
   "fixedInputs": {
     "appId": "780310",
@@ -57,9 +57,60 @@
     "independentValidation": "PENDING",
     "readback": "PENDING"
   },
-  "results": null,
-  "artifacts": [],
-  "unknowns": [],
+  "results": {
+    "namedNativeDefinitions": 5,
+    "directNativeTarget": 1,
+    "luaMembers": 3,
+    "reusedPumpMembers": 3,
+    "independentChecks": 18,
+    "independentFailures": 0,
+    "executionRetries": 1,
+    "methodRegistryModified": false
+  },
+  "artifacts": [
+    {
+      "path": "RESOURCE_DEFINITION_PROJECTION.json",
+      "sha256": "47e9c93f6897bbe4ccfbeea2c2da935b3c9f53621f93daca30e840488bddbb0b",
+      "bytes": 296757
+    },
+    {
+      "path": "GENERATOR_AND_PUMP_TRACE.json",
+      "sha256": "b514517ddd56f03916b6c255aed7fcd6816b3602c0071a2cd0f642ce494ce450",
+      "bytes": 62588
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json",
+      "sha256": "ad46aadd91a4444c9ba1ff1ad87a49d6b809dcd03e83bc82ee5a635caa6e1b5d",
+      "bytes": 43412
+    },
+    {
+      "path": "RAW_RUN.json",
+      "sha256": "f644f547531be914de3ab0639a7719b13c8c988caf623d738e6c7043acb48a83",
+      "bytes": 3682
+    },
+    {
+      "path": "EXECUTION.json",
+      "sha256": "f7c869bd4dd40bcdd567b75ec4a5312a5e4877f9cc0a2ec99fe4dc00e04eef90",
+      "bytes": 1761
+    },
+    {
+      "path": "COLLABORATION.json",
+      "sha256": "29ed2e6f4cd90f588325e0332476b6b89e8a677ee67e5dcfbdd9b73e25304109",
+      "bytes": 1476
+    },
+    {
+      "path": "VERIFY.json",
+      "sha256": "aed6dd6edf9d7df314a67299b03f23601f3b53084a4d21e491a58526030fded4",
+      "bytes": 736
+    }
+  ],
+  "unknowns": [
+    "engine/native resolution of resource_name to resource object is outside accessible static Lua/native text",
+    "resource_requirement parsing and OR/AND semantics are not exposed by building.lua",
+    "one_vein_mode and priority effective selection are not proven",
+    "spawned volume identity, quantity realization, player stock/credit and throughput are not proven",
+    "mission generator MapGenerator rules and resource_spawner ResourceService calls are not proven to be one runtime chain"
+  ],
   "limits": [
     "candidate-only",
     "no unrestricted engine search",
@@ -70,4 +121,3 @@
     "no formal Check closure or canonical adoption"
   ]
 }
-
