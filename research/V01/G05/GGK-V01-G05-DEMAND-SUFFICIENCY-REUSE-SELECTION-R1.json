@@ -1,0 +1,1584 @@
+{
+  "id": "GGK-V01-G05-DEMAND-SUFFICIENCY-REUSE-SELECTION-R1",
+  "date": "2026-12-14",
+  "status": "BOUNDED_RESEARCH_CANDIDATE_NOT_ADMITTED",
+  "scope": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "sourceProjection": "19e837e2674cc1231d5fcb70c02ff4519da32885",
+    "priorKnowledge": "9f8b783a1c62fa8336d531f9f3c0a20a3f3119b8",
+    "qualification": "existing static projection/derivative, specified occurrences only"
+  },
+  "selection": {
+    "policy": "Match demand scope, role, required fields, provenance, unknown tolerance and fixed revision. Separate method qualification from knowledge sufficiency; compare actual available route payload and operation counts, do not require knowledge reuse when source is already needed. Unknown total costs remain unknown.",
+    "caseA": "Known-only route consumed one fixed prior knowledge blob in a dedicated query; no source projection fetch in that query. Direct-source comparison performed separately for validation; exploration and validation excluded from per-query payload, not from actual whole investigation.",
+    "caseB": "Melee derivative lacks projectile mechanics; broader prior unit profile has some projectile facts but not the required parameter set. Source needed; use existing typed role/candidate comparison method with raw projection, no requirement to load entire prior profile or melee derivative as part of B query. Method available from preceding research context; method acquisition and authoring cost unmeasured."
+  },
+  "caseA": {
+    "demand": "Compare Ultra with normal melee health, damage and timing, preserving two occurrences per variant",
+    "results": [
+      {
+        "name": "Bomogan",
+        "occurrences": [
+          {
+            "source": {
+              "id": "bomogan-p00",
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/units/ground/bomogan.ent",
+              "occurrence": 1,
+              "sha256": "b9389cb08ce1fbd42d546fafaaf38a1199bb3485c8be54b6a5b3c45027f5da6a"
+            },
+            "fields": {
+              "max_health": {
+                "observation": {
+                  "value": "250",
+                  "tokens": [
+                    "\"250\""
+                  ],
+                  "line": 51,
+                  "blockId": 6,
+                  "selector": "/occurrences/0/fields/26"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/max_health"
+              },
+              "melee_value": {
+                "observation": {
+                  "value": "25.0",
+                  "tokens": [
+                    "\"25.0\""
+                  ],
+                  "line": 161,
+                  "blockId": 27,
+                  "selector": "/occurrences/0/fields/66"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/melee_value"
+              },
+              "melee_type": {
+                "observation": {
+                  "value": "physical",
+                  "tokens": [
+                    "\"physical\""
+                  ],
+                  "line": 162,
+                  "blockId": 27,
+                  "selector": "/occurrences/0/fields/67"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/melee_type"
+              },
+              "start": {
+                "observation": {
+                  "value": "0.55",
+                  "tokens": [
+                    "\"0.55\""
+                  ],
+                  "line": 133,
+                  "blockId": 21,
+                  "selector": "/occurrences/0/fields/56"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/start"
+              },
+              "end": {
+                "observation": {
+                  "value": "0.80",
+                  "tokens": [
+                    "\"0.80\""
+                  ],
+                  "line": 134,
+                  "blockId": 21,
+                  "selector": "/occurrences/0/fields/57"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/end"
+              },
+              "duration": {
+                "observation": {
+                  "value": "1.33",
+                  "tokens": [
+                    "\"1.33\""
+                  ],
+                  "line": 135,
+                  "blockId": 21,
+                  "selector": "/occurrences/0/fields/58"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/duration"
+              },
+              "melee_name": {
+                "observation": {
+                  "value": "attack_1",
+                  "tokens": [
+                    "\"attack_1\""
+                  ],
+                  "line": 129,
+                  "blockId": 21,
+                  "selector": "/occurrences/0/fields/52"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/melee_name"
+              },
+              "damage_name": {
+                "observation": {
+                  "value": "close_attack",
+                  "tokens": [
+                    "\"close_attack\""
+                  ],
+                  "line": 143,
+                  "blockId": 23,
+                  "selector": "/occurrences/0/fields/59"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/0/fields/damage_name"
+              }
+            }
+          },
+          {
+            "source": {
+              "id": "bomogan-p03",
+              "archive": "packs/03_win_data.zip",
+              "member": "entities/units/ground/bomogan.ent",
+              "occurrence": 1,
+              "sha256": "006a6a78c3a61091d527facbc4ee271c9dd4439fa0132bf805870ccff6568614"
+            },
+            "fields": {
+              "max_health": {
+                "observation": {
+                  "value": "250",
+                  "tokens": [
+                    "\"250\""
+                  ],
+                  "line": 51,
+                  "blockId": 6,
+                  "selector": "/occurrences/1/fields/26"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/max_health"
+              },
+              "melee_value": {
+                "observation": {
+                  "value": "25.0",
+                  "tokens": [
+                    "\"25.0\""
+                  ],
+                  "line": 161,
+                  "blockId": 27,
+                  "selector": "/occurrences/1/fields/66"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/melee_value"
+              },
+              "melee_type": {
+                "observation": {
+                  "value": "physical",
+                  "tokens": [
+                    "\"physical\""
+                  ],
+                  "line": 162,
+                  "blockId": 27,
+                  "selector": "/occurrences/1/fields/67"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/melee_type"
+              },
+              "start": {
+                "observation": {
+                  "value": "0.55",
+                  "tokens": [
+                    "\"0.55\""
+                  ],
+                  "line": 133,
+                  "blockId": 21,
+                  "selector": "/occurrences/1/fields/56"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/start"
+              },
+              "end": {
+                "observation": {
+                  "value": "0.80",
+                  "tokens": [
+                    "\"0.80\""
+                  ],
+                  "line": 134,
+                  "blockId": 21,
+                  "selector": "/occurrences/1/fields/57"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/end"
+              },
+              "duration": {
+                "observation": {
+                  "value": "1.33",
+                  "tokens": [
+                    "\"1.33\""
+                  ],
+                  "line": 135,
+                  "blockId": 21,
+                  "selector": "/occurrences/1/fields/58"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/duration"
+              },
+              "melee_name": {
+                "observation": {
+                  "value": "attack_1",
+                  "tokens": [
+                    "\"attack_1\""
+                  ],
+                  "line": 129,
+                  "blockId": 21,
+                  "selector": "/occurrences/1/fields/52"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/melee_name"
+              },
+              "damage_name": {
+                "observation": {
+                  "value": "close_attack",
+                  "tokens": [
+                    "\"close_attack\""
+                  ],
+                  "line": 143,
+                  "blockId": 23,
+                  "selector": "/occurrences/1/fields/59"
+                },
+                "priorSelector": "/results/Bomogan/occurrences/1/fields/damage_name"
+              }
+            }
+          }
+        ],
+        "common": {
+          "max_health": "250",
+          "melee_value": "25.0",
+          "melee_type": "physical",
+          "start": "0.55",
+          "end": "0.80",
+          "duration": "1.33",
+          "melee_name": "attack_1",
+          "damage_name": "close_attack"
+        }
+      },
+      {
+        "name": "Bomogan Ultra",
+        "occurrences": [
+          {
+            "source": {
+              "id": "bomogan-ultra-p00",
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/units/ground/bomogan_ultra.ent",
+              "occurrence": 1,
+              "sha256": "d8d903a32b2d46cc38452d561ef4676a2d7135f899a4899b2b45c8e4daf54e3f"
+            },
+            "fields": {
+              "max_health": {
+                "observation": {
+                  "value": "400",
+                  "tokens": [
+                    "\"400\""
+                  ],
+                  "line": 167,
+                  "blockId": 27,
+                  "selector": "/occurrences/2/fields/68"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/max_health"
+              },
+              "melee_value": {
+                "observation": {
+                  "value": "45",
+                  "tokens": [
+                    "\"45\""
+                  ],
+                  "line": 283,
+                  "blockId": 49,
+                  "selector": "/occurrences/2/fields/110"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/melee_value"
+              },
+              "melee_type": {
+                "observation": {
+                  "value": "physical",
+                  "tokens": [
+                    "\"physical\""
+                  ],
+                  "line": 284,
+                  "blockId": 49,
+                  "selector": "/occurrences/2/fields/111"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/melee_type"
+              },
+              "start": {
+                "observation": {
+                  "value": "0.55",
+                  "tokens": [
+                    "\"0.55\""
+                  ],
+                  "line": 255,
+                  "blockId": 43,
+                  "selector": "/occurrences/2/fields/100"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/start"
+              },
+              "end": {
+                "observation": {
+                  "value": "0.80",
+                  "tokens": [
+                    "\"0.80\""
+                  ],
+                  "line": 256,
+                  "blockId": 43,
+                  "selector": "/occurrences/2/fields/101"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/end"
+              },
+              "duration": {
+                "observation": {
+                  "value": "1.33",
+                  "tokens": [
+                    "\"1.33\""
+                  ],
+                  "line": 257,
+                  "blockId": 43,
+                  "selector": "/occurrences/2/fields/102"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/duration"
+              },
+              "melee_name": {
+                "observation": {
+                  "value": "attack_1",
+                  "tokens": [
+                    "\"attack_1\""
+                  ],
+                  "line": 251,
+                  "blockId": 43,
+                  "selector": "/occurrences/2/fields/96"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/melee_name"
+              },
+              "damage_name": {
+                "observation": {
+                  "value": "close_attack",
+                  "tokens": [
+                    "\"close_attack\""
+                  ],
+                  "line": 265,
+                  "blockId": 45,
+                  "selector": "/occurrences/2/fields/103"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/0/fields/damage_name"
+              }
+            }
+          },
+          {
+            "source": {
+              "id": "bomogan-ultra-p03",
+              "archive": "packs/03_win_data.zip",
+              "member": "entities/units/ground/bomogan_ultra.ent",
+              "occurrence": 1,
+              "sha256": "0a149f981a503c5927560175ee469f56cacac11568684f84964ee5be34b31ad7"
+            },
+            "fields": {
+              "max_health": {
+                "observation": {
+                  "value": "400",
+                  "tokens": [
+                    "\"400\""
+                  ],
+                  "line": 167,
+                  "blockId": 27,
+                  "selector": "/occurrences/3/fields/68"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/max_health"
+              },
+              "melee_value": {
+                "observation": {
+                  "value": "45",
+                  "tokens": [
+                    "\"45\""
+                  ],
+                  "line": 283,
+                  "blockId": 49,
+                  "selector": "/occurrences/3/fields/110"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/melee_value"
+              },
+              "melee_type": {
+                "observation": {
+                  "value": "physical",
+                  "tokens": [
+                    "\"physical\""
+                  ],
+                  "line": 284,
+                  "blockId": 49,
+                  "selector": "/occurrences/3/fields/111"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/melee_type"
+              },
+              "start": {
+                "observation": {
+                  "value": "0.55",
+                  "tokens": [
+                    "\"0.55\""
+                  ],
+                  "line": 255,
+                  "blockId": 43,
+                  "selector": "/occurrences/3/fields/100"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/start"
+              },
+              "end": {
+                "observation": {
+                  "value": "0.80",
+                  "tokens": [
+                    "\"0.80\""
+                  ],
+                  "line": 256,
+                  "blockId": 43,
+                  "selector": "/occurrences/3/fields/101"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/end"
+              },
+              "duration": {
+                "observation": {
+                  "value": "1.33",
+                  "tokens": [
+                    "\"1.33\""
+                  ],
+                  "line": 257,
+                  "blockId": 43,
+                  "selector": "/occurrences/3/fields/102"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/duration"
+              },
+              "melee_name": {
+                "observation": {
+                  "value": "attack_1",
+                  "tokens": [
+                    "\"attack_1\""
+                  ],
+                  "line": 251,
+                  "blockId": 43,
+                  "selector": "/occurrences/3/fields/96"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/melee_name"
+              },
+              "damage_name": {
+                "observation": {
+                  "value": "close_attack",
+                  "tokens": [
+                    "\"close_attack\""
+                  ],
+                  "line": 265,
+                  "blockId": 45,
+                  "selector": "/occurrences/3/fields/103"
+                },
+                "priorSelector": "/results/Bomogan Ultra/occurrences/1/fields/damage_name"
+              }
+            }
+          }
+        ],
+        "common": {
+          "max_health": "400",
+          "melee_value": "45",
+          "melee_type": "physical",
+          "start": "0.55",
+          "end": "0.80",
+          "duration": "1.33",
+          "melee_name": "attack_1",
+          "damage_name": "close_attack"
+        }
+      }
+    ],
+    "derived": {
+      "healthRatio": 1.6,
+      "damageRatio": 1.8,
+      "timingEqual": true
+    },
+    "quality": {
+      "exactEvidenceMatches": 32,
+      "required": 32,
+      "comparison": "raw direct source query vs persisted derivative, exact tokens, line, block and selector"
+    },
+    "directQueryWork": {
+      "fieldVisits": 784,
+      "parentSteps": 98
+    },
+    "knownQuery": {
+      "sourceProjectionFetches": 0,
+      "knowledgeBlobFetches": 1,
+      "observationsConsumed": 32
+    }
+  },
+  "caseB": {
+    "demand": "Resolve static artillery reference to named projectile and compare declared damage, collision and flight parameters across the two unit variants and their two occurrences.",
+    "results": [
+      {
+        "name": "Bomogan",
+        "occurrences": [
+          {
+            "source": {
+              "id": "bomogan-p00",
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/units/ground/bomogan.ent",
+              "occurrence": 1,
+              "sha256": "b9389cb08ce1fbd42d546fafaaf38a1199bb3485c8be54b6a5b3c45027f5da6a"
+            },
+            "fields": {
+              "projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_projectile",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_projectile\""
+                    ],
+                    "line": 23,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/14"
+                  }
+                ]
+              },
+              "fake_projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_fake_projectile",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_fake_projectile\""
+                    ],
+                    "line": 24,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/15"
+                  }
+                ]
+              },
+              "range_attack_cooldown": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 5.0",
+                    "tokens": [
+                      "float:",
+                      "\"5.0\""
+                    ],
+                    "line": 26,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/17"
+                  }
+                ]
+              },
+              "range_attack_prepare_min_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 0.0",
+                    "tokens": [
+                      "float:",
+                      "\"0.0\""
+                    ],
+                    "line": 27,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/18"
+                  }
+                ]
+              },
+              "range_attack_prepare_max_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 1.5",
+                    "tokens": [
+                      "float:",
+                      "\"1.5\""
+                    ],
+                    "line": 28,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/19"
+                  }
+                ]
+              },
+              "artillery_projectile_grow_speed": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 4.5",
+                    "tokens": [
+                      "float:",
+                      "\"4.5\""
+                    ],
+                    "line": 25,
+                    "blockId": 2,
+                    "selector": "/occurrences/0/fields/16"
+                  }
+                ]
+              },
+              "collision_3d": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small",
+                    "tokens": [
+                      "\"world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small\""
+                    ],
+                    "line": 249,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/90"
+                  }
+                ]
+              },
+              "friendly_fire": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "pass",
+                    "tokens": [
+                      "\"pass\""
+                    ],
+                    "line": 255,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/96"
+                  }
+                ]
+              },
+              "delay_update_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "0.3",
+                    "tokens": [
+                      "\"0.3\""
+                    ],
+                    "line": 251,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/92"
+                  }
+                ]
+              },
+              "diameter": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "1.0",
+                    "tokens": [
+                      "\"1.0\""
+                    ],
+                    "line": 252,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/93"
+                  }
+                ]
+              },
+              "artillery_gravity_factor": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "4",
+                    "tokens": [
+                      "\"4\""
+                    ],
+                    "line": 256,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/97"
+                  }
+                ]
+              },
+              "artillery_min_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 257,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/98"
+                  }
+                ]
+              },
+              "artillery_max_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 258,
+                    "blockId": 42,
+                    "selector": "/occurrences/0/fields/99"
+                  }
+                ]
+              },
+              "damage_value": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "40",
+                    "tokens": [
+                      "\"40\""
+                    ],
+                    "line": 268,
+                    "blockId": 45,
+                    "selector": "/occurrences/0/fields/101"
+                  }
+                ]
+              },
+              "damage_type": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "acid",
+                    "tokens": [
+                      "\"acid\""
+                    ],
+                    "line": 269,
+                    "blockId": 45,
+                    "selector": "/occurrences/0/fields/102"
+                  }
+                ]
+              }
+            },
+            "links": {
+              "projectileReferenceMatchesNamedOwner": true,
+              "damageValueAndTypeSameBlock": true
+            }
+          },
+          {
+            "source": {
+              "id": "bomogan-p03",
+              "archive": "packs/03_win_data.zip",
+              "member": "entities/units/ground/bomogan.ent",
+              "occurrence": 1,
+              "sha256": "006a6a78c3a61091d527facbc4ee271c9dd4439fa0132bf805870ccff6568614"
+            },
+            "fields": {
+              "projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_projectile",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_projectile\""
+                    ],
+                    "line": 23,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/14"
+                  }
+                ]
+              },
+              "fake_projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_fake_projectile",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_fake_projectile\""
+                    ],
+                    "line": 24,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/15"
+                  }
+                ]
+              },
+              "range_attack_cooldown": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 5.0",
+                    "tokens": [
+                      "float:",
+                      "\"5.0\""
+                    ],
+                    "line": 26,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/17"
+                  }
+                ]
+              },
+              "range_attack_prepare_min_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 0.0",
+                    "tokens": [
+                      "float:",
+                      "\"0.0\""
+                    ],
+                    "line": 27,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/18"
+                  }
+                ]
+              },
+              "range_attack_prepare_max_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 1.5",
+                    "tokens": [
+                      "float:",
+                      "\"1.5\""
+                    ],
+                    "line": 28,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/19"
+                  }
+                ]
+              },
+              "artillery_projectile_grow_speed": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 4.5",
+                    "tokens": [
+                      "float:",
+                      "\"4.5\""
+                    ],
+                    "line": 25,
+                    "blockId": 2,
+                    "selector": "/occurrences/1/fields/16"
+                  }
+                ]
+              },
+              "collision_3d": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small",
+                    "tokens": [
+                      "\"world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small\""
+                    ],
+                    "line": 249,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/90"
+                  }
+                ]
+              },
+              "friendly_fire": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "pass",
+                    "tokens": [
+                      "\"pass\""
+                    ],
+                    "line": 255,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/96"
+                  }
+                ]
+              },
+              "delay_update_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "0.3",
+                    "tokens": [
+                      "\"0.3\""
+                    ],
+                    "line": 251,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/92"
+                  }
+                ]
+              },
+              "diameter": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "1.0",
+                    "tokens": [
+                      "\"1.0\""
+                    ],
+                    "line": 252,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/93"
+                  }
+                ]
+              },
+              "artillery_gravity_factor": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "4",
+                    "tokens": [
+                      "\"4\""
+                    ],
+                    "line": 256,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/97"
+                  }
+                ]
+              },
+              "artillery_min_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 257,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/98"
+                  }
+                ]
+              },
+              "artillery_max_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 258,
+                    "blockId": 42,
+                    "selector": "/occurrences/1/fields/99"
+                  }
+                ]
+              },
+              "damage_value": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "40",
+                    "tokens": [
+                      "\"40\""
+                    ],
+                    "line": 268,
+                    "blockId": 45,
+                    "selector": "/occurrences/1/fields/101"
+                  }
+                ]
+              },
+              "damage_type": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "acid",
+                    "tokens": [
+                      "\"acid\""
+                    ],
+                    "line": 269,
+                    "blockId": 45,
+                    "selector": "/occurrences/1/fields/102"
+                  }
+                ]
+              }
+            },
+            "links": {
+              "projectileReferenceMatchesNamedOwner": true,
+              "damageValueAndTypeSameBlock": true
+            }
+          }
+        ],
+        "common": {
+          "projectile_ref": {
+            "state": "COMMON_DECLARATION",
+            "value": " units/ground/bomogan/artillery_projectile"
+          },
+          "fake_projectile_ref": {
+            "state": "COMMON_DECLARATION",
+            "value": " units/ground/bomogan/artillery_fake_projectile"
+          },
+          "range_attack_cooldown": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 5.0"
+          },
+          "range_attack_prepare_min_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 0.0"
+          },
+          "range_attack_prepare_max_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 1.5"
+          },
+          "artillery_projectile_grow_speed": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 4.5"
+          },
+          "collision_3d": {
+            "state": "COMMON_DECLARATION",
+            "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small"
+          },
+          "friendly_fire": {
+            "state": "COMMON_DECLARATION",
+            "value": "pass"
+          },
+          "delay_update_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "0.3"
+          },
+          "diameter": {
+            "state": "COMMON_DECLARATION",
+            "value": "1.0"
+          },
+          "artillery_gravity_factor": {
+            "state": "COMMON_DECLARATION",
+            "value": "4"
+          },
+          "artillery_min_angle": {
+            "state": "COMMON_DECLARATION",
+            "value": "45"
+          },
+          "artillery_max_angle": {
+            "state": "COMMON_DECLARATION",
+            "value": "45"
+          },
+          "damage_value": {
+            "state": "COMMON_DECLARATION",
+            "value": "40"
+          },
+          "damage_type": {
+            "state": "COMMON_DECLARATION",
+            "value": "acid"
+          }
+        }
+      },
+      {
+        "name": "Bomogan Ultra",
+        "occurrences": [
+          {
+            "source": {
+              "id": "bomogan-ultra-p00",
+              "archive": "packs/00_win_data.zip",
+              "member": "entities/units/ground/bomogan_ultra.ent",
+              "occurrence": 1,
+              "sha256": "d8d903a32b2d46cc38452d561ef4676a2d7135f899a4899b2b45c8e4daf54e3f"
+            },
+            "fields": {
+              "projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_projectile_ultra",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_projectile_ultra\""
+                    ],
+                    "line": 144,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/57"
+                  }
+                ]
+              },
+              "fake_projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_fake_projectile_ultra",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_fake_projectile_ultra\""
+                    ],
+                    "line": 145,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/58"
+                  }
+                ]
+              },
+              "range_attack_cooldown": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 5.0",
+                    "tokens": [
+                      "float:",
+                      "\"5.0\""
+                    ],
+                    "line": 147,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/60"
+                  }
+                ]
+              },
+              "range_attack_prepare_min_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 0.0",
+                    "tokens": [
+                      "float:",
+                      "\"0.0\""
+                    ],
+                    "line": 148,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/61"
+                  }
+                ]
+              },
+              "range_attack_prepare_max_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 1.5",
+                    "tokens": [
+                      "float:",
+                      "\"1.5\""
+                    ],
+                    "line": 149,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/62"
+                  }
+                ]
+              },
+              "artillery_projectile_grow_speed": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 4.5",
+                    "tokens": [
+                      "float:",
+                      "\"4.5\""
+                    ],
+                    "line": 146,
+                    "blockId": 24,
+                    "selector": "/occurrences/2/fields/59"
+                  }
+                ]
+              },
+              "collision_3d": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small",
+                    "tokens": [
+                      "\"world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small\""
+                    ],
+                    "line": 69,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/20"
+                  }
+                ]
+              },
+              "friendly_fire": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "pass",
+                    "tokens": [
+                      "\"pass\""
+                    ],
+                    "line": 75,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/26"
+                  }
+                ]
+              },
+              "delay_update_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "0.3",
+                    "tokens": [
+                      "\"0.3\""
+                    ],
+                    "line": 71,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/22"
+                  }
+                ]
+              },
+              "diameter": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "1.0",
+                    "tokens": [
+                      "\"1.0\""
+                    ],
+                    "line": 72,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/23"
+                  }
+                ]
+              },
+              "artillery_gravity_factor": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "4",
+                    "tokens": [
+                      "\"4\""
+                    ],
+                    "line": 76,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/27"
+                  }
+                ]
+              },
+              "artillery_min_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 77,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/28"
+                  }
+                ]
+              },
+              "artillery_max_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 78,
+                    "blockId": 13,
+                    "selector": "/occurrences/2/fields/29"
+                  }
+                ]
+              },
+              "damage_value": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "70",
+                    "tokens": [
+                      "\"70\""
+                    ],
+                    "line": 88,
+                    "blockId": 16,
+                    "selector": "/occurrences/2/fields/31"
+                  }
+                ]
+              },
+              "damage_type": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "acid",
+                    "tokens": [
+                      "\"acid\""
+                    ],
+                    "line": 89,
+                    "blockId": 16,
+                    "selector": "/occurrences/2/fields/32"
+                  }
+                ]
+              }
+            },
+            "links": {
+              "projectileReferenceMatchesNamedOwner": true,
+              "damageValueAndTypeSameBlock": true
+            }
+          },
+          {
+            "source": {
+              "id": "bomogan-ultra-p03",
+              "archive": "packs/03_win_data.zip",
+              "member": "entities/units/ground/bomogan_ultra.ent",
+              "occurrence": 1,
+              "sha256": "0a149f981a503c5927560175ee469f56cacac11568684f84964ee5be34b31ad7"
+            },
+            "fields": {
+              "projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_projectile_ultra",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_projectile_ultra\""
+                    ],
+                    "line": 144,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/57"
+                  }
+                ]
+              },
+              "fake_projectile_ref": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": " units/ground/bomogan/artillery_fake_projectile_ultra",
+                    "tokens": [
+                      "string:",
+                      "\"units/ground/bomogan/artillery_fake_projectile_ultra\""
+                    ],
+                    "line": 145,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/58"
+                  }
+                ]
+              },
+              "range_attack_cooldown": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 5.0",
+                    "tokens": [
+                      "float:",
+                      "\"5.0\""
+                    ],
+                    "line": 147,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/60"
+                  }
+                ]
+              },
+              "range_attack_prepare_min_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 0.0",
+                    "tokens": [
+                      "float:",
+                      "\"0.0\""
+                    ],
+                    "line": 148,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/61"
+                  }
+                ]
+              },
+              "range_attack_prepare_max_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 1.5",
+                    "tokens": [
+                      "float:",
+                      "\"1.5\""
+                    ],
+                    "line": 149,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/62"
+                  }
+                ]
+              },
+              "artillery_projectile_grow_speed": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "float: 4.5",
+                    "tokens": [
+                      "float:",
+                      "\"4.5\""
+                    ],
+                    "line": 146,
+                    "blockId": 24,
+                    "selector": "/occurrences/3/fields/59"
+                  }
+                ]
+              },
+              "collision_3d": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small",
+                    "tokens": [
+                      "\"world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small\""
+                    ],
+                    "line": 69,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/20"
+                  }
+                ]
+              },
+              "friendly_fire": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "pass",
+                    "tokens": [
+                      "\"pass\""
+                    ],
+                    "line": 75,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/26"
+                  }
+                ]
+              },
+              "delay_update_time": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "0.3",
+                    "tokens": [
+                      "\"0.3\""
+                    ],
+                    "line": 71,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/22"
+                  }
+                ]
+              },
+              "diameter": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "1.0",
+                    "tokens": [
+                      "\"1.0\""
+                    ],
+                    "line": 72,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/23"
+                  }
+                ]
+              },
+              "artillery_gravity_factor": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "4",
+                    "tokens": [
+                      "\"4\""
+                    ],
+                    "line": 76,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/27"
+                  }
+                ]
+              },
+              "artillery_min_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 77,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/28"
+                  }
+                ]
+              },
+              "artillery_max_angle": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "45",
+                    "tokens": [
+                      "\"45\""
+                    ],
+                    "line": 78,
+                    "blockId": 13,
+                    "selector": "/occurrences/3/fields/29"
+                  }
+                ]
+              },
+              "damage_value": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "70",
+                    "tokens": [
+                      "\"70\""
+                    ],
+                    "line": 88,
+                    "blockId": 16,
+                    "selector": "/occurrences/3/fields/31"
+                  }
+                ]
+              },
+              "damage_type": {
+                "state": "EXPLICIT",
+                "matches": [
+                  {
+                    "value": "acid",
+                    "tokens": [
+                      "\"acid\""
+                    ],
+                    "line": 89,
+                    "blockId": 16,
+                    "selector": "/occurrences/3/fields/32"
+                  }
+                ]
+              }
+            },
+            "links": {
+              "projectileReferenceMatchesNamedOwner": true,
+              "damageValueAndTypeSameBlock": true
+            }
+          }
+        ],
+        "common": {
+          "projectile_ref": {
+            "state": "COMMON_DECLARATION",
+            "value": " units/ground/bomogan/artillery_projectile_ultra"
+          },
+          "fake_projectile_ref": {
+            "state": "COMMON_DECLARATION",
+            "value": " units/ground/bomogan/artillery_fake_projectile_ultra"
+          },
+          "range_attack_cooldown": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 5.0"
+          },
+          "range_attack_prepare_min_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 0.0"
+          },
+          "range_attack_prepare_max_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 1.5"
+          },
+          "artillery_projectile_grow_speed": {
+            "state": "COMMON_DECLARATION",
+            "value": "float: 4.5"
+          },
+          "collision_3d": {
+            "state": "COMMON_DECLARATION",
+            "value": "world|world_blocker|world_destructible|destructible|ground_unit|hitbox|shield|building|building_small"
+          },
+          "friendly_fire": {
+            "state": "COMMON_DECLARATION",
+            "value": "pass"
+          },
+          "delay_update_time": {
+            "state": "COMMON_DECLARATION",
+            "value": "0.3"
+          },
+          "diameter": {
+            "state": "COMMON_DECLARATION",
+            "value": "1.0"
+          },
+          "artillery_gravity_factor": {
+            "state": "COMMON_DECLARATION",
+            "value": "4"
+          },
+          "artillery_min_angle": {
+            "state": "COMMON_DECLARATION",
+            "value": "45"
+          },
+          "artillery_max_angle": {
+            "state": "COMMON_DECLARATION",
+            "value": "45"
+          },
+          "damage_value": {
+            "state": "COMMON_DECLARATION",
+            "value": "70"
+          },
+          "damage_type": {
+            "state": "COMMON_DECLARATION",
+            "value": "acid"
+          }
+        }
+      }
+    ],
+    "work": {
+      "fieldVisits": 784,
+      "parentSteps": 104
+    },
+    "sourceProjectionFetchesForQuery": 1,
+    "priorKnowledgeFetchesRequiredForQuery": 0
+  },
+  "payload": {
+    "rawChars": 622598,
+    "knownChars": 19274,
+    "knownOnlyReductionPercent": 96.90426246149201,
+    "unnecessaryCombinedChars": 641872,
+    "unnecessaryCombinedOverheadPercent": 3.095737538507994
+  },
+  "executionCorrection": "First comparison failed because source object key order was different. Re-ran with explicit identity fields and order-insensitive object comparison, preserving array ordering. No evidence identity or contents changed. Additional fetches incurred in research, not included in route-only cost.",
+  "limits": [
+    "Counts are actual query-kernel operations and fetched string lengths, not elapsed time, network bytes, token costs or complete net benefit.",
+    "Whole investigation included prior asset discovery, standalone query and later validation rereads; route costs are not total investigation costs.",
+    "No independent AI, cold method comparison, cross-game or lifecycle cost proof.",
+    "No new native extraction, no effective loader/inheritance, no actual range, trajectory, damage computation or attack execution claim.",
+    "No publication, formal Check recognition, Task change or dispatch."
+  ],
+  "decision": "Use direct prior knowledge only when sufficient at fixed revision; otherwise reuse method on minimum necessary source. No new experience type or governance rewrite; retain actual selection case as evidence, return to genuine G04/G06 knowledge work when no further necessary P1/P2 gap is exposed."
+}
