@@ -1,3 +1,11 @@
+## New authorized local-source delivery — READY_NOT_STARTED (GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1)
+- User-authorized objective: identify the actual `compressed_resource` Item Blueprint and the static creation/acquisition/transfer path to Decompressor MOD_1.
+- Fixed [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/REQUEST.md) @ `931808aebf9c34250518499a0854867645734950`, blob `83606f9adf10c783b76152373cfbafaeb61c683f`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/return/`.
+- Scope is bounded, read-only local source acquisition: complete denominator for `entities/items/**/*.ent` across applicable installed data packs, exact item creation/equip/caller references, and Decompressor bridge/variants. No full archive scan, runtime, game modification, or raw original publication.
+- Reuses R9/R25/R28/R29 and the 796-row historical item projection; does not repeat completed liquid Resource/Volume definitions or restart Liquid Resource Resolution R1.
+- **Execution state:** `READY_NOT_STARTED`; no START_ACK or Codex execution is claimed. The user must trigger Codex through the normal GGK continuation flow. ChatGPT continues independent evidence review; no background execution.
+- Candidate return only; no formal Goal/Task/Check/Target/Version/Review change, Check closure, or canonical Game admission.
+
 ## Latest returned — candidate complete / CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1)
 - Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ `d79b6761ace7308da4a0e0dcddac9a8e8ce28af9`, blob `c488443c82dfc70f5325bc3b5150ecec704ec56f`; branch `handoff/arc-06`.
 - Run `liquid-resource-resolution-r1-20261214-093406+0800`, attempt 1; START_ACK commit `008d371e909fdc33f334fe289f5490106576c9f1`; execution `COMPLETED_CANDIDATE`.
