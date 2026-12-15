@@ -7,9 +7,17 @@
   },
   "branch": "handoff/arc-06",
   "receiver_state": "DISPATCH_VERIFIED",
-  "execution_state": "BLOCKED_BEFORE_START_ACK",
-  "start_ack": null,
-  "blocker": {
+  "execution_state": "ACKNOWLEDGED",
+  "start_ack": {
+    "event": "START_ACK",
+    "run_id": "d10-subgraph-endgame-chain-r1-20261215-210718+0800",
+    "attempt": 1,
+    "acknowledged_at": "2026-12-15T21:07:18.288+08:00",
+    "timezone": "Asia/Taipei",
+    "execution_state": "ACKNOWLEDGED",
+    "return_locator": "handoffs/V01/GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1/return/INDEX.json"
+  },
+  "prior_blocker": {
     "origin": "codex_report",
     "summary": "Codex reports GitHub MCP operations unavailable with Unknown tool before START_ACK; native research not started.",
     "reported_tools": [
@@ -21,11 +29,11 @@
     "receiver_crosscheck": "ChatGPT GitHub connector can read/write the same repository and verified the fixed REQUEST blob; repository/branch/request access is therefore not the shared blocker."
   },
   "recovery": {
-    "rule": "Do not treat this INDEX as START_ACK. Codex must publish/read back its own START_ACK before long native work.",
-    "next": "On a Codex environment with working GitHub connector/actions, reuse this delivery and request; do not redispatch."
+    "rule": "START_ACK is now recorded in this shared INDEX; continue only within the fixed REQUEST scope.",
+    "next": "Run the bounded native closure and preserve unknowns."
   },
   "stages": {
-    "start_ack": "BLOCKED",
+    "start_ack": "ACKNOWLEDGED",
     "subgraph_closure": "NOT_STARTED",
     "endgame_chain": "NOT_STARTED",
     "independent_validation": "NOT_STARTED",
