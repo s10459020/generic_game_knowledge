@@ -1,5 +1,77 @@
-Get-Content: 
-Line |
-   2 |  Get-Content -Raw return\EXECUTION.json
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'E:\Desktop\riftbreaker-codex\return\EXECUTION.json' because it does not exist.
+{
+  "schema": "GGK/V01/d10-campaign-mainline-execution/v1",
+  "deliveryId": "GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1",
+  "runId": "d10-campaign-mainline-r1-20261215-134536+0800",
+  "environment": {
+    "python": "3.10.7",
+    "rootLogicalized": true,
+    "appId": "780310",
+    "buildId": "22623738"
+  },
+  "commands": [
+    "python campaign_mainline.py",
+    "python verify_campaign_mainline.py"
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "phase": "preflight",
+      "operation": "read remote main/ACTIVE/REQUEST and local return directory",
+      "outcome": "PASS",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "targetDenominator",
+      "operation": "enumerate ZIP central directories and exact target path",
+      "outcome": "PASS; 36 archives enumerated; 1 exact target occurrence",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "boundedProjection",
+      "operation": "read one target body and parse node/connection spans",
+      "outcome": "PASS; 90 nodes; 90 edges",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "referenceResolution",
+      "operation": "resolve only declared graph/script paths and bounded mission candidates",
+      "outcome": "PASS; 19 graph rows; 42 script rows; 4 mission identifiers",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 5,
+      "phase": "familyCompletion",
+      "operation": "read exact story.campaign occurrences and compare explicit fields",
+      "outcome": "PASS; 3 occurrences",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 6,
+      "phase": "scope",
+      "operation": "runtime/game/binary/raw-publication guard",
+      "outcome": "PASS; prohibited operations not executed",
+      "origin": "direct_observation"
+    }
+  ],
+  "actualFailures": [
+    {
+      "attempt": 1,
+      "phase": "boundedProjection",
+      "errorType": "FormatAssumption",
+      "error": "initial node parser expected type and opening brace on one line; observed native split-line form and obtained nodeCount=0",
+      "repaired": true
+    }
+  ],
+  "repairs": [
+    {
+      "type": "parser-format-repair",
+      "description": "accepted native two-line NodeType/{ form; reran full bounded projection"
+    }
+  ],
+  "stopReason": "bounded request stages complete; unknown runtime semantics preserved",
+  "elapsedSeconds": 29.18
+}
+
