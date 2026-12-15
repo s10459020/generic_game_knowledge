@@ -1,10 +1,16 @@
-## New authorized local-source delivery — READY_NOT_STARTED (GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1)
-- User-authorized objective: identify the actual `compressed_resource` Item Blueprint and the static creation/acquisition/transfer path to Decompressor MOD_1.
-- Fixed [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/REQUEST.md) @ `931808aebf9c34250518499a0854867645734950`, blob `83606f9adf10c783b76152373cfbafaeb61c683f`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1/return/`.
-- Scope is bounded, read-only local source acquisition: complete denominator for `entities/items/**/*.ent` across applicable installed data packs, exact item creation/equip/caller references, and Decompressor bridge/variants. No full archive scan, runtime, game modification, or raw original publication.
-- Reuses R9/R25/R28/R29 and the 796-row historical item projection; does not repeat completed liquid Resource/Volume definitions or restart Liquid Resource Resolution R1.
-- **Execution state:** `READY_NOT_STARTED`; no START_ACK or Codex execution is claimed. The user must trigger Codex through the normal GGK continuation flow. ChatGPT continues independent evidence review; no background execution.
-- Candidate return only; no formal Goal/Task/Check/Target/Version/Review change, Check closure, or canonical Game admission.
+## New authorized broad native frontier delivery — READY_NOT_STARTED (GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1)
+- User-authorized objective: under the 2026-12-15 P05 baseline, broaden V01 game knowledge across D01 game rules, D02 world/environment, D07 player/items/equipment, D09 combat/defense, and D10 mission/progression.
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/REQUEST.md) @ `deea17982571fefa1dde4dc8bc5b68ed1c6db20b`, blob `cbe123254751e52df84f00ab6319cd35d9c350d6`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/return/`.
+- Reuse existing source universe, archive indexes and completed projections. First build bounded family denominators, then select materially distinct previously unconsumed native text samples per supported priority domain, preserve typed parent/value/reference context, and return cross-domain candidates plus explicit unknown frontier.
+- No whole-archive content scan, runtime/game modification, binary inspection, raw original publication, filename-only semantic joins, formal Check closure or canonical Game admission.
+- Existing V01-01/02/03/04/05/06/08/11 only; no new Goal/Task/Check/Target/Version/Review.
+- **Execution state:** `READY_NOT_STARTED`; no START_ACK or Codex execution is claimed yet. On normal GGK continuation, Codex must read current main AGENTS/ACTIVE and this fixed REQUEST, publish/read back START_ACK, then execute autonomously.
+
+## Corrected prior status — CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1)
+- Fixed REQUEST commit `931808aebf9c34250518499a0854867645734950`; current return INDEX blob `34f07a70890008b11e03fcd6fbb620e5595977db`.
+- Run `compressed-item-lifecycle-r1-20261214-153122+0800`, attempt 1; execution `COMPLETED_CANDIDATE`, readback PASS, 9 independent checks / 0 failures.
+- Complete bounded item denominator: 263 occurrences / 236 unique paths; no `compressed_resource` Item Blueprint found. Creation/acquisition edge and opaque engine API behavior remain UNKNOWN.
+- This delivery is complete as candidate evidence; do not restart or redispatch it.
 
 ## Latest returned — candidate complete / CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1)
 - Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-LIQUID-RESOURCE-RESOLUTION-R1/REQUEST.md) @ `d79b6761ace7308da4a0e0dcddac9a8e8ce28af9`, blob `c488443c82dfc70f5325bc3b5150ecec704ec56f`; branch `handoff/arc-06`.
