@@ -7,7 +7,7 @@
     "commit": "f02dd5a0024064e34a885e219d3f6742f12706e3",
     "blob": "f7691f801fdb324efbc0a8d8b143c6700859b3ac"
   },
-  "status": "CANDIDATE_COMPLETE_LOCAL_PENDING_READBACK",
+  "status": "CANDIDATE_COMPLETE_READBACK_VERIFIED",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -54,7 +54,7 @@
     "progressionTerminal": "PASS_CANDIDATE_WITH_UNKNOWNS",
     "selectedFamilyCompletion": "PASS_CANDIDATE_3_STORY_CAMPAIGN_OCCURRENCES",
     "independentValidation": "PASS_12_CHECKS",
-    "readback": "PENDING"
+    "readback": "PASS_7_FILES_EXACT_CONTENT"
   },
   "results": {
     "exactTarget": {"path": "logic/campaigns/story/default.logic", "occurrences": 1, "archive": "packs/00_win_data.zip", "bytes": 46895, "sha256": "0e5a769292a501b8a23420bf0eb9e13c53ff1c2a5044febd648f0d0f2b19945d"},
@@ -69,8 +69,17 @@
     {"path": "INDEPENDENT_CHECK.json", "bytes": 2239, "sha256": "0c6b3d1fd6d695cbf65c405d75f6b222da688c9e5b1b746d277a4e6ff211003c"},
     {"path": "EXECUTION.json", "bytes": 2474, "sha256": "84d4e7a1bad33bcc69110a023228be34ceb2d8f60c503e7a7c748fff8f0c272f"},
     {"path": "COLLABORATION.json", "bytes": 471, "sha256": "b83eed77f7285f159d16c7078efe058d17e9a64d45e4956a99fa78125c4fbd6f"},
-    {"path": "RAW_RUN.json", "bytes": 467, "sha256": "95fed52f5ee8e0645eedf1aceaafcc6d94e2ebefa7c6962a296754dba1c65abe"}
+    {"path": "RAW_RUN.json", "bytes": 467, "sha256": "95fed52f5ee8e0645eedf1aceaafcc6d94e2ebefa7c6962a296754dba1c65abe"},
+    {"path": "READBACK.json", "bytes": 1892, "sha256": "1bf9c32c845c618ef9d6fc489faf481f9cd4becefe9f891b9cf6ecbc1cce0176"}
   ],
+  "readback": {
+    "path": "READBACK.json",
+    "status": "PASS",
+    "remoteBlob": "635af3b8f5d59e7f30f5146ed9c64e1fd3c49daa",
+    "verifiedFiles": 7,
+    "exactContentMatches": 7,
+    "preReadbackIndexBlob": "0e7768a708472dbfbe7857b0b30a4c0cf56b130d"
+  },
   "unknowns": [
     "Effective loader precedence and runtime execution remain unknown.",
     "Mission identifier resolution is reported with explicit normalized candidates, not asserted as exact raw-path identity.",
