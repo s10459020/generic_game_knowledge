@@ -1,3 +1,14 @@
+## New authorized D10 subgraph/endgame-chain delivery — READY_NOT_STARTED (GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1)
+- User-authorized continuation after verified Campaign Mainline R1: recursively inspect the bounded reachable closure of the 19 exact graph references declared by `logic/campaigns/story/default.logic`, classify non-terminal branches, and locate the first explicit static bridge to Rift/Mega Rift/ending/campaign terminal/postgame behavior.
+- Fixed REQUEST: `handoffs/V01/GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1/REQUEST.md` @ commit `51b477f5121b868f12fe93aea7ae9797a2a00350`, blob `da0e54f426c056035286892ae2b3c904a4df7776`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1/return/`.
+- Parent Campaign Mainline delivery has already returned and been receiver-read; do not restart it. Its verified `default.logic` projection and 19 declared graph references are the fixed starting frontier.
+- Do not infer graph order from filenames/numeric suffixes. Every progression edge requires exact source evidence. Local mission `win` remains distinct from campaign victory.
+- Static read-only native scope; preserve UNKNOWN; no runtime/game modification, binary reverse engineering, whole-archive raw dump, formal Check closure, or R3 admission.
+- **Execution state:** `READY_NOT_STARTED`; no START_ACK/return is claimed yet. On normal GGK continuation, Codex must publish/read back START_ACK for this delivery and then execute autonomously.
+
+## Previous D10 campaign mainline delivery — CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1)
+- Parent evidence only. Superseded as the active dispatch by `GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1`; do not rerun.
+
 ## New authorized D10 campaign mainline delivery — READY_NOT_STARTED (GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1)
 - User-authorized objective: trace `campaigns/story/story.campaign` → `logic/campaigns/story/default.logic`, acquire every eligible exact target occurrence, reconstruct campaign-level typed graph/references, and adjudicate what is actually supported about mainline progression and terminal/end-state candidates.
 - Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/REQUEST.md) @ `f02dd5a0024064e34a885e219d3f6742f12706e3`, blob `f7691f801fdb324efbc0a8d8b143c6700859b3ac`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/return/`.
