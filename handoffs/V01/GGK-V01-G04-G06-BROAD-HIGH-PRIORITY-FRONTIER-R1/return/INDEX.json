@@ -7,7 +7,7 @@
     "commit": "deea17982571fefa1dde4dc8bc5b68ed1c6db20b",
     "blob": "cbe123254751e52df84f00ab6319cd35d9c350d6"
   },
-  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
+  "status": "CANDIDATE_COMPLETE_READBACK_VERIFIED",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -65,7 +65,7 @@
     "referenceRelations": "PASS_65_CANDIDATES_40_TARGET_BODIES",
     "knowledgeProjection": "PASS_CANDIDATE_WITH_UNKNOWNS",
     "independentValidation": "PASS_38_CHECKS",
-    "readback": "PENDING"
+    "readback": "PASS"
   },
   "results": {
     "familyDenominators": {
@@ -90,8 +90,15 @@
     {"path": "RAW_RUN.json", "bytes": 1241, "sha256": "8d415535d0e0813546fb4d40b48b2d2a3bfd4e25f04f5ef0fd4ec11d990d6167"},
     {"path": "COLLABORATION.json", "bytes": 808, "sha256": "0929ff7b496e5a1e152bd9090727adeb06d00a9be3f5ec29691b5869752fde28"},
     {"path": "tools/broad_frontier.py", "bytes": 24749, "sha256": "e1edbc82fba700d03b10d6b03ab1e34992c3aebcea1bdf4d2ce7b56b84fc50cf"},
-    {"path": "tools/verify_broad_frontier.py", "bytes": 5832, "sha256": "ac1576a010df667b2925b35ee16cecf81b886ca10179ea0b09f576d641fd414e"}
+    {"path": "tools/verify_broad_frontier.py", "bytes": 5832, "sha256": "ac1576a010df667b2925b35ee16cecf81b886ca10179ea0b09f576d641fd414e"},
+    {"path": "READBACK.json", "bytes": 3254, "sha256": "8d00d227654aa25335b10c553f2fb25d11d1a92ed6285b651f5f975758eee796"}
   ],
+  "readback": {
+    "path": "READBACK.json",
+    "status": "PASS",
+    "remoteWriteCommit": "194ab0e767f910974b0959122a5943e0b6a387ac",
+    "remoteReadbackBlob": "3ca62483a11ca86fa26208a38dde814f2dc04dc9"
+  },
   "unknowns": [
     "Effective loader precedence, inheritance/override resolution and runtime semantics remain unknown.",
     "D01 callers, initialization order and effective mode selection remain unknown.",
