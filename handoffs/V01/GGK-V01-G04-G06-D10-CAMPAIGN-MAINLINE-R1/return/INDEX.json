@@ -1,5 +1,90 @@
-Get-Content: 
-Line |
-   2 |  Get-Content -Raw return\INDEX.json
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'E:\Desktop\riftbreaker-codex\return\INDEX.json' because it does not exist.
+{
+  "schema": "GGK/V01/d10-campaign-mainline-index/v1",
+  "deliveryId": "GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1",
+  "branch": "handoff/arc-06",
+  "request": {
+    "path": "handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/REQUEST.md",
+    "commit": "f02dd5a0024064e34a885e219d3f6742f12706e3",
+    "blob": "f7691f801fdb324efbc0a8d8b143c6700859b3ac"
+  },
+  "status": "CANDIDATE_COMPLETE_LOCAL_PENDING_READBACK",
+  "candidateOnly": true,
+  "attempt": 1,
+  "startAck": {
+    "event": "START_ACK",
+    "runId": "d10-campaign-mainline-r1-20261215-134536+0800",
+    "attempt": 1,
+    "acknowledgedAt": "2026-12-15T13:45:36.001+08:00",
+    "timezone": "Asia/Taipei",
+    "executionState": "ACKNOWLEDGED",
+    "returnLocator": "handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/return/INDEX.json",
+    "remoteStartAckBlob": "03a530748417ae9448918b5925a3c1451d44fdc4"
+  },
+  "run": {
+    "runId": "d10-campaign-mainline-r1-20261215-134536+0800",
+    "attempt": 1,
+    "executionState": "COMPLETED_CANDIDATE"
+  },
+  "fixedInputs": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "sourceAnchor": "8cbc5f11b48cff1674ab6c081227b475f8b418b0",
+    "mainAgentsBlob": "6c3df883b69b9ca96fb7884bc5d554df137ac417",
+    "mainActiveBlob": "2d1892f495da29f381ecbbb986f551de4d763f6b",
+    "requestCommit": "f02dd5a0024064e34a885e219d3f6742f12706e3",
+    "requestBlob": "f7691f801fdb324efbc0a8d8b143c6700859b3ac"
+  },
+  "sourceBinding": {
+    "centralDirectoryArchivesEnumerated": 36,
+    "archiveBodyReads": "exact target, selected story.campaign variants, declared graph/script targets and bounded mission candidates only",
+    "dataArchiveSha256": {
+      "Riftbreaker_Game_Content_Data.zip": "0d1614bb48877d0faf57e3b020787a45c52df8e72204f0e8f34143b7ebfcfab3",
+      "packs/00_win_data.zip": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+      "packs/01_win_data.zip": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc",
+      "packs/02_win_data.zip": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b",
+      "packs/03_win_data.zip": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+      "packs/04_win_data.zip": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44"
+    }
+  },
+  "stages": {
+    "startAck": "PASS_REMOTE_READBACK",
+    "targetDenominator": "PASS_CANDIDATE_1_EXACT_OCCURRENCE",
+    "boundedProjection": "PASS_CANDIDATE_90_NODES",
+    "referenceGraph": "PASS_CANDIDATE_90_EDGES_19_GRAPHS_42_SCRIPTS",
+    "progressionTerminal": "PASS_CANDIDATE_WITH_UNKNOWNS",
+    "selectedFamilyCompletion": "PASS_CANDIDATE_3_STORY_CAMPAIGN_OCCURRENCES",
+    "independentValidation": "PASS_12_CHECKS",
+    "readback": "PENDING"
+  },
+  "results": {
+    "exactTarget": {"path": "logic/campaigns/story/default.logic", "occurrences": 1, "archive": "packs/00_win_data.zip", "bytes": 46895, "sha256": "0e5a769292a501b8a23420bf0eb9e13c53ff1c2a5044febd648f0d0f2b19945d"},
+    "boundedStructure": {"grammar": "FlowGraphTemplate/GraphNodes/GraphConnections", "nodes": 90, "expandedEdges": 90, "graphDeclarations": 19, "scriptDeclarations": 42, "missionDefinitionIdentifiers": 4},
+    "progression": {"initialization": "static candidate only", "missionUnlockAndStatus": "explicit declarations and local graph edges", "objectiveAndEvent": "explicit declarations and local graph edges", "riftStationOrMegaRiftStation": "not present in target body", "campaignTerminal": "not present in target body; runtime unknown", "acidScout": "mission status win is statically connected to a local campaign branch; not campaign-victory proof"},
+    "selectedFamily": {"path": "campaigns/story/story.campaign", "occurrences": 3, "explicitVariantDifferenceFields": ["consumes_retail_dlc", "rich_presence"]},
+    "independentChecks": {"passed": 12, "failed": 0}
+  },
+  "artifacts": [
+    {"path": "CAMPAIGN_MAINLINE.json", "bytes": 86192, "sha256": "77cb2db5ebaf5f7385a1e8f2fdeaa3f6cc086b1cf02d3f53b57d47a4c29ee0d6"},
+    {"path": "TARGET_DENOMINATOR.json", "bytes": 1283, "sha256": "73d5108db5d98583c7a46baf8a08484970e98c728a057c2c41d0506ba0888d06"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 2239, "sha256": "0c6b3d1fd6d695cbf65c405d75f6b222da688c9e5b1b746d277a4e6ff211003c"},
+    {"path": "EXECUTION.json", "bytes": 2474, "sha256": "84d4e7a1bad33bcc69110a023228be34ceb2d8f60c503e7a7c748fff8f0c272f"},
+    {"path": "COLLABORATION.json", "bytes": 471, "sha256": "b83eed77f7285f159d16c7078efe058d17e9a64d45e4956a99fa78125c4fbd6f"},
+    {"path": "RAW_RUN.json", "bytes": 467, "sha256": "95fed52f5ee8e0645eedf1aceaafcc6d94e2ebefa7c6962a296754dba1c65abe"}
+  ],
+  "unknowns": [
+    "Effective loader precedence and runtime execution remain unknown.",
+    "Mission identifier resolution is reported with explicit normalized candidates, not asserted as exact raw-path identity.",
+    "Referenced graph bodies were resolved as static endpoints but not recursively researched beyond the bounded request.",
+    "No campaign victory, Rift Station/Mega Rift Station activation, postgame, stay or leave state is proven by default.logic."
+  ],
+  "limits": [
+    "candidate-only",
+    "no raw full original publication",
+    "no whole-archive content scan",
+    "no gameplay/runtime observation or modification",
+    "no executable reverse engineering or binary inspection",
+    "no new Goal/Task/Check/Target/Version/Review",
+    "no formal Check closure or canonical Game admission"
+  ]
+}
+
