@@ -1,0 +1,69 @@
+{
+  "schema": "GGK/V01/broad-high-priority-frontier-execution/v1",
+  "deliveryId": "GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1",
+  "runId": "broad-high-priority-frontier-r1-20261215-125250+0800",
+  "attempt": 1,
+  "command": "python broad_frontier_work/broad_frontier.py",
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "events": [
+    {
+      "phase": "source_binding",
+      "status": "PASS",
+      "observation": "fixed local game root and five data packs available"
+    },
+    {
+      "phase": "frontier_census",
+      "status": "PASS",
+      "families": 5,
+      "domains": 5
+    },
+    {
+      "phase": "references",
+      "status": "PASS",
+      "candidateRelations": 65,
+      "directTargetBodiesRead": 40
+    }
+  ],
+  "actualFailures": [
+    {
+      "attempt": 1,
+      "phase": "representativeSamples",
+      "errorType": "LookupError",
+      "error": "selected phirian_base.ent was not an actual archive member; direct base_blueprint reference remains unresolved",
+      "repaired": true
+    },
+    {
+      "attempt": 1,
+      "phase": "independentValidation",
+      "errorType": "AssertionMismatch",
+      "error": "candidate-boundary verifier used an over-specific combined limit string",
+      "repaired": true
+    }
+  ],
+  "repairs": [
+    {
+      "type": "selection-repair",
+      "description": "Replaced unavailable phirian_base.ent sample with existing phirian_boss_acid.ent and preserved phirian_base as an unresolved direct reference."
+    },
+    {
+      "type": "verifier-repair",
+      "description": "Independent verifier now checks candidate-only, Check-closure and formal-admission limits independently."
+    }
+  ],
+  "scope": {
+    "archives": [
+      "Riftbreaker_Game_Content_Data.zip",
+      "packs/00_win_data.zip",
+      "packs/01_win_data.zip",
+      "packs/02_win_data.zip",
+      "packs/03_win_data.zip",
+      "packs/04_win_data.zip"
+    ],
+    "wholeArchiveContentScan": false,
+    "selectedBodies": 10,
+    "directTargetBodies": 40,
+    "runtime": false,
+    "rawPublication": false
+  },
+  "elapsedSeconds": 22.31
+}
