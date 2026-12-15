@@ -1,5 +1,75 @@
-Get-Content: 
-Line |
-   2 |  Get-Content -Raw return\INDEPENDENT_CHECK.json
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'E:\Desktop\riftbreaker-codex\return\INDEPENDENT_CHECK.json' because it does not exist.
+{
+  "schema": "GGK/V01/d10-campaign-mainline-independent-check/v1",
+  "method": "independent central-directory enumeration, independent regex span/edge counting, fixed hash and negative controls",
+  "checks": [
+    {
+      "name": "exact_target_denominator",
+      "status": "PASS",
+      "detail": "count=1 archive=packs/00_win_data.zip"
+    },
+    {
+      "name": "target_identity",
+      "status": "PASS",
+      "detail": "bytes=46895 sha256=0e5a769292a501b8a23420bf0eb9e13c53ff1c2a5044febd648f0d0f2b19945d"
+    },
+    {
+      "name": "independent_node_span_count",
+      "status": "PASS",
+      "detail": "split-line node spans=90"
+    },
+    {
+      "name": "independent_graph_edge_count",
+      "status": "PASS",
+      "detail": "expanded destinations=90"
+    },
+    {
+      "name": "declared_reference_counts",
+      "status": "PASS",
+      "detail": "graph=19 script=42 mission_def=4"
+    },
+    {
+      "name": "declared_exact_path_resolution",
+      "status": "PASS",
+      "detail": "graphResolved=True scriptResolved=True"
+    },
+    {
+      "name": "acid_scout_static_bridge",
+      "status": "PASS",
+      "detail": "acid_scouting/win operand and explicit graph connection present"
+    },
+    {
+      "name": "terminal_negative_control",
+      "status": "PASS",
+      "detail": "no rift/mission_result/terminal keyword in default.logic body"
+    },
+    {
+      "name": "selected_family_denominator",
+      "status": "PASS",
+      "detail": "archives=['packs/00_win_data.zip', 'packs/02_win_data.zip', 'packs/04_win_data.zip']"
+    },
+    {
+      "name": "selected_family_hashes",
+      "status": "PASS",
+      "detail": "hashesMatch=True"
+    },
+    {
+      "name": "selected_family_variant_controls",
+      "status": "PASS",
+      "detail": "explicit pack00/pack02 rich_presence and pack04 consumes_retail_dlc differences"
+    },
+    {
+      "name": "wrong_member_negative_control",
+      "status": "PASS",
+      "detail": "wrongSiblingCount=1 exactTargetCount=1"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "status": "PASS",
+  "prohibitedOperations": {
+    "runtime": false,
+    "binaryInspection": false,
+    "wholeArchiveContentScan": false
+  }
+}
+
