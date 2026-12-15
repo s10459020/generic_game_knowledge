@@ -1,5 +1,2796 @@
-Get-Content: 
-Line |
-   2 |  Get-Content -Raw return\CAMPAIGN_MAINLINE.json
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'E:\Desktop\riftbreaker-codex\return\CAMPAIGN_MAINLINE.json' because it does not exist.
+{
+  "schema": "GGK/V01/d10-campaign-mainline/v1",
+  "deliveryId": "GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1",
+  "runId": "d10-campaign-mainline-r1-20261215-134536+0800",
+  "source": {
+    "appId": "780310",
+    "buildId": "22623738",
+    "sourceAnchor": "8cbc5f11b48cff1674ab6c081227b475f8b418b0",
+    "archiveCountEnumerated": 36,
+    "archiveEnumeration": "central-directory only"
+  },
+  "target": {
+    "path": "logic/campaigns/story/default.logic",
+    "occurrenceCount": 1,
+    "occurrences": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "logic/campaigns/story/default.logic",
+        "occurrenceIndex": 1,
+        "occurrenceCount": 1,
+        "bytes": 46895,
+        "crc32": "3a6ac383",
+        "compressType": 8,
+        "sha256": "0e5a769292a501b8a23420bf0eb9e13c53ff1c2a5044febd648f0d0f2b19945d",
+        "utf8": true
+      }
+    ],
+    "encoding": "utf-8",
+    "grammarFamily": "FlowGraphTemplate/GraphNodes/GraphConnections",
+    "bytes": 46895,
+    "lines": 2721,
+    "nodeCount": 90,
+    "edgeCount": 90
+  },
+  "nodes": [
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 86,
+      "lineEnd": 111,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "mission_name",
+          "value": "acid_scouting",
+          "line": 95,
+          "valueLine": 96
+        },
+        {
+          "key": "mission_def",
+          "value": "campaigns/story/acid_scout",
+          "line": 101,
+          "valueLine": 102
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 113,
+      "lineEnd": 138,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "mission_name",
+          "value": "magma_scouting",
+          "line": 122,
+          "valueLine": 123
+        },
+        {
+          "key": "mission_def",
+          "value": "campaigns/story/magma_scout",
+          "line": 128,
+          "valueLine": 129
+        }
+      ]
+    },
+    {
+      "type": "NodeSelectorNode",
+      "lineStart": 140,
+      "lineEnd": 177,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "wait_on_status",
+          "value": "true",
+          "line": 149,
+          "valueLine": 150
+        },
+        {
+          "key": "mission_id",
+          "value": "acid_scouting",
+          "line": 155,
+          "valueLine": 156
+        },
+        {
+          "key": "status_name",
+          "value": "win",
+          "line": 161,
+          "valueLine": 162
+        },
+        {
+          "key": "mission_exists",
+          "value": "true",
+          "line": 167,
+          "valueLine": 168
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 208,
+      "lineEnd": 237,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "OnAcidFloorUnlocked",
+          "line": 227,
+          "valueLine": 228
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 239,
+      "lineEnd": 268,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "OnCryoTechUnlocked",
+          "line": 258,
+          "valueLine": 259
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 270,
+      "lineEnd": 299,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "RareElementMiningObjectiveStart",
+          "line": 289,
+          "valueLine": 290
+        }
+      ]
+    },
+    {
+      "type": "NodeSelectorNode",
+      "lineStart": 329,
+      "lineEnd": 392,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "campaign_data_source",
+          "value": "1",
+          "line": 354,
+          "valueLine": 355
+        },
+        {
+          "key": "variable_name",
+          "value": "global.AlienLabIsBuilt",
+          "line": 382,
+          "valueLine": 383
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 677,
+      "lineEnd": 706,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "OnStregarosEncounter",
+          "line": 696,
+          "valueLine": 697
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 708,
+      "lineEnd": 733,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "mission_name",
+          "value": "desert_find_samples",
+          "line": 717,
+          "valueLine": 718
+        },
+        {
+          "key": "mission_def",
+          "value": "campaigns/story/desert_find_samples",
+          "line": 723,
+          "valueLine": 724
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 735,
+      "lineEnd": 811,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "objective_blueprint",
+          "value": null,
+          "line": 772,
+          "valueLine": 773
+        },
+        {
+          "key": "unique_name_id",
+          "value": "global.stregaros_gather_samples",
+          "line": 789,
+          "valueLine": 790
+        }
+      ]
+    },
+    {
+      "type": "NodeSelectorNode",
+      "lineStart": 834,
+      "lineEnd": 871,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "wait_on_status",
+          "value": "true",
+          "line": 843,
+          "valueLine": 844
+        },
+        {
+          "key": "mission_id",
+          "value": "desert_scouting",
+          "line": 849,
+          "valueLine": 850
+        },
+        {
+          "key": "status_name",
+          "value": "in_progress",
+          "line": 855,
+          "valueLine": 856
+        },
+        {
+          "key": "mission_exists",
+          "value": "true",
+          "line": 861,
+          "valueLine": 862
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 881,
+      "lineEnd": 906,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "mission_name",
+          "value": "desert_scouting",
+          "line": 890,
+          "valueLine": 891
+        },
+        {
+          "key": "mission_def",
+          "value": "campaigns/story/desert_scout",
+          "line": 896,
+          "valueLine": 897
+        }
+      ]
+    },
+    {
+      "type": "NodeSelectorNode",
+      "lineStart": 908,
+      "lineEnd": 945,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "wait_on_status",
+          "value": "true",
+          "line": 917,
+          "valueLine": 918
+        },
+        {
+          "key": "mission_id",
+          "value": "desert_scouting",
+          "line": 923,
+          "valueLine": 924
+        },
+        {
+          "key": "status_name",
+          "value": "win",
+          "line": 929,
+          "valueLine": 930
+        },
+        {
+          "key": "mission_exists",
+          "value": "true",
+          "line": 935,
+          "valueLine": 936
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1151,
+      "lineEnd": 1177,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "campaign_mode",
+          "value": "true",
+          "line": 1169,
+          "valueLine": 1170
+        }
+      ]
+    },
+    {
+      "type": "NodeSelectorNode",
+      "lineStart": 1179,
+      "lineEnd": 1242,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "campaign_data_source",
+          "value": "1",
+          "line": 1204,
+          "valueLine": 1205
+        },
+        {
+          "key": "variable_name",
+          "value": "global.AlienLabIsBuilt",
+          "line": 1232,
+          "valueLine": 1233
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1252,
+      "lineEnd": 1281,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "StartPlanetaryScannerObjective",
+          "line": 1271,
+          "valueLine": 1272
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1340,
+      "lineEnd": 1369,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "OnDesertFloorUnlocked",
+          "line": 1359,
+          "valueLine": 1360
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1420,
+      "lineEnd": 1449,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "UraniumResearchObjectiveStart",
+          "line": 1439,
+          "valueLine": 1440
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1680,
+      "lineEnd": 1709,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "PalladiumResearchObjectiveStart",
+          "line": 1699,
+          "valueLine": 1700
+        }
+      ]
+    },
+    {
+      "type": "LuaBehaviourNode",
+      "lineStart": 1767,
+      "lineEnd": 1796,
+      "selfId": null,
+      "script": null,
+      "graph": null,
+      "fields": [
+        {
+          "key": "event_name",
+          "value": "TitaniumResearchObjectiveStart",
+          "line": 1786,
+          "valueLine": 1787
+        }
+      ]
+    }
+  ],
+  "graphConnections": [
+    {
+      "from": "campaign_interface_dialogue_show_group_0",
+      "to": "campaign_objective_generic_2",
+      "line": 2652
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_10",
+      "to": "logic_event_send_0",
+      "line": 2653
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_10",
+      "to": "mission_unlock_3",
+      "line": 2653
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_6",
+      "to": "logic_if_familiarity_level_3",
+      "line": 2654
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_7",
+      "to": "mission_enable_research_0",
+      "line": 2655
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_8",
+      "to": "campaign_interface_dialogue_show_group_9",
+      "line": 2656
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_8",
+      "to": "campaign_mission_unlock_1",
+      "line": 2656
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_9",
+      "to": "campaign_interface_dialogue_show_group_10",
+      "line": 2657
+    },
+    {
+      "from": "campaign_interface_dialogue_show_group_9",
+      "to": "mission_unlock_1",
+      "line": 2657
+    },
+    {
+      "from": "campaign_mission_unlock_1",
+      "to": "logic_if_build_on_sand_0",
+      "line": 2658
+    },
+    {
+      "from": "campaign_mission_unlock_1",
+      "to": "logic_if_mission_status_0",
+      "line": 2658
+    },
+    {
+      "from": "campaign_mission_unlock_1",
+      "to": "logic_if_mission_status_1",
+      "line": 2658
+    },
+    {
+      "from": "campaign_objective_generic_2",
+      "to": "logic_wait_1111",
+      "line": 2659
+    },
+    {
+      "from": "default",
+      "to": "event_graph_17",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "event_graph_18",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_if_exist_building_0",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_if_exist_building_1",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_if_exist_entity_new_0",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_if_global_variable_1",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_set_global_variable_0",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_wait_on_event_0",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_wait_on_event_13",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_wait_on_event_2",
+      "line": 2660
+    },
+    {
+      "from": "default",
+      "to": "logic_wait_on_event_3",
+      "line": 2660
+    },
+    {
+      "from": "event_graph_12",
+      "to": "event_graph_11",
+      "line": 2661
+    },
+    {
+      "from": "event_graph_13",
+      "to": "event_graph_12",
+      "line": 2662
+    },
+    {
+      "from": "event_graph_6",
+      "to": "event_graph_7",
+      "line": 2663
+    },
+    {
+      "from": "event_graph_8",
+      "to": "event_graph_9",
+      "line": 2664
+    },
+    {
+      "from": "event_graph_9",
+      "to": "event_graph_10",
+      "line": 2665
+    },
+    {
+      "from": "logic_if_build_on_sand_0",
+      "to": "logic_if_build_on_sand_0###false",
+      "line": 2666
+    },
+    {
+      "from": "logic_if_build_on_sand_0",
+      "to": "logic_if_build_on_sand_0###true",
+      "line": 2666
+    },
+    {
+      "from": "logic_if_build_on_sand_0###true",
+      "to": "event_graph_0",
+      "line": 2667
+    },
+    {
+      "from": "logic_if_exist_building_0",
+      "to": "logic_if_exist_building_0###true",
+      "line": 2668
+    },
+    {
+      "from": "logic_if_exist_building_0###true",
+      "to": "logic_wait_11",
+      "line": 2669
+    },
+    {
+      "from": "logic_if_exist_building_1",
+      "to": "logic_if_exist_building_1###true",
+      "line": 2670
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_0",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_10",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_2",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_7",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_8",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_building_1###true",
+      "to": "logic_if_familiarity_level_9",
+      "line": 2671
+    },
+    {
+      "from": "logic_if_exist_entity_new_0",
+      "to": "logic_if_exist_entity_new_0###true",
+      "line": 2672
+    },
+    {
+      "from": "logic_if_exist_entity_new_0###true",
+      "to": "campaign_interface_dialogue_show_group_3",
+      "line": 2673
+    },
+    {
+      "from": "logic_if_familiarity_level_0",
+      "to": "logic_if_familiarity_level_0###true",
+      "line": 2674
+    },
+    {
+      "from": "logic_if_familiarity_level_0###true",
+      "to": "logic_wait_6",
+      "line": 2675
+    },
+    {
+      "from": "logic_if_familiarity_level_1",
+      "to": "logic_if_familiarity_level_1###true",
+      "line": 2676
+    },
+    {
+      "from": "logic_if_familiarity_level_1###true",
+      "to": "campaign_interface_dialogue_show_group_1",
+      "line": 2677
+    },
+    {
+      "from": "logic_if_familiarity_level_10",
+      "to": "logic_if_familiarity_level_10###true",
+      "line": 2678
+    },
+    {
+      "from": "logic_if_familiarity_level_10###true",
+      "to": "campaign_interface_dialogue_show_group_6",
+      "line": 2679
+    },
+    {
+      "from": "logic_if_familiarity_level_2",
+      "to": "logic_if_familiarity_level_2###true",
+      "line": 2680
+    },
+    {
+      "from": "logic_if_familiarity_level_2###true",
+      "to": "campaign_interface_dialogue_show_group_4",
+      "line": 2681
+    },
+    {
+      "from": "logic_if_familiarity_level_3",
+      "to": "logic_if_familiarity_level_3###true",
+      "line": 2682
+    },
+    {
+      "from": "logic_if_familiarity_level_3###true",
+      "to": "campaign_interface_dialogue_show_group_5",
+      "line": 2683
+    },
+    {
+      "from": "logic_if_familiarity_level_4",
+      "to": "logic_if_familiarity_level_4###true",
+      "line": 2684
+    },
+    {
+      "from": "logic_if_familiarity_level_4###true",
+      "to": "campaign_interface_dialogue_show_group_7",
+      "line": 2685
+    },
+    {
+      "from": "logic_if_familiarity_level_7",
+      "to": "logic_if_familiarity_level_7###true",
+      "line": 2686
+    },
+    {
+      "from": "logic_if_familiarity_level_7###true",
+      "to": "logic_wait_1",
+      "line": 2687
+    },
+    {
+      "from": "logic_if_familiarity_level_8",
+      "to": "logic_if_familiarity_level_8###true",
+      "line": 2688
+    },
+    {
+      "from": "logic_if_familiarity_level_8###true",
+      "to": "logic_wait_17",
+      "line": 2689
+    },
+    {
+      "from": "logic_if_familiarity_level_9",
+      "to": "logic_if_familiarity_level_9###true",
+      "line": 2690
+    },
+    {
+      "from": "logic_if_familiarity_level_9###true",
+      "to": "logic_wait_25",
+      "line": 2691
+    },
+    {
+      "from": "logic_if_global_variable_1",
+      "to": "logic_if_global_variable_1###true",
+      "line": 2692
+    },
+    {
+      "from": "logic_if_global_variable_1###true",
+      "to": "logic_wait_11",
+      "line": 2693
+    },
+    {
+      "from": "logic_if_global_variable_4",
+      "to": "logic_if_global_variable_4###true",
+      "line": 2694
+    },
+    {
+      "from": "logic_if_mission_status_0",
+      "to": "logic_if_mission_status_0###in_progress",
+      "line": 2695
+    },
+    {
+      "from": "logic_if_mission_status_0###in_progress",
+      "to": "logic_if_familiarity_level_1",
+      "line": 2696
+    },
+    {
+      "from": "logic_if_mission_status_0###in_progress",
+      "to": "logic_wait_on_event_1",
+      "line": 2696
+    },
+    {
+      "from": "logic_if_mission_status_1",
+      "to": "logic_if_mission_status_1###win",
+      "line": 2697
+    },
+    {
+      "from": "logic_if_mission_status_1###win",
+      "to": "event_graph_6",
+      "line": 2698
+    },
+    {
+      "from": "logic_if_mission_status_5",
+      "to": "logic_if_mission_status_5###win",
+      "line": 2699
+    },
+    {
+      "from": "logic_wait_1",
+      "to": "event_graph_4",
+      "line": 2700
+    },
+    {
+      "from": "logic_wait_11",
+      "to": "campaign_interface_dialogue_show_group_8",
+      "line": 2701
+    },
+    {
+      "from": "logic_wait_1111",
+      "to": "campaign_mission_unlock_0",
+      "line": 2702
+    },
+    {
+      "from": "logic_wait_1111",
+      "to": "logic_if_familiarity_level_4",
+      "line": 2702
+    },
+    {
+      "from": "logic_wait_17",
+      "to": "event_graph_2",
+      "line": 2703
+    },
+    {
+      "from": "logic_wait_25",
+      "to": "event_graph_5",
+      "line": 2704
+    },
+    {
+      "from": "logic_wait_3",
+      "to": "event_graph_8",
+      "line": 2705
+    },
+    {
+      "from": "logic_wait_6",
+      "to": "event_graph_3",
+      "line": 2706
+    },
+    {
+      "from": "logic_wait_on_event_0",
+      "to": "event_graph_14",
+      "line": 2707
+    },
+    {
+      "from": "logic_wait_on_event_1",
+      "to": "campaign_interface_dialogue_show_group_0",
+      "line": 2708
+    },
+    {
+      "from": "logic_wait_on_event_1",
+      "to": "campaign_objective_generic_2",
+      "line": 2708
+    },
+    {
+      "from": "logic_wait_on_event_13",
+      "to": "event_graph_1",
+      "line": 2709
+    },
+    {
+      "from": "logic_wait_on_event_2",
+      "to": "event_graph_15",
+      "line": 2710
+    },
+    {
+      "from": "logic_wait_on_event_3",
+      "to": "event_graph_16",
+      "line": 2711
+    },
+    {
+      "from": "logic_wait_on_event_5",
+      "to": "logic_wait_3",
+      "line": 2712
+    },
+    {
+      "from": "logic_wait_on_event_8",
+      "to": "event_graph_13",
+      "line": 2713
+    },
+    {
+      "from": "mission_enable_research_0",
+      "to": "logic_event_send_1",
+      "line": 2714
+    },
+    {
+      "from": "mission_unlock_1",
+      "to": "logic_if_mission_status_5",
+      "line": 2715
+    },
+    {
+      "from": "mission_unlock_1",
+      "to": "logic_wait_on_event_5",
+      "line": 2715
+    },
+    {
+      "from": "mission_unlock_3",
+      "to": "logic_wait_on_event_8",
+      "line": 2716
+    }
+  ],
+  "declaredReferences": {
+    "graph": [
+      {
+        "field": "graph",
+        "value": "logic/objectives/research_rare_element_mining.logic",
+        "line": 304,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/objectives/research_rare_element_mining.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4511,
+            "crc32": "d0af65fe",
+            "compressType": 8,
+            "sha256": "ca9a23eec9a43f4d4d637d8d2335d06dccb8a154dca47a8a68d8628aa9106be0",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/discover_magma_rare_resource.logic",
+        "line": 489,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/discover_magma_rare_resource.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 6249,
+            "crc32": "f2a80223",
+            "compressType": 8,
+            "sha256": "5f6f549d9e1ac7f75e939a219d72586afed4785480b3833b1e3a5b575827226b",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/discover_acid_rare_resource.logic",
+        "line": 517,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/discover_acid_rare_resource.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 6672,
+            "crc32": "7c0d300d",
+            "compressType": 8,
+            "sha256": "bc3087f20838066044adb6382012deae4b87ab19034b2d23a9cf53d1e36c4e36",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/discover_desert_rare_resource.logic",
+        "line": 545,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/discover_desert_rare_resource.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 6874,
+            "crc32": "01cd04cb",
+            "compressType": 8,
+            "sha256": "6dda88d5ccfec93e918d68b19af8ed81cabf661a576bdee59f63504cd49faad6",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/discover_jungle_rare_resource.logic",
+        "line": 573,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/discover_jungle_rare_resource.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 7054,
+            "crc32": "ce2e3fdd",
+            "compressType": 8,
+            "sha256": "84a173425ef66fdfb553c301f886ce7b014742a8054ef93b58f04d4cfe6fa278",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/desert_1.logic",
+        "line": 601,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/desert_1.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 3977,
+            "crc32": "dd6b9ae0",
+            "compressType": 8,
+            "sha256": "f0e94111895fb946474e74242585ce2c0e55a7dcc6e30bf176594eaf4e99d096",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/objectives/build_on_sand.logic",
+        "line": 652,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/objectives/build_on_sand.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 6629,
+            "crc32": "e4c59fed",
+            "compressType": 8,
+            "sha256": "2d89a930577529edb6842193cea119835fe96400141c33a5f813532bcee08231",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/desert_2.logic",
+        "line": 958,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/desert_2.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 6130,
+            "crc32": "8a0e005a",
+            "compressType": 8,
+            "sha256": "8112cdfb7f5bbd373a7b872afc46198b53b1a417acdb308338f98395e090fc45",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/acid_1.logic",
+        "line": 986,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/acid_1.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 13240,
+            "crc32": "0f6a4768",
+            "compressType": 8,
+            "sha256": "8e383a9ef2d1ae102f80d3f828619242826febff0e3113c73f14c3a554d49341",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/acid_2.logic",
+        "line": 1014,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/acid_2.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 3953,
+            "crc32": "2648e1da",
+            "compressType": 8,
+            "sha256": "aaa8bc4874d89b786ac37945f20e5f4714a8b5c2759ded4897ba7b22b1d95c34",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/acid_3.logic",
+        "line": 1042,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/acid_3.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 5896,
+            "crc32": "5057be7b",
+            "compressType": 8,
+            "sha256": "8fa23b7cbef33c4ac67b861adc0ce71e1eaa91cc53b0ae7a421f4f3305f97eb5",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/magma_3.logic",
+        "line": 1070,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/magma_3.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 5904,
+            "crc32": "e66ce71f",
+            "compressType": 8,
+            "sha256": "5dfc10a5db3a40ba8bebbb14e3597085146beb255b3f5e2ff521b488836e481c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/magma_2.logic",
+        "line": 1098,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/magma_2.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4250,
+            "crc32": "c590dffc",
+            "compressType": 8,
+            "sha256": "a9f82dd4b453c89e9aeb7e41923eb951cbb6f1b6971c49e497087488f749ca54",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/magma_1.logic",
+        "line": 1126,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/magma_1.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 12519,
+            "crc32": "86b5a903",
+            "compressType": 8,
+            "sha256": "8a8e8b6895c06623b39d9a429fccc643c131a5e4459fc61895afe5a796914388",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/objectives/research_uranium.logic",
+        "line": 1395,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/objectives/research_uranium.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 9072,
+            "crc32": "c9dd3306",
+            "compressType": 8,
+            "sha256": "6f147715aff02a95980740a4f8927aae18ad5b15644a85b0290fde9e05cc8caf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/objectives/research_palladium.logic",
+        "line": 1714,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/objectives/research_palladium.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4046,
+            "crc32": "a0802e57",
+            "compressType": 8,
+            "sha256": "e6784d479bc262c61bd0af2ce564ad52386a8e2892f32b20ec6540a14d777ab8",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/objectives/research_titanium.logic",
+        "line": 1742,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/objectives/research_titanium.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4038,
+            "crc32": "e44edc18",
+            "compressType": 8,
+            "sha256": "206856077f905ac2b327da962dc74a3de1286f7f9714deeb2986eb8a8b28527f",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/campaign_dlc_manager.logic",
+        "line": 2595,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/campaign_dlc_manager.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4412,
+            "crc32": "1de7216f",
+            "compressType": 8,
+            "sha256": "e028fb459446961140c1a9e07e4e5e5b313ae7ec6f494f467e4b5cc6f045a57a",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      },
+      {
+        "field": "graph",
+        "value": "logic/campaigns/story/campaign_update_manager.logic",
+        "line": 2623,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "logic/campaigns/story/campaign_update_manager.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 10379,
+            "crc32": "af120dcd",
+            "compressType": 8,
+            "sha256": "8f98229eaa2ee1a701d4c48ccad821adb7b4f3147e6340cbe74fca206a49782e",
+            "utf8": true
+          },
+          {
+            "archive": "packs/03_win_data.zip",
+            "member": "logic/campaigns/story/campaign_update_manager.logic",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 10981,
+            "crc32": "f847c384",
+            "compressType": 8,
+            "sha256": "32f347c2f0dbc6bae2785de422874d278fc9f700d75b9cb194b6492ed8bc8cf0",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared graph path; exact central-directory resolution"
+      }
+    ],
+    "script": [
+      {
+        "field": "script",
+        "value": "lua/graph/mission_state/event_start.lua",
+        "line": 25,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/mission_state/event_start.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 217,
+            "crc32": "fa853422",
+            "compressType": 8,
+            "sha256": "34a0719f84de941656c7c3b0cca698da16310da0a5ce6bdc459514d5784e36b4",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_exist_building.lua",
+        "line": 74,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_exist_building.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 3357,
+            "crc32": "01755cbe",
+            "compressType": 8,
+            "sha256": "694fe5478e1f080f8d4c188785d1ce0d6aa002ae36c3520b2c49404202c7df91",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/campaign/state/mission_unlock.lua",
+        "line": 109,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/campaign/state/mission_unlock.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 382,
+            "crc32": "aa25f260",
+            "compressType": 8,
+            "sha256": "2c6528607bc1f58f129571f3e128a49bf9a653b40c578c1580ef6bc27852e04c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/campaign/state/mission_unlock.lua",
+        "line": 136,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/campaign/state/mission_unlock.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 382,
+            "crc32": "aa25f260",
+            "compressType": 8,
+            "sha256": "2c6528607bc1f58f129571f3e128a49bf9a653b40c578c1580ef6bc27852e04c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_mission_status.lua",
+        "line": 175,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_mission_status.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1778,
+            "crc32": "f350580d",
+            "compressType": 8,
+            "sha256": "37d422672093b095d3e289da1685502394dc560b104a5faefe7ae9d570a3ff1e",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 204,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 235,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 266,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 297,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_global_variable.lua",
+        "line": 390,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_global_variable.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4376,
+            "crc32": "99e3f675",
+            "compressType": 8,
+            "sha256": "ec85c02394b546f6fd360ebfe21fcc1cc0531c1b53a6eaa45981203d6555b647",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 419,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 440,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 461,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 482,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_build_on_sand.lua",
+        "line": 629,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_build_on_sand.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1313,
+            "crc32": "49f67a95",
+            "compressType": 8,
+            "sha256": "995769f1b72577e1630db67727e2998434ba89dda0b4a864b719ddab0fdce446",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 704,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/campaign/state/mission_unlock.lua",
+        "line": 731,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/campaign/state/mission_unlock.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 382,
+            "crc32": "aa25f260",
+            "compressType": 8,
+            "sha256": "2c6528607bc1f58f129571f3e128a49bf9a653b40c578c1580ef6bc27852e04c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/objective/objective_spawn.lua",
+        "line": 809,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/objective/objective_spawn.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1825,
+            "crc32": "9ba93eb3",
+            "compressType": 8,
+            "sha256": "7efbf9ba3e2947b9ee7bba0bbe90016298737f51582a3f8fcc890bc89ddabd4c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 830,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_mission_status.lua",
+        "line": 869,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_mission_status.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1778,
+            "crc32": "f350580d",
+            "compressType": 8,
+            "sha256": "37d422672093b095d3e289da1685502394dc560b104a5faefe7ae9d570a3ff1e",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/campaign/state/mission_unlock.lua",
+        "line": 904,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/campaign/state/mission_unlock.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 382,
+            "crc32": "aa25f260",
+            "compressType": 8,
+            "sha256": "2c6528607bc1f58f129571f3e128a49bf9a653b40c578c1580ef6bc27852e04c",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_mission_status.lua",
+        "line": 943,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_mission_status.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1778,
+            "crc32": "f350580d",
+            "compressType": 8,
+            "sha256": "37d422672093b095d3e289da1685502394dc560b104a5faefe7ae9d570a3ff1e",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_set_global_variable.lua",
+        "line": 1154,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_set_global_variable.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 700,
+            "crc32": "6ef50c69",
+            "compressType": 8,
+            "sha256": "c1aa0e6876e99fa4fcf49404ce0fed382b2a7a4e1b7f42d08689cb093475653a",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_global_variable.lua",
+        "line": 1240,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_global_variable.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 4376,
+            "crc32": "99e3f675",
+            "compressType": 8,
+            "sha256": "ec85c02394b546f6fd360ebfe21fcc1cc0531c1b53a6eaa45981203d6555b647",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_event_send.lua",
+        "line": 1279,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_event_send.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 558,
+            "crc32": "cd30b38d",
+            "compressType": 8,
+            "sha256": "767f19ed95647b8a197de4b4acd44c760e283ba8cb573772ea5c0b8100bea9e4",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 1328,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_event_send.lua",
+        "line": 1367,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_event_send.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 558,
+            "crc32": "cd30b38d",
+            "compressType": 8,
+            "sha256": "767f19ed95647b8a197de4b4acd44c760e283ba8cb573772ea5c0b8100bea9e4",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/mission_state/mission_enable_research.lua",
+        "line": 1388,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/mission_state/mission_enable_research.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 475,
+            "crc32": "b7152ec4",
+            "compressType": 8,
+            "sha256": "a8bee821edb524f5cdcb7879964f9ba62010b312e3c1827794c0dc93dd2dc1d2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 1447,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_exist_entity_new.lua",
+        "line": 1608,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_exist_entity_new.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 3868,
+            "crc32": "be1db867",
+            "compressType": 8,
+            "sha256": "f20052e19457eba88fd64f813aa20a818301832899dfb512b5c396a5ff511620",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait.lua",
+        "line": 1676,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 559,
+            "crc32": "175c675c",
+            "compressType": 8,
+            "sha256": "6c3e28f489346c89cda683143c96eee2e4e5d71b4c7e2e3fc77506e2cacd29bf",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 1707,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_wait_on_event.lua",
+        "line": 1794,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_wait_on_event.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 1476,
+            "crc32": "2adc5b1d",
+            "compressType": 8,
+            "sha256": "41e4b2088ec2fb61a71d25bda39a27b1a1dfce5a6b0001b7165551a5b6b9d562",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 1882,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 1939,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 1996,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 2053,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 2110,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 2167,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_exist_building.lua",
+        "line": 2224,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_exist_building.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 3357,
+            "crc32": "01755cbe",
+            "compressType": 8,
+            "sha256": "694fe5478e1f080f8d4c188785d1ce0d6aa002ae36c3520b2c49404202c7df91",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 2281,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      },
+      {
+        "field": "script",
+        "value": "lua/graph/logic/logic_if_familiarity_level.lua",
+        "line": 2417,
+        "matches": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "member": "lua/graph/logic/logic_if_familiarity_level.lua",
+            "occurrenceIndex": 1,
+            "occurrenceCount": 1,
+            "bytes": 2738,
+            "crc32": "38f386ea",
+            "compressType": 8,
+            "sha256": "458426874f891d228f053f654a02933ebbb565bd89ed90a0c4a82771f8ecf9a2",
+            "utf8": true
+          }
+        ],
+        "qualification": "declared script path; exact central-directory resolution"
+      }
+    ],
+    "missionDefinitions": [
+      {
+        "sourceNode": null,
+        "line": 102,
+        "rawValue": "campaigns/story/acid_scout",
+        "resolution": [
+          {
+            "candidate": "campaigns/story/acid_scout",
+            "matches": []
+          },
+          {
+            "candidate": "missions/campaigns/story/acid_scout.mission",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "missions/campaigns/story/acid_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 12277,
+                "crc32": "91e13c75",
+                "compressType": 8,
+                "sha256": "b0565e91e314c8bef6a98c199723297bab8b4bafd620154b9633ae7c42738d49",
+                "utf8": true
+              },
+              {
+                "archive": "packs/03_win_data.zip",
+                "member": "missions/campaigns/story/acid_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 11744,
+                "crc32": "fa22b154",
+                "compressType": 8,
+                "sha256": "9f643d195c36418aac4b9b00aeb37223d38f2836431b06019c0c9e005a295ebd",
+                "utf8": true
+              }
+            ]
+          },
+          {
+            "candidate": "logic/missions/campaigns/story/acid_scout.logic",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "logic/missions/campaigns/story/acid_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 35403,
+                "crc32": "91e259a7",
+                "compressType": 8,
+                "sha256": "c7ea203fe0b5c8a46b9296896e617c6813f6fc53e45e41f7cb3e638c0218701e",
+                "utf8": true
+              },
+              {
+                "archive": "packs/02_win_data.zip",
+                "member": "logic/missions/campaigns/story/acid_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 44381,
+                "crc32": "034f84a0",
+                "compressType": 8,
+                "sha256": "c9fc28e0ad53ef7615341742e5f6cb590c160b7dafb74f69bb73df7fa9185a09",
+                "utf8": true
+              }
+            ]
+          }
+        ],
+        "qualification": "raw campaign mission identifier; normalized candidates are reported separately and do not become exact path proof"
+      },
+      {
+        "sourceNode": null,
+        "line": 129,
+        "rawValue": "campaigns/story/magma_scout",
+        "resolution": [
+          {
+            "candidate": "campaigns/story/magma_scout",
+            "matches": []
+          },
+          {
+            "candidate": "missions/campaigns/story/magma_scout.mission",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "missions/campaigns/story/magma_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 13824,
+                "crc32": "0458cf72",
+                "compressType": 8,
+                "sha256": "2a636001ba2632dbad61deb5a830f10de553969e1d682d15f01ccbfb3cf60a83",
+                "utf8": true
+              },
+              {
+                "archive": "packs/02_win_data.zip",
+                "member": "missions/campaigns/story/magma_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 14670,
+                "crc32": "ae3d5949",
+                "compressType": 8,
+                "sha256": "fa63b6748350fe3edaee16c63ed6c3be61e6e9f51532c81a5b836004ab48ee46",
+                "utf8": true
+              },
+              {
+                "archive": "packs/03_win_data.zip",
+                "member": "missions/campaigns/story/magma_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 14135,
+                "crc32": "2a4f6806",
+                "compressType": 8,
+                "sha256": "ff9f3d7721282f1bb5fd7a37c6643b11acd297ffdb8ac1d09295ce673848be2d",
+                "utf8": true
+              }
+            ]
+          },
+          {
+            "candidate": "logic/missions/campaigns/story/magma_scout.logic",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "logic/missions/campaigns/story/magma_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 21379,
+                "crc32": "4ea65ac9",
+                "compressType": 8,
+                "sha256": "204679ddc874103081bc232b22d3fe002719f076ade342c9b5ff16ac215fde89",
+                "utf8": true
+              },
+              {
+                "archive": "packs/02_win_data.zip",
+                "member": "logic/missions/campaigns/story/magma_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 29270,
+                "crc32": "acf56c99",
+                "compressType": 8,
+                "sha256": "1ae18614581581a4cf111d13d27773962341a8e82306637375ef763c2478ac24",
+                "utf8": true
+              }
+            ]
+          }
+        ],
+        "qualification": "raw campaign mission identifier; normalized candidates are reported separately and do not become exact path proof"
+      },
+      {
+        "sourceNode": null,
+        "line": 724,
+        "rawValue": "campaigns/story/desert_find_samples",
+        "resolution": [
+          {
+            "candidate": "campaigns/story/desert_find_samples",
+            "matches": []
+          },
+          {
+            "candidate": "missions/campaigns/story/desert_find_samples.mission",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "missions/campaigns/story/desert_find_samples.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 13131,
+                "crc32": "7c7e48a4",
+                "compressType": 8,
+                "sha256": "7091c67f1b6d4aa3f04b7f5d1eeb074bef889a8a3153d48c7a305dba7ff7face",
+                "utf8": true
+              }
+            ]
+          },
+          {
+            "candidate": "logic/missions/campaigns/story/desert_find_samples.logic",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "logic/missions/campaigns/story/desert_find_samples.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 42245,
+                "crc32": "383a7345",
+                "compressType": 8,
+                "sha256": "5054d85168df171cbb7083c5698da32aa0d25f59512439d6d0e09eef54e7434f",
+                "utf8": true
+              },
+              {
+                "archive": "packs/02_win_data.zip",
+                "member": "logic/missions/campaigns/story/desert_find_samples.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 45839,
+                "crc32": "c275d12e",
+                "compressType": 8,
+                "sha256": "ca6eabc2a4acf7ed818bb25841f52ebc6c6e4786dcccb91231f65c53c2a17176",
+                "utf8": true
+              }
+            ]
+          }
+        ],
+        "qualification": "raw campaign mission identifier; normalized candidates are reported separately and do not become exact path proof"
+      },
+      {
+        "sourceNode": null,
+        "line": 897,
+        "rawValue": "campaigns/story/desert_scout",
+        "resolution": [
+          {
+            "candidate": "campaigns/story/desert_scout",
+            "matches": []
+          },
+          {
+            "candidate": "missions/campaigns/story/desert_scout.mission",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "missions/campaigns/story/desert_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 11927,
+                "crc32": "ff0ca697",
+                "compressType": 8,
+                "sha256": "617d8768b72fabc74abb9b573b9129e12966b67e9066347ec80b2fbe94f1ec48",
+                "utf8": true
+              },
+              {
+                "archive": "packs/03_win_data.zip",
+                "member": "missions/campaigns/story/desert_scout.mission",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 11966,
+                "crc32": "5e0c6cd2",
+                "compressType": 8,
+                "sha256": "86760aadcfe05e2716a22f84524178417f4ce840b398aff9e5697ae4fb3d9e6a",
+                "utf8": true
+              }
+            ]
+          },
+          {
+            "candidate": "logic/missions/campaigns/story/desert_scout.logic",
+            "matches": [
+              {
+                "archive": "packs/00_win_data.zip",
+                "member": "logic/missions/campaigns/story/desert_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 33780,
+                "crc32": "da90efcc",
+                "compressType": 8,
+                "sha256": "c30b50cbbe76d1ac4b970c8ad01a7791e74a26f19bb0c1a4c3130b531853ffd5",
+                "utf8": true
+              },
+              {
+                "archive": "packs/02_win_data.zip",
+                "member": "logic/missions/campaigns/story/desert_scout.logic",
+                "occurrenceIndex": 1,
+                "occurrenceCount": 1,
+                "bytes": 35318,
+                "crc32": "00e8a7e5",
+                "compressType": 8,
+                "sha256": "49f786cf25e295e52ea939ee6c3ac96da111351803f215cb98ad332ccccd65f1",
+                "utf8": true
+              }
+            ]
+          }
+        ],
+        "qualification": "raw campaign mission identifier; normalized candidates are reported separately and do not become exact path proof"
+      }
+    ]
+  },
+  "campaignProgressionCandidates": {
+    "initializationStart": {
+      "classification": "STATIC_CANDIDATE",
+      "evidence": [
+        "LuaBehaviourNode self_id=default",
+        "script=lua/graph/mission_state/event_start.lua",
+        "GraphConnections source default"
+      ]
+    },
+    "missionSelectionActivation": {
+      "classification": "STATIC_SUPPORTED_AS_DECLARATIONS",
+      "unlockNodes": [
+        {
+          "selfId": null,
+          "type": "LuaBehaviourNode",
+          "lineStart": 86,
+          "lineEnd": 111,
+          "missionName": "acid_scouting",
+          "missionDef": "campaigns/story/acid_scout"
+        },
+        {
+          "selfId": null,
+          "type": "LuaBehaviourNode",
+          "lineStart": 113,
+          "lineEnd": 138,
+          "missionName": "magma_scouting",
+          "missionDef": "campaigns/story/magma_scout"
+        },
+        {
+          "selfId": null,
+          "type": "LuaBehaviourNode",
+          "lineStart": 708,
+          "lineEnd": 733,
+          "missionName": "desert_find_samples",
+          "missionDef": "campaigns/story/desert_find_samples"
+        },
+        {
+          "selfId": null,
+          "type": "LuaBehaviourNode",
+          "lineStart": 881,
+          "lineEnd": 906,
+          "missionName": "desert_scouting",
+          "missionDef": "campaigns/story/desert_scout"
+        }
+      ],
+      "statusNodes": [
+        {
+          "selfId": null,
+          "type": "NodeSelectorNode",
+          "lineStart": 140,
+          "lineEnd": 177,
+          "fields": {
+            "wait_on_status": "true",
+            "mission_id": "acid_scouting",
+            "status_name": "win",
+            "mission_exists": "true"
+          }
+        },
+        {
+          "selfId": null,
+          "type": "NodeSelectorNode",
+          "lineStart": 834,
+          "lineEnd": 871,
+          "fields": {
+            "wait_on_status": "true",
+            "mission_id": "desert_scouting",
+            "status_name": "in_progress",
+            "mission_exists": "true"
+          }
+        },
+        {
+          "selfId": null,
+          "type": "NodeSelectorNode",
+          "lineStart": 908,
+          "lineEnd": 945,
+          "fields": {
+            "wait_on_status": "true",
+            "mission_id": "desert_scouting",
+            "status_name": "win",
+            "mission_exists": "true"
+          }
+        }
+      ]
+    },
+    "branchingConditions": {
+      "classification": "STATIC_SUPPORTED_AS_DECLARATIONS",
+      "nodeTypes": {
+        "LuaBehaviourNode": 24,
+        "NodeSelectorNode": 18,
+        "FlowGraphNode": 19,
+        "BehaviourGraphNode": 19,
+        "DialogGroupNode": 10
+      },
+      "statusNodeCount": 3
+    },
+    "objectiveEventTransitions": {
+      "classification": "STATIC_SUPPORTED_AS_DECLARATIONS",
+      "evidenceNodeScripts": []
+    },
+    "riftStationMegaRiftStation": {
+      "classification": "NOT_PRESENT_IN_TARGET_BODY",
+      "keywordChecks": {
+        "rift": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "mega rift": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "mega_rift": {
+          "present": false,
+          "lineNumbers": []
+        }
+      }
+    },
+    "terminalEndState": {
+      "classification": "NOT_PRESENT_IN_TARGET_BODY_AND_RUNTIME_UNKNOWN",
+      "keywordChecks": {
+        "mission_result": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "victory": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "postgame": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "stay": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "leave": {
+          "present": false,
+          "lineNumbers": []
+        },
+        "lose": {
+          "present": false,
+          "lineNumbers": []
+        }
+      }
+    },
+    "acidScoutRelation": {
+      "classification": "STATIC_BRIDGE_TO_CAMPAIGN_EDGE_ONLY",
+      "evidence": [
+        {
+          "selfId": null,
+          "type": "NodeSelectorNode",
+          "lineStart": 140,
+          "lineEnd": 177,
+          "fields": {
+            "wait_on_status": "true",
+            "mission_id": "acid_scouting",
+            "status_name": "win",
+            "mission_exists": "true"
+          }
+        }
+      ],
+      "caveat": "mission status win is not campaign victory; no explicit bridge to a terminal campaign result was observed in this target body"
+    }
+  },
+  "selectedFamily": {
+    "basis": "exact campaigns/story/story.campaign path across eligible data packs",
+    "occurrenceCount": 3,
+    "members": [
+      {
+        "archive": "packs/00_win_data.zip",
+        "member": "campaigns/story/story.campaign",
+        "occurrenceIndex": 1,
+        "occurrenceCount": 1,
+        "bytes": 769,
+        "crc32": "1bd35444",
+        "compressType": 8,
+        "sha256": "f769063c1250412c38751ae2ea84d36f8161b71f9cc3b156ecf7b4d0d6c36d0c",
+        "utf8": true,
+        "fields": [
+          {
+            "key": "campaign_type",
+            "value": "story",
+            "line": 3
+          },
+          {
+            "key": "startup_mission_def",
+            "value": "campaigns/story/headquarters",
+            "line": 4
+          },
+          {
+            "key": "startup_mission_name",
+            "value": "Headquarters",
+            "line": 5
+          },
+          {
+            "key": "script",
+            "value": "logic/campaigns/story/default.logic",
+            "line": 7
+          },
+          {
+            "key": "loot_container_script",
+            "value": "scripts/container_info/default.container",
+            "line": 9
+          },
+          {
+            "key": "preview_material",
+            "value": "gui/menu/buttons/main_menu/campaign_selected",
+            "line": 10
+          },
+          {
+            "key": "difficulty_modes",
+            "value": "easy,normal,hard,brutal,custom",
+            "line": 27
+          },
+          {
+            "key": "research_tree",
+            "value": "research_tree",
+            "line": 29
+          },
+          {
+            "key": "conditional_loot",
+            "value": "1",
+            "line": 30
+          },
+          {
+            "key": "achievements_group",
+            "value": "campaign",
+            "line": 31
+          },
+          {
+            "key": "restart_enable",
+            "value": "0",
+            "line": 32
+          },
+          {
+            "key": "rich_presence",
+            "value": "rich_presence_2",
+            "line": 34
+          }
+        ],
+        "bodySha256": "f769063c1250412c38751ae2ea84d36f8161b71f9cc3b156ecf7b4d0d6c36d0c"
+      },
+      {
+        "archive": "packs/02_win_data.zip",
+        "member": "campaigns/story/story.campaign",
+        "occurrenceIndex": 1,
+        "occurrenceCount": 1,
+        "bytes": 789,
+        "crc32": "ce1aa30c",
+        "compressType": 8,
+        "sha256": "58accc68aa6b1b207c24f6a531aa1f2d2b1ce0bc7a13594b37ceab3846e78a04",
+        "utf8": true,
+        "fields": [
+          {
+            "key": "campaign_type",
+            "value": "story",
+            "line": 3
+          },
+          {
+            "key": "startup_mission_def",
+            "value": "campaigns/story/headquarters",
+            "line": 4
+          },
+          {
+            "key": "startup_mission_name",
+            "value": "Headquarters",
+            "line": 5
+          },
+          {
+            "key": "script",
+            "value": "logic/campaigns/story/default.logic",
+            "line": 7
+          },
+          {
+            "key": "loot_container_script",
+            "value": "scripts/container_info/default.container",
+            "line": 9
+          },
+          {
+            "key": "preview_material",
+            "value": "gui/menu/buttons/main_menu/campaign_selected",
+            "line": 10
+          },
+          {
+            "key": "difficulty_modes",
+            "value": "easy,normal,hard,brutal,custom",
+            "line": 27
+          },
+          {
+            "key": "research_tree",
+            "value": "research_tree",
+            "line": 29
+          },
+          {
+            "key": "conditional_loot",
+            "value": "1",
+            "line": 30
+          },
+          {
+            "key": "achievements_group",
+            "value": "campaign",
+            "line": 31
+          },
+          {
+            "key": "restart_enable",
+            "value": "0",
+            "line": 32
+          },
+          {
+            "key": "rich_presence",
+            "value": "rich_presence_singleplayer_campaign",
+            "line": 34
+          }
+        ],
+        "bodySha256": "58accc68aa6b1b207c24f6a531aa1f2d2b1ce0bc7a13594b37ceab3846e78a04"
+      },
+      {
+        "archive": "packs/04_win_data.zip",
+        "member": "campaigns/story/story.campaign",
+        "occurrenceIndex": 1,
+        "occurrenceCount": 1,
+        "bytes": 816,
+        "crc32": "00e5a1db",
+        "compressType": 8,
+        "sha256": "990da14d7ef9bedbebdea78882c38d86585df777829c7ecd14429ccb980cec80",
+        "utf8": true,
+        "fields": [
+          {
+            "key": "campaign_type",
+            "value": "story",
+            "line": 3
+          },
+          {
+            "key": "startup_mission_def",
+            "value": "campaigns/story/headquarters",
+            "line": 4
+          },
+          {
+            "key": "startup_mission_name",
+            "value": "Headquarters",
+            "line": 5
+          },
+          {
+            "key": "script",
+            "value": "logic/campaigns/story/default.logic",
+            "line": 7
+          },
+          {
+            "key": "loot_container_script",
+            "value": "scripts/container_info/default.container",
+            "line": 9
+          },
+          {
+            "key": "preview_material",
+            "value": "gui/menu/buttons/main_menu/campaign_selected",
+            "line": 10
+          },
+          {
+            "key": "difficulty_modes",
+            "value": "easy,normal,hard,brutal,custom",
+            "line": 27
+          },
+          {
+            "key": "research_tree",
+            "value": "research_tree",
+            "line": 29
+          },
+          {
+            "key": "conditional_loot",
+            "value": "1",
+            "line": 30
+          },
+          {
+            "key": "achievements_group",
+            "value": "campaign",
+            "line": 31
+          },
+          {
+            "key": "restart_enable",
+            "value": "0",
+            "line": 32
+          },
+          {
+            "key": "consumes_retail_dlc",
+            "value": "1",
+            "line": 33
+          },
+          {
+            "key": "rich_presence",
+            "value": "rich_presence_singleplayer_campaign",
+            "line": 34
+          }
+        ],
+        "bodySha256": "990da14d7ef9bedbebdea78882c38d86585df777829c7ecd14429ccb980cec80"
+      }
+    ],
+    "explicitVariantDifferences": [
+      {
+        "key": "consumes_retail_dlc",
+        "values": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "value": null
+          },
+          {
+            "archive": "packs/02_win_data.zip",
+            "value": null
+          },
+          {
+            "archive": "packs/04_win_data.zip",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "key": "rich_presence",
+        "values": [
+          {
+            "archive": "packs/00_win_data.zip",
+            "value": "rich_presence_2"
+          },
+          {
+            "archive": "packs/02_win_data.zip",
+            "value": "rich_presence_singleplayer_campaign"
+          },
+          {
+            "archive": "packs/04_win_data.zip",
+            "value": "rich_presence_singleplayer_campaign"
+          }
+        ]
+      }
+    ],
+    "fixedPack02MemberPreserved": true
+  },
+  "unknowns": [
+    "effective loader precedence and runtime execution",
+    "mission identifier resolution semantics",
+    "runtime mission selection/activation",
+    "campaign victory/postgame state",
+    "whether referenced graphs introduce additional terminal behavior"
+  ],
+  "limits": [
+    "candidate-only",
+    "no raw full original body",
+    "no whole-archive content scan",
+    "no gameplay/runtime/binary inspection",
+    "no formal Check closure or canonical admission"
+  ]
+}
+
