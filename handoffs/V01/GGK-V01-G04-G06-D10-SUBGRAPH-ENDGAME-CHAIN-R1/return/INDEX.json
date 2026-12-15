@@ -7,7 +7,7 @@
   },
   "branch": "handoff/arc-06",
   "receiver_state": "DISPATCH_VERIFIED",
-  "execution_state": "ACKNOWLEDGED",
+  "execution_state": "COMPLETED_CANDIDATE",
   "start_ack": {
     "event": "START_ACK",
     "run_id": "d10-subgraph-endgame-chain-r1-20261215-210718+0800",
@@ -30,14 +30,55 @@
   },
   "recovery": {
     "rule": "START_ACK is now recorded in this shared INDEX; continue only within the fixed REQUEST scope.",
-    "next": "Run the bounded native closure and preserve unknowns."
+    "next": "Bounded native closure, endgame search, independent validation, and remote readback completed; candidate result remains subject to the fixed REQUEST acceptance process."
   },
   "stages": {
-    "start_ack": "ACKNOWLEDGED",
-    "subgraph_closure": "NOT_STARTED",
-    "endgame_chain": "NOT_STARTED",
-    "independent_validation": "NOT_STARTED",
-    "readback": "NOT_STARTED"
+    "start_ack": "PASS_REMOTE_READBACK",
+    "subgraph_closure": "PASS_19_PATHS_20_OCCURRENCES_NO_ADDITIONAL_PATHS",
+    "endgame_chain": "PASS_13_BOUNDED_HIT_ENTRIES_11_EVENT_END_CONTROLS",
+    "independent_validation": "PASS_11_CHECKS_NO_FAILURES",
+    "readback": "PENDING_FINAL_COMMIT"
   },
+  "result": {
+    "status": "PASS_CANDIDATE",
+    "source": {
+      "app_id": "780310",
+      "build_id": "22623738",
+      "parent_target": "packs/00_win_data.zip::logic/campaigns/story/default.logic",
+      "parent_target_sha256": "0e5a769292a501b8a23420bf0eb9e13c53ff1c2a5044febd648f0d0f2b19945d",
+      "archive_count_enumerated": 36
+    },
+    "bounded_scope": {
+      "initial_paths": 19,
+      "initial_occurrences": 20,
+      "reachable_paths": 19,
+      "additional_paths": 0,
+      "campaign_progression_candidates": 8,
+      "keyword_hit_entries": 13,
+      "generic_event_end_boundaries": 11,
+      "terminal_semantic_proof": false
+    },
+    "unknowns": [
+      "engine graph dispatch and loader precedence",
+      "runtime mission/campaign state transitions",
+      "terminal behavior outside the inspected exact closure",
+      "semantic meaning of unresolved or unreferenced graph endpoints"
+    ],
+    "limits": [
+      "selected exact members only; no whole-archive raw search",
+      "no runtime, game execution, binary inspection, or raw proprietary publication",
+      "generic event_end boundaries are structural controls only and are not campaign-victory or postgame proof",
+      "no formal Check closure or R3 admission"
+    ]
+  },
+  "artifacts": [
+    {"path": "SUBGRAPH_CLOSURE.json", "bytes": 509263, "sha256": "03ec44cd970df317991a7cbeb35facfbe676686707544595fa1e51599e6b5ca0"},
+    {"path": "ENDGAME_CHAIN.json", "bytes": 29501, "sha256": "133a1d2db7081daea2e36e259b64d4e5c07432363fb78b3089724f529938482a"},
+    {"path": "TARGET_DENOMINATOR.json", "bytes": 10774, "sha256": "cd1c6558f777941ba90d3e787e7ee5b289f5fdfd341f2df789ccc6d7ae46f591"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 19386, "sha256": "71e044d23d2cb85b3c45be9d55431bea723461d655e5abe8a05ba0f7e5607713"},
+    {"path": "EXECUTION.json", "bytes": 1560, "sha256": "88eb344e8000a194e25119fedf8994447f95e5ffb9cd3cb241556d0b75210a3e"},
+    {"path": "COLLABORATION.json", "bytes": 492, "sha256": "f4962813d3de88a96ecaf88f611ae4fee0b6a040c28c024bd16eef6f8e3ba26d"},
+    {"path": "RAW_RUN.json", "bytes": 226, "sha256": "2f50a7feb6d21c3d3c254d541523b4f84720e44c509f620da0be40e10250bad3"}
+  ],
   "candidateOnly": true
 }

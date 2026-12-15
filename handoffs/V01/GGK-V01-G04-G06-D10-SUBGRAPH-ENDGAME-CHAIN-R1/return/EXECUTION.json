@@ -1,0 +1,48 @@
+{
+  "schema": "GGK/V01/d10-subgraph-execution/v1",
+  "deliveryId": "GGK-V01-G04-G06-D10-SUBGRAPH-ENDGAME-CHAIN-R1",
+  "runId": "d10-subgraph-endgame-chain-r1-20261215-210718+0800",
+  "commands": [
+    "python subgraph_research.py",
+    "python verify_subgraph.py"
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "phase": "startAck",
+      "operation": "native Git commit/push/readback of shared INDEX",
+      "outcome": "PASS; commit 614ed6d7e9ab1f26f902adb3bfba16c6130d1263; remote blob 5bcd78e6ce5afddfd81811299a0e6ffd732526a0",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "targetDenominator",
+      "operation": "enumerate central directories and exact 19 initial graph paths",
+      "outcome": "PASS; 36 archives; 19 exact initial paths",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "boundedClosure",
+      "operation": "read selected graph bodies and recurse only campaign-story candidates",
+      "outcome": "PASS; 19 bounded paths",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "endgameSearch",
+      "operation": "search bounded closure for exact endgame/terminal tokens",
+      "outcome": "PASS; 13 entries with source-visible keyword hits",
+      "origin": "direct_observation"
+    }
+  ],
+  "actualFailures": [],
+  "repairs": [],
+  "scope": {
+    "wholeArchiveRawDump": false,
+    "runtime": false,
+    "binaryInspection": false,
+    "rawPublication": false
+  },
+  "elapsedSeconds": 112.389
+}
