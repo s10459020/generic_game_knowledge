@@ -7,7 +7,7 @@
     "commit": "deea17982571fefa1dde4dc8bc5b68ed1c6db20b",
     "blob": "cbe123254751e52df84f00ab6319cd35d9c350d6"
   },
-  "status": "RUNNING",
+  "status": "CANDIDATE_COMPLETE_PENDING_READBACK",
   "candidateOnly": true,
   "attempt": 1,
   "startAck": {
@@ -17,12 +17,13 @@
     "acknowledgedAt": "2026-12-15T12:52:50.397+08:00",
     "timezone": "Asia/Taipei",
     "executionState": "ACKNOWLEDGED",
-    "returnLocator": "handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/return/INDEX.json"
+    "returnLocator": "handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/return/INDEX.json",
+    "remoteStartAckBlob": "d4c7e8ae829ba78589ad7059b21e9bb0397e3a2a"
   },
   "run": {
     "runId": "broad-high-priority-frontier-r1-20261215-125250+0800",
     "attempt": 1,
-    "executionState": "ACKNOWLEDGED"
+    "executionState": "COMPLETED_CANDIDATE"
   },
   "fixedInputs": {
     "appId": "780310",
@@ -33,9 +34,23 @@
     "methodRegistryBlob": "26e7bacc385ed213feb4c3291a6ed17288f59e5f",
     "methodFreezeSha256": "0e6a409d2944a422bf1c0893015323a1b7e5ab10e1940aa83b7dc3fd4c1921c2"
   },
+  "sourceBinding": {
+    "rootManifestAppId": "780310",
+    "rootManifestBuildId": "22623738",
+    "reusedSourceUniverse": {"rootFiles": 169, "archiveFiles": 36, "archiveMembers": 76742},
+    "archives": {
+      "Riftbreaker_Game_Content_Data.zip": {"bytes": 34113, "sha256": "0d1614bb48877d0faf57e3b020787a45c52df8e72204f0e8f34143b7ebfcfab3"},
+      "packs/00_win_data.zip": {"bytes": 7793598234, "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba"},
+      "packs/01_win_data.zip": {"bytes": 2430645, "sha256": "332c6f41eac0fc5b60a01ef3d5b09a666d86a3a5c37ed59c1d31f8b3399612bc"},
+      "packs/02_win_data.zip": {"bytes": 23043495, "sha256": "fb9a51a5dec2ba6a5ccb0d39a9b3c7044a404f8b7163e64b5adc9a1f276d199b"},
+      "packs/03_win_data.zip": {"bytes": 365073836, "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6"},
+      "packs/04_win_data.zip": {"bytes": 959096, "sha256": "ec426b0c62a1c0a20d0766b5bcc4e23ef60d7a08802d2148156db7724f7baa44"}
+    }
+  },
   "scope": {
     "domains": ["D01", "D02", "D07", "D09", "D10"],
-    "reuseExistingSourceUniverse": true,
+    "selectedFamilies": ["global_state_graph", "biome_definitions", "content_tables", "combat_event_graphs", "mission_definitions"],
+    "denominatorMethod": "central-directory path predicates; selected body reads only",
     "wholeArchiveContentScan": false,
     "runtime": false,
     "binaryInspection": false,
@@ -45,22 +60,54 @@
   },
   "stages": {
     "sourceBinding": "PASS",
-    "frontierCensus": "PENDING",
-    "representativeSamples": "PENDING",
-    "referenceRelations": "PENDING",
-    "knowledgeProjection": "PENDING",
-    "independentValidation": "PENDING",
+    "frontierCensus": "PASS_5_FAMILIES",
+    "representativeSamples": "PASS_10_SAMPLES",
+    "referenceRelations": "PASS_65_CANDIDATES_40_TARGET_BODIES",
+    "knowledgeProjection": "PASS_CANDIDATE_WITH_UNKNOWNS",
+    "independentValidation": "PASS_38_CHECKS",
     "readback": "PENDING"
   },
-  "results": null,
-  "artifacts": [],
-  "unknowns": [],
+  "results": {
+    "familyDenominators": {
+      "D01/global_state_graph": {"occurrences": 56, "uniqueMembers": 56},
+      "D02/biome_definitions": {"occurrences": 14, "uniqueMembers": 14},
+      "D07/content_tables": {"occurrences": 5, "uniqueMembers": 5},
+      "D09/combat_event_graphs": {"occurrences": 16, "uniqueMembers": 14},
+      "D10/mission_definitions": {"occurrences": 72, "uniqueMembers": 46}
+    },
+    "selectedRepresentativeCount": 10,
+    "directTargetBodiesRead": 40,
+    "referenceCandidateCount": 65,
+    "crossDomainCandidateCount": 54,
+    "priorPayloadOverlapSignals": 4,
+    "independentChecks": {"passed": 38, "failed": 0},
+    "newVsReusedInterpretation": "Six selected representatives had no match in searched existing payloads; four were overlap signals. This is a bounded payload-consumption signal, not formal adoption."
+  },
+  "artifacts": [
+    {"path": "BROAD_FRONTIER.json", "bytes": 479805, "sha256": "af40aef9d92cc32489acce20536fbda8587b34ea813ccdf83acd9d0184527490"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 6250, "sha256": "7bbab00d405b7e23830cda88fc628871fa3675583f1f71f9a98389f7123c3baf"},
+    {"path": "EXECUTION.json", "bytes": 2110, "sha256": "27418c1379d9ea32c9d05c3c742b3e0c9d726a0ddc1b6e048c4c3455996d65b7"},
+    {"path": "RAW_RUN.json", "bytes": 1241, "sha256": "8d415535d0e0813546fb4d40b48b2d2a3bfd4e25f04f5ef0fd4ec11d990d6167"},
+    {"path": "COLLABORATION.json", "bytes": 808, "sha256": "0929ff7b496e5a1e152bd9090727adeb06d00a9be3f5ec29691b5869752fde28"},
+    {"path": "tools/broad_frontier.py", "bytes": 24749, "sha256": "e1edbc82fba700d03b10d6b03ab1e34992c3aebcea1bdf4d2ce7b56b84fc50cf"},
+    {"path": "tools/verify_broad_frontier.py", "bytes": 5832, "sha256": "ac1576a010df667b2925b35ee16cecf81b886ca10179ea0b09f576d641fd414e"}
+  ],
+  "unknowns": [
+    "Effective loader precedence, inheritance/override resolution and runtime semantics remain unknown.",
+    "D01 callers, initialization order and effective mode selection remain unknown.",
+    "D02 runtime map selection, resource placement and region transitions remain unknown.",
+    "D07 native EntityBlueprint joins, acquisition/equip paths and effective stats remain unknown.",
+    "D09 event dispatch, AI execution and damage resolution remain unknown.",
+    "D10 objective execution, runtime map generation, victory and terminal state remain unknown.",
+    "Direct phirian_base reference did not resolve to an exact member in the five data packs and is preserved unresolved."
+  ],
   "limits": [
     "candidate-only",
     "D labels are planning candidates, not native truth categories",
-    "no full archive extraction or content scan",
-    "no runtime/gameplay/executable observation",
+    "no full archive extraction/content scan",
+    "no runtime/gameplay/executable/binary inspection",
     "no raw native/Lua publication",
-    "no formal Check closure or canonical admission"
+    "no new Goal/Task/Check/Target/Version/Review",
+    "no formal Check closure or formal Game admission"
   ]
 }
