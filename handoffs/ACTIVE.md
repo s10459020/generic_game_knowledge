@@ -1,10 +1,15 @@
-## New authorized broad native frontier delivery — READY_NOT_STARTED (GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1)
-- User-authorized objective: under the 2026-12-15 P05 baseline, broaden V01 game knowledge across D01 game rules, D02 world/environment, D07 player/items/equipment, D09 combat/defense, and D10 mission/progression.
-- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/REQUEST.md) @ `deea17982571fefa1dde4dc8bc5b68ed1c6db20b`, blob `cbe123254751e52df84f00ab6319cd35d9c350d6`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1/return/`.
-- Reuse existing source universe, archive indexes and completed projections. First build bounded family denominators, then select materially distinct previously unconsumed native text samples per supported priority domain, preserve typed parent/value/reference context, and return cross-domain candidates plus explicit unknown frontier.
-- No whole-archive content scan, runtime/game modification, binary inspection, raw original publication, filename-only semantic joins, formal Check closure or canonical Game admission.
-- Existing V01-01/02/03/04/05/06/08/11 only; no new Goal/Task/Check/Target/Version/Review.
-- **Execution state:** `READY_NOT_STARTED`; no START_ACK or Codex execution is claimed yet. On normal GGK continuation, Codex must read current main AGENTS/ACTIVE and this fixed REQUEST, publish/read back START_ACK, then execute autonomously.
+## New authorized D10 campaign mainline delivery — READY_NOT_STARTED (GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1)
+- User-authorized objective: trace `campaigns/story/story.campaign` → `logic/campaigns/story/default.logic`, acquire every eligible exact target occurrence, reconstruct campaign-level typed graph/references, and adjudicate what is actually supported about mainline progression and terminal/end-state candidates.
+- Fixed REQUEST [REQUEST.md](https://github.com/s10459020/generic_game_knowledge/blob/handoff/arc-06/handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/REQUEST.md) @ `f02dd5a0024064e34a885e219d3f6742f12706e3`, blob `f7691f801fdb324efbc0a8d8b143c6700859b3ac`; branch `handoff/arc-06`; return `handoffs/V01/GGK-V01-G04-G06-D10-CAMPAIGN-MAINLINE-R1/return/`.
+- Existing source fact: packs/02_win_data.zip::campaigns/story/story.campaign, CampaignDef lines 1–35, line 7 direct field `script = logic/campaigns/story/default.logic`; existing Coverage Guidance demand requires all eligible target occurrences and preserves loader/effective relation unknown.
+- Distinguish local mission terminal evidence (`acid_scout` has `mission_result=win`) from campaign victory; no bridge may be inferred without explicit static evidence.
+- Stages: exact target denominator → bounded graph projection → exact reference resolution → campaign progression/terminal candidate adjudication → selected family completion → independent validation.
+- Read-only static scope; no whole-archive content scan, runtime/game modification, binary inspection, raw original publication, filename-only joins, formal Check closure, or canonical Game admission.
+- **Execution state:** `READY_NOT_STARTED`; no START_ACK or Codex execution is claimed yet. On normal GGK continuation, Codex must publish/read back START_ACK and then execute autonomously.
+
+## Deferred — not started (GGK-V01-G04-G06-BROAD-HIGH-PRIORITY-FRONTIER-R1)
+- Previous broad five-domain delivery remains authorized context but is temporarily DEFERRED because it had no START_ACK/return and the user narrowed the current objective to D10 Campaign mainline tracing.
+- Do not start it in parallel with the current D10 delivery. It may be resumed later only after current focus is completed or explicitly redirected.
 
 ## Corrected prior status — CANDIDATE_COMPLETE_READBACK_VERIFIED (GGK-V01-G04-G06-COMPRESSED-ITEM-LIFECYCLE-R1)
 - Fixed REQUEST commit `931808aebf9c34250518499a0854867645734950`; current return INDEX blob `34f07a70890008b11e03fcd6fbb620e5595977db`.
