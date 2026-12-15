@@ -11,8 +11,8 @@
     "agentsBlob": "6c3df883b69b9ca96fb7884bc5d554df137ac417",
     "activeBlob": "f27f9b0c82610a7e5fe5aab389c0c4ec124001f4"
   },
-  "executionState": "ACKNOWLEDGED",
-  "status": "RUN_STARTED",
+  "executionState": "COMPLETED_CANDIDATE",
+  "status": "COMPLETED_CANDIDATE",
   "startAck": {
     "event": "START_ACK",
     "runId": "wave-director-target-chain-r3-20261215-223321+0800",
@@ -42,13 +42,54 @@
     "newAttemptReason": "fixed REQUEST is READY for Codex START_ACK"
   },
   "stages": {
-    "startAck": "PASS_REMOTE_READBACK_PENDING",
-    "sourceTargets": "NOT_STARTED",
-    "waveControllerChain": "NOT_STARTED",
-    "spawnerConsumerChain": "NOT_STARTED",
-    "targetSelectionChain": "NOT_STARTED",
-    "independentValidation": "NOT_STARTED",
-    "readback": "NOT_STARTED"
+    "startAck": "PASS_REMOTE_READBACK",
+    "sourceTargets": "PASS_24_DOM_WAVE_OCCURRENCES_646_DECLARATIONS_360_UNIQUE_LOGIC_PATHS",
+    "waveControllerChain": "PASS_360_LOGIC_OCCURRENCES_RESOLVED",
+    "spawnerConsumerChain": "PASS_9_UNIT_SPAWNER_SERVICE_HITS_PRIOR_19_NATIVE_REUSED",
+    "targetSelectionChain": "PASS_STATIC_SPAWN_TARGET_UNKNOWN_ATTACK_TARGET",
+    "independentValidation": "PASS_11_CHECKS_0_FAILURES",
+    "readback": "PENDING_FINAL_COMMIT"
   },
+  "result": {
+    "source": {"appId": "780310", "buildId": "22623738", "archiveCountEnumerated": 5, "snapshot": "D:/Gamer_Platform/Steam/steamapps/common/Riftbreaker"},
+    "boundedClosure": {
+      "domWaveLuaPaths": 24,
+      "domWaveOccurrences": 24,
+      "declaredLogicReferenceOccurrences": 646,
+      "uniqueLogicReferences": 360,
+      "resolvedLogicOccurrences": 360,
+      "missingLogicReferences": 0,
+      "priorNativeRecordsReused": 19,
+      "priorNativeMembersReread": 0
+    },
+    "confirmedStaticEdges": [
+      "dom_waves.lua name -> exact attack_level.logic member",
+      "dom_waves.lua spawn_type RandomBorderInDistance -> headquarters target type/radius fields",
+      "wave_ground.lua SelectSpawnPoint -> FindEntitiesByTarget/FindClosestEntityWithDistance/CreateDynamicSpawnPoints",
+      "entity_spawner_toggle.lua and entity_find_spawner_and_toggle.lua -> UnitSpawnerService Enable/Disable",
+      "spawner.lua -> GetSpawnBlueprintName/ReplaceSpawnBlueprint and wave_enemy/aggressive event on pack03 occurrence",
+      "AI helper -> FindEntity and ChangeAIGroupsToAggressive"
+    ],
+    "unknownEdges": [
+      "WaveGround graph registration/dispatch",
+      "SpawnerDesc amount/time/target fields -> service call arguments",
+      "spawn point or headquarters target -> concrete generated-unit attack target",
+      "ChangeAIGroupsToAggressive/UnitAggressiveStateEvent -> target scoring and attack destination",
+      "effective archive loader precedence",
+      "runtime scheduling, retry/cancel and game outcomes"
+    ],
+    "limitations": ["source-only", "no runtime/game execution", "no binary inspection", "no raw proprietary body publication", "candidate only; no formal R3 admission or Version Review"]
+  },
+  "artifacts": [
+    {"path": "START_ACK.json", "bytes": 763, "sha256": "dff22ce1dcf2255f96468c6163c80f0919a1a4b480e3f7882f2fdf3235fd0ef9"},
+    {"path": "SOURCE_TARGETS.json", "bytes": 1712146, "sha256": "dbcc25cb80a2ab506e587fc00b51dd018d709c2f433cd38a050f8ba0767ddfca"},
+    {"path": "WAVE_CONTROLLER_CHAIN.json", "bytes": 1561942, "sha256": "2cb4b2ab488bdf2e340c6aa95618c45a654b4303bc8784ea106fb0725a99b74b"},
+    {"path": "SPAWNER_CONSUMER_CHAIN.json", "bytes": 31418, "sha256": "e84bc587c99a10a534b7a4d2fe34680a7f7e0ef513fff013b178e829a5b09731"},
+    {"path": "TARGET_SELECTION_CHAIN.json", "bytes": 393541, "sha256": "520ca194c67bb9a70550f2430fd64ac97a5e66f3e71edb129028adc7677bb90b"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 5274, "sha256": "873e6bf88958a0b3ef4affc86e95c17d56202ca4bd0ad05f4c6a7f8885855a54"},
+    {"path": "EXECUTION.json", "bytes": 2857, "sha256": "b54223683c7038cb2b0513f70c95d549fc248988b6c1430579ee072767644d1c"},
+    {"path": "COLLABORATION.json", "bytes": 887, "sha256": "c159da9bc589078dab555c32d61ce7782bffd2eed8ad7ab0393d92c9915fcd95"},
+    {"path": "RAW_RUN.json", "bytes": 645, "sha256": "4ae723f1f6c347f0cab5aff699327d6983886e554b1d8046fd44e15fe44e50da"}
+  ],
   "candidateOnly": true
 }

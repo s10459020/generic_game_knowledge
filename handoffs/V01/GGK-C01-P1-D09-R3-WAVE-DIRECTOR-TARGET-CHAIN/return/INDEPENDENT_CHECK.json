@@ -1,0 +1,200 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r3-independent-check/v1",
+  "deliveryId": "GGK-C01-P1-D09-R3-WAVE-DIRECTOR-TARGET-CHAIN",
+  "runId": "wave-director-target-chain-r3-20261215-223321+0800",
+  "method": "independent central-directory enumeration and exact member re-read; separate from projection generator",
+  "checks": [
+    {
+      "id": "app_manifest",
+      "pass": true,
+      "observed": "780310/22623738"
+    },
+    {
+      "id": "archive_denominator",
+      "pass": true,
+      "observed": 5,
+      "expected": 5
+    },
+    {
+      "id": "dom_wave_paths",
+      "pass": true,
+      "observedPaths": 24,
+      "observedOccurrences": 24,
+      "expected": 24
+    },
+    {
+      "id": "dom_logic_reference_resolution",
+      "pass": true,
+      "declaredReferenceOccurrences": 646,
+      "uniqueReferences": 360,
+      "resolvedOccurrences": 360
+    },
+    {
+      "id": "source_sha_size_controls",
+      "pass": true,
+      "checked": 398,
+      "passed": 398
+    },
+    {
+      "id": "helper_call_controls",
+      "pass": true,
+      "items": [
+        {
+          "path": "lua/graph/waves/wave_ground.lua",
+          "pass": true,
+          "occurrences": 1,
+          "required": [
+            "SelectSpawnPoint",
+            "FindEntitiesByTarget",
+            "CreateDynamicSpawnPoints"
+          ]
+        },
+        {
+          "path": "lua/graph/entity/entity_spawner_toggle.lua",
+          "pass": true,
+          "occurrences": 1,
+          "required": [
+            "EnableUnitSpawner",
+            "DisableUnitSpawner"
+          ]
+        },
+        {
+          "path": "lua/graph/entity/entity_find_spawner_and_toggle.lua",
+          "pass": true,
+          "occurrences": 1,
+          "required": [
+            "EnableUnitSpawner",
+            "DisableUnitSpawner"
+          ]
+        },
+        {
+          "path": "lua/graph/enemies/enemies_change_ai_groups_to_aggressive.lua",
+          "pass": true,
+          "occurrences": 1,
+          "required": [
+            "FindEntity",
+            "ChangeAIGroupsToAggressive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volume_spawner_controls",
+      "pass": true,
+      "items": [
+        {
+          "path": "entities/units/spawner/volume_regular_units_spawner.ent",
+          "pass": true,
+          "occurrences": 1
+        },
+        {
+          "path": "entities/units/spawner/volume_special_units_spawner.ent",
+          "pass": true,
+          "occurrences": 1
+        },
+        {
+          "path": "entities/units/spawner/volume_neutral_units_spawner.ent",
+          "pass": true,
+          "occurrences": 1
+        },
+        {
+          "path": "entities/units/spawner/volume_resources_units_spawner.ent",
+          "pass": true,
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "id": "pack03_spawner_service",
+      "pass": true,
+      "occurrences": 1,
+      "unitSpawnerServiceTokenCount": 5
+    },
+    {
+      "id": "prior_reuse_contract",
+      "pass": true,
+      "reused": 19,
+      "priorRecords": 19
+    },
+    {
+      "id": "bounded_negative_no_direct_attack_assignment",
+      "pass": true,
+      "scope": "dom wave scripts, their exact referenced logic, exact helpers/controls"
+    },
+    {
+      "id": "no_runtime_scope",
+      "pass": true,
+      "observed": "no runtime/game execution"
+    }
+  ],
+  "helperChecks": [
+    {
+      "path": "lua/graph/waves/wave_ground.lua",
+      "pass": true,
+      "occurrences": 1,
+      "required": [
+        "SelectSpawnPoint",
+        "FindEntitiesByTarget",
+        "CreateDynamicSpawnPoints"
+      ]
+    },
+    {
+      "path": "lua/graph/entity/entity_spawner_toggle.lua",
+      "pass": true,
+      "occurrences": 1,
+      "required": [
+        "EnableUnitSpawner",
+        "DisableUnitSpawner"
+      ]
+    },
+    {
+      "path": "lua/graph/entity/entity_find_spawner_and_toggle.lua",
+      "pass": true,
+      "occurrences": 1,
+      "required": [
+        "EnableUnitSpawner",
+        "DisableUnitSpawner"
+      ]
+    },
+    {
+      "path": "lua/graph/enemies/enemies_change_ai_groups_to_aggressive.lua",
+      "pass": true,
+      "occurrences": 1,
+      "required": [
+        "FindEntity",
+        "ChangeAIGroupsToAggressive"
+      ]
+    }
+  ],
+  "volumeChecks": [
+    {
+      "path": "entities/units/spawner/volume_regular_units_spawner.ent",
+      "pass": true,
+      "occurrences": 1
+    },
+    {
+      "path": "entities/units/spawner/volume_special_units_spawner.ent",
+      "pass": true,
+      "occurrences": 1
+    },
+    {
+      "path": "entities/units/spawner/volume_neutral_units_spawner.ent",
+      "pass": true,
+      "occurrences": 1
+    },
+    {
+      "path": "entities/units/spawner/volume_resources_units_spawner.ent",
+      "pass": true,
+      "occurrences": 1
+    }
+  ],
+  "status": "PASS",
+  "passCount": 11,
+  "failCount": 0,
+  "limitations": [
+    "same authorized local snapshot; independent parser/read path",
+    "no runtime or binary evidence",
+    "negative attack-target result is bounded to exact closure above",
+    "prior Spawner/Egg records are reused rather than reacquired"
+  ]
+}

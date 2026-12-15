@@ -1,0 +1,932 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r3-spawner-consumer-chain/v2",
+  "deliveryId": "GGK-C01-P1-D09-R3-WAVE-DIRECTOR-TARGET-CHAIN",
+  "runId": "wave-director-target-chain-r3-20261215-223321+0800",
+  "priorEvidenceReuse": {
+    "delivery": "GGK-V01-G04-SPAWNER-EGG-CHAIN-R1",
+    "nativeRecordsReused": 19,
+    "priorScriptRecordsReused": 2,
+    "rereadPriorMembers": 0
+  },
+  "newSpawnerLuaOccurrences": [
+    {
+      "source": {
+        "archive": "packs/03_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "centralDirectoryOrdinal": 1942,
+        "uncompressedBytes": 3104,
+        "compressedBytes": 1025,
+        "crc32": "9586d9a1",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "4fb2e91854e565d802472d2c4376925db274c9e94b8b2920fa09ce09d9df07d8",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 17,
+          "terms": [
+            "unit_spawner_service",
+            "spawn_blueprint"
+          ],
+          "context": {
+            "function": "spawner:init"
+          },
+          "text": "local bpName = UnitSpawnerService:GetSpawnBlueprintName( self.entity )"
+        },
+        {
+          "line": 22,
+          "terms": [
+            "unit_spawner_service",
+            "spawn_blueprint"
+          ],
+          "context": {
+            "function": "spawner:init"
+          },
+          "text": "UnitSpawnerService:ReplaceSpawnBlueprint( self.entity, bpNameAlpha )"
+        },
+        {
+          "line": 24,
+          "terms": [
+            "unit_spawner_service",
+            "spawn_blueprint"
+          ],
+          "context": {
+            "function": "spawner:init"
+          },
+          "text": "UnitSpawnerService:ReplaceSpawnBlueprint( self.entity, bpNameUltra )"
+        },
+        {
+          "line": 39,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "spawner:init"
+          },
+          "text": "UnitSpawnerService:DisableUnitSpawner( self.entity )"
+        },
+        {
+          "line": 50,
+          "terms": [
+            "wave_enemy"
+          ],
+          "context": {
+            "function": "spawner:OnCheckSkills"
+          },
+          "text": "EntityService:SetTeam( self.entity, \"wave_enemy\" )"
+        },
+        {
+          "line": 53,
+          "terms": [
+            "wave_enemy"
+          ],
+          "context": {
+            "function": "spawner:OnCheckSkills"
+          },
+          "text": "EntityService:SetTeam( child, \"wave_enemy\" )"
+        },
+        {
+          "line": 54,
+          "terms": [
+            "wave_enemy"
+          ],
+          "context": {
+            "function": "spawner:OnCheckSkills"
+          },
+          "text": "QueueEvent( \"UnitAggressiveStateEvent\", child )"
+        },
+        {
+          "line": 64,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "spawner:OnExecuteCheckSpawnerState"
+          },
+          "text": "UnitSpawnerService:EnableUnitSpawner( self.entity )"
+        }
+      ]
+    }
+  ],
+  "exactConsumerFiles": [
+    {
+      "path": "lua/graph/entity/entity_spawner_toggle.lua",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/graph/entity/entity_spawner_toggle.lua",
+        "centralDirectoryOrdinal": 17126,
+        "uncompressedBytes": 930,
+        "compressedBytes": 308,
+        "crc32": "ed879706",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "3cf51758b416aa0db986b1a2e9f35503a2341bd94b7bfc7d50d8e8c18d2de8f9",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 25,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "entity_spawner_toggle:EnableSpawners"
+          },
+          "text": "UnitSpawnerService:EnableUnitSpawner( self.spawnerId[i] )"
+        },
+        {
+          "line": 34,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "entity_spawner_toggle:DisableSpawners"
+          },
+          "text": "UnitSpawnerService:DisableUnitSpawner( self.spawnerId[i] )"
+        }
+      ],
+      "reusedPriorEvidence": false
+    },
+    {
+      "path": "lua/graph/entity/entity_find_spawner_and_toggle.lua",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/graph/entity/entity_find_spawner_and_toggle.lua",
+        "centralDirectoryOrdinal": 15806,
+        "uncompressedBytes": 855,
+        "compressedBytes": 314,
+        "crc32": "55d38eaa",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "8c08440c05467d703a9d9cc02547870e7d81ee71b10250f82c16a50d23bf2c0d",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 19,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "entity_find_spawner_and_toggle:Update"
+          },
+          "text": "UnitSpawnerService:EnableUnitSpawner( ent )"
+        },
+        {
+          "line": 23,
+          "terms": [
+            "unit_spawner_service"
+          ],
+          "context": {
+            "function": "entity_find_spawner_and_toggle:Update"
+          },
+          "text": "UnitSpawnerService:DisableUnitSpawner( ent )"
+        }
+      ],
+      "reusedPriorEvidence": false
+    }
+  ],
+  "volumeSpawnerDeclarations": [
+    {
+      "path": "entities/units/spawner/volume_regular_units_spawner.ent",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/spawner/volume_regular_units_spawner.ent",
+        "centralDirectoryOrdinal": 56279,
+        "uncompressedBytes": 336,
+        "compressedBytes": 197,
+        "crc32": "736a89ec",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "b65442e893796eb412871a7e86985a5d275c76ce288df55d0fe899af08b4c1f8",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 18,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 20,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"regular_units\""
+        }
+      ],
+      "reusedPriorEvidence": false
+    },
+    {
+      "path": "entities/units/spawner/volume_special_units_spawner.ent",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/spawner/volume_special_units_spawner.ent",
+        "centralDirectoryOrdinal": 43589,
+        "uncompressedBytes": 1014,
+        "compressedBytes": 225,
+        "crc32": "4aa2313e",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "d40f63aed823864edc73b6365132f4bad704ade91bc68eeab2bd120610408a9b",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 18,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 20,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"special_units_1\""
+        },
+        {
+          "line": 41,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 43,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"special_units_2\""
+        },
+        {
+          "line": 64,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 66,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"special_units_3\""
+        }
+      ],
+      "reusedPriorEvidence": false
+    },
+    {
+      "path": "entities/units/spawner/volume_neutral_units_spawner.ent",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/spawner/volume_neutral_units_spawner.ent",
+        "centralDirectoryOrdinal": 65276,
+        "uncompressedBytes": 336,
+        "compressedBytes": 196,
+        "crc32": "1e79003a",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "6eff0d5475c96b257b5ecbc261e139b4f3a0bb33a6f04a8df2b35d7cb2c0579b",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 18,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 20,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"neutral_units\""
+        }
+      ],
+      "reusedPriorEvidence": false
+    },
+    {
+      "path": "entities/units/spawner/volume_resources_units_spawner.ent",
+      "source": {
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/spawner/volume_resources_units_spawner.ent",
+        "centralDirectoryOrdinal": 62288,
+        "uncompressedBytes": 341,
+        "compressedBytes": 198,
+        "crc32": "fd369e76",
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "sha256": "3caedb183218d7e6f89b87c3d9f8e83d6f21230880d8bc8c2ce7bc90a10e2abe",
+        "encoding": "utf-8",
+        "reusedPriorEvidence": false
+      },
+      "hits": [
+        {
+          "line": 18,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "VolumeRandomUnitsSpawnerComponent"
+        },
+        {
+          "line": 20,
+          "terms": [
+            "volume_spawner_component"
+          ],
+          "context": {
+            "nearestSelfId": null
+          },
+          "text": "volume_units_type \"resource_units\""
+        }
+      ],
+      "reusedPriorEvidence": false
+    }
+  ],
+  "priorNativeEvidenceIdentity": [
+    {
+      "purpose": "ice spawner child",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/spawner_kermon_ice.ent",
+        "centralDirectoryIndex0": 378,
+        "centralDirectoryIndex1": 379,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 515,
+        "compressedBytes": 263,
+        "crc32": "e00d144e",
+        "sha256": "852439d49ac8135244c00140ffb29407510dfaac0c715bd62f6383805ddf39ad",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "ice egg child",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/egg_kermon_ice.ent",
+        "centralDirectoryIndex0": 2006,
+        "centralDirectoryIndex1": 2007,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 805,
+        "compressedBytes": 199,
+        "crc32": "ab3397da",
+        "sha256": "570b83e537cced8cc0dc4dfdfb5793f610d7b26f709d8f02515f6c1da9d28683",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "ice spawner child",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/spawner_plutrodon_ice.ent",
+        "centralDirectoryIndex0": 1604,
+        "centralDirectoryIndex1": 1605,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 521,
+        "compressedBytes": 265,
+        "crc32": "a0ff46cc",
+        "sha256": "34a6b68cba00ddd515e846fdee868299971f5010358ef029929dcd25f5b1542b",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "ice egg child",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/egg_plutrodon_ice.ent",
+        "centralDirectoryIndex0": 739,
+        "centralDirectoryIndex1": 740,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 823,
+        "compressedBytes": 201,
+        "crc32": "b58d53c9",
+        "sha256": "e5669fb692838c880e9f3eda53cec1ecd842f0586dd964117b3874cf03db5164",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "declared spawner base",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/spawner_granan_ice.ent",
+        "centralDirectoryIndex0": 1064,
+        "centralDirectoryIndex1": 1065,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 15240,
+        "compressedBytes": 2068,
+        "crc32": "b67bbd48",
+        "sha256": "ff882acdcbb0a559fde230c51524e7397a8ae5a286ebe6561096dfdf64ef0cb5",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop egg target unit",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/kermon_ice.ent",
+        "centralDirectoryIndex0": 613,
+        "centralDirectoryIndex1": 614,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 6110,
+        "compressedBytes": 1930,
+        "crc32": "0d250fd8",
+        "sha256": "f2941b8f4d2610d7a84d678de99e5f36005417bf5748871be5157c8b09cfd228",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop egg target unit",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/plutrodon_ice.ent",
+        "centralDirectoryIndex0": 2268,
+        "centralDirectoryIndex1": 2269,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 5201,
+        "compressedBytes": 1480,
+        "crc32": "9de91279",
+        "sha256": "270262b91abb3358dd8f6cf005222cece6419956f1023f41260cbe3e00df219e",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "path/name control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/egg_canoptrix.ent",
+        "centralDirectoryIndex0": 22506,
+        "centralDirectoryIndex1": 22507,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 3791,
+        "compressedBytes": 791,
+        "crc32": "6a2a874f",
+        "sha256": "65d793d929ce7f6115ad3eb19b6858be72499b6b56fc0c7964dd5f8705235140",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "path/name control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/egg_arachnoid_sentinel.ent",
+        "centralDirectoryIndex0": 12689,
+        "centralDirectoryIndex1": 12690,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 2511,
+        "compressedBytes": 764,
+        "crc32": "4ee5b3a9",
+        "sha256": "b97e57f43eaf23a364add04974eed20421bc1a47e5eb44af4abc3c5d8b191209",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/canoptrix.ent",
+        "centralDirectoryIndex0": 59182,
+        "centralDirectoryIndex1": 59183,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 15723,
+        "compressedBytes": 2539,
+        "crc32": "44ca1dab",
+        "sha256": "e97eacb1ae3b86862b77b8fb038818b501cb477595001d3973902e5d01d8302c",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/arachnoid_sentinel.ent",
+        "centralDirectoryIndex0": 64397,
+        "centralDirectoryIndex1": 64398,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 14804,
+        "compressedBytes": 2705,
+        "crc32": "7c54c0ce",
+        "sha256": "937e3a72e0b5aff5cda0063ea27e058dbad094c7fc60f872566c0f25a50f4fba",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/canoptrix_alpha.ent",
+        "centralDirectoryIndex0": 22707,
+        "centralDirectoryIndex1": 22708,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 8577,
+        "compressedBytes": 1124,
+        "crc32": "61067ffa",
+        "sha256": "12ff27864271e7d9e02a280295ea73bd6c8bc71bbf1fb34f6f6752b5276ee810",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/canoptrix_ultra.ent",
+        "centralDirectoryIndex0": 66036,
+        "centralDirectoryIndex1": 66037,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 8575,
+        "compressedBytes": 1125,
+        "crc32": "605ca05b",
+        "sha256": "9edb1b7cfe5ec870043e50a971998918775fb49d5e006dc147435bdd4676cc56",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/arachnoid_sentinel_alpha.ent",
+        "centralDirectoryIndex0": 41448,
+        "centralDirectoryIndex1": 41449,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 6619,
+        "compressedBytes": 1158,
+        "crc32": "cdd34809",
+        "sha256": "2ba12356e16e130b97164d0cd6906d01377e0a6f522bf3eb0cc0657bc4dbf440",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "one-hop path/name target control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "entities/units/ground/arachnoid_sentinel_ultra.ent",
+        "centralDirectoryIndex0": 63589,
+        "centralDirectoryIndex1": 63590,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 6648,
+        "compressedBytes": 1164,
+        "crc32": "ba566649",
+        "sha256": "1fb00ba1d7d358943899964cdd95d85278c91324c81b7ff79928150a363974db",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "cross-archive path/name control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/egg_canoptrix.ent",
+        "centralDirectoryIndex0": 1488,
+        "centralDirectoryIndex1": 1489,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 3905,
+        "compressedBytes": 854,
+        "crc32": "f9e7381f",
+        "sha256": "d3ba8b39f4a9dbbc230abf0e738557bc10677b168ceec317491ab0ee6b1a4a4c",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "cross-archive path/name control",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/03_win_data.zip",
+        "member": "entities/units/ground/egg_arachnoid_sentinel.ent",
+        "centralDirectoryIndex0": 1826,
+        "centralDirectoryIndex1": 1827,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 2625,
+        "compressedBytes": 829,
+        "crc32": "b8b5e2d9",
+        "sha256": "70e5c63b47cf8a0b8d84360b7b7d341b0d9ab8eff4d9ae4eecf7846927dd1f70",
+        "archiveIdentity": {
+          "archive": "packs/03_win_data.zip",
+          "bytes": 365073836,
+          "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "shared egg.lua",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/egg.lua",
+        "centralDirectoryIndex0": 9804,
+        "centralDirectoryIndex1": 9805,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 1246,
+        "compressedBytes": 496,
+        "crc32": "1868e44c",
+        "sha256": "e7e311773dd989c3bf976c514ce0589ed1a7dbfbb09a7a84f79c85d3c84ff5cf",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    },
+    {
+      "purpose": "shared spawner.lua",
+      "source": {
+        "kind": "zip-member",
+        "archive": "packs/00_win_data.zip",
+        "member": "lua/units/ground/spawner.lua",
+        "centralDirectoryIndex0": 57115,
+        "centralDirectoryIndex1": 57116,
+        "occurrence": 1,
+        "occurrenceCount": 1,
+        "uncompressedBytes": 2355,
+        "compressedBytes": 796,
+        "crc32": "2c2cc780",
+        "sha256": "d1c3ba5cebe2b0654b0442b4a3ac5955093c3d8d9b66fcb75f4493fbac8ecadf",
+        "archiveIdentity": {
+          "archive": "packs/00_win_data.zip",
+          "bytes": 7793598234,
+          "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba",
+          "digestSource": "fixed R14/source anchor; no full archive rehash",
+          "appId": "780310",
+          "buildId": "22623738"
+        },
+        "appId": "780310",
+        "buildId": "22623738"
+      },
+      "reusedPriorEvidence": true
+    }
+  ],
+  "classifications": [
+    {
+      "edge": "entity_spawner_toggle/entity_find_spawner_and_toggle -> UnitSpawnerService Enable/Disable",
+      "classification": "VERIFIED_STATIC"
+    },
+    {
+      "edge": "spawner.lua -> GetSpawnBlueprintName/ReplaceSpawnBlueprint",
+      "classification": "VERIFIED_STATIC",
+      "evidence": "prior exact projection plus new duplicate occurrence where present"
+    },
+    {
+      "edge": "SpawnerDesc amount/time/target -> service call argument",
+      "classification": "UNKNOWN",
+      "evidence": "no source-visible binding found"
+    },
+    {
+      "edge": "volume_units_type -> wave unit composition",
+      "classification": "OPAQUE_ENGINE_BOUNDARY",
+      "evidence": "native declaration exists; engine consumer not source-visible"
+    }
+  ],
+  "unknowns": [
+    "engine consumption of amount/time/target fields",
+    "effective enable state",
+    "spawn retry/cancel and loader precedence"
+  ]
+}

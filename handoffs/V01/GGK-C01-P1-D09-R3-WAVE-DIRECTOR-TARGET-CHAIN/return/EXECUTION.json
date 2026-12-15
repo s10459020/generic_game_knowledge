@@ -1,0 +1,78 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r3-execution/v2",
+  "deliveryId": "GGK-C01-P1-D09-R3-WAVE-DIRECTOR-TARGET-CHAIN",
+  "runId": "wave-director-target-chain-r3-20261215-223321+0800",
+  "commands": [
+    "git fetch origin main:refs/remotes/origin/main",
+    "git fetch origin handoff/arc-06",
+    "python wave_targeted.py",
+    "python verify_wave_chain.py"
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "phase": "authority",
+      "operation": "read remote main AGENTS/ACTIVE and fixed REQUEST",
+      "outcome": "PASS; main/ACTIVE/request identities recorded",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 2,
+      "phase": "sourceIdentity",
+      "operation": "read appmanifest_780310.acf",
+      "outcome": "PASS; AppID 780310; BuildID 22623738; TargetBuildID 22623738",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 3,
+      "phase": "startAck",
+      "operation": "publish/push/read back INDEX and START_ACK",
+      "outcome": "PASS; af0dd2616abc74befc1151614f47fa20c921e42a; ACK blobs match",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 4,
+      "phase": "boundedResearch",
+      "operation": "reuse prior evidence; read dom wave closure, exact helpers and controls",
+      "outcome": "PASS; 24 controller paths; 646 declared reference occurrences; 360 unique logic references; 360 resolved logic occurrences",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 5,
+      "phase": "scopeRepair",
+      "operation": "replace over-broad preliminary projection with exact referenced closure projection",
+      "outcome": "PASS; no native reread of prior members; broad preliminary files were local working outputs and were not used as final evidence",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 6,
+      "phase": "independentValidation",
+      "operation": "run independent exact-byte/hash verifier",
+      "outcome": "INITIAL RUN: 10 pass / 1 fail; failure was verifier denominator criterion, not source mismatch",
+      "origin": "direct_observation"
+    },
+    {
+      "seq": 7,
+      "phase": "independentValidationRepair",
+      "operation": "separate 646 declaration occurrences from 360 unique logic paths and rerun verifier",
+      "outcome": "PASS; 11 pass / 0 fail; 398 source records SHA/size matched",
+      "origin": "direct_observation"
+    }
+  ],
+  "actualFailures": [
+    {
+      "phase": "initialPush",
+      "error": "non-fast-forward after remote REQUEST commit",
+      "repair": "fetch + rebase local ACK commit; push succeeded",
+      "origin": "direct_observation"
+    }
+  ],
+  "scope": {
+    "runtime": false,
+    "gameExecution": false,
+    "binaryInspection": false,
+    "rawPublication": false,
+    "methodRegistryModified": false
+  },
+  "elapsedSeconds": 136.349
+}
