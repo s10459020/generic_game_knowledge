@@ -11,8 +11,8 @@
     "agentsBlob": "6c3df883b69b9ca96fb7884bc5d554df137ac417",
     "activeBlob": "f27f9b0c82610a7e5fe5aab389c0c4ec124001f4"
   },
-  "executionState": "ACKNOWLEDGED",
-  "status": "RUN_STARTED",
+  "executionState": "RESEARCH_COMPLETE_PENDING_FINAL_READBACK",
+  "status": "RESEARCH_COMPLETE_PENDING_FINAL_READBACK",
   "startAck": {
     "event": "START_ACK",
     "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
@@ -45,13 +45,41 @@
     "newAttemptReason": "fixed REQUEST is AWAIT_CODEX_START_ACK"
   },
   "stages": {
-    "startAck": "PASS_REMOTE_READBACK_PENDING",
-    "dispatchEntry": "NOT_STARTED",
-    "aiAttackTarget": "NOT_STARTED",
-    "spawnerServiceBoundary": "NOT_STARTED",
-    "sourceDenominator": "NOT_STARTED",
-    "independentValidation": "NOT_STARTED",
+    "startAck": "PASS_REMOTE_READBACK",
+    "dispatchEntry": "PASS_STATIC_CHAIN_TO_ACTIVATEMISSIONFLOW_OPAQUE_LOADER",
+    "aiAttackTarget": "PASS_BOUNDED_BLUEPRINT_FIELDS_PER_UNIT_SELECTION_UNKNOWN",
+    "spawnerServiceBoundary": "PASS_OPAQUE_UNITSPAWNERSERVICE_BOUNDARY",
+    "sourceDenominator": "PASS_EXPLICIT_SCOPES",
+    "independentValidation": "PASS_9_CHECKS_1_ASSERTION_REPAIRED",
     "readback": "NOT_STARTED"
   },
+  "result": {
+    "newExactMembers": 12,
+    "controllerLocator": {"headquartersLuaScope": 72, "ruleStartupControllers": 48, "domWavesRequireHits": 174},
+    "verifiedEdges": [
+      "headquarters mission init -> open campaign flow + v2 dom manager rule",
+      "dom manager state/timer -> rules.waves[group][difficulty] -> waveData.name",
+      "waveData.name + spawn_point -> MissionService:ActivateMissionFlow",
+      "selected attack_level graph -> WaveGround node -> graph connection"
+    ],
+    "aiResult": "priority target/filter fields and aggression transitions are source-visible; concrete per-unit target assignment/scoring is not",
+    "serviceResult": "SpawnerDesc amount/time/target bridge not source-visible; UnitSpawnerService boundary is opaque",
+    "r3Reuse": {"domWavePaths": 24, "logicPaths": 360, "declarations": 646, "independentChecks": "11/11 PASS"}
+  },
+  "artifacts": [
+    {"path": "START_ACK.json", "bytes": 753, "sha256": "69dbd3386d7b33aa38e5afce67cd71b66937c5d8facd7ee5cd101fdbebb9d97d"},
+    {"path": "DISPATCH_ENTRY_CHAIN.json", "bytes": 5496, "sha256": "5b88e13e099ecd3b4d981bedccaa710e554e79d53699d5b8239c6086559c2b16"},
+    {"path": "AI_ATTACK_TARGET_CHAIN.json", "bytes": 3962, "sha256": "4b07b2e26df3b186356e54ba0ef3156365cd4eb5e8bc91fa7e83a8809d506bf5"},
+    {"path": "SPAWNER_SERVICE_BOUNDARY.json", "bytes": 1544, "sha256": "f7c91f658307308848c4e696a421ce652f1458b639eed3c4ca008763a1956a72"},
+    {"path": "SOURCE_DENOMINATOR.json", "bytes": 3567, "sha256": "00b00ea7305edea73972745ff123af8c3bba096dec7afcb2dcc4a63dc67d416c"},
+    {"path": "INDEPENDENT_CHECK.json", "bytes": 1986, "sha256": "64280f4d0e6a75a38ef7f42be5fa6e5593607af2a3acd731ceef6e0d801a932d"},
+    {"path": "EXECUTION.json", "bytes": 2577, "sha256": "bd86e68c02b566572197ddeffde55698c92bc1151b719308423ef46e71b385a8"}
+  ],
+  "unknowns": [
+    "MissionService graph loader/registration implementation",
+    "runtime timer/loader/retry/cancel semantics",
+    "concrete generated-unit target ID, target scoring and attack destination",
+    "SpawnerDesc amount/time/target to UnitSpawnerService bridge"
+  ],
   "candidateOnly": true
 }

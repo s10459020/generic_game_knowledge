@@ -1,0 +1,45 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r4-dispatch-entry-chain/v1",
+  "deliveryId": "GGK-C01-P1-D09-R4-WAVE-DISPATCH-AI-TARGET",
+  "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
+  "classification": "CANDIDATE_ONLY",
+  "source": {"appId": "780310", "buildId": "22623738", "archives": ["packs/00_win_data.zip", "packs/03_win_data.zip"]},
+  "reusedR3": {
+    "indexBlob": "ae5bc52746f8d8bf37e91285d96bb0eb2d0baefc",
+    "waveControllerBlob": "f14a04195e50abde9760bf1940da247b1c0d1490",
+    "targetSelectionBlob": "c9fdf176fa69211e6eab197bce6f5f05a983c9ad",
+    "policy": "reuse 24 dom_waves paths, 646 declarations, 360 resolved logic paths and wave_ground projection; no wholesale reread"
+  },
+  "newNativeEvidence": [
+    {"archive": "packs/03_win_data.zip", "member": "lua/missions/campaigns/open/headquarters/headquarters_acid.lua", "centralDirectoryIndex0": 269, "bytes": 752, "crc32": "8cdc5edd", "sha256": "1e29bef5543d191cd8a2c859886735997a8330888fa0cf653db7d07674e78b06", "lines": [14,16,18,19], "excerptIds": ["prepare_spawn_points", "activate_open_campaign", "add_dom_manager_rule"]},
+    {"archive": "packs/03_win_data.zip", "member": "lua/missions/campaigns/open/headquarters/dom_headquarters_acid_rules_default.lua", "centralDirectoryIndex0": 2279, "bytes": 22666, "crc32": "81786db6", "sha256": "0d53aa21b45aba7904f056fc62381ce9514b120bfe19079e425588de49c32cc5", "lines": [294,296,304,309,313,370], "excerptIds": ["rules_waves_require_dom_waves", "extra_waves", "boss_pool"]},
+    {"archive": "packs/03_win_data.zip", "member": "lua/missions/campaigns/open/headquarters/dom_waves_acid_normal.lua", "centralDirectoryIndex0": 656, "bytes": 3512, "crc32": "714bbe23", "sha256": "9531c1854336a56339a1663c00bed82e346f2406ed5ddaa9a8eceeeb0360d40a", "lines": [3,4,40,52], "excerptIds": ["difficulty_wave_entry", "attack_level_name_spawn_target"]},
+    {"archive": "packs/03_win_data.zip", "member": "logic/missions/campaigns/open/headquarters_open_campaign.logic", "centralDirectoryIndex0": 2428, "bytes": 11517, "crc32": "a865b6c3", "sha256": "43f7dc42c987ce2da05ad5cd7a182e2d1088681c5a3deefd3bec44d31267223b", "lines": [25,114,141,143,409,687,717], "excerptIds": ["event_start", "event_graph", "dom_manager_graph_link"]},
+    {"archive": "packs/03_win_data.zip", "member": "logic/missions/campaigns/open/headquarters_open_campaign_dom_manager.logic", "centralDirectoryIndex0": 1504, "bytes": 24596, "crc32": "1244ac2e", "sha256": "cab3556e1ed6b3b2f826f702a9b4be731f0346fa9652b13812644693ab99c69d", "lines": [25,61,157,569,1597], "excerptIds": ["event_start", "dom_event_send", "graph_connections"]},
+    {"archive": "packs/00_win_data.zip", "member": "lua/missions/v2/dom_manager.lua", "centralDirectoryIndex0": 54856, "bytes": 63363, "crc32": "d5179cd3", "sha256": "b0cda3697502d904d107a82f8c774c28086ad97ba4822e33f30fb5b565016a2b", "lines": [105,106,107,108,109,110,111,112,113,918,952,973,977,1018,1040,1045,1052,1228,1245,1248,1260,1281,1289,1590,1596,1601,1602,1620,1629,1634,1640,1642,1654,1668,1669,1687,1691,1700], "excerptIds": ["state_machine", "randomize_spawn_point", "get_wave_pool", "prepare_spawn", "prepare_wave", "spawn_wave", "activate_selected_attack_level"]},
+    {"archive": "packs/00_win_data.zip", "member": "logic/missions/survival/attack_level_1_id_1_acid.logic", "centralDirectoryIndex0": 42161, "bytes": 2016, "crc32": "6ab7d5b6", "sha256": "73631f0e02df3034835f8d7b5dfa4f749a8de9fc4e606f62c52487016e23c2b6", "lines": [25,29,31,38,44,61,67,81,84,93,104,107,137,138], "excerptIds": ["event_start", "wave_ground_node", "wave_ground_inputs", "ground_unit_blueprint", "graph_edge"]}
+  ],
+  "controllerLocator": {
+    "scope": "packs/03_win_data.zip::lua/missions/campaigns/open/headquarters/*.lua",
+    "scopeEntryCount": 72,
+    "ruleAndStartupControllerCount": 48,
+    "domWavesRequireHitCount": 174,
+    "representativeBinding": "dom_headquarters_acid_rules_default.lua:296-304 -> dom_waves_*_normal.lua",
+    "startupBinding": "headquarters_acid.lua:16-19 -> headquarters_open_campaign.logic + lua/missions/v2/dom_manager.lua"
+  },
+  "verifiedStaticEdges": [
+    "mission_headquarters:init -> MissionService:ActivateMissionFlow('', logic/missions/campaigns/open/headquarters_open_campaign.logic, default)",
+    "mission_headquarters:init -> MissionService:AddGameRule(lua/missions/v2/dom_manager.lua, rulesPath)",
+    "headquarters_open_campaign.logic:event_graph_16 -> logic/missions/campaigns/open/headquarters_open_campaign_dom_manager.logic",
+    "dom_manager state machine: idle -> prepare_spawn -> streaming -> spawn; timer/state transitions are source-visible",
+    "dom_manager:GetWavePool -> rules.waves[group][difficulty] -> waveData",
+    "dom_manager:PrepareWave -> waveData.name + RandomizeSpawnPoint -> prepared attack record {waveName,spawnPointName}",
+    "dom_manager:SpawnWave -> data.spawn_point=spawnPointName -> MissionService:ActivateMissionFlow('',waveData.name,default,data)",
+    "attack_level_1_id_1_acid.logic: default -> wave_ground_0 -> audio_adaptive_music_system_1 -> event_end"
+  ],
+  "opaqueBoundaries": [
+    "MissionService:ActivateMissionFlow implementation and graph loader/registration are not source-visible in the authorized text projection",
+    "The static scheduler-to-exact-flow-name edge is verified; engine execution from flow name to instantiated graph is not claimed"
+  ],
+  "unknowns": ["runtime timer behavior", "loader precedence", "retry/cancel outcomes", "engine graph registration implementation"]
+}

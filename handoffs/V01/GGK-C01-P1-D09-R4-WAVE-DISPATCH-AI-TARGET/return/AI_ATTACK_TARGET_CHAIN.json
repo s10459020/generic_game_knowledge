@@ -1,0 +1,28 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r4-ai-attack-target-chain/v1",
+  "deliveryId": "GGK-C01-P1-D09-R4-WAVE-DISPATCH-AI-TARGET",
+  "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
+  "classification": "CANDIDATE_ONLY",
+  "separation": {
+    "positionReference": "dom_waves target_type=Type,target_type_value=headquarters,target_min_radius,target_max_radius; consumed by R3 wave_ground SelectSpawnPoint projection",
+    "waveLevelTarget": "R3 wave_ground receives target_name/target_type/search radii and returns a spawn point selection; this is not a per-unit attack target",
+    "aggressionState": "R3 spawner.lua sets team wave_enemy for child units and queues UnitAggressiveStateEvent; R3 graph helper calls ChangeAIGroupsToAggressive",
+    "perUnitAttackTarget": "no source-visible target entity ID, destination assignment, or scoring rule found in the bounded new unit window"
+  },
+  "newNativeEvidence": [
+    {"archive": "packs/00_win_data.zip", "member": "entities/units/ground/canoptrix.ent", "centralDirectoryIndex0": 59182, "bytes": 15723, "crc32": "44ca1dab", "sha256": "e97eacb1ae3b86862b77b8fb038818b501cb477595001d3973902e5d01d8302c", "lines": [413,414,415,416,418,419,420,421,423], "facts": ["aggressive_speed/acceleration", "not_aggressive_speed/acceleration", "priority_target_distance=30", "priority_target=headquarters|player|energy|tower", "melee_attack_name=attack_1"]},
+    {"archive": "packs/00_win_data.zip", "member": "entities/units/ground/arachnoid_sentinel.ent", "centralDirectoryIndex0": 64397, "bytes": 14804, "crc32": "7c54c0ce", "sha256": "937e3a72e0b5aff5cda0063ea27e058dbad094c7fc60f872566c0f25a50f4fba", "lines": [332,333,334,335,337,338,339,340,547,548,550,556,557,558], "facts": ["aggressive_speed/acceleration", "priority_target=headquarters|player|energy|tower", "priority_target_distance=40", "melee_attack_name=attack_1", "target=ground_unit|building", "target_ignore=wall|invisible|ignore_as_target", "visibility and aiming fields"]},
+    {"archive": "packs/00_win_data.zip", "member": "lua/units/ground/canoptrix.lua", "centralDirectoryIndex0": 41387, "bytes": 294, "crc32": "27c9787e", "sha256": "31a0421b0d2ebc3e74166753eb2570fe7553e07e1c60c4c13216a2e66af4bc71", "lines": [3,5,7,10,13], "facts": ["inherits base_unit", "OnInit only sets wreck fields"]},
+    {"archive": "packs/00_win_data.zip", "member": "lua/units/ground/arachnoid_sentinel_base.lua", "centralDirectoryIndex0": 48710, "bytes": 625, "crc32": "1c0c49c7", "sha256": "8a440c4645bba6e640608ea652c74e3a59b5c8b29218821ad0d128f032b07b32", "lines": [3,5,10,12,16,20,25], "facts": ["inherits base_unit", "ShootEvent handler calls WeaponService:ShootOnce; no target assignment"]},
+    {"archive": "packs/00_win_data.zip", "member": "lua/graph/enemies/enemies_change_ai_groups_to_aggressive.lua", "centralDirectoryIndex0": 17100, "bytes": 1497, "crc32": "df794c68", "sha256": "80f879a377127aef0a3559fb86412d591da1d003df607f216bd7b9bfdbea8a01", "lines": [11,14,28,32,37], "facts": ["FindEntity using configured search fields", "ChangeAIGroupsToAggressive(entity,aggressiveRadius,disbandGroup)"]}
+  ],
+  "reusedR3Evidence": {
+    "spawnerLua": "SPAWNER_CONSUMER_CHAIN.json blob 18570192eed476b90542ecbe73c20f54438d0426; lines 50,53,54: wave_enemy + UnitAggressiveStateEvent",
+    "waveGround": "TARGET_SELECTION_CHAIN.json blob c9fdf176fa69211e6eab197bce6f5f05a983c9ad; SelectSpawnPoint reads target fields and calls FindEntitiesByTarget/CreateDynamicSpawnPoints",
+    "negativeR3Unknown": "ChangeAIGroupsToAggressive/UnitAggressiveStateEvent -> concrete attack target remained unknown"
+  },
+  "conclusion": {
+    "verified": ["unit blueprints expose target-related priority/filter fields", "aggressive transition and spawn team are source-visible"],
+    "notVerified": ["which concrete entity is selected per generated unit", "target scoring/order", "whether headquarters priority is applied before/after aggression", "runtime attack destination"]
+  }
+}

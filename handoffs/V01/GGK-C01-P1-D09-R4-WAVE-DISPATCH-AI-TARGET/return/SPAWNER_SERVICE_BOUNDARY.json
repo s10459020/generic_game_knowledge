@@ -1,0 +1,23 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r4-spawner-service-boundary/v1",
+  "deliveryId": "GGK-C01-P1-D09-R4-WAVE-DISPATCH-AI-TARGET",
+  "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
+  "classification": "OPAQUE_ENGINE_BOUNDARY",
+  "reusedEvidence": {
+    "r3SpawnerConsumerBlob": "18570192eed476b90542ecbe73c20f54438d0426",
+    "priorNativeRecords": 19,
+    "priorIndependentChecks": "11/11 PASS"
+  },
+  "sourceVisibleConsumers": [
+    "R3 exact projection: lua/graph/entity/entity_spawner_toggle.lua -> UnitSpawnerService:EnableUnitSpawner/DisableUnitSpawner",
+    "R3 exact projection: lua/graph/entity/entity_find_spawner_and_toggle.lua -> UnitSpawnerService:EnableUnitSpawner/DisableUnitSpawner",
+    "R3 exact projection: packs/03_win_data.zip::lua/units/ground/spawner.lua -> GetSpawnBlueprintName/ReplaceSpawnBlueprint/DisableUnitSpawner/EnableUnitSpawner",
+    "R3 exact projection: spawner.lua -> EntityService:SetTeam(child, wave_enemy) + QueueEvent(UnitAggressiveStateEvent, child)"
+  ],
+  "r4FollowUp": {
+    "newDirectConsumer": "none identified in the bounded scheduler/mission/unit-source window",
+    "parameterBinding": "no source-visible binding of SpawnerDesc amount/time/target to a UnitSpawnerService call",
+    "stopReason": "UnitSpawnerService implementation and native SpawnerDesc bridge are outside the authorized text projection; stop at exact opaque service boundary"
+  },
+  "unknowns": ["amount/time/target argument consumption", "spawn retry/cancel", "effective service enable state", "loader precedence"]
+}

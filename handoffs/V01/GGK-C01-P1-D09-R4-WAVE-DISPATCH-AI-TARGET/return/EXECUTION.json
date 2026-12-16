@@ -1,0 +1,23 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r4-execution/v1",
+  "deliveryId": "GGK-C01-P1-D09-R4-WAVE-DISPATCH-AI-TARGET",
+  "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
+  "policy": "source-only; candidate-only; reuse R3; no gameplay/runtime/binary/raw dump/source modification",
+  "commands": [
+    {"action": "inspect_existing", "result": "no local R4 artifacts; remote R4 REQUEST only"},
+    {"action": "verify_manifest", "command": "Get-Content D:/Gamer_Platform/Steam/steamapps/appmanifest_780310.acf", "result": "AppID 780310, buildid 22623738, TargetBuildID 22623738"},
+    {"action": "start_ack", "result": "START_ACK and INDEX created in return directory"},
+    {"action": "git_ack", "command": "git add; git diff --cached --check; git commit; git rebase origin/handoff/arc-06; git push origin handoff/arc-06", "result": "ACK pushed after required rebase; remote advanced 1cef0fb -> e3de65c"},
+    {"action": "controller_locator", "result": "03 pack headquarters scope 72 entries; 48 rule/startup controllers; 174 dom_waves require hits"},
+    {"action": "dispatch_research", "result": "startup, rules, scheduler state machine, wave pool selection, spawn data propagation, and one connected WaveGround graph verified"},
+    {"action": "ai_research", "result": "Canoptrix/Arachn oid Sentinel blueprint target/aggression fields and narrow Lua handlers checked"},
+    {"action": "service_boundary", "result": "R3 service consumers reused; no visible SpawnerDesc bridge; stopped at opaque UnitSpawnerService boundary"},
+    {"action": "independent_check", "result": "first assertion shape failed; corrected native bare-token assertion and reran: JSON 8/8, member hash/CRC/size 12/12, graph assertions 5/5 PASS"}
+  ],
+  "observedFailuresAndRepair": [
+    {"failure": "first remote readback PowerShell expression built an invalid revision string with literal + separators", "repair": "reissued readback using explicit revision variables; remote INDEX and START_ACK parsed successfully"},
+    {"failure": "ACK push initially required remote REQUEST commit integration", "repair": "rebased local ACK commit onto origin/handoff/arc-06 and pushed successfully"}
+    ,{"failure": "independent WaveGround check used key \"spawn_point\" instead of native bare spawn_point token", "repair": "corrected assertion and reran; all checks passed"}
+  ],
+  "outputs": ["DISPATCH_ENTRY_CHAIN.json", "AI_ATTACK_TARGET_CHAIN.json", "SPAWNER_SERVICE_BOUNDARY.json", "SOURCE_DENOMINATOR.json", "INDEPENDENT_CHECK.json", "EXECUTION.json", "READBACK.json", "INDEX.json", "START_ACK.json"]
+}

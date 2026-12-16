@@ -1,0 +1,39 @@
+{
+  "schema": "GGK/V01/c01-p1-d09-r4-source-denominator/v1",
+  "deliveryId": "GGK-C01-P1-D09-R4-WAVE-DISPATCH-AI-TARGET",
+  "runId": "wave-dispatch-ai-target-r4-20261215-232426+0800",
+  "sourcePin": {"appId": "780310", "buildId": "22623738", "localRoot": "D:/Gamer_Platform/Steam/steamapps/common/Riftbreaker", "manifest": "appid=780310; buildid=22623738; TargetBuildID=22623738"},
+  "archiveIdentities": [
+    {"archive": "packs/00_win_data.zip", "bytes": 7793598234, "sha256": "b857fc3c6097207efc67564481f02a8857a6e278d9538823d826f381b398b7ba", "identityPolicy": "fixed R14/source anchor; no full archive rehash"},
+    {"archive": "packs/03_win_data.zip", "bytes": 365073836, "sha256": "d90217e93946d4a2ae9f5e4473b59d32de59007a333a051bfee3103c50fa77e6", "identityPolicy": "fixed R14/source anchor; no full archive rehash"}
+  ],
+  "newExactMembers": [
+    "packs/03_win_data.zip::lua/missions/campaigns/open/headquarters/headquarters_acid.lua",
+    "packs/03_win_data.zip::lua/missions/campaigns/open/headquarters/dom_headquarters_acid_rules_default.lua",
+    "packs/03_win_data.zip::lua/missions/campaigns/open/headquarters/dom_waves_acid_normal.lua",
+    "packs/03_win_data.zip::logic/missions/campaigns/open/headquarters_open_campaign.logic",
+    "packs/03_win_data.zip::logic/missions/campaigns/open/headquarters_open_campaign_dom_manager.logic",
+    "packs/00_win_data.zip::lua/missions/v2/dom_manager.lua",
+    "packs/00_win_data.zip::logic/missions/survival/attack_level_1_id_1_acid.logic",
+    "packs/00_win_data.zip::entities/units/ground/canoptrix.ent",
+    "packs/00_win_data.zip::entities/units/ground/arachnoid_sentinel.ent",
+    "packs/00_win_data.zip::lua/units/ground/canoptrix.lua",
+    "packs/00_win_data.zip::lua/units/ground/arachnoid_sentinel_base.lua",
+    "packs/00_win_data.zip::lua/graph/enemies/enemies_change_ai_groups_to_aggressive.lua"
+  ],
+  "boundedScopes": [
+    {"scope": "03_win_data.zip::lua/missions/campaigns/open/headquarters/*.lua", "entries": 72, "purpose": "controller locator"},
+    {"scope": "03_win_data.zip::lua/missions/campaigns/open/headquarters/(dom_headquarters_*_rules_*|headquarters_*)", "entries": 48, "domWavesRequireHits": 174, "purpose": "rule/startup bindings"},
+    {"scope": "00_win_data.zip::R3 reused native projections", "entries": 0, "purpose": "no R3 wholesale reread; exact prior blobs reused"},
+    {"scope": "00_win_data.zip::unit AI window", "entries": 5, "purpose": "two native unit blueprints plus three narrow Lua/base-unit records"},
+    {"scope": "00_win_data.zip::logic/missions/survival/attack_level_1_id_1_acid.logic", "entries": 1, "purpose": "direct connected WaveGround graph node/edge discriminator"}
+  ],
+  "reusedDenominators": {"r3DomWavePaths": 24, "r3DomWaveOccurrences": 24, "r3DeclaredLogicReferences": 646, "r3UniqueLogicPaths": 360, "r3IndependentChecks": "11/11 PASS", "r3SourceHashSizeChecks": 398, "r3SpawnerPriorNativeRecords": 19},
+  "negativeCoverage": [
+    "No source-visible MissionService graph-loader/registration implementation found in the authorized text members.",
+    "No new source-visible per-unit target-ID/destination assignment or target-scoring handler found in the selected unit/AI window.",
+    "No new source-visible SpawnerDesc amount/time/target -> UnitSpawnerService parameter binding found; service boundary treated as opaque.",
+    "No runtime/gameplay/binary/engine inspection performed."
+  ],
+  "publicationLimit": "metadata, identifiers, hashes, line/function references and short identifying excerpts only; no raw proprietary source bodies"
+}
